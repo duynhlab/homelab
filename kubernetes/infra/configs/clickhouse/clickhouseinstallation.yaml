@@ -84,7 +84,7 @@ spec:
       pg_stat_ch/networks/ip:
         - "0.0.0.0/0"
         - "::/0"
-      pg_stat_ch/profile: pg_stat_ch
+      pg_stat_ch/profile: default
       pg_stat_ch/quota: default
       pg_stat_ch/grants/query:
         - "GRANT INSERT ON pg_stat_ch.*"
@@ -152,10 +152,7 @@ spec:
         - "GRANT SELECT ON analytics.payment_ledger_entries"
         - "GRANT SELECT ON analytics.payment_ledger_accounts"
         - "GRANT SELECT ON analytics.payment_analytics_cdc_heartbeat"
-    # ClickHouse 26.x answers in ZSTD by default; the extension's client only
-    # speaks LZ4, so the writer's profile pins the network codec.
     profiles:
-      pg_stat_ch/network_compression_method: LZ4
       # PeerDB names an explicit Keeper path in its ReplicatedReplacingMergeTree
       # DDL; inside a Replicated database that is refused (0) unless ClickHouse
       # may replace it with the database's default path (2).

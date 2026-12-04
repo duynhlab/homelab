@@ -6,6 +6,11 @@ Newest first.
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-04
+
+- PostgreSQL domain: pg_stat_ch decodes ZSTD responses since v0.4.1, so the
+  "LZ4 only" trap no longer holds.
+
 ## [0.2.0] - 2026-11-01
 
 - Route `CertManager*` alerts to Secrets / TLS (their runbooks sit under

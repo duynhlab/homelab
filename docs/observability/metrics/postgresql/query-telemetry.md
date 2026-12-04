@@ -195,9 +195,8 @@ joins an event to `pg_stat_statements` and to an auto_explain plan.
   reading as `default`. Two consequences: the rollup views run as their
   definer (`DEFINER = default SQL SECURITY DEFINER`, DDL 1.2.1), because
   ClickHouse otherwise checks `SELECT` on `events_raw` against the inserting
-  user; and the user's profile pins `network_compression_method: LZ4`, because
-  ClickHouse 26 answers in ZSTD by default and the extension's client only
-  decodes LZ4.
+  user; and the user keeps the `default` profile: the extension sends LZ4 and,
+  since v0.4.1, also decodes the ZSTD responses ClickHouse 26 sends by default.
 - **The password reaches PostgreSQL through Flux, not git.** The extension
   takes its password only as a postmaster GUC, and CNPG only takes GUCs as
   literals in `Cluster.spec.postgresql.parameters`. The manifests therefore

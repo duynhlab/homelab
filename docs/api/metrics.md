@@ -418,7 +418,7 @@ whether the metric even *has* buckets:
 
 | Instrument | Sync? | Shape it measures | Goes down? | PromQL output | Read it with | Platform examples |
 |------------|-------|-------------------|-----------|---------------|--------------|-------------------|
-| **Counter** | sync | a count of events that only grows | No (monotonic) | one `_total` series | `rate()` / `increase()` | `auth_registrations_total`, `payment_authorization_total`, `product_cache_gets_total` |
+| **Counter** | sync | a count of events that only grows | No (monotonic) | one `_total` series | `rate()` / `increase()` | `order_saga_outcome_total`, `payment_authorization_total`, `product_cache_gets_total` |
 | **Observable Counter** | async | a monotonic total cheap to read on demand (rows processed, ticks) | No | one `_total` series | `rate()` / `increase()` | *(none hand-declared — pattern reserved)* |
 | **UpDownCounter** | sync | a running total that rises *and* falls | Yes | one series (no `_total`) | raw value / `last_over_time()` | *(none declared yet — an outbox backlog or an in-flight counter would fit)* |
 | **Observable UpDownCounter** | async | current additive state sampled per collection (queue depth, connections in use) | Yes | one series | raw value | DB pool stats via `otelpgx.RecordStats` (`pkg/dbx`) |

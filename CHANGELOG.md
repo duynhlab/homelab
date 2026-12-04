@@ -92,6 +92,14 @@ Skeleton (copy what you need):
 
 #### Observability
 
+- **As-code dashboards 0.9.0 → 0.9.1: business panels without a producer
+  removed.** The Business KPIs board (cluster and the local-stack twin) loses
+  the Auth row, which read auth-service's `auth_*` metrics, and the product
+  stock-reservation panel (`product_stock_reservations_total`, removed in
+  product 1.7.0); both were permanently empty. Sign-in signals are on
+  `keycloak-identity`, stock reservations on `inventory-overview`. The metrics
+  catalog marks the auth family retired.
+
 - **As-code dashboards 0.8.0 → 0.9.0.** New *Temporal Worker Controller —
   Versioned Rollouts* board (Observability folder): replicas, slot
   utilization and task-queue backlog per worker build ID, plus the

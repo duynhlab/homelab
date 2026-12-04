@@ -139,6 +139,13 @@ Skeleton (copy what you need):
 
 #### Databases
 
+- **pg_stat_ch v0.4.2 → v0.4.3** (`duynhlab/images` `pg-stat-ch` 0.2.2, on
+  product-db, its replica and platform-db). Crash and memory-safety fixes:
+  capturing a PostgreSQL error no longer crashes the backend, the queue lock
+  is cleaned up on error, and allocations above `MaxAllocHugeSize` no longer
+  longjmp out of the ClickHouse client. The extension SQL stays at 0.4, so no
+  `ALTER EXTENSION`; the new image volume rolls each cluster's pods.
+
 - **CloudNativePG operator 1.30.1 → 1.30.2, chart 0.29.1 → 0.29.2** (#1572,
   #1573). The default PgBouncer image moves to 1.26.1, so poolers on the
   default image roll once. PeerDB chart 0.9.19 → 0.9.20 (#1583): appVersion

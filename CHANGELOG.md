@@ -92,6 +92,14 @@ Skeleton (copy what you need):
 
 #### Observability
 
+- **Kind smoke K5.5 checks the Envoy Gateway control plane's scrape.** A sixth
+  leg asserts `up{job="envoy-gateway-controller"}`. The data-plane leg
+  (`envoy_http_downstream_rq_total`) never covered the controller, and its own
+  families (`watchable_*`, `xds_snapshot_*`, `status_update_total`) exist only
+  after it has translated a Gateway, so their absence cannot tell a dead scrape
+  from an idle controller. `docs/platform/envoy-gateway.md` now states v1.9.3
+  for both the cluster and the compose edge.
+
 - **As-code dashboards 0.9.0 → 0.9.1: business panels without a producer
   removed.** The Business KPIs board (cluster and the local-stack twin) loses
   the Auth row, which read auth-service's `auth_*` metrics, and the product

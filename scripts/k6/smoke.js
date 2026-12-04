@@ -340,11 +340,11 @@ const UNITS = [
     },
   },
   {
-    name: 'the five metric legs fail independently',
+    name: 'the six metric legs fail independently',
     rows: { kind: 'K5.5' },
     group: 'telemetry',
     run(id) {
-      // Five legs, five ways to lose telemetry without losing the others.
+      // Six legs, six ways to lose telemetry without losing the others.
       const legs = [
         ['app HTTP semconv', 'sum(http_server_request_duration_seconds_count)'],
         ['app gRPC semconv', 'sum(rpc_server_call_duration_seconds_count{service_name="inventory"})'],
@@ -355,6 +355,11 @@ const UNITS = [
         // (2026-08-27) — histograms uniformly `_seconds`, counters `_total`.
         ['Temporal SDK', 'count(temporal_workflow_endtoend_latency_seconds_bucket)'],
         ['edge Envoy stats', 'sum(envoy_http_downstream_rq_total)'],
+        // The control plane's own scrape. Read through `up`, not its families:
+        // watchable_*, xds_snapshot_* and status_update_total only exist once
+        // the controller has translated a Gateway, so an absent family cannot
+        // tell a dead scrape from an idle controller (2026-12-04 audit).
+        ['Envoy Gateway control plane', 'min(up{job="envoy-gateway-controller"})'],
         // The connector leg. Derived from spans by the collector rather than
         // emitted by an SDK, so it is the one leg that survives an SDK metrics
         // outage and dies with the collector's traces pipeline -- which is the

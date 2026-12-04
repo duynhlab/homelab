@@ -1283,8 +1283,10 @@ sleep 45   # OTLP export is 15s; give the collector and the stores a flush
 - [ ] **K5.5 Metrics — the legs that fail independently.**
   Asserted as **K5.5** — one check per leg, so a dead exporter names itself
   instead of hiding behind three healthy ones.
-  Five legs: app HTTP semconv (OTLP ingest), app gRPC semconv, the Temporal SDK,
-  the edge's own Envoy stats, and the `span_metrics` **connector** — the one leg
+  Six legs: app HTTP semconv (OTLP ingest), app gRPC semconv, the Temporal SDK,
+  the edge's own Envoy stats, the Envoy Gateway control plane's scrape
+  (`up{job="envoy-gateway-controller"}`, because its own families appear only
+  after it has translated a Gateway), and the `span_metrics` **connector** — the one leg
   derived from spans rather than emitted by an SDK, so it survives an SDK metrics
   outage and dies with the traces pipeline.
   > **The Temporal leg named a series that does not exist until 2026-08-21.** The

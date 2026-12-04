@@ -92,6 +92,20 @@ Skeleton (copy what you need):
 
 #### Observability
 
+- **As-code dashboards 0.8.0 → 0.9.0.** New *Temporal Worker Controller —
+  Versioned Rollouts* board (Observability folder): replicas, slot
+  utilization and task-queue backlog per worker build ID, plus the
+  controller's reconcile, workqueue and webhook health from the metrics this
+  release now scrapes. Every board moves to one or two panels per row, with
+  related stat tiles grouped into one panel and a legend on every time
+  series. Three queries named metrics no exporter publishes and so never
+  showed data: *Deployment Mismatches* on the cluster overview
+  (`kube_deployment_status_replicas_ready`) and the checkpoint write/sync
+  times on PostgreSQL maintenance (`cnpg_pg_stat_checkpointer_{write,sync}_time`).
+  The Microservices (OTel) overview stats are now two grouped panels; the
+  [dashboard reference](docs/observability/grafana/dashboard-reference.md)
+  lists the new element keys.
+
 - **Temporal Worker Controller metrics are now scraped.** Chart 1.15.0
   (#690) renders a ServiceMonitor; with `metrics.disableAuth: true` the chart
   adds a plain-HTTP metrics Service on :8080, so `prometheus.enabled: true`

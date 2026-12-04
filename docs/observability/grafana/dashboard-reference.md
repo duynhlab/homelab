@@ -4,16 +4,16 @@ Use **Microservices → Microservices (OTel)** to locate a service symptom, then
 inspect its query and correlate by service/time with traces and logs. This page
 indexes the V2 artifact inspected on 2026-10-23; it does not certify live panel results.
 
-The pinned `v0.8.0` artifact was re-inspected on 2026-10-26. Its panel
+The pinned `v0.9.0` artifact was re-inspected on 2026-12-04. Its panel
 inventory and layout are checked below; query changes must be verified in Kind.
 
 | Item | Evidence |
 |---|---|
 | Dashboard | `microservices-monitoring-001-otel` |
 | Delivery | [OCI pin](../../../kubernetes/clusters/local/sources/oci/grafana-dashboards-as-code-oci.yaml) → Flux → GrafanaManifest |
-| Verified artifact | `v0.8.0`, source `90bacbd6f733bd4441e8d0893fa92e921df19a1b` |
-| Digest | `sha256:cfbd2c3822ec92c88d8a7adff03df65b1c73b5582dc1125347246b9113eb4521` |
-| Verification | Extracted artifact inspected on 2026-10-26; 43 elements, 7 rows; no live Grafana query |
+| Verified artifact | `v0.9.0`, source `e0dd18d00fe0ac8faa87465e478f72ba7b4d3098` |
+| Digest | `sha256:c91745fcfb88f9701a2f2667157a185a32bb56fbc822a486e8f6b9f242ae2ca9` |
+| Verification | Generated spec at the tag inspected on 2026-12-04; 35 elements, 7 rows; no live Grafana query |
 | Selector | `$app` (the artifact's only dashboard variable) |
 | History | [Earlier panel explanations and removed panels](dashboard-reference-legacy.md) |
 
@@ -21,7 +21,7 @@ inventory and layout are checked below; query changes must be verified in Kind.
 
 | Row | Panels | Question |
 |---|---|---|
-| Overview & Key Metrics | 11 | Is traffic healthy, and which versions are running? |
+| Overview & Key Metrics | 3 | Is traffic healthy, and which versions are running? |
 | Traffic & Requests | 3 | Which routes and status codes dominate? |
 | Errors & Performance | 7 | Where are errors or latency concentrated? |
 | Go Runtime & HTTP I/O (OTel) | 5 | Is Go runtime pressure explaining the symptom? |
@@ -34,18 +34,16 @@ inventory and layout are checked below; query changes must be verified in Kind.
 Element keys identify panels in the V2 artifact. The classic dashboard's numeric
 IDs and removed-panel descriptions belong to the historical reference.
 
+Since `v0.9.0` the ten overview stats are two grouped stat panels, one value
+per former tile with its own unit and thresholds: `otel-latency` holds the
+p99, p95 and p50 response times and Apdex; `otel-traffic` holds total,
+success and error RPS, success and error rate, and total requests. Their
+queries are unchanged.
+
 | Row | Element key | Panel title |
 |---|---|---|
-| Overview & Key Metrics | `otel-p99` | 99th Percentile Response Success |
-| Overview & Key Metrics | `otel-p95` | 95th Percentile Response Success |
-| Overview & Key Metrics | `otel-p50` | 50th Percentile Response Success |
-| Overview & Key Metrics | `otel-total-rps` | Total RPS (All Requests) |
-| Overview & Key Metrics | `otel-success-rps` | Success RPS (2xx) |
-| Overview & Key Metrics | `otel-error-rps` | Error RPS (4xx/5xx) |
-| Overview & Key Metrics | `otel-success-rate` | Success Rate % (non-5xx) |
-| Overview & Key Metrics | `otel-error-rate` | Error Rate % (5xx) |
-| Overview & Key Metrics | `otel-apdex` | Apdex Score |
-| Overview & Key Metrics | `otel-total-requests` | Total Request |
+| Overview & Key Metrics | `otel-latency` | Latency & Apdex |
+| Overview & Key Metrics | `otel-traffic` | Traffic & Errors |
 | Overview & Key Metrics | `otel-running-versions` | Running versions |
 | Traffic & Requests | `otel-status-pie` | Status Code Distribution |
 | Traffic & Requests | `otel-route-pie` | Total Requests by Endpoint |

@@ -92,6 +92,17 @@ Skeleton (copy what you need):
 
 #### Observability
 
+- **As-code dashboards 0.9.1 → 0.9.2: Pigsty board retired, explicit stat
+  thresholds.** `pg-exporter-instance` is gone: it read Pigsty `pg_exporter`
+  series (`pg_*`, `pg:*`), which nothing has scraped since PostgreSQL moved
+  from Zalando to CloudNativePG, so every panel was empty; CNPG boards cover
+  PostgreSQL. Stat and gauge values no longer fall back to Grafana's default
+  (red at 80): the cluster overview's workload-health counters and PVCs at
+  risk turn red at 1, Running Pods stops rendering red, and the CPU/memory
+  request gauges finally change colour (yellow 70 %, red 90 %). The dashboards
+  wave health-checks `temporal-worker-controller` instead of the retired board.
+  The Zalando-era reference pages that describe `pg_exporter` stay as history.
+
 - **Kind smoke K5.5 checks the Envoy Gateway control plane's scrape.** A sixth
   leg asserts `up{job="envoy-gateway-controller"}`. The data-plane leg
   (`envoy_http_downstream_rq_total`) never covered the controller, and its own

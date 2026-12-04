@@ -61,15 +61,15 @@ spec:
       namespace: monitoring
     - apiVersion: grafana.integreatly.org/v1beta1
       kind: GrafanaManifest
-      name: pg-exporter-instance
-      namespace: monitoring
-    - apiVersion: grafana.integreatly.org/v1beta1
-      kind: GrafanaManifest
       name: pgdog
       namespace: monitoring
     - apiVersion: grafana.integreatly.org/v1beta1
       kind: GrafanaManifest
       name: temporal-worker
+      namespace: monitoring
+    - apiVersion: grafana.integreatly.org/v1beta1
+      kind: GrafanaManifest
+      name: temporal-worker-controller
       namespace: monitoring
     - apiVersion: grafana.integreatly.org/v1beta1
       kind: GrafanaManifest

@@ -796,239 +796,13 @@
       ]
     },
     {
-      "id": 41,
-      "type": "row",
-      "title": "🔐 Auth",
-      "collapsed": true,
-      "gridPos": {
-        "x": 0,
-        "y": 48,
-        "w": 24,
-        "h": 1
-      },
-      "panels": [
-        {
-          "id": 13,
-          "type": "timeseries",
-          "title": "Registrations by outcome",
-          "description": "success / conflict / error.",
-          "datasource": {
-            "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
-          },
-          "gridPos": {
-            "x": 0,
-            "y": 49,
-            "w": 12,
-            "h": 8
-          },
-          "fieldConfig": {
-            "defaults": {
-              "unit": "reqps",
-              "custom": {
-                "fillOpacity": 12,
-                "showPoints": "never",
-                "lineWidth": 1
-              }
-            },
-            "overrides": []
-          },
-          "options": {
-            "legend": {
-              "calcs": [
-                "lastNotNull",
-                "max"
-              ],
-              "displayMode": "table",
-              "placement": "bottom"
-            },
-            "tooltip": {
-              "mode": "multi",
-              "sort": "desc"
-            }
-          },
-          "targets": [
-            {
-              "datasource": {
-                "type": "prometheus",
-                "uid": "${DS_PROMETHEUS}"
-              },
-              "expr": "sum by (result) (rate(auth_registrations_total[$rate]))",
-              "legendFormat": "{{result}}",
-              "refId": "A"
-            }
-          ]
-        },
-        {
-          "id": 14,
-          "type": "timeseries",
-          "title": "Refresh rotations by outcome",
-          "description": "rotated / invalid / expired / reuse_detected (stolen-token replay signal).",
-          "datasource": {
-            "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
-          },
-          "gridPos": {
-            "x": 12,
-            "y": 49,
-            "w": 12,
-            "h": 8
-          },
-          "fieldConfig": {
-            "defaults": {
-              "unit": "reqps",
-              "custom": {
-                "fillOpacity": 12,
-                "showPoints": "never",
-                "lineWidth": 1
-              }
-            },
-            "overrides": []
-          },
-          "options": {
-            "legend": {
-              "calcs": [
-                "lastNotNull",
-                "max"
-              ],
-              "displayMode": "table",
-              "placement": "bottom"
-            },
-            "tooltip": {
-              "mode": "multi",
-              "sort": "desc"
-            }
-          },
-          "targets": [
-            {
-              "datasource": {
-                "type": "prometheus",
-                "uid": "${DS_PROMETHEUS}"
-              },
-              "expr": "sum by (result) (rate(auth_refresh_operations_total[$rate]))",
-              "legendFormat": "{{result}}",
-              "refId": "A"
-            }
-          ]
-        },
-        {
-          "id": 15,
-          "type": "timeseries",
-          "title": "Token-family revocations by reason",
-          "description": "logout vs reuse-driven family teardown.",
-          "datasource": {
-            "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
-          },
-          "gridPos": {
-            "x": 0,
-            "y": 57,
-            "w": 12,
-            "h": 8
-          },
-          "fieldConfig": {
-            "defaults": {
-              "unit": "reqps",
-              "custom": {
-                "fillOpacity": 12,
-                "showPoints": "never",
-                "lineWidth": 1
-              }
-            },
-            "overrides": []
-          },
-          "options": {
-            "legend": {
-              "calcs": [
-                "lastNotNull",
-                "max"
-              ],
-              "displayMode": "table",
-              "placement": "bottom"
-            },
-            "tooltip": {
-              "mode": "multi",
-              "sort": "desc"
-            }
-          },
-          "targets": [
-            {
-              "datasource": {
-                "type": "prometheus",
-                "uid": "${DS_PROMETHEUS}"
-              },
-              "expr": "sum by (reason) (rate(auth_family_revocations_total[$rate]))",
-              "legendFormat": "{{reason}}",
-              "refId": "A"
-            }
-          ]
-        },
-        {
-          "id": 16,
-          "type": "timeseries",
-          "title": "bcrypt latency p95",
-          "description": "hash (register) / compare (login) — the CPU cost inside auth latency.",
-          "datasource": {
-            "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
-          },
-          "gridPos": {
-            "x": 12,
-            "y": 57,
-            "w": 12,
-            "h": 8
-          },
-          "fieldConfig": {
-            "defaults": {
-              "unit": "s",
-              "custom": {
-                "fillOpacity": 12,
-                "showPoints": "never",
-                "lineWidth": 1
-              }
-            },
-            "overrides": []
-          },
-          "options": {
-            "legend": {
-              "calcs": [
-                "lastNotNull",
-                "max"
-              ],
-              "displayMode": "table",
-              "placement": "bottom"
-            },
-            "tooltip": {
-              "mode": "multi",
-              "sort": "desc"
-            }
-          },
-          "targets": [
-            {
-              "datasource": {
-                "type": "prometheus",
-                "uid": "${DS_PROMETHEUS}"
-              },
-              "expr": "histogram_quantile(0.95, sum by (le,op) (rate(auth_password_hash_duration_seconds_bucket[$rate])))",
-              "legendFormat": "{{op}}",
-              "refId": "A"
-            }
-          ]
-        }
-      ],
-      "datasource": {
-        "type": "prometheus",
-        "uid": "${DS_PROMETHEUS}"
-      }
-    },
-    {
       "id": 42,
       "type": "row",
       "title": "📦 Product",
       "collapsed": true,
       "gridPos": {
         "x": 0,
-        "y": 49,
+        "y": 48,
         "w": 24,
         "h": 1
       },
@@ -1044,7 +818,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 50,
+            "y": 49,
             "w": 6,
             "h": 6
           },
@@ -1109,7 +883,7 @@
           },
           "gridPos": {
             "x": 6,
-            "y": 50,
+            "y": 49,
             "w": 12,
             "h": 8
           },
@@ -1151,58 +925,6 @@
           ]
         },
         {
-          "id": 19,
-          "type": "timeseries",
-          "title": "Stock reservation outcomes (RETIRED — product 1.7.0 removed this metric; empty is expected, not an outage)",
-          "description": "Product-side stock reservation results.",
-          "datasource": {
-            "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
-          },
-          "gridPos": {
-            "x": 0,
-            "y": 58,
-            "w": 12,
-            "h": 8
-          },
-          "fieldConfig": {
-            "defaults": {
-              "unit": "reqps",
-              "custom": {
-                "fillOpacity": 12,
-                "showPoints": "never",
-                "lineWidth": 1
-              }
-            },
-            "overrides": []
-          },
-          "options": {
-            "legend": {
-              "calcs": [
-                "lastNotNull",
-                "max"
-              ],
-              "displayMode": "table",
-              "placement": "bottom"
-            },
-            "tooltip": {
-              "mode": "multi",
-              "sort": "desc"
-            }
-          },
-          "targets": [
-            {
-              "datasource": {
-                "type": "prometheus",
-                "uid": "${DS_PROMETHEUS}"
-              },
-              "expr": "sum by (result) (rate(product_stock_reservations_total[$rate]))",
-              "legendFormat": "{{result}}",
-              "refId": "A"
-            }
-          ]
-        },
-        {
           "id": 50,
           "type": "timeseries",
           "title": "Cache pool usage (Valkey)",
@@ -1213,7 +935,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 66,
+            "y": 57,
             "w": 12,
             "h": 8
           },
@@ -1265,7 +987,7 @@
           },
           "gridPos": {
             "x": 12,
-            "y": 66,
+            "y": 57,
             "w": 12,
             "h": 8
           },
@@ -1319,7 +1041,7 @@
       "collapsed": true,
       "gridPos": {
         "x": 0,
-        "y": 50,
+        "y": 49,
         "w": 24,
         "h": 1
       },
@@ -1335,7 +1057,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 51,
+            "y": 50,
             "w": 12,
             "h": 8
           },
@@ -1387,7 +1109,7 @@
           },
           "gridPos": {
             "x": 12,
-            "y": 51,
+            "y": 50,
             "w": 12,
             "h": 8
           },
@@ -1439,7 +1161,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 59,
+            "y": 58,
             "w": 12,
             "h": 8
           },
@@ -1493,7 +1215,7 @@
       "collapsed": true,
       "gridPos": {
         "x": 0,
-        "y": 51,
+        "y": 50,
         "w": 24,
         "h": 1
       },
@@ -1509,7 +1231,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 52,
+            "y": 51,
             "w": 12,
             "h": 8
           },
@@ -1561,7 +1283,7 @@
           },
           "gridPos": {
             "x": 12,
-            "y": 52,
+            "y": 51,
             "w": 12,
             "h": 8
           },
@@ -1613,7 +1335,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 60,
+            "y": 59,
             "w": 12,
             "h": 8
           },
@@ -1667,7 +1389,7 @@
       "collapsed": true,
       "gridPos": {
         "x": 0,
-        "y": 52,
+        "y": 51,
         "w": 24,
         "h": 1
       },
@@ -1683,7 +1405,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 53,
+            "y": 52,
             "w": 12,
             "h": 8
           },
@@ -1735,7 +1457,7 @@
           },
           "gridPos": {
             "x": 12,
-            "y": 53,
+            "y": 52,
             "w": 12,
             "h": 8
           },
@@ -1789,7 +1511,7 @@
       "collapsed": true,
       "gridPos": {
         "x": 0,
-        "y": 53,
+        "y": 52,
         "w": 24,
         "h": 1
       },
@@ -1805,7 +1527,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 54,
+            "y": 53,
             "w": 12,
             "h": 8
           },
@@ -1850,7 +1572,7 @@
           },
           "gridPos": {
             "x": 12,
-            "y": 54,
+            "y": 53,
             "w": 6,
             "h": 6
           },
@@ -1907,7 +1629,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 62,
+            "y": 61,
             "w": 12,
             "h": 8
           },
@@ -1970,7 +1692,7 @@
       "collapsed": true,
       "gridPos": {
         "x": 0,
-        "y": 54,
+        "y": 53,
         "w": 24,
         "h": 1
       },
@@ -1986,7 +1708,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 55,
+            "y": 54,
             "w": 12,
             "h": 8
           },
@@ -2038,7 +1760,7 @@
           },
           "gridPos": {
             "x": 12,
-            "y": 55,
+            "y": 54,
             "w": 12,
             "h": 8
           },
@@ -2110,7 +1832,7 @@
       "collapsed": true,
       "gridPos": {
         "x": 0,
-        "y": 55,
+        "y": 54,
         "w": 24,
         "h": 1
       },
@@ -2126,7 +1848,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 56,
+            "y": 55,
             "w": 6,
             "h": 6
           },
@@ -2187,7 +1909,7 @@
           },
           "gridPos": {
             "x": 6,
-            "y": 56,
+            "y": 55,
             "w": 18,
             "h": 6
           }
@@ -2203,7 +1925,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 62,
+            "y": 61,
             "w": 12,
             "h": 8
           },
@@ -2255,7 +1977,7 @@
           },
           "gridPos": {
             "x": 12,
-            "y": 62,
+            "y": 61,
             "w": 12,
             "h": 8
           },
@@ -2316,7 +2038,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 70,
+            "y": 69,
             "w": 12,
             "h": 8
           },
@@ -2368,7 +2090,7 @@
           },
           "gridPos": {
             "x": 12,
-            "y": 70,
+            "y": 69,
             "w": 12,
             "h": 8
           },

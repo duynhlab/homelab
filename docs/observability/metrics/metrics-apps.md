@@ -115,8 +115,8 @@ Signals) groups panels into: Overview & key metrics, Traffic & requests, Errors
 & performance, Go runtime & HTTP I/O, and **gRPC East-West (RED)** (server/client
 RPS, error rate, P95 by `rpc_method`). The **Business KPIs dashboard**
 (`business-otel-local`, RFC-0017) adds one collapsible **row per domain** —
-Payments, Orders/Saga, Auth, Product, Cart, Shipping, User, Review,
-Notification, Checkout — built from the hand-declared Business instruments (decline
+Payments, Orders/Saga, Product, Cart, Shipping, User, Review, Notification,
+Checkout — built from the hand-declared Business instruments (decline
 rate, saga outcomes, AOV, cache hit-ratio, promo redemptions, …). The
 local-stack ships both under `local-stack/observability/grafana/dashboards/`;
 the cluster twins render from the `mop`/helm charts.

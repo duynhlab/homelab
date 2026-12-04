@@ -9,7 +9,7 @@ listed beside them.
 | | |
 |---|---|
 | **Auto-instrumented** | 3 HTTP + 2 gRPC + 4 runtime + 15 DB-client families — identical across the fleet, zero per-service code |
-| **Hand-declared (business)** | **63 instruments** across the 11 services (56 counters, 5 second-histograms, 2 value-histograms), 2 tombstoned |
+| **Hand-declared (business)** | **59 instruments** across the 10 services (53 counters, 4 second-histograms, 2 value-histograms); 6 tombstoned, 4 of them auth-service's (retired) |
 | **Source of truth** | Each service's `internal/logic/v1/metrics.go` (+ `internal/saga/`, `internal/core/{provider,cache}/` where noted) |
 | **Conventions** | RFC-0017 D-8 (instrument choice) / D-9 (bounded labels, no PII/ids) |
 | **Naming render** | vmagent `usePrometheusNaming`: dots→`_`, Counter gains `_total`, `WithUnit("s")` histogram gains `_seconds` |
@@ -93,14 +93,19 @@ enum — no ids, no PII; amounts ride in histogram **values**, never labels.
 | `order_saga_complete_failures_total` | `order.saga.complete_failures.total` · Counter | — | The fulfillment tail could not record `confirmed → completed` after retries. A legal mid-tail cancellation is deliberately NOT counted |
 | `order_projection_write_failures_total` | `order.projection.write_failures.total` · Counter | — | Processing-projection stage writes that exhausted their (~7 s) budget. UX-only — a steady rate means `/details` progress is dark, `orders.status` unaffected |
 
-### auth (4)
+### auth (retired)
+
+auth-service is archived (RFC-0024 P5): Keycloak replaced it, so none of these
+series is published any more and no board or alert reads them. Sign-in, token
+grant and password-hash signals are on the `keycloak-identity` board; the realm
+allows no self-registration and has no token-family revocation.
 
 | Metric (PromQL) | Instrument | Labels | How to read / recorded when |
 |---|---|---|---|
-| `auth_registrations_total` | `auth.registrations.total` · Counter | `result` = `success`\|`conflict` (name/email taken)\|`error` (infra) | Signup volume + failure ratio. Exactly once per Register call, every terminal path |
-| `auth_refresh_operations_total` | `auth.refresh.operations.total` · Counter | `result` = `rotated`\|`invalid`\|`expired`\|`reuse_detected` | `reuse_detected` = **stolen-token replay** (critical security signal; counted even if the follow-on revoke fails). Infra failures return before recording |
-| `auth_family_revocations_total` | `auth.family_revocations.total` · Counter | `reason` = `logout`\|`reuse` | Only *successful* revocations count. Measures revoke operations, not distinct families (idempotent replays re-count) — read spikes as "revoke activity" |
-| `auth_password_hash_duration_seconds` | `auth.password_hash.duration` · Histogram, `s`, SLO buckets | `op` = `hash` (register)\|`compare` (login) | Isolates bcrypt cost from SQL/token work (stop-closure fires right after the bcrypt call) |
+| ~~`auth_registrations_total`~~ | `auth.registrations.total` · Counter | `result` = `success`\|`conflict` (name/email taken)\|`error` (infra) | Signup volume + failure ratio. Exactly once per Register call, every terminal path |
+| ~~`auth_refresh_operations_total`~~ | `auth.refresh.operations.total` · Counter | `result` = `rotated`\|`invalid`\|`expired`\|`reuse_detected` | `reuse_detected` = **stolen-token replay** (critical security signal; counted even if the follow-on revoke fails). Infra failures return before recording |
+| ~~`auth_family_revocations_total`~~ | `auth.family_revocations.total` · Counter | `reason` = `logout`\|`reuse` | Only *successful* revocations count. Measures revoke operations, not distinct families (idempotent replays re-count) — read spikes as "revoke activity" |
+| ~~`auth_password_hash_duration_seconds`~~ | `auth.password_hash.duration` · Histogram, `s`, SLO buckets | `op` = `hash` (register)\|`compare` (login) | Isolates bcrypt cost from SQL/token work (stop-closure fires right after the bcrypt call) |
 
 ### inventory (2)
 

@@ -9,6 +9,12 @@ metadata:
   namespace: monitoring
 spec:
   retentionPeriod: "7d"
+  # Pinned, not the operator default (v1.52.0 at last check): the
+  # victorialogs-datasource plugin >= 0.35 needs VictoriaLogs >= v1.54.0 and
+  # fails Save & test on an older server. Matches local-stack's image.
+  image:
+    repository: victoriametrics/victoria-logs
+    tag: v1.55.0
   # removePvcAfterDelete removed: VLSingleSpec (operator v1) never defined it —
   # the API server pruned it silently (VMSingle-only field, caught by the
   # CRDs-catalog schema check in flux-validate.sh).

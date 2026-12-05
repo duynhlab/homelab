@@ -37,6 +37,7 @@ spec:
       replicaCount: 1
       # Chart 1.8.0 defaults to 1.32.2; pinned to match local-stack.
       image:
+        repository: temporalio/server
         tag: "1.32.2"
       # Shared default for frontend / matching / worker. `history` overrides it
       # below -- it is the only service that carries the 512 history shards, and
@@ -137,6 +138,7 @@ spec:
     admintools:
       enabled: true
       image:
+        repository: temporalio/admin-tools
         tag: "1.32.2" # chart default 1.32.2; same as the search-attributes Job
       resources:
         requests:
@@ -150,6 +152,7 @@ spec:
       replicaCount: 1
       # Chart 1.8.0 defaults to 2.56.1; pinned to match local-stack.
       image:
+        repository: temporalio/ui
         tag: 2.58.1
       resources:
         requests:

@@ -101,8 +101,37 @@
         '# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\n[^\\n]*?:(?<currentValue>v[0-9.]+)@(?<currentDigest>sha256:[a-f0-9]+)',
       ],
     },
+    {
+      // The CI policy test downloads the Kyverno CLI by release tag; it must
+      // match the engine the kyverno chart installs.
+      customType: 'regex',
+      managerFilePatterns: [
+        '/^\\.github/workflows/ci\\.yml$/',
+      ],
+      matchStrings: [
+        'KYVERNO_VERSION: (?<currentValue>v\\d+\\.\\d+\\.\\d+)',
+      ],
+      depNameTemplate: 'kyverno/kyverno',
+      datasourceTemplate: 'github-releases',
+    },
   ],
   packageRules: [
+    {
+      // Chart and engine release together; the CLI in ci.yml follows the engine.
+      matchPackageNames: [
+        'kyverno',
+        'kyverno/kyverno',
+      ],
+      groupName: 'kyverno',
+    },
+    {
+      // Chart version equals the app version; the image tag is pinned in values.
+      matchPackageNames: [
+        'pyroscope',
+        'grafana/pyroscope',
+      ],
+      groupName: 'pyroscope',
+    },
     {
       matchPackageNames: [
         'grafana/clickhouse-datasource',

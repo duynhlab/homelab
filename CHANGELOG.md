@@ -92,6 +92,10 @@ Skeleton (copy what you need):
 
 #### Observability
 
+- **As-code dashboards 0.9.2 → 0.9.3.** `eg-edge` shows watchable subscribes
+  by runner instead of queue depth: Envoy Gateway v1.10.0 removed
+  `watchable_depth`.
+
 - **As-code dashboards 0.9.1 → 0.9.2: Pigsty board retired, explicit stat
   thresholds.** `pg-exporter-instance` is gone: it read Pigsty `pg_exporter`
   series (`pg_*`, `pg:*`), which nothing has scraped since PostgreSQL moved
@@ -176,6 +180,17 @@ Skeleton (copy what you need):
   empty metadata maps, never a destroy; renovatebot/github-action
   46.3.11 → 46.3.13 (#1521); aws-cli 2.39.0 → 2.40.1 for the RustFS bucket
   Jobs and the Compose analytics setup (#1451, #1450).
+
+#### Gateway
+
+- **Envoy Gateway v1.9.3 → v1.10.0** (#1534, #1535; cluster chart and the
+  compose edge). The eight `gateway.envoyproxy.io` CRDs are regenerated from
+  `gateway-crds-helm` v1.10.0 (Gateway API stays at bundle v1.6.1), and the
+  vendored upstream dashboards re-vendored: `watchable_depth` is gone, so
+  `envoy-gateway-global` drops its Depth panel. Rate-limited 429s now carry
+  `Retry-After`; OIDC session cookies move to AES-256-GCM, so an active OIDC
+  session signs in once more after the upgrade. `targetRef` and the other
+  fields deprecated for removal in v1.11 are not used here.
 
 #### Observability
 

@@ -261,6 +261,14 @@ Skeleton (copy what you need):
 - VictoriaMetrics, vmagent and vmalert v1.155.0 → v1.156.0 (#1546, #1547,
   #1548); `postgres:18.6-trixie` digest refresh (#1523).
 
+#### CI
+
+- Renovate now tracks the hand-maintained pins (#1508): the Kyverno CLI in
+  `ci.yml` (grouped with the kyverno chart), and the Pyroscope and Temporal
+  server/admin-tools/UI image tags, which gain an explicit `repository:` so
+  the helm-values manager sees them. Pyroscope's chart and image share one
+  group. Rendered manifests are unchanged.
+
 ## [3.0.0] - 2026-11-12
 
 <!-- markdown-link-check-disable -->

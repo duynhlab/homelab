@@ -35,6 +35,7 @@ spec:
       replicaCount: 1
       fullnameOverride: pyroscope
       image:
+        repository: grafana/pyroscope
         tag: "2.5.1"
       extraArgs:
         log.level: warn

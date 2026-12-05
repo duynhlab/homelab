@@ -4,10 +4,10 @@ Platform cache tier — a **single-node Valkey** instance (`cache-system` namesp
 
 | Attribute | Value |
 |-----------|-------|
-| **Backend** | Valkey (Redis-compatible), official Helm chart `0.11.0` (app Valkey 9.x) |
+| **Backend** | Valkey (Redis-compatible), official Helm chart `1.1.0` (app Valkey 9.2.1) |
 | **Namespace** | `cache-system` |
 | **Topology** | Single node — no replication, no persistence (local dev) |
-| **Eviction** | `maxmemory-policy allkeys-lru` (Helm `valkeyConfig`) |
+| **Eviction** | `maxmemory-policy allkeys-lru` (Helm `extraConfig`) |
 | **Metrics** | redis_exporter via chart `ServiceMonitor` |
 | **App contract** | [Application caching](../api/caching.md) — Cache-Aside, keys, fail-open |
 | **Cross-service rules** | [RFC-0004](../proposals/rfc/RFC-0004/) (provisional) |
@@ -39,7 +39,7 @@ recorded in [ADR-045](../proposals/adr/ADR-045-local-first-edge-rate-limiting/).
 | Flux Kustomization | [`kubernetes/clusters/local/caching.yaml`](../../kubernetes/clusters/local/caching.yaml) (depends on `monitoring-local` for ServiceMonitor CRD) |
 | HelmRepository | [`kubernetes/clusters/local/sources/helm/valkey.yaml`](../../kubernetes/clusters/local/sources/helm/valkey.yaml) |
 | Service DNS | `valkey.cache-system.svc.cluster.local:6379` |
-| Auth / persistence | Disabled in local dev (`auth.enabled: false`, `dataStorage.enabled: false`) |
+| Auth / persistence | Disabled in local dev (`auth.enabled: false`, `persistence.enabled: false`) |
 | Resources | requests `20m`/`32Mi`, limits `50m`/`64Mi` |
 
 ```mermaid
@@ -127,7 +127,7 @@ under `maxmemory`; if it doesn't, you get constant eviction churn (watch the
 `ValkeyHighEvictionRate` alert). `allkeys-lfu` buys frequency-awareness at a small
 per-key bookkeeping cost.
 
-Configured in Helm: `valkeyConfig: maxmemory-policy allkeys-lru` in
+Configured in Helm: `extraConfig: maxmemory-policy allkeys-lru` in
 [`helmrelease.yaml`](../../kubernetes/infra/controllers/caching/valkey/helmrelease.yaml).
 
 ## One consumer, one database

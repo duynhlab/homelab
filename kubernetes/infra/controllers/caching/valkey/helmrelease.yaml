@@ -17,7 +17,7 @@ spec:
         kind: HelmRepository
         name: valkey
         namespace: flux-system
-      version: '0.12.1'
+      version: '1.1.0'
   interval: 10m
   timeout: 10m
   releaseName: valkey
@@ -46,14 +46,19 @@ spec:
     auth:
       enabled: false
     
-    # Persistence disabled for local dev (enable in production)
-    dataStorage:
+    # Persistence disabled for local dev (enable in production). Chart 1.0
+    # replaced dataStorage with persistence.
+    persistence:
       enabled: false
+
+    # Chart 1.0 defaults a standalone Deployment to Recreate (for RWO volumes);
+    # with no volume, keep rolling updates so an upgrade has no cache gap.
+    deploymentStrategy: RollingUpdate
     
-    # Valkey configuration (valkey.conf content)
-    # Set eviction policy to allkeys-lru for cache use case
-    # This evicts least recently used keys when memory is full
-    valkeyConfig: |
+    # Appended to valkey.conf (chart 1.0 renamed valkeyConfig to extraConfig).
+    # allkeys-lru: evict the least recently used key when memory is full, the
+    # right policy for a pure cache.
+    extraConfig: |
       maxmemory-policy allkeys-lru
     
     # Metrics for Prometheus scraping

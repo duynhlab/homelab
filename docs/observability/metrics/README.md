@@ -107,7 +107,7 @@ flowchart LR
         KSM["kube-state-metrics / cAdvisor<br/>restarts · USE"]
     end
     subgraph db["Databases layer"]
-        PGE["postgres_exporter / pg_exporter / CNPG<br/>Valkey exporter"]
+        PGE["CNPG postgres exporter (cnpg_*)<br/>Valkey exporter"]
     end
 
     SVC -->|"OTLP push"| OTEL["OTel Collector"]
@@ -178,7 +178,7 @@ Status of each methodology across the platform (✅ implemented, ❌ scoped out)
 
 ## Documentation map
 
-```
+```text
 metrics/
 ├── README.md            # This hub — fundamentals, stack, architecture, coverage
 ├── metrics-apps.md      # Application + gRPC east-west metrics (RED)

@@ -253,7 +253,7 @@ flowchart TD
 > **No app `/metrics` scrape exists anymore.** The scrape-era `ServiceMonitor`
 > (`app.kubernetes.io/component: api`) and the order-worker `PodMonitor` were
 > retired at the P3 cutover. vmagent scraping / ServiceMonitors remain **only
-> for infra exporters** (postgres/pg_exporter, kube-state-metrics, cAdvisor,
+> for infra exporters** (the CNPG postgres exporter, kube-state-metrics, cAdvisor,
 > collector self-telemetry) — those legitimately stay on pull. The RFC once
 > designed a `legacy-checkout` scrape fence; checkout-service was never deployed
 > and ADR-016 dropped the fence at landing.

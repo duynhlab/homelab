@@ -43,7 +43,7 @@ See [datasources.md](datasources.md) for metrics datasource details and Grafana 
 
 **Datasource CRD files:**
 
-```
+```text
 kubernetes/infra/configs/observability/grafana/
 ├── datasource-victoriametrics.yaml             # VictoriaMetrics plugin (default metrics DS)
 ├── datasource-victoriametrics-prometheus.yaml  # prometheus-TYPE alias (dashboards with `query: prometheus` variables)
@@ -121,9 +121,9 @@ Go builders -> dashboard.grafana.app/v2 spec -> GrafanaManifest -> OCI artifact
 ```
 
 Which boards: `kubernetes-cluster-overview`, `kubernetes-workloads`, `keda`, `pg-io-waits`,
-`pg-maintenance`, `pg-query-performance`, `pg-exporter-instance`, `pgdog`,
+`pg-maintenance`, `pg-query-performance`, `pgdog`,
 `postgresql-query-telemetry` (the one board on the logical `clickhouse` datasource),
-`temporal-worker`, `otel-collector-health`, `microservices-monitoring-001-otel`,
+`temporal-worker`, `temporal-worker-controller`, `otel-collector-health`, `microservices-monitoring-001-otel`,
 `business-otel`, `red-spanmetrics`, `rfc0021-baseline`, `inventory-overview`,
 `cert-manager`, `keycloak-identity`, `eg-edge`.
 
@@ -185,7 +185,7 @@ See **[Grafana Alerting and datasource types](datasources.md#grafana-alerting-an
 
 ## Manifest Locations
 
-```
+```text
 kubernetes/infra/configs/observability/grafana/
 ├── grafana.yaml                       # Grafana CR (operator-managed)
 ├── datasource-victoriametrics.yaml    # VictoriaMetrics plugin (default metrics)

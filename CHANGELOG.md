@@ -263,6 +263,12 @@ Skeleton (copy what you need):
 
 #### CI
 
+- Removed `.github/workflows/renovate.yml`. The self-hosted run had no
+  repository to scan (every nightly log said `No repositories found`) and
+  passed doing nothing; the Mend Renovate GitHub App opens every dependency
+  PR from the same `.renovaterc.json5`. The `RENOVATE_TOKEN` secret goes
+  with it.
+
 - Renovate now tracks the hand-maintained pins (#1508): the Kyverno CLI in
   `ci.yml` (grouped with the kyverno chart), and the Pyroscope and Temporal
   server/admin-tools/UI image tags, which gain an explicit `repository:` so

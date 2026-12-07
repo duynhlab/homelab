@@ -690,7 +690,7 @@ SBOM is a **complete inventory** of every package, library, and dependency insid
 
 Example contents of an SBOM:
 
-```
+```text
 alpine-baselayout       3.4.3-r2       (OS package)
 ca-certificates         20240226-r0    (OS package)
 github.com/gin-gonic/gin    v1.11.0    (Go module)
@@ -875,7 +875,7 @@ grype frontend:local
 
 #### Example output
 
-```
+```text
 # syft (SBOM table)
 NAME                VERSION        TYPE
 alpine-baselayout   3.7.1-r8       apk
@@ -942,8 +942,8 @@ Composite actions: `.github/actions/{gitleaks,slack-notification}`.
 ### 4. Least-privilege permissions
 
 Set `permissions:` at the **caller** (top level = deny-all baseline, widen per job). Reusable
-workflows declare the scope their job needs. (`homelab`'s `renovate.yml` follows this shape:
-`permissions: {}` at the top, `contents: write` + `pull-requests: write` on the job.)
+workflows declare the scope their job needs. (`homelab`'s `delete-workflow-runs.yml` follows this
+shape: `permissions: {}` at the top, `actions: write` + `contents: read` on the job.)
 
 | Job / workflow | Required permissions |
 |----------------|----------------------|
@@ -989,8 +989,8 @@ concurrency:
 - **Build → push → sign must not be cancellable mid-chain.** A cancel after `push` but before
   `docker-sign` leaves an **unsigned** image in GHCR. Keep push+sign in one `needs` chain guarded
   so signing always runs for a pushed digest (or sign in the same job).
-- **Adoption gap (homelab):** this repo's three workflows (`ci.yml`, `renovate.yml`,
-  `sync-labels.yml`) declare no `concurrency:` block yet — the policy above is not yet applied
+- **Adoption gap (homelab):** this repo's workflows (`ci.yml`, `delete-workflow-runs.yml`,
+  `platform-images.yml`, `sync-labels.yml`) declare no `concurrency:` block yet — the policy above is not yet applied
   here.
 
 ### 7. Image security
@@ -1042,8 +1042,8 @@ Caveats:
 ### 9. Supply-chain automation
 
 - **Renovate/Dependabot** on every repo: Go modules, Dockerfiles, **and `github-actions`** (so
-  SHA pins auto-bump). In `homelab` the split is: **Renovate** (`.renovaterc.json5`, run by
-  `renovate.yml` nightly) manages `kubernetes/**.yaml` manifests (flux / helm-values / kubernetes
+  SHA pins auto-bump). In `homelab` the split is: **Renovate** (`.renovaterc.json5`, run by the
+  hosted Mend Renovate GitHub App; there is no self-hosted Renovate workflow) manages `kubernetes/**.yaml` manifests (flux / helm-values / kubernetes
   managers); **Dependabot** (`.github/dependabot.yml`, `github-actions` ecosystem, daily)
   maintains the workflow action SHA pins. Service repos wire their own equivalents.
 - Base images updated on a schedule; Trivy gates regressions on the next build.
@@ -1073,8 +1073,8 @@ VictoriaMetrics (see [observability](../observability/README.md)).
 ### 13. Additional hardening
 
 - **Checkout in privileged jobs:** `persist-credentials: false` so the job token isn't left in
-  local git config for build scripts / compromised tools. (Applied in this repo's `renovate.yml`
-  checkout.)
+  local git config for build scripts / compromised tools. (No privileged job in this repo checks
+  out code today.)
 - **Runners:** GitHub-hosted only. If self-hosted is ever introduced, untrusted PR code must
   never run on it (persistent-compromise / cross-job risk).
 - **Cache/artifact trust boundary:** a PR-controlled cache or artifact must not be consumed by a

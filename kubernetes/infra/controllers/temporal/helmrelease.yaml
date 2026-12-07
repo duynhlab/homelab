@@ -153,7 +153,7 @@ spec:
       # Chart 1.8.0 defaults to 2.56.1; pinned to match local-stack.
       image:
         repository: temporalio/ui
-        tag: 2.58.1
+        tag: 2.59.0
       resources:
         requests:
           cpu: 25m

@@ -126,7 +126,8 @@ def check_file(path: str) -> tuple[list[str], list[str]]:
         if says_planned and "dashed=1" not in style and not exempt:
             warnings.append(f"{path}#{cid}: label says 'planned' but the cell is not dashed")
 
-        if is_edge and not value and "dashed=1" in style:
+        # A legend sample is named by the text cell beside it.
+        if is_edge and not value and "dashed=1" in style and c.get("parent") not in legend_ids:
             warnings.append(f"{path}#{cid}: unlabelled dashed edge -- say which it is (optional, indirect, planned, exception)")
 
         if not is_edge and not is_annotation and not exempt and value:

@@ -182,6 +182,14 @@ sequenceDiagram
     end
 ```
 
+The same read on the deployed platform, for the branch where this request
+misses and wins the lock: every hop from the browser through the gateway to
+Valkey, PgDog and product-db, grouped by tier and by phase. The Mermaid above
+keeps the branches; this view adds where each participant runs.
+
+<p align="center"><a href="../architecture/api/product-cache-miss.svg"><img src="../architecture/api/product-cache-miss.svg" alt="Sequence of a product read that misses Valkey and wins the stampede lock: browser, Envoy Gateway, product-service, Valkey, PgDog and product-db, in five phases" width="960"></a></p>
+<p align="center"><sub>Source <a href="../architecture/api/product-cache-miss.drawio"><code>api/product-cache-miss.drawio</code></a> · <a href="../architecture/api/img/product-cache-miss.png">PNG</a></sub></p>
+
 ### `GET /product/v1/public/products/:id/details` — aggregation
 
 Reuses the same single-product cache path (calls `ProductService.GetProduct` internally) and then aggregates review data from the review service. The product portion benefits from the detail cache and stampede lock; review aggregation is not cached at this layer.
@@ -246,13 +254,13 @@ must stay true, or the cache goes stale:
 ## Cache Key Structure
 
 ### Single Product
-```
+```text
 product:{id}
 ```
 Example: `product:123`
 
 ### Product List
-```
+```text
 product:list:{sha256 of the normalized filter tuple}
 ```
 Example: `product:list:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08`
@@ -314,7 +322,7 @@ Cache operations are traced via OpenTelemetry spans:
 - `cache.invalidation_error`: Boolean attribute indicating cache invalidation failures
 
 **Example Trace:**
-```
+```text
 product.list (Logic Layer)
   ├─ cache.hit: false
   ├─ products.count: 20

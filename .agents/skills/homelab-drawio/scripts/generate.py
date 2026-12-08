@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""generate.py -- project a Diagram IR (.ir.yaml) into a top-down homelab .drawio.
+"""generate.py -- project a Diagram IR (.ir.yaml) into a homelab .drawio.
 
 The IR is the source of truth (references/ir.md); the .drawio is its
 projection, so a change is made in the IR and the file regenerated, never
 hand-edited. Output is deterministic: the same IR gives the same bytes, which
 is what lets validate.py prove a committed .drawio still matches its IR.
 
-Layout, top-down:
+A `question: sequence` IR is drawn by sequence.py (participants and ordered
+messages). Every other IR is laid out here, top-down:
   * Graphviz `dot` places the boxes: one rank per IR layer (top of the list =
     top of the canvas), boundaries as nested clusters, peers side by side.
   * Edges are routed here, not by Draw.io, so their path is written into the
@@ -60,6 +61,11 @@ BORDER_GAP = 10        # px an edge run keeps from a frame border it runs beside
 LANE_GAP = 14          # px between two parallel lanes; a channel grows to fit its lanes
 ROUTE_PASSES = 4       # routing passes while channels are still growing
 EDGE_FONT = 10
+BAND_GUTTER = 220      # px of label column on the left when the IR has bands
+BAND_PAD = 24          # px a band reaches past its outermost row (top band, bottom band)
+BAND_GAP = 3           # px each band stays clear of the shared boundary, so neighbours read as two blocks
+BAND_FILLS = ("#F1F5F9", "#F8FAFC")  # alternating neutral fills; never a role colour
+BAND_STROKE = "#CBD5E1"
 
 LEGEND_ROLE = {
     "edge": "Edge / gateway", "service": "Service", "worker": "Worker",
@@ -123,12 +129,14 @@ def ir_problems(ir: dict) -> list[tuple[str, list[str], str]]:
     if out:
         return out
 
-    layers = ir["layers"]
+    seq = is_sequence(ir)
+    layers = ir.get("layers", [])
     bounds = {b["id"]: b for b in ir.get("boundaries", [])}
     nodes = {n["id"]: n for n in ir["nodes"]}
     seen: dict[str, str] = {}
     for kind, items in (("boundary", ir.get("boundaries", [])), ("node", ir["nodes"]), ("edge", ir["edges"]),
-                        ("note", ir.get("notes", []))):
+                        ("note", ir.get("notes", [])), ("phase", ir.get("phases", [])),
+                        ("band", ir.get("bands", []))):
         for it in items:
             if it["id"] in seen:
                 out.append(("structural.duplicate_id", [it["id"]], f"id '{it['id']}' used by a {seen[it['id']]} and a {kind}"))
@@ -144,10 +152,24 @@ def ir_problems(ir: dict) -> list[tuple[str, list[str], str]]:
         if cur:
             out.append(("structural.parent_cycle", chain, f"boundary parent cycle through {' -> '.join(chain)}"))
             break
+    banded: dict[str, str] = {}
+    for band in ir.get("bands", []):
+        idx = [layers.index(l) for l in band["layers"] if l in layers]
+        for l in band["layers"]:
+            if l not in layers:
+                out.append(("structural.unknown_layer", [band["id"]], f"band '{band['id']}' layer '{l}' is not in layers"))
+            elif l in banded:
+                out.append(("structural.band_overlap", [band["id"], banded[l]],
+                            f"layer '{l}' is in bands '{banded[l]}' and '{band['id']}'"))
+            else:
+                banded[l] = band["id"]
+        if idx and idx != list(range(idx[0], idx[0] + len(idx))):
+            out.append(("structural.band_not_contiguous", [band["id"]],
+                        f"band '{band['id']}' layers must be contiguous and in the order of `layers`"))
     manifest = load_manifest()
     icons = set(manifest.get("icons", {})) | set(manifest.get("aliases", {}))
     for n in nodes.values():
-        if n["layer"] not in layers:
+        if not seq and n["layer"] not in layers:
             out.append(("structural.unknown_layer", [n["id"]], f"node '{n['id']}' layer '{n['layer']}' is not in layers"))
         if n.get("parent") and n["parent"] not in bounds:
             out.append(("structural.broken_parent", [n["id"]], f"node '{n['id']}' parent '{n['parent']}' is not a boundary"))
@@ -159,9 +181,10 @@ def ir_problems(ir: dict) -> list[tuple[str, list[str], str]]:
     for e in ir["edges"]:
         if e["source"] not in nodes:
             out.append(("connectivity.dangling_edge", [e["id"]], f"edge '{e['id']}' source '{e['source']}' is not a node"))
-        if e["target"] not in nodes and e["target"] not in bounds:
+        if e["target"] not in nodes and (seq or e["target"] not in bounds):
             out.append(("connectivity.dangling_edge", [e["id"]],
-                        f"edge '{e['id']}' target '{e['target']}' is neither a node nor a boundary"))
+                        f"edge '{e['id']}' target '{e['target']}' is " +
+                        ("not a participant" if seq else "neither a node nor a boundary")))
         elif e["target"] in bounds and e.get("via"):
             out.append(("structural.frame_edge_via", [e["id"]], f"edge '{e['id']}' into a frame cannot take `via`"))
         if e.get("status") in ("planned", "optional") and not (e.get("label") or e.get("protocol")):
@@ -170,7 +193,15 @@ def ir_problems(ir: dict) -> list[tuple[str, list[str], str]]:
             out.append(("house.planned_label", [e["id"]], f"edge '{e['id']}' is planned but its label omits the word 'planned'"))
         if e.get("signal") and e["type"] != "telemetry":
             out.append(("structural.signal_type", [e["id"]], f"edge '{e['id']}': `signal` only applies to telemetry edges"))
+    if seq and not out:
+        import sequence
+        out += sequence.problems(ir)
     return out
+
+
+def is_sequence(ir: dict) -> bool:
+    """A sequence view (participants and ordered messages) rather than a top-down one."""
+    return ir.get("diagram", {}).get("question") == "sequence"
 
 
 # ----------------------------------------------------------------------- sizing
@@ -374,6 +405,51 @@ class Layout:
         for i in range(len(self.layers)):
             members = [self.box[n] for n in self.box if self.li[n] == i]
             self.rows.append((min(b[1] for b in members), max(b[1] + b[3] for b in members)) if members else None)
+        if ir.get("bands"):
+            self._shift(BAND_GUTTER)
+
+    def _shift(self, dx: float) -> None:
+        """Move the whole drawing right: bands put their labels in the freed column."""
+        for r in list(self.box.values()) + list(self.frame.values()):
+            r[0] += dx
+        self.spline = {k: [(x + dx, y) for x, y in v] for k, v in self.spline.items()}
+
+    def row_extent(self, i: int) -> tuple[float, float] | None:
+        """Vertical span of layer `i`: its boxes plus the frame borders and
+        titles that open above or close below them, so a band around the layer
+        also holds those frame edges."""
+        if not self.rows[i]:
+            return None
+        top, bottom = self.rows[i]
+        prev_bottom = next((self.rows[j][1] for j in range(i - 1, -1, -1) if self.rows[j]), float("-inf"))
+        next_top = next((self.rows[j][0] for j in range(i + 1, len(self.rows)) if self.rows[j]), float("inf"))
+        for x, y, w, h in self.frame.values():
+            if prev_bottom < y <= top:
+                top = min(top, y)
+            if bottom <= y + h < next_top:
+                bottom = max(bottom, y + h)
+        return top, bottom
+
+    def band_rects(self) -> list[tuple[dict, list[float]]]:
+        """(band, [x, y, w, h]) for every IR band, top to bottom. Read after
+        routing: a channel that grew moved the rows."""
+        bands = self.ir.get("bands", [])
+        if not bands:
+            return []
+        right = max([b[0] + b[2] for b in self.box.values()] + [f[0] + f[2] for f in self.frame.values()]) + 20
+        spans = []
+        for band in bands:
+            ext = [self.row_extent(self.layers.index(l)) for l in band["layers"]]
+            ext = [e for e in ext if e]
+            if ext:
+                spans.append([band, min(e[0] for e in ext), max(e[1] for e in ext)])
+        spans.sort(key=lambda s: s[1])
+        out = []
+        for k, (band, top, bottom) in enumerate(spans):
+            y0 = (spans[k - 1][2] + top) / 2 + BAND_GAP if k else max(top - BAND_PAD, TOP - 6)  # clear of the scope text
+            y1 = (bottom + spans[k + 1][1]) / 2 - BAND_GAP if k + 1 < len(spans) else bottom + BAND_PAD
+            out.append((band, [MARGIN_X, _snap(y0), right - MARGIN_X, _snap(y1) - _snap(y0)]))
+        return out
 
     def _normalise(self) -> None:
         # dot's bounding box includes the invisible layer anchors and cluster
@@ -931,6 +1007,9 @@ def build(ir: dict) -> str:
     problems = ir_problems(ir)
     if problems:
         raise IRError(problems)
+    if is_sequence(ir):
+        import sequence
+        return sequence.build(ir)
     P = load_preset()
     font = P["font"]
     FR = P["frame"]
@@ -949,7 +1028,10 @@ def build(ir: dict) -> str:
     ET.SubElement(root, "mxCell", {"id": "1", "parent": "0"})
 
     right = max([b[0] + b[2] for b in lay.box.values()] + [f[0] + f[2] for f in lay.frame.values()])
-    bottom = max([b[1] + b[3] for b in lay.box.values()] + [f[1] + f[3] for f in lay.frame.values()])
+    bands = lay.band_rects()
+    right = max([right] + [r[0] + r[2] for _, r in bands])
+    bottom = max([b[1] + b[3] for b in lay.box.values()] + [f[1] + f[3] for f in lay.frame.values()]
+                 + [r[1] + r[3] for _, r in bands])
     text = f"text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontFamily={font['fontFamily']};"
     title_w = max(right - MARGIN_X, _ceil(text_width(ir["diagram"]["title"], 18, bold=True) + 20))
     _cell(root, "title", html.escape(ir["diagram"]["title"], quote=False),
@@ -980,6 +1062,16 @@ def build(ir: dict) -> str:
                 _cell(root, b["id"], html.escape(b["label"], quote=False), titled(b["id"]),
                       parent or "1", (x - ox, y - oy, w, h))
                 emit_frames(b["id"])
+
+    # Bands first, so every frame, box and edge sits on top of them.
+    for k, (band, (x, y, w, h)) in enumerate(bands):
+        _cell(root, band["id"], "", f"rounded=1;arcSize=2;absoluteArcSize=1;band=1;html=1;fillColor={BAND_FILLS[k % 2]};"
+              f"strokeColor={BAND_STROKE};strokeWidth=1;", "1", (x, y, w, h))
+        body = "<br>".join(html.escape(t, quote=False) for t in (band.get("text") or "").split("\n") if t)
+        value = f"<b>{html.escape(band['label'], quote=False)}</b>" + (f"<br>{body}" if body else "")
+        _cell(root, band["id"] + "-label", value,
+              text + f"fontSize={font['fontSize']};fontColor=#334155;spacingLeft=4;spacingTop=4;", "1",
+              (x + 10, y + 8, BAND_GUTTER - 30, h - 16))
 
     emit_frames(None)
     for n in ir["nodes"]:
@@ -1039,8 +1131,11 @@ def _note(root: ET.Element, note: dict, font: dict, x: int, y: int, width: int) 
     return y + h
 
 
-def _legend(root: ET.Element, ir: dict, P: dict, x: int, y: int, width: int, frame_style: str) -> None:
+def _legend(root: ET.Element, ir: dict, P: dict, x: int, y: int, width: int, frame_style: str,
+            extra_edges: list[tuple[str, str, str]] | None = None) -> None:
+    """`extra_edges`: (key, text, style) samples a view adds after the relationship types."""
     font = P["font"]
+    extra = {k: st for k, _, st in extra_edges or []}
     items: list[tuple[str, str, str]] = []   # (kind, key, text)
     roles = []
     for n in ir["nodes"]:
@@ -1062,6 +1157,7 @@ def _legend(root: ET.Element, ir: dict, P: dict, x: int, y: int, width: int, fra
         items.append(("edge", f"{t}{'-' + sig if sig else ''}", text))
     if any(e.get("status") == "optional" for e in ir["edges"]):
         items.append(("edge", "optional", "dashed = optional / indirect (labelled)"))
+    items += [("edge", k, text) for k, text, _ in extra_edges or []]
 
     text_st = (f"text;html=1;whiteSpace=nowrap;align=left;verticalAlign=middle;fontFamily={font['fontFamily']};"
                f"fontSize={font['fontSize']};fontColor=#334155;")
@@ -1083,7 +1179,9 @@ def _legend(root: ET.Element, ir: dict, P: dict, x: int, y: int, width: int, fra
                   f"fillColor={rs['fillColor']};strokeColor={rs['strokeColor']};strokeWidth=1.5;")
             _cell(root, f"legend-{kind}-{key}", "", st, "legend", (ix, iy + 4, 26, 14))
         else:
-            if key == "optional":
+            if key in extra:
+                st = extra[key]
+            elif key == "optional":
                 st = P["edges"]["dependency"] + "dashed=1;"
             elif key == "planned":
                 st = P["edges"]["planned"]

@@ -295,6 +295,63 @@ class TestGenerate(unittest.TestCase):
         finally:
             os.unlink(path)
 
+    # ---- layer bands (IR `bands`)
+
+    def _banded(self) -> dict:
+        return _ir(bands=[
+            {"id": "b_top", "layers": ["client", "edge"], "label": "Edge layer", "text": "public\nDNS, CDN"},
+            {"id": "b_apps", "layers": ["apps"], "label": "Application layer", "text": "private subnets"},
+            {"id": "b_data", "layers": ["data"], "label": "Data layer"},
+        ])
+
+    def _rect(self, cells, cid) -> list[float]:
+        g = cells[cid].find("mxGeometry")
+        return [float(g.get(k, 0)) for k in ("x", "y", "width", "height")]
+
+    def test_no_bands_draws_none(self):
+        cells = _cells(generate.build(_ir()))
+        self.assertFalse([c for c in cells.values() if "band=1" in (c.get("style") or "")])
+
+    def test_bands_sit_behind_everything_and_cover_their_layers(self):
+        xml = generate.build(self._banded())
+        ids = [c.get("id") for c in ET.fromstring(xml).iter("mxCell")]
+        cells = _cells(xml)
+        self.assertLess(ids.index("b_data"), ids.index("f_apps"))  # drawn first = bottom of the z-order
+        for band, nodes in (("b_top", ("browser", "gw")), ("b_apps", ("a", "b")), ("b_data", ("db",))):
+            x, y, w, h = self._rect(cells, band)
+            for n in nodes:
+                ny = _abs_y(cells, n)
+                self.assertTrue(y <= ny and ny + float(cells[n].find("mxGeometry").get("height")) <= y + h,
+                                f"{n} outside {band}")
+        tops = sorted(self._rect(cells, b) for b in ("b_top", "b_apps", "b_data"))
+        for upper, lower in zip(tops, tops[1:]):
+            self.assertLess(upper[1] + upper[3], lower[1])  # bands never overlap
+
+    def test_bands_leave_a_label_column(self):
+        plain = _cells(generate.build(_ir()))
+        cells = _cells(generate.build(self._banded()))
+        self.assertGreaterEqual(float(cells["browser"].find("mxGeometry").get("x")),
+                                float(plain["browser"].find("mxGeometry").get("x")) + generate.BAND_GUTTER - 1)
+        label = cells["b_top-label"]
+        self.assertTrue(label.get("style").startswith("text;"))
+        self.assertIn("<b>Edge layer</b><br>public<br>DNS, CDN", label.get("value"))
+
+    def test_rejects_bad_bands(self):
+        for bands, rule in (
+            ([{"id": "x", "layers": ["nope"], "label": "X"}], "structural.unknown_layer"),
+            ([{"id": "x", "layers": ["client", "apps"], "label": "X"}], "structural.band_not_contiguous"),
+            ([{"id": "x", "layers": ["edge"], "label": "X"}, {"id": "y", "layers": ["edge"], "label": "Y"}],
+             "structural.band_overlap"),
+        ):
+            with self.subTest(rule=rule), self.assertRaises(generate.IRError) as cm:
+                generate.build(_ir(bands=bands))
+            self.assertIn(rule, [p[0] for p in cm.exception.problems])
+
+    def test_banded_diagram_passes_the_gates(self):
+        f = self._validate(self._banded())
+        self.assertEqual([x for x in f if x["severity"] == "ERROR"], [])
+        self.assertFalse([x for x in f if any(o.startswith("b_") for o in x["objects"])])
+
     def test_repo_diagrams_match_their_ir(self):
         """Every committed .drawio with an IR beside it is exactly that IR's output."""
         irs = sorted(glob.glob(os.path.join(REPO, "docs", "**", "*.ir.yaml"), recursive=True))

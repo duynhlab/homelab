@@ -143,6 +143,15 @@ Skeleton (copy what you need):
   lets VMAgent `selectAllByDefault` pick it up — the same path cert-manager
   uses. No kube-rbac-proxy sidecar.
 
+#### Docs
+
+- **homelab-drawio 1.1.0: sequence view.** A `question: sequence` IR draws one
+  scenario as participants and ordered messages, with tier frames, phase
+  bands, step numbers and activation bars derived from order alone; the SVG
+  plays the steps in turn. Also adds layer `bands` (from the company fork of
+  the skill) and the `geometry.short_segment` rule. First diagram:
+  `docs/architecture/api/product-cache-miss`, embedded in `api/caching.md`.
+
 ### Dependency
 
 #### Temporal

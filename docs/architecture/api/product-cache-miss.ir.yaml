@@ -1,0 +1,71 @@
+# Source of docs/architecture/api/product-cache-miss.drawio -- edit this, then regenerate:
+#   python3 .agents/skills/homelab-drawio/scripts/generate.py docs/architecture/api/product-cache-miss.ir.yaml
+# Verified on 2026-12-08 (repository review, not a runtime trace) against:
+#   docs/api/caching.md (single-product read, stampede lock, TTLs, compare-and-delete release);
+#   configs/envoy-gateway/routes/api.yaml (PathPrefix /product/v1/public -> product:8080,
+#     host gateway.duynh.me);
+#   apps/services/product.yaml (db_host pgdog-product.product.svc, cache_enabled) and
+#     apps/domains/catalog-rs.yaml (valkey.cache-system.svc.cluster.local);
+#   configs/databases/clusters/product-db/poolers/helmrelease.yaml (PgDog -> product-db-rw).
+# One scenario only: a miss where this request wins the lock. The hit, the waiter
+# and the fail-open branches stay in the Mermaid sequence in docs/api/caching.md.
+diagram:
+  id: product-cache-miss
+  title: "duynhlab homelab — Product read on a cache miss"
+  scope: "One public product read that misses Valkey and wins the stampede lock: every hop from the browser to product-db and back, in order. Cache hit, lock waiter and fail-open are in docs/api/caching.md."
+  question: sequence
+  level: L3
+  animate: [traffic, data]
+  legend:
+    roles:
+      external: "Browser (storefront SPA)"
+      edge: "Gateway"
+      service: "Service API"
+      data: "Cache · pooler · database"
+    edges:
+      traffic: "HTTP request / response"
+      data: "cache or SQL call"
+
+boundaries:
+  - {id: f_cluster, label: "Kind cluster · homelab"}
+  - {id: f_edge, label: "Edge", parent: f_cluster}
+  - {id: f_svc, label: "Service", parent: f_cluster}
+  - {id: f_data, label: "Data", parent: f_cluster}
+
+nodes:
+  - {id: browser, label: "Browser\nstorefront SPA", role: external, icon: react}
+  - {id: gw, label: "Envoy Gateway\ngateway.duynh.me", role: edge, icon: envoy, parent: f_edge}
+  - {id: product, label: "product-service\n:8080", role: service, icon: go, parent: f_svc}
+  - {id: valkey, label: "Valkey\ncache-system", role: data, icon: valkey, parent: f_data}
+  - {id: pgdog, label: "pgdog-product\n:6432", role: data, icon: pgdog, parent: f_data}
+  - {id: db, label: "product-db\nprimary (rw)", role: data, icon: postgresql, parent: f_data}
+
+edges:
+  - {id: m_req, source: browser, target: gw, type: traffic, label: "GET /product/v1/public/products/{id}"}
+  - {id: m_route, source: gw, target: product, type: traffic, label: "route /product/v1/public"}
+  - {id: m_get, source: product, target: valkey, type: data, label: "GET product:{id}"}
+  - {id: m_miss, source: valkey, target: product, type: data, label: "nil (miss)", kind: return, reply_to: m_get}
+  - {id: m_lock, source: product, target: valkey, type: data, label: "SETNX lock:product:{id} = token", note: "TTL 5 s"}
+  - {id: m_locked, source: valkey, target: product, type: data, label: "OK (lock owner)", kind: return, reply_to: m_lock}
+  - {id: m_sql, source: product, target: pgdog, type: data, label: "FindByID (SQL)"}
+  - {id: m_fwd, source: pgdog, target: db, type: data, label: "product-db-rw"}
+  - {id: m_row, source: db, target: pgdog, type: data, label: "row", kind: return, reply_to: m_fwd}
+  - {id: m_prod, source: pgdog, target: product, type: data, label: "product", kind: return, reply_to: m_sql}
+  - {id: m_set, source: product, target: valkey, type: data, label: "SET product:{id}", note: "TTL 10 m + ≤10 % jitter"}
+  - {id: m_setok, source: valkey, target: product, type: data, label: "OK", kind: return, reply_to: m_set}
+  - {id: m_unlock, source: product, target: valkey, type: data, label: "delete lock if value = token", note: "Lua compare-and-delete"}
+  - {id: m_unlocked, source: valkey, target: product, type: data, label: "released", kind: return, reply_to: m_unlock}
+  - {id: m_json, source: product, target: gw, type: traffic, label: "200 JSON", kind: return, reply_to: m_route}
+  - {id: m_resp, source: gw, target: browser, type: traffic, label: "200 JSON", kind: return, reply_to: m_req}
+
+phases:
+  - {id: p_request, label: "Request", from: m_req, to: m_route}
+  - {id: p_miss, label: "Miss and lock", from: m_get, to: m_locked}
+  - {id: p_read, label: "Read through", from: m_sql, to: m_prod}
+  - {id: p_fill, label: "Fill and unlock", from: m_set, to: m_unlocked}
+  - {id: p_reply, label: "Reply", from: m_json, to: m_resp}
+
+notes:
+  - id: n_scope
+    title: "What this view leaves out"
+    text: "A second request that misses while the lock is held waits and re-reads the cache every 50 ms for up to 500 ms, then falls back to the database. A Valkey error on the GET or the SETNX is treated as a miss and the read goes straight to the database (fail-open)."

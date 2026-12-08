@@ -6,6 +6,20 @@ Newest first.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-08
+
+- **Sequence view** (`question: sequence`): participants left to right,
+  messages top to bottom, tier frames, phase bands, step numbers and
+  activation bars, all derived from IR order with no coordinates
+  (`scripts/sequence.py`). Its own gates replace the top-down geometry gates.
+  In the exported SVG the messages take turns in step order.
+- **Layer bands** (`bands`) for top-down views: full-width background bands
+  over contiguous layers with a label column.
+- New rule `geometry.short_segment`: a route segment under 8px at an end or
+  under 16px between two turns.
+- A legend sample is no longer reported as an unlabelled dashed edge.
+- `--strict` is the bar for a diagram embedded in a hub page.
+
 ## [1.0.1] - 2026-11-01
 
 - Eval 0 asserts the v2 palette from `assets/homelab.json`; the v1 fills

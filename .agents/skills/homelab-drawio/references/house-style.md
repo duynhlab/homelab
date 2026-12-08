@@ -183,6 +183,40 @@ shape to aim for when hand-editing one:
 The generator implements these; `validate.py` checks them
 ([`quality-gates.md`](quality-gates.md)).
 
+### Layer bands
+
+Layer bands (IR `bands`) are background, not frames: full canvas width, an
+alternating neutral fill (`#F1F5F9` / `#F8FAFC`), `strokeColor=#CBD5E1`, and
+`band=1` in the style so the gates skip them. Their label sits in a 220 px
+column the generator keeps free of boxes. A band never takes a role colour.
+
+### Sequence view
+
+A sequence view is mostly lines, so everything that is not a message stays
+quiet.
+
+| Element | Style |
+|---|---|
+| Participant box | the role card and its logo, with a 1 px border |
+| Tier frame | no fill (the phase bands show through), 1 px `#CBD5E1` border; titles follow the frame hierarchy |
+| Lifeline | 0.75 px dashed `#94A3B8` |
+| Activation bar | 8 px wide, the participant's role fill and stroke |
+| Message | a straight run in the relationship type's colour, label above the line |
+| `call` / `self` | solid, filled arrow |
+| `return` | dashed, open arrow |
+| `async` | solid, open arrow |
+| Step badge | 14 px white circle in the message's colour, on the line at its source end |
+| Message `note` | 9 px italic `#64748B`, under the line |
+| Phase band | full width, alternating neutral fill, no border, a 3 px gap to the next band; bold label in a column left of the participants |
+
+Draw order, back to front: phase bands, tier frames with their participant
+boxes, lifelines, activation bars, messages, step badges, notes, legend.
+
+A message never takes `flowAnimation`: moving dashes would make a call read
+as a return. The flow is told in the SVG instead, where each message whose
+type is in `diagram.animate` is drawn heavier for 0.9 s, in step order, and
+the cycle repeats. A reader who prefers reduced motion gets a still picture.
+
 ### Flow animation (`flowAnimation=1`)
 
 Moving dashes along a connector mark the diagram's **primary** flow and its

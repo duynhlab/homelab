@@ -70,12 +70,78 @@ tests:                            # architecture rules to enforce
 | edge `target` = a boundary | One arrow that means "every box in this frame" (e.g. the gateway's :8080 allow into every fenced namespace). It ends on the frame's top border, clear of its title, and counts as reaching every box inside. Use it instead of fanning the same edge out to each box. |
 | edge `via`, `label_pos` | Escape hatches: absolute waypoints, or a label position from -1 (source) to 1 (target). |
 
+### Layer bands
+
+`bands` (top-down views only) paints a full-width background band behind a run
+of contiguous layers, with a label column on the left:
+
+```yaml
+bands:
+  - {id: b_edge, layers: [client, edge], label: "Edge layer", text: "public entry"}
+  - {id: b_apps, layers: [apps], label: "Application layer"}
+```
+
+A band is background: frames, boxes and edges sit on top of it, and the gates
+skip it. A layer belongs to at most one band, and a band's layers are
+contiguous and in `layers` order. Use bands for a layer-by-layer platform
+view; leave them out everywhere else.
+
+### Sequence view
+
+`question: sequence` changes what the fields mean. There are no `layers`, no
+`bands` and no `tests`, and **no coordinate anywhere**: order is the layout.
+
+```yaml
+diagram: {id: cache-miss, title: "...", scope: "...", question: sequence, level: L3, animate: [traffic, data]}
+
+boundaries:
+  - {id: f_cluster, label: "Kind cluster · homelab"}
+  - {id: f_svc, label: "Service", parent: f_cluster}
+  - {id: f_data, label: "Data", parent: f_cluster}
+
+nodes:                            # participants, left to right in this order
+  - {id: browser, label: "Browser", role: external}
+  - {id: api, label: "product-service", role: service, icon: go, parent: f_svc}
+  - {id: cache, label: "Valkey", role: data, icon: valkey, parent: f_data}
+
+edges:                            # messages, top to bottom in this order
+  - {id: m1, source: browser, target: api, type: traffic, label: "GET /products/{id}"}
+  - {id: m2, source: api, target: cache, type: data, label: "GET product:{id}", note: "TTL 10 m"}
+  - {id: m3, source: cache, target: api, type: data, label: "nil (miss)", kind: return, reply_to: m2}
+  - {id: m4, source: api, target: browser, type: traffic, label: "200", kind: return, reply_to: m1}
+
+phases:                           # bands over consecutive messages, in order
+  - {id: p_req, label: "Request", from: m1, to: m1}
+  - {id: p_miss, label: "Cache miss", from: m2, to: m3}
+```
+
+| Field | Rule |
+|---|---|
+| `nodes` | Participants, drawn left to right in IR order. No `layer`, no `shape`. Participants of one frame are listed next to each other. |
+| `boundaries` | Tier frames around participants and their lifelines. They nest as usual. |
+| `edges` | Messages, drawn top to bottom in IR order and numbered 1..n. A `label` is required. `type` gives the colour, as in every diagram. |
+| edge `kind` | `call` (default, solid, filled arrow), `return` (dashed, open arrow), `async` (solid, open arrow: nothing comes back), `self` (a step a participant takes alone; `source` = `target`). |
+| edge `reply_to` | Required on a `return`: the earlier `call` it answers. The pair draws an activation bar on the callee, from the call to the return. |
+| edge `note` | One short line under the message (a TTL, a mode, a condition). |
+| `phases` | `from` and `to` are message ids. Phases are listed in message order and never share a message. A message may sit outside every phase. |
+| `diagram.animate` | The message types that take a turn in the SVG: each is drawn heavier for a moment, in step order. The `.drawio` and the PNG stay still. |
+
+Derived, never written: column spacing (wide enough for the longest label
+between two lifelines), step numbers, activation bars, band heights and the
+canvas size.
+
 `generate.py` refuses an IR with any of these wrong, before it draws anything:
 - an unknown role or type;
 - a dangling edge;
 - a parent cycle;
 - a planned box without the word "planned";
-- a duplicate id across nodes, edges, frames and notes.
+- a duplicate id across nodes, edges, frames, notes, bands and phases;
+- a band on an unknown layer, on layers that are not contiguous, or on a layer
+  another band holds;
+- in a sequence view: a `return` without an earlier `call` in `reply_to`, or one
+  that does not run back to its caller; a call answered twice; a `self` message
+  whose ends differ; phases that overlap or are out of message order; a frame
+  whose participants are not adjacent.
 
 ## How it is laid out
 

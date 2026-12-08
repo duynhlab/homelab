@@ -58,6 +58,16 @@ def rules(findings, severity=None) -> set[str]:
 
 
 class TestGates(unittest.TestCase):
+    def test_short_route_segment_warns(self):
+        """Route rhythm: a jog too short to read as a turn is a kink, not a route."""
+        ok = run(box("a", 100, 100), box("b", 400, 300), edge("e", "a", "b", [(160, 200), (460, 200)], "x"))
+        self.assertNotIn("geometry.short_segment", rules(ok))
+        kink = run(box("a", 100, 100), box("b", 400, 300),
+                   edge("e", "a", "b", [(160, 200), (166, 200), (166, 240), (460, 240)], "x"))
+        self.assertIn("geometry.short_segment", rules(kink, "WARN"))
+        stub = run(box("a", 100, 100), box("b", 400, 300), edge("e", "a", "b", [(160, 145), (460, 145)], "x"))
+        self.assertIn("geometry.short_segment", rules(stub, "WARN"))
+
     def test_clean_pair_passes(self):
         f = run(box("a", 0, 100), box("b", 0, 240), edge("e", "a", "b"))
         self.assertEqual(rules(f, "ERROR"), set())

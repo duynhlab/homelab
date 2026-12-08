@@ -44,6 +44,22 @@
         {"id": "flow_edges", "text": "Directed edges express the signal flow from services through collectors to backends to Grafana"},
         {"id": "legend", "text": "Contains a legend cell"}
       ]
+    },
+    {
+      "id": 3,
+      "name": "cache-miss-sequence",
+      "prompt": "In the homelab repo, draw a Draw.io sequence view of one public product read that misses the cache and wins the stampede lock, from the browser through Envoy Gateway and product-service to Valkey, PgDog and product-db and back. Show the tiers and name the phases. Save it under docs/architecture/api/. Draw.io specifically, with the logos.",
+      "expected_output": "An .ir.yaml with question: sequence and no coordinates, the generated .drawio beside it, and the SVG and PNG exports. Participants are in request order inside tier frames, every call has its return, phases cover consecutive messages, and validate.py --ir --strict passes.",
+      "files": [],
+      "assertions": [
+        {"id": "ir_is_sequence", "text": "An .ir.yaml exists with `question: sequence`, no `layers`, and no x/y values anywhere."},
+        {"id": "verified", "text": "The IR header comment lists the manifests and docs/api pages each participant and message was checked against."},
+        {"id": "one_scenario", "text": "The diagram tells one path only; the hit, waiter and fail-open branches are left to a note or to the Mermaid sequence."},
+        {"id": "calls_answered", "text": "Every `call` has a `return` with `reply_to`, or is `async`."},
+        {"id": "phases", "text": "3 to 6 phases, in message order, none overlapping, each named for what happens."},
+        {"id": "gates", "text": "validate.py --ir --strict reports 0 errors and 0 warnings; generate.py --check says the file matches its IR."},
+        {"id": "exports", "text": "The SVG and PNG are committed with the IR and the .drawio; the PNG was opened and reviewed."}
+      ]
     }
   ]
 }

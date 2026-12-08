@@ -61,6 +61,38 @@ not yet deployed follows the design record's status — the label table in
 [AGENTS.md § Diagram workflow](../../../../AGENTS.md#diagram-workflow) step 2 —
 and `planned` nodes are dashed **and** carry the word.
 
+## Sequence view
+
+`question: sequence` tells **one scenario in message order**: who calls whom,
+in which order, and what comes back. It is a different drawing from the five
+above, not a sixth topology.
+
+Use it only when a Mermaid `sequenceDiagram` cannot carry the point:
+
+| Mermaid is enough | Draw the sequence view |
+|---|---|
+| The order of calls is the whole story | The **tier** each participant sits in matters (edge, service, data) |
+| The reader needs the branches (`alt`, `opt`, `loop`) | One path, told end to end, with its **phases** named |
+| Participants are roles or code layers | Participants are deployed products that carry a logo |
+
+What goes in:
+
+- **Participants**: the things that send or receive a message in this
+  scenario, left to right in the order the request reaches them. At most 8.
+- **Tier frames**: the same frames as everywhere else, around adjacent
+  participants. The cluster frame is outermost; only `external` participants
+  stand outside it.
+- **Messages**: one per hop, in time order. At most 20; a longer story is two
+  diagrams split at a phase boundary. Every `call` has the `return` that
+  answers it, unless nothing comes back (`async`).
+- **Phases**: 3–6 named stages, each over consecutive messages. Name a phase
+  for what happens in it ("Miss and lock"), not for where it happens.
+
+What stays out: a second scenario, a branch, a participant that only exists in
+another path. Say in a `note` which branches were left out and where they are
+drawn. The same file may sit beside a Mermaid sequence of the same flow when
+each answers its own question; the lead-in says which.
+
 ## Review it before you export
 
 Run through this with the rendered SVG open, not the XML. Every line is something
@@ -93,6 +125,14 @@ a reader has actually been unable to work out from a diagram:
 The last check is the one worth being strict about: this repo treats a diagram as
 an executable summary of itself, so a box that is merely plausible is a box that
 will be wrong after the next change and nobody will notice.
+
+For a sequence view, also check:
+
+- one scenario, start to finish, with no fork;
+- every call is answered, and each return runs back to its caller;
+- a reader can follow steps 1..n without the legend;
+- each phase name says what happens, and no phase holds a single stray message
+  that belongs to its neighbour.
 
 ## Why this shape
 

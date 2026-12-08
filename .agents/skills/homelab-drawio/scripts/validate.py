@@ -44,6 +44,8 @@ from _common import is_logo, load_manifest, text_width
 
 SEV_ORDER = {"ERROR": 0, "WARN": 1, "INFO": 2}
 DATA_ROLES = {"data", "metric", "log", "trace", "profile"}
+SEG_STUB = 8    # px: shortest first / last segment of a routed edge
+SEG_TURN = 16   # px: shortest segment between two turns
 
 
 def finding(sev: str, rule: str, objects: list[str], message: str, fix: str) -> dict:
@@ -109,6 +111,10 @@ class Diagram:
 
     def is_frame(self, c) -> bool:
         return self.is_vertex(c) and (c.get("id") in self.parents or "container=1" in (c.get("style") or ""))
+
+    def is_band(self, c) -> bool:
+        """A layer band or a phase band: background drawn behind everything, never a box."""
+        return "band=1" in (c.get("style") or "")
 
     def is_text(self, c) -> bool:
         return (c.get("style") or "").startswith("text;")
@@ -342,7 +348,8 @@ def gate_connectivity(d: Diagram) -> list[dict]:
 
 def gate_geometry(d: Diagram, ir: dict | None) -> tuple[list[dict], list]:
     out = []
-    verts = [c for c in d.cells if d.is_vertex(c) and not d.is_edge_label(c) and c.get("id") not in ("0", "1")]
+    verts = [c for c in d.cells if d.is_vertex(c) and not d.is_edge_label(c) and not d.is_band(c)
+             and c.get("id") not in ("0", "1")]
     rects = {c.get("id"): d.abs_rect(c.get("id")) for c in verts}
     frames = [c.get("id") for c in verts if d.is_frame(c)]
     leaves = [c.get("id") for c in verts if not d.is_frame(c) and (c.get("value") or c.get("style"))]
@@ -403,6 +410,16 @@ def gate_geometry(d: Diagram, ir: dict | None) -> tuple[list[dict], list]:
                 out.append(finding("ERROR", "geometry.edge_through_shape", [eid, cid],
                                    f"edge passes through '{(_plain(d.by_id[cid].get('value')) or [cid])[0]}'",
                                    "route it through a free channel (IR `via`) or move the box"))
+        # Route rhythm: the stub that leaves or enters a box is at least 8px,
+        # a run between two turns at least 16px. Anything shorter reads as a kink.
+        segs = [math.dist(p, q) for p, q in zip(poly, poly[1:])]
+        segs = [l for l in segs if l > 0.5]
+        if len(segs) > 1:
+            short = [l for l in (segs[0], segs[-1]) if l < SEG_STUB] + [l for l in segs[1:-1] if l < SEG_TURN]
+            if short:
+                out.append(finding("WARN", "geometry.short_segment", [eid],
+                                   f"route has a {min(short):.0f}px segment between turns",
+                                   "straighten it: align the two ends, or move the waypoint (IR `via`)"))
         if _length(poly) > max(canvas):
             out.append(finding("WARN", "geometry.long_edge", [eid], f"edge is {_length(poly):.0f}px long",
                                "move the two ends closer, or split the view"))
@@ -675,6 +692,55 @@ def gate_missing_logo(ir: dict) -> list[dict]:
     return out
 
 
+def is_sequence_file(d: "Diagram") -> bool:
+    """A file sequence.py drew: it has lifelines, which no top-down diagram does."""
+    return any((cid or "").startswith("lifeline-") for cid in d.by_id)
+
+
+def sequence_findings(ir: dict, lay) -> list[dict]:
+    """Gates of a sequence view, checked on the layout its IR generates
+    (structural.stale_projection proves the file is that layout)."""
+    import sequence
+    out = []
+    edges = ir["edges"]
+    answered = {e.get("reply_to") for e in edges if sequence.kind(e) == "return"}
+    for e in edges:
+        if sequence.kind(e) == "call" and e["id"] not in answered:
+            out.append(finding("WARN", "sequence.unanswered_call", [e["id"]],
+                               f"call '{e['id']}' has no return, so its target shows no activation",
+                               "add the `kind: return` that names it in `reply_to`, or make it `kind: async`"))
+    if len(ir["nodes"]) > sequence.MAX_PARTICIPANTS:
+        out.append(finding("WARN", "sequence.too_many_participants", [],
+                           f"{len(ir['nodes'])} participants (more than {sequence.MAX_PARTICIPANTS})",
+                           "split the scenario, or fold participants that only relay into one"))
+    if len(edges) > sequence.MAX_STEPS:
+        out.append(finding("WARN", "sequence.too_many_steps", [],
+                           f"{len(edges)} messages (more than {sequence.MAX_STEPS})",
+                           "one scenario per diagram: split at a phase boundary"))
+    talking = {x for e in edges for x in (e["source"], e["target"])}
+    for n in ir["nodes"]:
+        if n["id"] not in talking:
+            out.append(finding("WARN", "sequence.silent_participant", [n["id"]],
+                               f"participant '{n['id']}' sends and receives nothing",
+                               "drop it, or add the message it takes part in"))
+    for e in edges:
+        if lay.msg[e["id"]].get("crossed"):
+            out.append(finding("WARN", "sequence.label_over_lifeline", [e["id"]],
+                               f"the label of '{e['id']}' does not fit beside its source, so a lifeline runs through it",
+                               "shorten the label, or move the detail into `note`"))
+    borders = [("phase " + pid, r[1], r[1] + r[3]) for pid, r in lay.phase.items()]
+    borders += [("frame " + fid, r[1], r[1] + r[3]) for fid, r in lay.frame.items()]
+    for e in edges:
+        m = lay.msg[e["id"]]
+        for y in {m["y"], m["y"] + m["loop"]}:
+            for name, top, bottom in borders:
+                if min(abs(y - top), abs(y - bottom)) < sequence.BORDER_CLEAR:
+                    out.append(finding("ERROR", "sequence.message_on_band_border", [e["id"]],
+                                       f"message '{e['id']}' runs on the border of {name}",
+                                       "a generator bug: report it with the IR"))
+    return out
+
+
 def gate_house(path: str) -> list[dict]:
     errors, warnings = validate_house.check_file(path)
     out = []
@@ -697,6 +763,15 @@ def validate(path: str, ir_path: str | None = None) -> list[dict]:
     out = gate_house(path) + gate_products(d) + gate_structural(d, ir, ir_path)
     if any(f["severity"] == "ERROR" and f["rule_id"].startswith("structural.broken") for f in out):
         return out
+    if (ir is not None and ir.get("diagram", {}).get("question") == "sequence") or (ir is None and is_sequence_file(d)):
+        # Lifelines, bars and bands overlap by design, so the top-down
+        # geometry gates do not apply; the sequence gates need the IR.
+        if ir is None:
+            out.append(finding("INFO", "sequence.needs_ir", [], "sequence gates need the IR", "pass --ir <file.ir.yaml>"))
+        elif not any(f["severity"] == "ERROR" for f in out):
+            import sequence
+            out += sequence_findings(ir, sequence.layout(ir)) + gate_missing_logo(ir)
+        return sorted(out, key=lambda f: (SEV_ORDER[f["severity"]], f["rule_id"], f["objects"]))
     out += gate_connectivity(d)
     geo, routes = gate_geometry(d, ir)
     out += geo + gate_typography(d, routes)

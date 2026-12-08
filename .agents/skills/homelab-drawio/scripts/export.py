@@ -73,6 +73,53 @@ def _stabilise_flow_ids(path: str) -> None:
             fh.write(new)
 
 
+# A sequence view tells its story in step order. sequence.py marks each message
+# that takes part with `step=<n>` and leaves it a plain line, so the PNG shows
+# calls solid and returns dashed. After the SVG export every marked message
+# gets a turn: one slot in a shared cycle during which its line and step badge
+# are drawn heavier. A reader who prefers reduced motion gets a still picture.
+_CELL = re.compile(r"<mxCell\b[^>]*>")
+_STEP = re.compile(r"[\";]step=(\d+);")
+STEP_SECONDS = 0.9
+
+
+def step_ids(drawio_xml: str) -> list[str]:
+    """Ids of the messages that take a turn, in step order ([] for a top-down diagram)."""
+    found = []
+    for cell in _CELL.findall(drawio_xml):
+        m, cid = _STEP.search(cell), re.search(r'\bid="([^"]*)"', cell)
+        if m and cid and 'edge="1"' in cell:
+            found.append((int(m.group(1)), cid.group(1)))
+    return [cid for _, cid in sorted(found)]
+
+
+def stagger_steps(svg: str, ids: list[str]) -> str:
+    """Add the CSS that gives each message in `ids` its slot, by `data-cell-id`."""
+    head = re.search(r"<svg\b[^>]*>", svg)
+    if not ids or not head:
+        return svg
+    total, slot = len(ids) * STEP_SECONDS, 100 / len(ids)
+    css = [f"@keyframes homelab-seq-step{{0%,{slot:.2f}%{{stroke-width:2.5px}}"
+           f"{min(slot + 0.1, 100):.2f}%,100%{{stroke-width:1px}}}}"]
+    for i, cid in enumerate(ids):
+        delay = total - i * STEP_SECONDS
+        css.append(f'g[data-cell-id="{cid}"] path,g[data-cell-id="step-{cid}"] ellipse'
+                   f"{{animation:{total:g}s linear -{delay:g}s infinite homelab-seq-step}}")
+    css.append("@media (prefers-reduced-motion: reduce){path,ellipse{animation:none !important}}")
+    return svg[:head.end()] + "<style>" + "".join(css) + "</style>" + svg[head.end():]
+
+
+def _stagger_file(svg_path: str, src: str) -> None:
+    with open(src, encoding="utf-8") as fh:
+        ids = step_ids(fh.read())
+    if not ids:
+        return
+    with open(svg_path, encoding="utf-8") as fh:
+        text = fh.read()
+    with open(svg_path, "w", encoding="utf-8") as fh:
+        fh.write(stagger_steps(text, ids))
+
+
 def _append_newline(path: str) -> None:
     if not os.path.exists(path):
         return
@@ -148,6 +195,7 @@ def main() -> int:
         out = os.path.join(out_dir, f"{name}.svg")
         _run(drawio, [*SVG_OPTS, "-o", out, src])
         _stabilise_flow_ids(out)
+        _stagger_file(out, src)
         _append_newline(out)
         produced.append(out)
     else:

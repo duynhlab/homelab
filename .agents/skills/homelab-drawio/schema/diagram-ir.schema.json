@@ -2,12 +2,11 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "homelab-drawio/diagram-ir",
   "title": "homelab Diagram IR",
-  "description": "Provider-neutral architecture model that scripts/generate.py projects into a top-down .drawio. One IR answers one question (references/diagram-types.md). Roles are the semantic palette in assets/homelab.json; edge types are the eight relationship kinds in references/house-style.md.",
+  "description": "Provider-neutral architecture model that scripts/generate.py projects into a .drawio: top-down for every question but `sequence`, which is drawn as participants and ordered messages. One IR answers one question (references/diagram-types.md). Roles are the semantic palette in assets/homelab.json; edge types are the eight relationship kinds in references/house-style.md.",
   "type": "object",
   "additionalProperties": false,
   "required": [
     "diagram",
-    "layers",
     "nodes",
     "edges"
   ],
@@ -43,7 +42,8 @@
             "domain-topology",
             "request-path",
             "delivery",
-            "migration"
+            "migration",
+            "sequence"
           ]
         },
         "level": {
@@ -120,7 +120,44 @@
         "type": "string",
         "pattern": "^[a-z0-9][a-z0-9-]*$"
       },
-      "description": "Ordered tiers, top of the canvas first. Every node sits in exactly one."
+      "description": "Ordered tiers, top of the canvas first. Every node sits in exactly one. Required for every question but `sequence`, which has no tiers."
+    },
+    "bands": {
+      "type": "array",
+      "description": "Optional full-width background bands, one per group of contiguous layers, drawn behind everything with a label column on the left (layer-by-layer platform views). Leave out for every other diagram.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "layers",
+          "label"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "layers": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]*$"
+            },
+            "description": "Contiguous layers (in IR order) the band covers"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Band title, e.g. 'Edge layer'"
+          },
+          "text": {
+            "type": "string",
+            "description": "What sits in the band and why; \\n starts a new line"
+          }
+        }
+      }
     },
     "boundaries": {
       "type": "array",
@@ -154,8 +191,7 @@
         "required": [
           "id",
           "label",
-          "role",
-          "layer"
+          "role"
         ],
         "properties": {
           "id": {
@@ -296,6 +332,56 @@
           "animate": {
             "type": "boolean",
             "description": "Override diagram.animate for this edge"
+          },
+          "kind": {
+            "enum": [
+              "call",
+              "return",
+              "async",
+              "self"
+            ],
+            "description": "Sequence view only. `call` (default) opens an activation bar on the target that its `return` closes; `async` expects no answer; `self` is a step a participant takes on its own (source = target). The arrowhead follows the kind, the colour follows `type`."
+          },
+          "reply_to": {
+            "$ref": "#/$defs/id",
+            "description": "Sequence view only, required on a `return`: the id of the earlier `call` this message answers."
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Sequence view only. One short line drawn under the message."
+          }
+        }
+      }
+    },
+    "phases": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Sequence view only. Horizontal bands, one per stage of the scenario, each over a run of consecutive messages. Listed in message order; two phases never share a message. Positions are computed: a phase names its first and last message, never a coordinate.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "label",
+          "from",
+          "to"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "from": {
+            "$ref": "#/$defs/id",
+            "description": "First message of the phase (an edge id)."
+          },
+          "to": {
+            "$ref": "#/$defs/id",
+            "description": "Last message of the phase (an edge id); may equal `from`."
           }
         }
       }
@@ -355,5 +441,137 @@
       "type": "string",
       "pattern": "^[a-z0-9][a-z0-9_-]*$"
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "diagram"
+        ],
+        "properties": {
+          "diagram": {
+            "required": [
+              "question"
+            ],
+            "properties": {
+              "question": {
+                "const": "sequence"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "description": "Sequence view: participants and ordered messages; no tiers, no layer bands, no architecture tests.",
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "layers"
+              ]
+            },
+            {
+              "required": [
+                "bands"
+              ]
+            },
+            {
+              "required": [
+                "tests"
+              ]
+            }
+          ]
+        },
+        "properties": {
+          "nodes": {
+            "items": {
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "layer"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "shape"
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          "edges": {
+            "items": {
+              "required": [
+                "label"
+              ],
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "via"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "label_pos"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "signal"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "description": "Top-down view: tiers are required; the sequence-only fields are refused.",
+        "required": [
+          "layers"
+        ],
+        "not": {
+          "required": [
+            "phases"
+          ]
+        },
+        "properties": {
+          "nodes": {
+            "items": {
+              "required": [
+                "layer"
+              ]
+            }
+          },
+          "edges": {
+            "items": {
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "kind"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "reply_to"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "note"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
 }

@@ -3,14 +3,14 @@ name: homelab-drawio
 description: >-
   Author, edit, and export Draw.io (`.drawio`) architecture diagrams in the
   homelab repo: plan the diagram as a YAML IR, generate a top-down `.drawio`
-  in the house style with curated logos, run the quality gates, and export
-  SVG/PNG. Use whenever the request names Draw.io / diagrams.net / a `.drawio`
+  (or a sequence view of one scenario) in the house style with curated logos,
+  run the quality gates, and export SVG/PNG. Use whenever the request names Draw.io / diagrams.net / a `.drawio`
   file, asks to edit an existing `.drawio`, or asks to export/re-render one.
   Mermaid stays the default for diagrams in this repo (AGENTS.md); reach for
   this skill only when Draw.io is asked for by name or a `.drawio` already
   exists. For a plain Mermaid diagram, do NOT use this skill.
 metadata:
-  version: "1.0.1"
+  version: "1.1.0"
 ---
 
 # homelab-drawio
@@ -23,6 +23,11 @@ model**, a small YAML IR ([`references/ir.md`](references/ir.md)).
 - edges are orthogonal, in routing channels;
 - colours come from the semantic palette shared with the Mermaid convention;
 - boxes carry curated logos.
+
+An IR with `question: sequence` is drawn differently: participants across the
+top, messages down the page in IR order, tier frames around the participants
+and a band per phase of the scenario
+([`references/diagram-types.md`](references/diagram-types.md#sequence-view)).
 
 `scripts/validate.py` then runs the quality gates.
 
@@ -37,13 +42,16 @@ Draw.io earns its extra weight only in two cases:
 
 Even then, only when asked for by name, or when a `.drawio` already exists. A
 normal flowchart, sequence or state diagram is Mermaid: write that instead and
-stop.
+stop. The sequence view here is for the one case Mermaid cannot draw: a
+scenario whose tiers, phases or product logos carry meaning. Branches (`alt`,
+`loop`) stay in Mermaid.
 
 ## Workflow
 
 1. **One question, one level.** Pick the question from
    [`references/diagram-types.md`](references/diagram-types.md): platform
    landscape, domain topology, request path, delivery/lifecycle, or migration.
+   A sixth question, `sequence`, tells one scenario in message order.
    Pick one level of abstraction, L0–L5. The same file's primary/supporting
    split decides what goes in. A diagram that answers two questions is two
    diagrams.
@@ -62,7 +70,9 @@ stop.
    `workflows`, …) beside where the
    `.drawio` will live. It holds:
    - the question and level;
-   - ordered `layers` (top of the canvas first);
+   - ordered `layers` (top of the canvas first), or for a sequence view the
+     participants in left-to-right order, the messages in time order and the
+     `phases` that group them, with no coordinates anywhere;
    - `boundaries`, `nodes` (role, layer, icon) and `edges` (one of eight
      relationship types, with a label saying what flows);
    - an outermost `boundaries` frame for the cluster (`Kind cluster · homelab`)
@@ -84,7 +94,7 @@ stop.
    python3 scripts/validate.py docs/architecture/<domain>/<name>.drawio --ir docs/architecture/<domain>/<name>.ir.yaml
    ```
    Fix every ERROR. Read each WARN and either fix it or be able to say why it
-   stays. Crossings are the WARN most worth reducing. The gates and the finding
+   stays. A diagram embedded in a hub page passes `--strict`: no WARN left. Crossings are the WARN most worth reducing. The gates and the finding
    format are in [`references/quality-gates.md`](references/quality-gates.md).
 6. **Export and look.**
    ```bash
@@ -133,21 +143,22 @@ repo-root paths from the repo root.
 | Command | Does |
 |---|---|
 | `scripts/doctor.py [--adding-icon]` | Preflight. Required: `drawio` (wrapped in `xvfb-run -a` without a display, `--no-sandbox` as root), Graphviz `dot`, PyYAML and jsonschema. Optional: Pillow for PNG quantizing, ImageMagick + `rsvg-convert` when adding icons. Also reports which font renders Helvetica. Install hints follow the OS |
-| `scripts/generate.py <ir> [-o <drawio>] [--check]` | IR → top-down `.drawio`, deterministic. `--check` exits 1 when the file on disk is stale |
+| `scripts/generate.py <ir> [-o <drawio>] [--check]` | IR → `.drawio`, deterministic: top-down, or a sequence view (`scripts/sequence.py`) for `question: sequence`. `--check` exits 1 when the file on disk is stale |
 | `scripts/validate.py <drawio> [--ir <ir>] [--json] [--strict]` | The quality gates: house, structural, connectivity, geometry, typography, architecture. Findings as `{severity, rule_id, objects, message, fix}` |
 | `scripts/validate_house.py <file> [--strict]` | House rules alone. `validate.py` runs them as its first gate |
 | `scripts/icon_style.py style <name> --role <role>` | A paste-ready logo style for hand-drawn boxes (`dashed=1` added for `planned`) |
 | `scripts/icon_style.py list` / `audit <dir>` | The icon catalogue; product boxes still missing a logo (advisory) |
-| `scripts/export.py <file> [--png --png-dir <dir>]` | Reproducible SVG/PNG export. The PNG is quantized to 256 colours, and each format has a size budget |
+| `scripts/export.py <file> [--png --png-dir <dir>]` | Reproducible SVG/PNG export. The PNG is quantized to 256 colours, and each format has a size budget. In the SVG of a sequence view the messages take turns in step order |
 
 `python3 -m unittest discover -s tests` covers:
 - the helpers;
 - every validator rule, with a passing and a failing fixture;
-- the generator (determinism, top-down order, frames, legend, IR rejection).
+- the generator (determinism, top-down order, frames, legend, IR rejection);
+- the sequence view (order, step numbers, activation bars, phases, its gates).
 
 It also checks that **every committed `.ir.yaml` still generates its committed
 `.drawio` byte for byte**. It needs no network and no `drawio` binary. The
-generator tests skip without `dot`. Run the suite after touching `scripts/`,
+generator tests skip without `dot`; the sequence tests need none. Run the suite after touching `scripts/`,
 `assets/` or `schema/`. `evals/evals.json` holds end-to-end authoring evals in
 skill-creator format; they are a judgement aid, not a gate.
 

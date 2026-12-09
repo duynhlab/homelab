@@ -19,4 +19,4 @@ spec:
     # Its crds/ carries
     # grafana.integreatly.org_grafanaserviceaccounts.yaml (verified by
     # unpacking the chart, not from release notes).
-    semver: "5.25.0"
+    semver: "5.26.0"

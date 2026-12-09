@@ -203,6 +203,14 @@ Skeleton (copy what you need):
 
 #### Observability
 
+- **Grafana Operator 5.25.0 → 5.26.0.** On Grafana 13 the operator now passes
+  datasource-declared plugins as `GF_PLUGINS_PREINSTALL_SYNC` instead of
+  `GF_INSTALL_PLUGINS`; `GrafanaDashboard` with a v2 model fails as
+  `InvalidSpec` before calling Grafana; write conflicts are retried. Adds the
+  `GrafanaSilence` CRD (unused: silences are VMAlertmanager's) and jq `patch` on
+  `GrafanaDashboard`. CRDs are `immutable`, so only a fresh install picks up the
+  new schemas.
+
 - **Vector chart 0.61.0 → 0.62.1, image 0.62.0 in Compose** (#1566, #1568).
   0.62.1 keeps the `Agent` role casing in the immutable selector; 0.62.0's
   config-interpolation and internal-metric renames touch nothing here.

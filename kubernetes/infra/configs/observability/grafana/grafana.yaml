@@ -79,6 +79,12 @@ spec:
   deployment:
     spec:
       replicas: 1
+      # Recreate, never RollingUpdate: the SQLite DB on the RWO PVC takes one
+      # writer. A rollout (e.g. checksum/secrets changing once ESO syncs the
+      # OIDC secret) ran two pods' migrations on one fresh DB and left it
+      # unbootable ("no such column: uid").
+      strategy:
+        type: Recreate
       template:
         spec:
           volumes:

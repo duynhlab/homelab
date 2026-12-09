@@ -152,6 +152,15 @@ Skeleton (copy what you need):
   the skill) and the `geometry.short_segment` rule. First diagram:
   `docs/architecture/api/product-cache-miss`, embedded in `api/caching.md`.
 
+### Bugfix
+
+#### Observability
+
+- **Grafana rolls out with `Recreate`.** Its SQLite DB sits on a RWO PVC. A
+  rollout under `RollingUpdate` (the operator's `checksum/secrets` changes once
+  ESO syncs the OIDC secret) ran two pods' migrations on one fresh DB, and
+  Grafana crash-looped on `no such column: uid` on a cold Kind bring-up.
+
 ### Dependency
 
 #### Temporal

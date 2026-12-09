@@ -74,7 +74,7 @@ Two attempts, both rejected, each with a message worth being able to recognise.
 
 **Attempt A, the bare v2 spec** (`elements`, `layout`, no `panels`):
 
-```
+```text
 DashboardSynchronized=False  reason=ApplyFailed
 [POST /dashboards/db][400] {"message":"dashboard appears to be in v2 format.
  Please use the /apis/dashboard.grafana.app/v2 API OR it should include a object
@@ -84,7 +84,7 @@ DashboardSynchronized=False  reason=ApplyFailed
 **Attempt B, the wrapped object that message asks for** — the full
 `{apiVersion, kind, metadata, spec}`:
 
-```
+```text
 DashboardSynchronized=False  reason=ApplyFailed
 [POST /dashboards/db][400] {"message":"The k8s style dashboard must not include
  an id on the root element"}
@@ -124,7 +124,7 @@ flowchart LR
     G["Go + Foundation SDK<br/>duynhlab/grafana-dashboards"] --> J["Dashboard spec<br/>dashboard.grafana.app/v2"]
     J --> M["GrafanaManifest<br/>grafana.integreatly.org/v1beta1"]
     M --> K[("Kubernetes<br/>ns: monitoring")]
-    K --> OP["grafana-operator 5.25.0"]
+    K --> OP["grafana-operator 5.26.0"]
     OP -->|"dynamic client<br/>GET then CREATE/UPDATE"| API["/apis/dashboard.grafana.app/v2<br/>namespaces/default/dashboards"]
     API --> GR["Grafana 13.2.0"]
 ```
@@ -236,7 +236,7 @@ flowchart TB
 It has **no content sources at all**. Verified against the CRD rather than the docs:
 
 ```console
-$ curl -s https://raw.githubusercontent.com/grafana/grafana-operator/v5.25.0/\
+$ curl -s https://raw.githubusercontent.com/grafana/grafana-operator/v5.26.0/\
 config/crd/bases/grafana.integreatly.org_grafanamanifests.yaml \
   | yq '.spec.versions[0].schema.openAPIV3Schema.properties.spec.properties | keys'
 [allowCrossNamespaceImport, instanceSelector, patch, resyncPeriod, suspend, template]
@@ -294,7 +294,7 @@ The operator applies each `GrafanaManifest` independently and in **no guaranteed
 order**. A board whose `grafana.app/folder` names a folder that does not exist yet fails
 outright:
 
-```
+```text
 applying resource: creating resource:
   folders.folder.grafana.app "as-code-canary" not found
 ```
@@ -350,7 +350,7 @@ precisely so retiring this delivery would not lose it.
 carrying query variables used to be **rejected outright** by Grafana's apiserver — not
 "rendered empty", rejected:
 
-```
+```text
 Dashboard.dashboard.grafana.app "exp4-pgdog" is invalid:
   DashboardSpec.variables: Invalid value: incompatible list lengths (0 and 7),
   DashboardSpec.variables.0.kind: Invalid value: conflicting values

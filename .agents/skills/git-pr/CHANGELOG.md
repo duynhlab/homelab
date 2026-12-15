@@ -6,6 +6,14 @@ Newest first.
 
 ## [Unreleased]
 
+## [2.4.0] - 2026-12-15
+
+- § Author and co-author: record that some agent commit paths re-inject
+  `Co-authored-by: ... <cursoragent@cursor.com>` on every `git commit`,
+  including `--amend -F --no-verify`, and give the `git commit-tree` rewrite
+  that removes it. Name `Grok Build` alongside `Cursor` as a forbidden
+  tool-injected co-author.
+
 ## [2.3.0] - 2026-11-04
 
 - The co-author trailer is `Co-Authored-By: duynhbot <bot@duynh.me>`. The

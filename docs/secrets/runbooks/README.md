@@ -37,6 +37,7 @@ Agents reach these runbooks through the
 | When to use | Runbook |
 |---|---|
 | ExternalSecret or ClusterSecretStore is not ready | [ESO sync failure](./eso-sync-failure.md) |
+| A Certificate, ClusterIssuer, DNS-01 Order, or the `homelab-ca-bundle` is not reconciling | [cert-manager and trust-manager troubleshooting](./cert-manager-troubleshooting.md) |
 | ESO fails about one hour after bootstrap with `permission denied` | [Reviewer JWT auth failure](./reviewer-jwt-auth-failure.md) |
 | A service runtime static-role password stops syncing or rotating (ADR-025, ADR-089) | [Dynamic credentials debug](./dynamic-credentials-debug.md) |
 

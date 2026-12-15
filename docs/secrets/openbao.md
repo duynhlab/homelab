@@ -38,7 +38,7 @@
 - **API-compatible with Vault** — ESO, Kubernetes auth, all existing patterns carry over unchanged
 - **CNCF Sandbox project** under the OpenSSF
 - **Drop-in replacement** — rename `vault` CLI to `bao`, same REST API paths (`/v1/...`)
-- **Actively maintained** — this repo currently deploys OpenBAO 2.7.0 via the OpenBAO Helm chart (pinned at 0.30.0)
+- **Actively maintained** — this repo currently deploys OpenBAO 2.7.0 via the OpenBAO Helm chart (pinned at 0.30.8)
 
 ### Why Migrate from Vault Dev Mode
 
@@ -50,7 +50,7 @@
 | High availability | ❌ Single node | ✅ 3-node Raft cluster |
 | Root token | ❌ Static `root` in Git | ✅ Revoked after init, operator access via OIDC |
 | DB credentials | ❌ Static `postgres/postgres` | ✅ Dynamic, TTL-based, per-service |
-| Multi-environment | ❌ One flat namespace | ✅ Namespaces: `local/`, `staging/`, `prod/` |
+| Multi-environment | ❌ One flat namespace | ✅ KV path prefixes: `secret/local/`, `secret/staging/`, `secret/prod/` (OSS has no namespaces) |
 | License | ❌ BSL (non-OSS) | ✅ Apache 2.0 |
 
 > This table is the canonical **Vault → OpenBAO** comparison (the legacy
@@ -139,6 +139,19 @@ flowchart TD
     classDef external fill:#f1f5f9,color:#334155,stroke:#64748b;
     classDef planned fill:#fff,color:#475569,stroke:#64748b,stroke-dasharray:5 5;
 ```
+
+### Storage Backends
+
+OpenBAO encrypts all data before writing to storage. The backend only holds
+ciphertext, so the choice affects availability and operations, not
+confidentiality.
+
+| Backend | Use it for | Homelab status |
+|---------|-----------|----------------|
+| Integrated Raft (recommended) | Built-in distributed storage, no external database. Three peers form a quorum. | Deployed: 3-node HA, 10Gi PVC per node ([`helmrelease.yaml`](../../kubernetes/infra/controllers/secrets/openbao/helmrelease.yaml)) |
+| Consul | HashiCorp service discovery and KV store. Less common with OpenBao. | Not used |
+| File | Single-node deployments only. No HA. | Not used |
+| PostgreSQL / MySQL | Database-backed storage. Availability follows that database. | Not used |
 
 ### Raft Cluster Internals
 
@@ -302,6 +315,22 @@ sequenceDiagram
 
 ### Overview
 
+OpenBAO verifies a client's identity before it issues a token. Each auth method
+suits a different kind of client. The status column shows what this platform
+deploys today.
+
+| Method | Best for | Key features | Homelab status |
+|--------|----------|--------------|----------------|
+| Kubernetes (`auth/kubernetes/`) | Pods running in Kubernetes or OpenShift | Service account tokens, automatic. OpenBAO validates them through the TokenReview API. | Deployed: ESO logs in with its service account (`eso-reader`) |
+| OIDC (`auth/oidc/`) | Human users, SSO | Browser or CLI login through an identity provider such as Keycloak, OpenShift OAuth, Azure AD, or Okta | Deployed: Keycloak `duynhlab-staff` realm, groups mapped to team policies ([ADR-062](../proposals/adr/ADR-062-staff-groups-sso/)) |
+| LDAP (`auth/ldap/`) | Enterprise directories | Active Directory, OpenLDAP. Users and groups map to policies. | Not used |
+| AppRole (`auth/approle/`) | CI/CD, automation | Role ID plus Secret ID | Planned: GitHub Actions (`cicd-deploy` policy, §8) |
+| Userpass (`auth/userpass/`) | A small set of named users without an identity provider | Username and password stored in OpenBAO | Not used: OIDC covers human access |
+| Cert (`auth/cert/`) | Clients holding a TLS client certificate | Login with a certificate that chains to a trusted CA | Not used: needs the TLS listener, which is disabled (`tlsDisable: true`) |
+| JWT (`auth/jwt/`) | Workloads or CI with signed JWTs from a trusted issuer | Validates JWTs against an issuer. The `oidc` mount name is an alias of the same method. | Not used: the staff login uses `auth/oidc/` |
+| AWS, Azure, GCP | Workloads running on the matching cloud | Authenticate with the cloud provider's identity | Not used: the platform runs on Kind with no cloud identity |
+| Token (`auth/token/`) | Direct access and bootstrap | Simple, but the token itself is the credential, so it is the least secure option | Bootstrap only: the root token is revoked after init (§3) |
+
 ```mermaid
 flowchart TD
     subgraph consumers["Consumers"]
@@ -392,6 +421,17 @@ sequenceDiagram
 
 ## 5. Secret Engines
 
+Secrets engines store, generate, or encrypt data. Each engine is mounted at a
+path, and the status column shows which mounts this platform enables.
+
+| Engine | Mount | What it does | Homelab status |
+|--------|-------|--------------|----------------|
+| KV (v2) | `secret/` | Static secret storage with optional versioning | Deployed: static credentials, §5.1 |
+| Database | `database/` | Generates or rotates credentials for databases | Deployed: static roles rotate 10 runtime logins (720h). Per-request dynamic roles are planned, §5.2. |
+| PKI | `pki/` | Certificate Authority that issues TLS certificates | Not used: certificates come from cert-manager ([cert-manager.md](cert-manager.md)) |
+| Transit | `transit/` | Encryption as a Service: encrypt and decrypt data without storing keys in the caller | Planned, unused (see §2 diagram) |
+| SSH | `ssh/` | Signs SSH keys and issues one-time passwords | Not used |
+
 ### 5.1 KV v2 — Static Secrets
 
 Used for credentials the database engine does not rotate: S3 backup keys,
@@ -400,7 +440,7 @@ Temporal and Keycloak passwords.
 
 **Path structure** (unchanged from current Vault convention):
 
-```
+```text
 secret/{environment}/{category}/{service}/{resource}
 ```
 
@@ -1072,8 +1112,6 @@ bao write database/roles/product-app-rw \
   default_ttl="1h" \
   max_ttl="24h"
 ```
-
----
 
 ---
 

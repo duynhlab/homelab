@@ -11,6 +11,9 @@
     },
     {
       "pattern": "(RFC-NNNN|ADR-NNN|%7B[a-z]+%7D|\\{[a-z]+\\})"
+    },
+    {
+      "pattern": "^https://github\\.com/duynhlab/[^/]+/actions/workflows/build\\.yml/badge\\.svg$"
     }
   ],
   "httpHeaders": [

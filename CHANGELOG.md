@@ -156,10 +156,24 @@ Skeleton (copy what you need):
 
 #### Observability
 
+- **Pyroscope keeps profiles for 7 days, as documented.** The HelmRelease set
+  `compactor_blocks_retention_period`, which only v1 storage reads; on v2 the
+  31-day default applied. It now sets `limits.retention_period: 168h`, which
+  the v2 metastore enforces. The profiling guides also record the planned
+  Tempo-API datasource for span-to-profile links (tried on local-stack), where
+  SDK upload errors are logged, and the local-stack label set.
+
 - **Grafana rolls out with `Recreate`.** Its SQLite DB sits on a RWO PVC. A
   rollout under `RollingUpdate` (the operator's `checksum/secrets` changes once
   ESO syncs the OIDC secret) ran two pods' migrations on one fresh DB, and
   Grafana crash-looped on `no such column: uid` on a cold Kind bring-up.
+
+#### Local-stack
+
+- **Grafana starts again.** `GF_INSTALL_PLUGINS` named
+  `victoriametrics-logs-datasource 0.35.0`, which the grafana.com catalog does
+  not list, so Grafana exited at start. Compose now installs the GitHub
+  release zip, as the cluster does and as Renovate tracks.
 
 ### Dependency
 

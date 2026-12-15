@@ -96,8 +96,11 @@ spec:
             secret_access_key: ${ACCESS_SECRET_KEY}
             insecure: true            # RustFS is plain HTTP in-cluster
             force_path_style: true    # RustFS is S3-compatible, not S3-native
+        # v2 storage: the metastore drops partitions older than this (+6h
+        # cleanup grace). compactor_blocks_retention_period is v1-only and
+        # left the 31d default in force.
         limits:
-          compactor_blocks_retention_period: 168h   # 7 days, matches VM/VictoriaTraces
+          retention_period: 168h   # 7 days, matches VM/VictoriaTraces
     serviceMonitor:
       enabled: true
     minio:

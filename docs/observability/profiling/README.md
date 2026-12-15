@@ -9,9 +9,9 @@ that ran during it.
 |---|---|
 | **Backend** | Grafana Pyroscope `2.5.1`, single-binary, v2 storage — official Helm chart |
 | **Client** | `obsx.SetupProfiling()` (`duynhlab/pkg`), `pyroscope-go` SDK — push model |
-| **Storage** | RustFS (S3) bucket `pyroscope-profiles`, 7-day retention; PVC for the v2 metastore |
+| **Storage** | RustFS (S3) bucket `pyroscope-profiles`, 7-day retention (`limits.retention_period`); PVC for the v2 metastore |
 | **Datasource** | Grafana `Pyroscope` (`uid: pyroscope`, `grafana-pyroscope-datasource`) |
-| **Correlation** | Per-span `pyroscope.profile.id` (`otel-profiling-go`) + matching `service_name` label. The one-click span→profile link is **gone** — see [Trace correlation](#trace-correlation-platform) |
+| **Correlation** | Per-span `pyroscope.profile.id` (`otel-profiling-go`) + matching `service_name` label. No one-click span→profile link today; a Tempo-API datasource that restores it is **planned** — see [Trace correlation](#trace-correlation-platform) |
 | **Default** | On in the cluster **and** in local-stack (`PROFILING_ENABLED=true`) |
 
 ---
@@ -70,7 +70,7 @@ Pyroscope server every 15s — there is no scrape and no sidecar agent.
 
 ```mermaid
 flowchart LR
-    subgraph svc[10 Go services + 2 workers]
+    subgraph svc[10 Go services + 2 workers + mockpay]
       SDK["obsx.SetupProfiling<br/>pyroscope-go SDK"]
     end
     SDK -- "push pprof / 15s<br/>(service_name + labels)" --> PYRO["Pyroscope :4040<br/>(ns monitoring, single-binary)"]
@@ -135,10 +135,18 @@ name → `span_name`), so it costs two steps instead of one. Two limits:
 - **`pyroscope.profile.id` on a span is evidence, not proof.** The tracer wrapper
   stamps it whenever the profiling flag is on, even if the profiler never started —
   mockpay's spans carried it while Pyroscope had no `mockpay` series at all,
-  until payment v2.4.1 started its profiler. Check the series exists. Closing this properly needs
-either a Tempo-compatible datasource pointed at VictoriaTraces' experimental
-`/select/tempo` API, or upstream support for `tracesToProfiles` on more datasource
-types — neither is done here.
+  until payment v2.4.1 started its profiler. Check the series exists.
+
+**Planned: a Tempo-type datasource on VictoriaTraces.** VictoriaTraces serves
+an experimental Tempo HTTP API under `/select/tempo` (v0.9.4 and later; the
+platform runs v0.13.0). A second Grafana datasource of type `tempo` on that
+path can carry `tracesToProfiles`, while the Jaeger datasource stays the
+primary trace view. Tried on local-stack 2026-12-15 (Grafana 13.3.2,
+VictoriaTraces v0.13.0, Pyroscope 2.5.1): `Save & test` passed, a `product`
+server span showed **Profiles for this span**, and the link opened a CPU flame
+graph filtered to that span's `pyroscope.profile.id` (the request's own 20 ms,
+not every request in the window). Not yet in the cluster or the local-stack
+provisioning.
 
 ## What this platform applies
 
@@ -146,8 +154,8 @@ Verified inventory of the actual deployment:
 
 | Area | Applied |
 |---|---|
-| **Backend** | Grafana Pyroscope `2.5.1` (Helm chart `2.5.1`), single-binary, `fullnameOverride: pyroscope`, ns `monitoring` (`kubernetes/infra/controllers/profiling/pyroscope/helmrelease.yaml`) |
-| **Block storage** | RustFS S3 `rustfs-svc.rustfs.svc.cluster.local:9000`, bucket `pyroscope-profiles`, `force_path_style` + `insecure` (plain HTTP in-cluster), `compactor_blocks_retention_period: 168h` (7d, matches VM/VictoriaTraces) |
+| **Backend** | Grafana Pyroscope `2.5.1` (Helm chart `2.5.1`), single-binary, `fullnameOverride: pyroscope`, ns `monitoring`; the chart's Alloy is off because every service pushes through its SDK (`kubernetes/infra/controllers/profiling/pyroscope/helmrelease.yaml`) |
+| **Block storage** | RustFS S3 `rustfs-svc.rustfs.svc.cluster.local:9000`, bucket `pyroscope-profiles`, `force_path_style` + `insecure` (plain HTTP in-cluster), `limits.retention_period: 168h` (7d, matches VM/VictoriaTraces). On v2 storage the metastore drops partitions older than this, after a 6h cleanup grace. The v1 key `compactor_blocks_retention_period` has no effect on v2 and left the 31d default in force until this setting replaced it |
 | **Metastore** | PVC `10Gi` (`standard`) for the v2 raft metastore — survives restarts |
 | **Credentials** | `pyroscope-rustfs` `ClusterExternalSecret` → `pyroscope-rustfs-credentials` (from OpenBAO); bucket created at bring-up by the run-once `rustfs-setup-buckets-init` Job (idempotently kept present by the `*/30` RustFS bucket CronJob) |
 | **Security** | `runAsNonRoot`, `runAsUser: 10001`, `allowPrivilegeEscalation: false`, drop `ALL` caps, `seccompProfile: RuntimeDefault` |
@@ -155,7 +163,7 @@ Verified inventory of the actual deployment:
 | **Resources** | requests `100m` / `256Mi`, limit `512Mi` |
 | **Access** | Grafana datasource `uid: pyroscope` (`http://pyroscope.monitoring.svc.cluster.local:4040`); the `pyroscope` HTTPRoute `pyroscope.duynh.me` |
 | **Client** | `obsx.SetupProfiling` in all 10 services + both workers; **on by default** (`PROFILING_ENABLED=true`, `PYROSCOPE_ENDPOINT=http://pyroscope.monitoring.svc.cluster.local:4040`) |
-| **local-stack** | `grafana/pyroscope:2.5.1` container + Grafana Pyroscope datasource; `PROFILING_ENABLED: "true"` in the `x-svc-env` anchor; storage is an **ephemeral** volume (`pyroscope-data`), no S3 |
+| **local-stack** | `grafana/pyroscope:2.5.1` container + Grafana Pyroscope datasource; `PROFILING_ENABLED: "true"` in the `x-svc-env` anchor; storage is a named volume (`pyroscope-data`, removed by `down -v`), no S3, default 31d retention. Series carry only `service_name` and `deployment_environment=local`: compose sets no `service.namespace` or `service.version` (measured 2026-12-15) |
 
 > Migrated from a hand-vendored raw manifest (`pyroscope/pyroscope:latest`, `emptyDir`
 > with 24h TTL so profiles vanished on restart, an unmounted legacy ConfigMap, no
@@ -242,7 +250,9 @@ anything.
 ### Runbook — profiles not appearing
 
 1. **Flag on?** Check the service env `PROFILING_ENABLED` and its startup log
-   `Profiling initialized`.
+   `Profiling initialized`. Upload failures are not in the JSON log stream:
+   `obsx` prints them with the standard `log` package as plain
+   `pyroscope: …` lines on stderr. Search the container output for them.
 2. **Backend healthy?**
    ```bash
    kubectl get pods -n monitoring -l app.kubernetes.io/name=pyroscope

@@ -187,6 +187,14 @@ Skeleton (copy what you need):
 
 #### Services
 
+- **Service release 2026-12-15: all eleven services, both workers and mockpay
+  pinned to the new patch tags** (user 2.5.7, product 1.16.8, inventory 0.9.7,
+  cart 2.4.7, order 2.10.8, review 2.6.6, shipping 1.10.6, notification 2.4.6,
+  payment 2.8.6, checkout 0.13.8, analytics 0.1.1). They carry `obsx` v0.49.0
+  (pyroscope-go 1.5.0), Go 1.27.2/1.27.3 base images and, on order and
+  checkout, Temporal Go SDK 1.50.0. Gate: local-stack A/B/C on the tagged SHAs;
+  the Kind audit follows.
+
 - **pyroscope-go 1.3.1 → 1.5.0 on every service's `main` (`obsx` v0.49.0).**
   Running images change with each service's next release. The goroutine
   profile is then uploaded as `goroutine`, so its Pyroscope type ID changes

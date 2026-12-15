@@ -196,6 +196,13 @@ Skeleton (copy what you need):
 
 #### Services
 
+- **Services pinned to the workload-profile-label release** (user 2.5.8,
+  product 1.16.9, inventory 0.9.8, cart 2.4.8, order 2.10.9, review 2.6.7,
+  shipping 1.10.7, notification 2.4.7, payment 2.8.7, checkout 0.13.9,
+  analytics 0.1.2). They carry `httpmw` v0.5.0 and `grpcx` v0.39.0
+  (`k6_test_run_id`, provider-call baggage strip) and, on order and checkout,
+  `temporalx` v0.46.0 (`temporal_activity`). Gate: local-stack A/B/C on the
+  tagged SHAs; the Kind audit follows.
 - **Service release 2026-12-15: all eleven services, both workers and mockpay
   pinned to the new patch tags** (user 2.5.7, product 1.16.8, inventory 0.9.7,
   cart 2.4.7, order 2.10.8, review 2.6.6, shipping 1.10.6, notification 2.4.6,

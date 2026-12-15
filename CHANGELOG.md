@@ -92,6 +92,14 @@ Skeleton (copy what you need):
 
 #### Observability
 
+- **Profiles for this span is back.** A second Grafana datasource,
+  `victoriatraces-tempo`, reads VictoriaTraces through its experimental Tempo
+  API (`/select/tempo`) and carries `tracesToProfiles`, which Grafana offers on
+  the tempo type only. A root server span opens the CPU flame graph of that
+  request (span selector on `pyroscope.profile.id`). The jaeger datasource
+  stays the default, so a break in the experimental API costs only this link.
+  Local-stack provisions the same datasource; row C17 now expects six.
+
 - **As-code dashboards 0.9.2 → 0.9.3.** `eg-edge` shows watchable subscribes
   by runner instead of queue depth: Envoy Gateway v1.10.0 removed
   `watchable_depth`.

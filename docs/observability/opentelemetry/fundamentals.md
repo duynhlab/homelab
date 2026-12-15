@@ -250,8 +250,9 @@ sequenceDiagram
 
 In Grafana you land on a metric spike, pivot to the trace by time+service,
 open the trace and use **traces→logs** to filter VictoriaLogs by `trace_id`.
-For profiles, pivot manually to Pyroscope by service and time; the current
-VictoriaTraces datasource does not provide Tempo's one-click profile link.
+For profiles, open the trace through the **VictoriaTraces (Tempo API)**
+datasource and use **Profiles for this span**; the Temporal services still need
+a manual pivot by service and time.
 
 ## Correlation — the fields that stitch signals
 
@@ -270,9 +271,9 @@ span. Both are wired centrally in `obsx`.
 | `pyroscope.profile.id` | `otel-profiling-go` span attr | span ↔ its CPU flame graph |
 
 Grafana wires the pivots on the VictoriaTraces datasource: `tracesToLogsV2` (tag
-`trace_id`) and `tracesToMetrics`. `tracesToProfiles` is **not** available — it is
-a Tempo-datasource-only option, so span→profile is a manual pivot since
-[RFC-0027](../../proposals/rfc/RFC-0027/README.md); see
+`trace_id`) and `tracesToMetrics`. `tracesToProfiles` exists only on the Tempo
+datasource type, so a second datasource reads the same store through
+VictoriaTraces' experimental Tempo API and carries it; see
 [profiling](../profiling/README.md#trace-correlation-platform).
 Exemplars are **not** used because VictoriaMetrics does not support them —
 trace-to-log navigation is exact by `trace_id`; metric-to-trace navigation is

@@ -150,7 +150,7 @@ as higher-cost signals than CPU-only profiling.
    Their profiles are collected normally but carry no `span_name`, and their spans
    no `pyroscope.profile.id` (measured on Kind 2026-09-24: 0 of their server spans;
    the other eight services 100%).
-5. There is no one-click span→profile link — the pivot is manual:
+5. Grafana's **Profiles for this span** (on the VictoriaTraces Tempo-API datasource) selects the CPU profile by `pyroscope.profile.id`; the Temporal identities need the manual pivot:
    [Profiling (platform) § Trace correlation](../observability/profiling/README.md#trace-correlation-platform).
 
 ---

@@ -200,7 +200,7 @@ already mint their own for this reason.
 > staff surface, 26/26 on the operator row, 11/11 on the session rows. What has
 > **not** been exercised is this environment: the localhost ports, plain HTTP,
 > and local-stack's own Grafana provisioning. `observability.js` in particular
-> asserts local-stack's exact provisioned set (five datasources, eighteen
+> asserts local-stack's exact provisioned set (six datasources, eighteen
 > dashboard uids) and refuses to run anywhere else, so it has only been checked
 > for parse and imports. Treat a first compose run as the verification it is, and
 > expect to find something: porting these rows to the cluster turned up two that
@@ -2102,18 +2102,20 @@ curl -s -X POST 'http://localhost:4040/querier.v1.QuerierService/LabelValues' \
 #      probe. Grafana runs with anonymous Admin locally, so no auth is needed.
 curl -s "$GRAF/api/datasources" | python3 -c "
 import json,sys
-want = {'victoriametrics':'prometheus','victoriatraces':'jaeger',
+want = {'victoriametrics':'prometheus','victoriatraces':'jaeger','victoriatraces-tempo':'tempo',
         'clickhouse':'grafana-clickhouse-datasource','pyroscope':'grafana-pyroscope-datasource',
         'victorialogs':'victoriametrics-logs-datasource'}
 got = {d['uid']: d['type'] for d in json.load(sys.stdin)}
 print('C17 datasources:', 'OK' if got == want else f'FAIL got={got}')
 raise SystemExit(0 if got == want else 1)"
-for u in victoriametrics victoriatraces clickhouse pyroscope victorialogs; do
+for u in victoriametrics victoriatraces victoriatraces-tempo clickhouse pyroscope victorialogs; do
   printf 'C17 %-16s ' "$u"
   curl -s "$GRAF/api/datasources/uid/$u/health" \
     | python3 -c "import json,sys; d=json.load(sys.stdin); print(d['status'], '-', d['message'])"
 done
-# want status OK on all five.
+# want status OK on all six. victoriatraces-tempo's probe calls VictoriaTraces'
+# experimental /select/tempo/api/echo: a FAIL there means the Tempo API broke and
+# the span -> profile link with it, while the jaeger datasource still works.
 
 # C18. The provisioned dashboard inventory is complete and every dashboard object
 #      still parses.
@@ -2385,7 +2387,7 @@ make -C .. e2e-conformance          # from homelab/: stops Weaver, saves the rep
 | C14 | Vector infra tailing | a non-application container's logs are present, e.g. `_stream:{service="frontend"}`, and the stream enumeration covers the infra containers. C14 empty while C12 and C13 are healthy = the Vector leg is down |
 | C15 | Log↔trace correlation | `otel.otel_logs` rows with a non-empty `TraceId` > 0 |
 | C16 | Profiling | Pyroscope's `service_name` label values cover the 11 applications (Connect-RPC `LabelValues` with `matchers` and an explicit ms time range); `pyroscope` itself is expected, `auth` must be absent |
-| C17 | Grafana datasources | `/api/datasources` returns exactly the five expected uid/type pairs (VictoriaLogs included) and each `/api/datasources/uid/<uid>/health` answers `OK` |
+| C17 | Grafana datasources | `/api/datasources` returns exactly the six expected uid/type pairs (VictoriaLogs and the VictoriaTraces Tempo API included) and each `/api/datasources/uid/<uid>/health` answers `OK` |
 | C18 | Dashboard inventory | `/api/search?type=dash-db` returns exactly the 18 provisioned uids (incl. the three vendored Envoy Gateway dashboards plus the hand-authored Edge Overview board under Gateway/, the collector-health board, the Keycloak Identity board, and the two RFC-0021-era parity copies) and each loads via `/api/dashboards/uid/…` with 200 |
 | C19 | Panels return data | `/api/ds/query` returns a non-empty frame for one representative query per datasource (VictoriaMetrics PromQL, ClickHouse SQL) — a healthy datasource that cannot shape a frame still renders "No data" |
 | C20 | Engine-health scrape | vmagent (`:8429/api/v1/targets`) shows all six jobs — `clickhouse`, `otel-collector`, `envoy-gateway` (edge control plane :19001), `envoy` (proxy native stats :19005), `temporal` (server :8000) and `keycloak` (management :9000) — with `health: up`; a missing target means the C21 rules evaluate against nothing |
@@ -2476,4 +2478,4 @@ a passing decision, continue with the
 - [local-stack overview](../README.md)
 - [Canonical API contracts](../../docs/api/README.md)
 - [Application delivery](../../docs/platform/application-delivery.md)
-- [Agent workflow](../../AGENTS.md#engineering-skills-workflow)
+- [Agent workflow: E2E release gate](../../AGENTS.md#build-test-deploy)

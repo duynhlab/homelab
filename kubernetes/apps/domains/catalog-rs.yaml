@@ -171,6 +171,10 @@ spec:
           # changes no other signal and never affects readiness.
           - name: PROFILING_ENABLED
             value: << index inputs "profiling_enabled" | default "true" | quote >>
+          # ADR-074: label profiles with the k6 run from k6.test_run_id baggage.
+          # Test environments only; apps-local (Kind) is this overlay's only consumer.
+          - name: PROFILING_K6_RUN_LABEL
+            value: << index inputs "profiling_k6_run_label" | default "true" | quote >>
           - name: METRICS_ENABLED
             value: "true"
           - name: DB_HOST

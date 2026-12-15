@@ -105,6 +105,14 @@ docs-check: ## Check Markdown changed against origin/main (links, fences, Mermai
 # compose. Expanded only when a recipe runs, so other targets are unaffected.
 E2E_GATE = $(if $(filter compose kind,$(GATE)),$(GATE),$(error set GATE=compose or GATE=kind))
 
+# One k6 run ID per make invocation: scripts/k6/lib/http.js sends it as the
+# baggage member k6.test_run_id, which services with PROFILING_K6_RUN_LABEL=true
+# copy into the k6_test_run_id profile label (ADR-074). Override to name a run.
+ifndef K6_TEST_RUN_ID
+K6_TEST_RUN_ID := e2e-$(shell date -u +%Y%m%dT%H%M%S)
+endif
+export K6_TEST_RUN_ID
+
 .PHONY: e2e-analytics
 e2e-analytics: ## Qualify RFC-0030 on the disposable Compose project
 	@test "$(or $(GATE),compose)" = compose || { echo "Analytics CNPG gates require the Linux runbook"; exit 2; }

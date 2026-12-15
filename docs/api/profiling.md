@@ -106,7 +106,30 @@ Allowed profile labels — a **closed** set, enforced by `profilingTags` in
 `pkg/obsx/profiling.go`:
 
 - `service_name`, `service_namespace`, `deployment_environment`, `service_version`;
-- `span_name` (span-scoped CPU profiles) and `pyroscope_spy`, both added by the SDK.
+- `span_name` (span-scoped CPU profiles) and `pyroscope_spy`, both added by the SDK;
+- two workload labels set with `runtime/pprof` by shared code (ADR-074, amended
+  2026-12-15), on CPU and goroutine samples only:
+
+| Label | Set by | Value | Where |
+|---|---|---|---|
+| `temporal_activity` | `temporalx.NewWorker` interceptor (`temporalx` v0.46.0) | registered activity type name, e.g. `ReserveInventory` | `order-worker`, `checkout-worker` |
+| `k6_test_run_id` | `httpmw.Tracing` (`httpmw` v0.5.0), `grpcx.NewServer` (`grpcx` v0.39.0) | baggage member `k6.test_run_id`, `^[A-Za-z0-9_-]{1,64}$` | only with `PROFILING_K6_RUN_LABEL=true`: local-stack and Kind |
+
+Service `main` branches pin these module versions since 2026-12-15; a running
+image gets the labels with its service's next release.
+
+Both labels follow the goroutine, not the request: a goroutine started while
+the label is set keeps it for life. A database or HTTP connection first dialled
+inside `ReserveInventory` keeps attributing its background I/O to
+`ReserveInventory`, and in a k6 diff a pooled connection opened in run A stays
+labelled run A. `span_name` behaves the same way. Read `temporal_activity` as
+"work begun under this activity", not an exact split.
+
+Query them like any label: `process_cpu{service_name="order-worker",
+temporal_activity="ReserveInventory"}`. To compare two k6 runs, open
+Pyroscope's diff view and select `k6_test_run_id="<run A>"` on one side and
+`"<run B>"` on the other; `make e2e` prints nothing about the ID, so read it
+from `K6_TEST_RUN_ID` (`e2e-<UTC timestamp>` unless you set it).
 
 Forbidden profile labels:
 
@@ -142,12 +165,13 @@ as higher-cost signals than CPU-only profiling.
 2. **CPU profiles are span-scoped** — the wrapper labels CPU samples with the
    request's **local root span** (the first span started in this process) (`span_name`, e.g. `GET /product/v1/public/products/:id/details`);
    only that span carries `pyroscope.profile.id`, child spans do not.
-3. **Heap, goroutine, mutex, and block profiles are service/time scoped** — they have no per-span correlation.
+3. **Heap, goroutine, mutex, and block profiles are service/time scoped** — they have no per-span correlation. Goroutine samples do carry `temporal_activity` and `k6_test_run_id`.
 4. **Not on the four Temporal identities** (`order`, `order-worker`, `checkout`,
    `checkout-worker`). They install the replay-safe tracer provider through
    `WithTracerProviderFactory`, and obsx skips the wrapper there because it would
    change the global's concrete type that Temporal's interceptors assert on.
-   Their profiles are collected normally but carry no `span_name`, and their spans
+   Their profiles are collected normally but carry no `span_name` (worker activities
+   carry `temporal_activity` instead), and their spans
    no `pyroscope.profile.id` (measured on Kind 2026-09-24: 0 of their server spans;
    the other eight services 100%).
 5. Grafana's **Profiles for this span** (on the VictoriaTraces Tempo-API datasource) selects the CPU profile by `pyroscope.profile.id`; the Temporal identities need the manual pivot:
@@ -166,6 +190,7 @@ On by default. Injected by app ResourceSets and worker manifests:
 | `OTEL_SERVICE_NAME` | Identity (`service_name`) | service name |
 | `OTEL_RESOURCE_ATTRIBUTES` | Labels (`service.namespace`, `service.version`) | set by ResourceSet |
 | `DEPLOYMENT_ENVIRONMENT` | `deployment.environment.name` → `deployment_environment` label | `production` |
+| `PROFILING_K6_RUN_LABEL` | Copy the `k6.test_run_id` baggage member into the `k6_test_run_id` label (HTTP and gRPC entry). Set only in local-stack and the Kind domain ResourceSets (`profiling_k6_run_label` input); never in a long-lived environment | unset (off) in `pkg` |
 
 Opt one service out with `profiling_enabled: "false"` on its `ResourceSetInputProvider`
 (`kubernetes/apps/services/<name>.yaml`) — a GitOps commit, per service. Before

@@ -16,7 +16,7 @@
 // NOT YET RUN against a live stack -- written from the audit rows, verified only
 // for parse and imports. Rows C17-C20 of local-stack/docs/e2e-audit.md.
 
-import http from 'k6/http';
+import http from './lib/http.js';
 import { target, tlsOptions } from './lib/config.js';
 import { rowCheck, rowThresholds, evidenceTable } from './lib/rows.js';
 import { promFrame, clickhouseFrame } from './lib/vmql.js';

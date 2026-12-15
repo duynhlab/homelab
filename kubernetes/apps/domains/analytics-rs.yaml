@@ -103,6 +103,10 @@ spec:
             value: << index inputs "tracing_enabled" | default "true" | quote >>
           - name: PROFILING_ENABLED
             value: << index inputs "profiling_enabled" | default "true" | quote >>
+          # ADR-074: label profiles with the k6 run from k6.test_run_id baggage.
+          # Test environments only; apps-local (Kind) is this overlay's only consumer.
+          - name: PROFILING_K6_RUN_LABEL
+            value: << index inputs "profiling_k6_run_label" | default "true" | quote >>
           # The serving store. The CHI has no TLS listener (its header records
           # the password plus the network fence as the control, ADR-069
           # Adoption); the service refuses any user but analytics_reader.

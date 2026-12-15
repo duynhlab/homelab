@@ -19,7 +19,7 @@
 // NOT YET RUN against a live stack -- written from the audit row, verified only
 // for parse and imports. Row A20 of local-stack/docs/e2e-audit.md.
 
-import http from 'k6/http';
+import http from './lib/http.js';
 import { sleep } from 'k6';
 import { target, tlsOptions, identityFor } from './lib/config.js';
 import { bearer } from './lib/auth.js';

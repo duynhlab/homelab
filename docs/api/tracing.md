@@ -24,8 +24,9 @@ Distributed tracing contract for every Go service and worker in the platform ser
 > Error status, the semconv `error.type` and an `exception` event whose message is
 > bounded to 256 bytes; `obsx.RecordOutcome` stamps a bounded business outcome and
 > leaves the status unset; and the W3C propagator is installed whether or not tracing
-> is enabled. **Application baggage is default-deny**: no service sets any today, and a
-> new key needs review. Span naming (two-part operation classes, no identifier),
+> is enabled. **Application baggage is default-deny**: no service sets any, the one
+> approved key is `k6.test_run_id` (sent by the k6 suites), and a new key needs
+> review. Span naming (two-part operation classes, no identifier),
 > package-path scope and "no span events in a loop" are review rules — the fleet lint
 > policy does not check them.
 
@@ -153,6 +154,16 @@ Rules when a use case is approved:
 The platform default remains **no application baggage**: new baggage keys
 require review because they propagate across every downstream hop and add
 per-request header cost.
+
+Approved keys:
+
+| Key | Sent by | Consumed by | Record |
+|---|---|---|---|
+| `k6.test_run_id` | the k6 suites (`scripts/k6/lib/http.js`), one value per `make` run | `httpmw.Tracing` and `grpcx.NewServer` copy it into the `k6_test_run_id` profile label when `PROFILING_K6_RUN_LABEL=true` (local-stack, Kind); not copied to spans or logs | [ADR-074](../proposals/adr/ADR-074-continuous-profiling-contract/) (2026-12-15 amendment) |
+
+`httpmw.Transport`, the client for third-party providers, drops **every**
+baggage member before the request leaves the platform (`httpmw` v0.5.0), so no
+key reaches the `mockpay` provider whatever a caller set.
 
 ---
 

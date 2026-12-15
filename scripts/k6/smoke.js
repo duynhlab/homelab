@@ -14,7 +14,7 @@
 // Exit code is the verdict: a failed assertion breaches its row's threshold and
 // k6 exits non-zero.
 
-import http from 'k6/http';
+import http from './lib/http.js';
 import encoding from 'k6/encoding';
 import { target, tlsOptions, identityFor, REALMS } from './lib/config.js';
 import { tokenResponse, token, bearer } from './lib/auth.js';

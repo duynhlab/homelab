@@ -20,7 +20,7 @@
 //   GATE=kind    k6 run k6/ratelimit.js
 //   GATE=compose k6 run k6/ratelimit.js
 
-import http from 'k6/http';
+import http from './lib/http.js';
 import { Counter } from 'k6/metrics';
 import { target, tlsOptions } from './lib/config.js';
 import { rowCheck, rowThresholds } from './lib/rows.js';

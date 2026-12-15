@@ -6,6 +6,7 @@ resources:
   - external-secret-oidc.yaml
   - datasource-victorialogs.yaml
   - datasource-victoriatraces.yaml
+  - datasource-victoriatraces-tempo.yaml
   - datasource-pyroscope.yaml
   - datasource-clickhouse.yaml
   - datasource-victoriametrics.yaml
@@ -18,3 +19,5 @@ resources:
 # RFC-0027: the Tempo and Jaeger datasources retired with their deployments
 # (*.yaml.bak). datasource-victoriatraces.yaml STAYS and is still `type: jaeger`
 # — that is VictoriaTraces' query interface, not a Jaeger artefact (ADR-058).
+# datasource-victoriatraces-tempo.yaml is the same store through its Tempo API,
+# added only for the span -> profile link.

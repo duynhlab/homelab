@@ -1,0 +1,26 @@
+# VictoriaTraces through its Tempo HTTP API, for the span -> profile link only
+# (Grafana offers tracesToProfiles on the tempo type, not on jaeger). The jaeger
+# datasource (victoriatraces.yaml) stays the default. Mirrors the in-cluster
+# datasource
+# (kubernetes/infra/configs/observability/grafana/datasource-victoriatraces-tempo.yaml).
+apiVersion: 1
+datasources:
+  - name: VictoriaTraces (Tempo API)
+    type: tempo
+    uid: victoriatraces-tempo
+    access: proxy
+    url: http://victoria-traces:10428/select/tempo
+    jsonData:
+      nodeGraph:
+        enabled: true
+      tracesToLogsV2:
+        datasourceUid: victorialogs
+        filterByTraceID: true
+        spanStartTimeShift: -1m
+        spanEndTimeShift: 1m
+      tracesToProfiles:
+        datasourceUid: pyroscope
+        profileTypeId: process_cpu:cpu:nanoseconds:cpu:nanoseconds
+        tags:
+          - key: service.name
+            value: service_name

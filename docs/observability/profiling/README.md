@@ -11,7 +11,7 @@ that ran during it.
 | **Client** | `obsx.SetupProfiling()` (`duynhlab/pkg`), `pyroscope-go` SDK — push model |
 | **Storage** | RustFS (S3) bucket `pyroscope-profiles`, 7-day retention (`limits.retention_period`); PVC for the v2 metastore |
 | **Datasource** | Grafana `Pyroscope` (`uid: pyroscope`, `grafana-pyroscope-datasource`) |
-| **Correlation** | Per-span `pyroscope.profile.id` (`otel-profiling-go`) + matching `service_name` label. No one-click span→profile link today; a Tempo-API datasource that restores it is **planned** — see [Trace correlation](#trace-correlation-platform) |
+| **Correlation** | Per-span `pyroscope.profile.id` (`otel-profiling-go`) + matching `service_name` label. One-click **Profiles for this span** through the `victoriatraces-tempo` datasource (VictoriaTraces' Tempo API) — see [Trace correlation](#trace-correlation-platform) |
 | **Default** | On in the cluster **and** in local-stack (`PROFILING_ENABLED=true`) |
 
 ---
@@ -24,7 +24,7 @@ traces tell you *where* in the request path the time went, and **profiles tell y
 *which line of code* burned the CPU or allocated the memory**. Every Go service pushes
 pprof data to a central Pyroscope backend every 15 seconds; the data is queryable as
 flame graphs in Grafana, time-travel to any point in the retention window, and is
-correlated manually with traces by service and time window.
+linked from traces: one click from a span, or by service and time window.
 
 ## Purpose
 
@@ -32,8 +32,8 @@ correlated manually with traces by service and time window.
   burn, heap growth, goroutine leaks, or lock contention — on live traffic, not a staged
   microbenchmark.
 - **Close the trace → profile loop.** From a slow span, reach the flame graph of the
-  code that executed during it — today by service + time window rather than one
-  click, see [Trace correlation](#trace-correlation-platform).
+  code that executed during it — one click on most spans, see
+  [Trace correlation](#trace-correlation-platform).
 - **Catch regressions over time.** Because profiles are continuous and labelled, you can
   diff "today vs last week" or "version A vs version B" for a service.
 - **Budget overhead.** Profiling is enabled continuously here; measure CPU and
@@ -77,7 +77,7 @@ flowchart LR
     PYRO -- "profile blocks" --> S3[("RustFS S3<br/>pyroscope-profiles · 7d")]
     PYRO -- "v2 metastore (raft)" --> PVC[("PVC 10Gi")]
     PYRO --> GRAF["Grafana<br/>Explore Profiles"]
-    TEMPO["VictoriaTraces"] -. "manual pivot: service_name + time window<br/>(no tracesToProfiles on a jaeger-type datasource)" .-> PYRO
+    TEMPO["VictoriaTraces<br/>(jaeger + tempo datasources)"] -- "Profiles for this span<br/>(tempo datasource, span selector)" --> PYRO
     PYRO -->|"ServiceMonitor /metrics"| VM["VictoriaMetrics<br/>(PyroscopeDown alert)"]
     classDef service fill:#cffafe,color:#164e63,stroke:#0891b2;
     classDef data fill:#dcfce7,color:#14532d,stroke:#16a34a;
@@ -104,49 +104,70 @@ of every in-flight profile or survival of volume/object-store loss.
 
 ## Trace correlation (platform)
 
-**Known gap since [RFC-0027](../../proposals/rfc/RFC-0027/README.md).** The
-one-click **Profiles for this span** button was a `tracesToProfiles` block on
-`datasource-tempo.yaml`. Retiring Tempo took it with it, and it cannot simply be
-moved: Grafana implements `tracesToProfiles` (and `serviceMap`) on the **Tempo**
-datasource type only — the Jaeger type that VictoriaTraces is queried through
-supports `tracesToLogsV2`, `tracesToMetrics`, `nodeGraph` and `traceIdTimeParams`,
-and nothing else. Verified against Grafana's datasource provisioning reference.
+Grafana implements `tracesToProfiles` on the **Tempo** datasource type only. The
+Jaeger type that VictoriaTraces is normally queried through supports
+`tracesToLogsV2`, `tracesToMetrics`, `nodeGraph` and `traceIdTimeParams`, and
+nothing else. Retiring Tempo ([RFC-0027](../../proposals/rfc/RFC-0027/README.md))
+therefore removed the one-click link. It is back through a second datasource on
+the same store:
 
-The current procedure, verified on Kind 2026-09-24:
+| Datasource | uid | Type | Path | Role |
+|---|---|---|---|---|
+| VictoriaTraces | `victoriatraces` | `jaeger` | `/select/jaeger` | default trace view; logs and metrics links |
+| VictoriaTraces (Tempo API) | `victoriatraces-tempo` | `tempo` | `/select/tempo` | **Profiles for this span**; logs link |
 
-1. In the trace, find the service's **root server span** (the one the request
-   entered by) and read `service.name`, the span name and its time range.
+VictoriaTraces' Tempo HTTP API is **experimental** (v0.9.4 and later; the
+platform runs v0.13.0). The Jaeger datasource stays the default, so a break in
+that API costs only the profile link; row C17 of the local-stack gate probes it.
+
+### One click from a span
+
+1. Open the trace through **VictoriaTraces (Tempo API)** — Explore, or a trace
+   ID pasted into that datasource.
+2. Expand the service's **root server span** and select **Profiles for this
+   span**. The link queries `process_cpu` for `service_name` with the span's
+   `pyroscope.profile.id` as span selector, so the flame graph is **that
+   request's** CPU, not every request in the window.
+
+Verified on local-stack 2026-12-15 (Grafana 13.3.2, VictoriaTraces v0.13.0,
+Pyroscope 2.5.1): a `product` server span opened a 20 ms CPU flame graph for
+span `679c3758a641110c`.
+
+Grafana shows the button only on spans that carry `pyroscope.profile.id`: the
+root server span of the eight non-Temporal services.
+
+**An empty graph is common on fast requests.** The Go CPU profiler samples at
+100 Hz, one sample per 10 ms of CPU. A request that burns less than that
+usually gets no sample, even though the link is right: on local-stack a 1.3 ms
+`product` request returned 0 samples and a 50 ms one returned one 10 ms sample.
+For a fast endpoint, use the manual pivot below, which sums every request in the
+window.
+
+### Manual pivot (Temporal, non-CPU types)
+
+For the four Temporal identities (`order`, `order-worker`, `checkout`,
+`checkout-worker`) and for memory, goroutine, mutex or block profiles, pivot by
+hand (verified on Kind 2026-09-24):
+
+1. In the trace, read the root server span's `service.name`, name and time range.
 2. Explore → **Pyroscope** → profile type **process_cpu** → filter
    `service_name="<service>", span_name="<span name>"` and set the time range to
    **at least one upload interval around the span** (profiles are pushed in 15s
    chunks, so use ±30s — a window as short as the span usually matches nothing).
-   The result is the CPU of **every request to that endpoint** in that window,
-   not the one request.
-3. For memory, goroutine, mutex or block, drop `span_name` — on Kind only
-   `process_cpu` carries it; the others are per service and time window only.
+   The result is the CPU of **every request to that endpoint** in that window.
+3. For the other profile types, drop `span_name` — only `process_cpu` carries it.
 
-The labels line up by construction (`service.name` → `service_name`, root span
-name → `span_name`), so it costs two steps instead of one. Two limits:
+Two limits:
 
-- **The four Temporal identities** (`order`, `order-worker`, `checkout`,
-  `checkout-worker`) have no `span_name`: obsx cannot wrap their replay-safe
-  tracer provider ([`docs/api/profiling.md` § Trace correlation](../../api/profiling.md#trace-correlation-app-side)).
+- **The Temporal identities** have no `span_name` and no
+  `pyroscope.profile.id`: obsx cannot wrap their replay-safe tracer provider
+  ([`docs/api/profiling.md` § Trace correlation](../../api/profiling.md#trace-correlation-app-side)).
   Pivot on `service_name` and the time window only.
 - **`pyroscope.profile.id` on a span is evidence, not proof.** The tracer wrapper
   stamps it whenever the profiling flag is on, even if the profiler never started —
   mockpay's spans carried it while Pyroscope had no `mockpay` series at all,
-  until payment v2.4.1 started its profiler. Check the series exists.
-
-**Planned: a Tempo-type datasource on VictoriaTraces.** VictoriaTraces serves
-an experimental Tempo HTTP API under `/select/tempo` (v0.9.4 and later; the
-platform runs v0.13.0). A second Grafana datasource of type `tempo` on that
-path can carry `tracesToProfiles`, while the Jaeger datasource stays the
-primary trace view. Tried on local-stack 2026-12-15 (Grafana 13.3.2,
-VictoriaTraces v0.13.0, Pyroscope 2.5.1): `Save & test` passed, a `product`
-server span showed **Profiles for this span**, and the link opened a CPU flame
-graph filtered to that span's `pyroscope.profile.id` (the request's own 20 ms,
-not every request in the window). Not yet in the cluster or the local-stack
-provisioning.
+  until payment v2.4.1 started its profiler. An empty flame graph from the
+  button means: check the series exists.
 
 ## What this platform applies
 
@@ -179,7 +200,7 @@ Verified inventory of the actual deployment:
 | When | Reproduce, then capture a snapshot | Always-on, every 15s |
 | History | Only "now" | Query any point in the 7d window |
 | Context | Bare profile | Labelled (`service_name`, ns, env, version) |
-| Correlation | Manual | Labelled to match trace spans (`service_name`) |
+| Correlation | Manual | One click from a span (span selector), labels match traces |
 | Prod use | Risky / manual | Designed for it, low overhead |
 
 **SDK push (what we use) vs eBPF auto-instrumentation**
@@ -204,9 +225,8 @@ once ingest or query volume outgrows one pod.
 
 - **Production bottleneck hunting** — pinpoint the exact function burning CPU or leaking
   memory on live traffic.
-- **Trace-to-flame correlation** — from a slow span to the responsible code by `service_name`,
-  `span_name` and time window (a manual pivot since RFC-0027, see
-  [Trace correlation](#trace-correlation-platform)).
+- **Trace-to-flame correlation** — one click from a slow span to the CPU of that request
+  (see [Trace correlation](#trace-correlation-platform)).
 - **Durable history** — 7-day, S3-backed profiles survive pod restarts (no data loss like
   the old `emptyDir`); the metastore is PVC-backed.
 - **Low, constant overhead** — sampling-based; safe to leave on everywhere.

@@ -23,12 +23,13 @@ import { promFrame, clickhouseFrame } from './lib/vmql.js';
 import { liveDatasources, referenceProblems } from './lib/dashboards.js';
 
 // Exact expected wiring. Derived from
-// local-stack/observability/grafana/provisioning/datasources/*.yaml -- five
+// local-stack/observability/grafana/provisioning/datasources/*.yaml -- six
 // files, and the comparison below is equality in both directions, so an extra
 // datasource is a finding too.
 const DATASOURCES = {
   victoriametrics: 'prometheus',
   victoriatraces: 'jaeger',
+  'victoriatraces-tempo': 'tempo',
   clickhouse: 'grafana-clickhouse-datasource',
   pyroscope: 'grafana-pyroscope-datasource',
   victorialogs: 'victoriametrics-logs-datasource',
@@ -106,7 +107,7 @@ export function lagging() {
   c20();
 }
 
-// --- C17: the five datasources, and their health ----------------------------
+// --- C17: the six datasources, and their health ----------------------------
 
 function c17() {
   const res = http.get(`${target.graf}/api/datasources`);

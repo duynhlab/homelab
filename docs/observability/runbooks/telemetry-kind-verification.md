@@ -94,8 +94,9 @@ cp -R scripts/k6/out "$EVIDENCE_DIR/k6-out"
 - [ ] Record one synthetic journey's UTC window and trace ID. Verify the same
   trace in VictoriaTraces and ClickHouse; correlate application logs in
   VictoriaLogs and ClickHouse. Edge access logs are ClickHouse-only.
-- [ ] Verify profile lookup by service/time; do not expect a Tempo-style
-  one-click trace-to-profile button from the VictoriaTraces datasource.
+- [ ] Verify profile lookup by service/time, and **Profiles for this span**
+  on a non-Temporal root server span through the VictoriaTraces (Tempo API)
+  datasource: the flame graph must not be empty.
 - [ ] Inspect Collector config acceptance, restarts, memory, scrape health,
   export counters and loaded alert rules. Capture query text and result, not
   only a screenshot of a green dashboard.

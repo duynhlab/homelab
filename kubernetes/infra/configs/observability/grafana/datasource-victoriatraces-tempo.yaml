@@ -1,0 +1,37 @@
+# VictoriaTraces through its Tempo HTTP API (/select/tempo, experimental since
+# VictoriaTraces v0.9.4). It exists for one link: Grafana offers
+# tracesToProfiles on the tempo type only, not on jaeger. The jaeger datasource
+# (datasource-victoriatraces.yaml) stays the default trace view, so a break in
+# this experimental API costs only the span -> profile link.
+apiVersion: grafana.integreatly.org/v1beta1
+kind: GrafanaDatasource
+metadata:
+  name: victoriatraces-tempo-datasource
+  namespace: monitoring
+spec:
+  datasource:
+    access: proxy
+    jsonData:
+      nodeGraph:
+        enabled: true
+      tracesToLogsV2:
+        datasourceUid: victorialogs
+        filterByTraceID: true
+        spanStartTimeShift: -1m
+        spanEndTimeShift: 1m
+      # The default query selects the profile by the span's
+      # pyroscope.profile.id, so the flame graph is that request's CPU. Only
+      # root server spans of the eight non-Temporal services carry the id.
+      tracesToProfiles:
+        datasourceUid: pyroscope
+        profileTypeId: process_cpu:cpu:nanoseconds:cpu:nanoseconds
+        tags:
+        - key: service.name
+          value: service_name
+    name: VictoriaTraces (Tempo API)
+    type: tempo
+    uid: victoriatraces-tempo
+    url: http://vtsingle-victoria-traces.monitoring.svc.cluster.local:10428/select/tempo
+  instanceSelector:
+    matchLabels:
+      dashboards: grafana

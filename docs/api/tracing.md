@@ -364,11 +364,11 @@ paths: VictoriaTraces for the first 7 days, and ClickHouse for 90, where the spa
 can be joined to `otel_logs` on `trace_id`. Details:
 [Application logging](./logs.md), [Tracing (platform)](../observability/tracing/README.md).
 
-Two correlation paths this platform does **not** offer: VictoriaMetrics stores no
-exemplars, so there is no metric → trace jump; and there is no one-click span →
-profile link. Eight services put `pyroscope.profile.id` on the root server span
-(not order, order-worker, checkout or checkout-worker); the pivot to the flame
-graph is manual — see
+VictoriaMetrics stores no exemplars, so there is no metric → trace jump. Span →
+profile is one click: eight services put `pyroscope.profile.id` on the root
+server span (not order, order-worker, checkout or checkout-worker), and the
+VictoriaTraces (Tempo API) datasource turns it into **Profiles for this span** —
+see
 [profiling (platform) § Trace correlation](../observability/profiling/README.md#trace-correlation-platform).
 
 ---

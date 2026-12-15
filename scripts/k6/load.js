@@ -27,7 +27,7 @@
 //   # 3. give the consumer back and watch it drain
 //   kubectl -n order scale deploy -l temporal.io/deployment-name=order-fulfillment --replicas=1
 
-import http from 'k6/http';
+import http from './lib/http.js';
 import { Counter, Trend } from 'k6/metrics';
 import { target, tlsOptions, identityFor } from './lib/config.js';
 import { bearer } from './lib/auth.js';

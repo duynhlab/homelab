@@ -18,7 +18,7 @@
 // inverts the order: populate first, then treat a 200 as "this is somebody
 // else's session" and replace it.
 
-import http from 'k6/http';
+import http from './http.js';
 
 const json = (extra) => Object.assign({ 'Content-Type': 'application/json' }, extra);
 

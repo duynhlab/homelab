@@ -12,7 +12,7 @@
 // list from Grafana rather than a literal is what lets one implementation serve
 // both.
 
-import http from 'k6/http';
+import http from './http.js';
 
 // Grafana's built-in pseudo-datasources are always legal references.
 const BUILTIN = ['grafana', '-- Grafana --', '-- Mixed --', '-- Dashboard --'];

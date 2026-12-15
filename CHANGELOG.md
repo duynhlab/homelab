@@ -92,6 +92,15 @@ Skeleton (copy what you need):
 
 #### Observability
 
+- **Workload profile labels (ADR-074 amendment).** `temporal_activity` splits
+  `order-worker` and `checkout-worker` CPU by activity type (`temporalx`
+  v0.46.0). `k6_test_run_id` labels k6 traffic so two runs can be diffed in
+  Pyroscope: `scripts/k6/lib/http.js` sends the baggage member
+  `k6.test_run_id` (one value per `make` run), and `httpmw` v0.5.0 / `grpcx`
+  v0.39.0 copy it into the label where `PROFILING_K6_RUN_LABEL=true`, set
+  in local-stack and the Kind domain ResourceSets only. `httpmw.Transport`
+  now drops all baggage before the mockpay provider call (ADR-075).
+
 - **Profiles for this span is back.** A second Grafana datasource,
   `victoriatraces-tempo`, reads VictoriaTraces through its experimental Tempo
   API (`/select/tempo`) and carries `tracesToProfiles`, which Grafana offers on

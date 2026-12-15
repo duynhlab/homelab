@@ -32,7 +32,7 @@
 // subcommand -- which refuses anything but ENV=development -- nothing in the
 // service will stop this. Do not point it at an environment that matters.
 
-import http from 'k6/http';
+import http from './lib/http.js';
 import { Counter, Gauge } from 'k6/metrics';
 import { target, tlsOptions, identityFor } from './lib/config.js';
 import { bearer } from './lib/auth.js';

@@ -22,7 +22,7 @@
 //
 //   GATE=kind k6 run scripts/k6/saga.js
 
-import http from 'k6/http';
+import http from './lib/http.js';
 import { sleep } from 'k6';
 import { target, tlsOptions, identityFor } from './lib/config.js';
 import { bearer } from './lib/auth.js';

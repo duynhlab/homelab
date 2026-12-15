@@ -11,7 +11,7 @@
 // holding the OS user, so `USERNAME=alice ./keycloak-token.sh` silently logs in
 // as whoever is at the keyboard.
 
-import http from 'k6/http';
+import http from './http.js';
 import crypto from 'k6/crypto';
 import { target, tlsOptions, REALMS } from './config.js';
 

@@ -11,7 +11,7 @@
 // failure mode the VERIFY-AT-KIND convention exists for: an expression naming a
 // series that does not exist loads cleanly and stays silent forever.
 
-import http from 'k6/http';
+import http from './http.js';
 
 // --- VictoriaMetrics / PromQL ----------------------------------------------
 

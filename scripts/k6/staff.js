@@ -18,7 +18,7 @@
 //
 // Rows A17, A18, A19, A21 and A22 of local-stack/docs/e2e-audit.md.
 
-import http from 'k6/http';
+import http from './lib/http.js';
 import { target, tlsOptions, identityFor } from './lib/config.js';
 import { bearer } from './lib/auth.js';
 import { rowCheck, rowThresholds, evidenceTable } from './lib/rows.js';

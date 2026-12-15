@@ -60,6 +60,7 @@ x-svc-env: &svc-env
   OTEL_LOGS_ENABLED: "true"
   PROFILING_ENABLED: "true"                     # local Pyroscope (disable to skip profiling)
   PYROSCOPE_ENDPOINT: http://pyroscope:4040
+  PROFILING_K6_RUN_LABEL: "true"               # k6_test_run_id profile label from k6 baggage (ADR-074, test envs only)
   LOG_LEVEL: info
   LOG_FORMAT: json
   PORT: "8080"

@@ -17,7 +17,7 @@
 // NOT YET RUN against a live stack -- written from the audit rows, verified only
 // for parse and imports. Rows A4 and A5 of local-stack/docs/e2e-audit.md.
 
-import http from 'k6/http';
+import http from './lib/http.js';
 import { target, tlsOptions, identityFor, REALMS } from './lib/config.js';
 import { tokenResponse, forget } from './lib/auth.js';
 import { rowCheck, rowThresholds, evidenceTable } from './lib/rows.js';

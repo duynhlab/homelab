@@ -8,7 +8,7 @@
 | **Metrics** | `up{job=~".*pyroscope.*"} == 0` |
 | **Status** | active in repository configuration |
 | **Validation** | Static comparison to rule and HelmRelease, 2026-10-23; no new runtime test |
-| **Dashboard** | Observability → Profiling |
+| **Dashboard** | None; use Grafana Explore → Profiles |
 | **Local-stack** | Pyroscope is present; inspect Compose targets independently |
 
 ## Meaning

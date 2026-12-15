@@ -1,8 +1,8 @@
 # Pyroscope datasource for the local stack — backs continuous profiling
-# (flame graphs) in Grafana Explore. The 8 services push pprof data to the
-# pyroscope container (PROFILING_ENABLED=true + PYROSCOPE_ENDPOINT in compose).
-# Mirrors the in-cluster datasource
-# (kubernetes/infra/configs/monitoring/grafana/datasource-pyroscope.yaml).
+# (flame graphs) in Grafana Explore. Every service and worker pushes pprof
+# data to the pyroscope container (PROFILING_ENABLED=true + PYROSCOPE_ENDPOINT
+# in compose). Mirrors the in-cluster datasource
+# (kubernetes/infra/configs/observability/grafana/datasource-pyroscope.yaml).
 apiVersion: 1
 datasources:
   - name: Pyroscope

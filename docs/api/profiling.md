@@ -24,8 +24,7 @@ Shared bootstrap and cross-signal label rules: [Application observability](./obs
 > The profile label set is closed to exactly **`service_name`, `service_namespace`,
 > `deployment_environment`, `service_version`** (plus `span_name` on span-scoped CPU
 > profiles and the SDK constant `pyroscope_spy`), derived from the **same OTel
-> resource** the tracer, meter and logger provider use (`obsx` v0.45.0 on all ten
-> services). Measured on Kind 2026-09-24: all four labels are non-empty on all 13
+> resource** the tracer, meter and logger provider use (since `obsx` v0.44.0). Measured on Kind 2026-09-24: all four labels are non-empty on all 13
 > identities — the 10 services, `order-worker`, `checkout-worker` and `mockpay`
 > (profiling since payment v2.4.1). The SDK's eleventh type `goroutine_leak` is
 > excluded by decision; the mutex and block sampling rates are set centrally in
@@ -58,6 +57,8 @@ CPU, alloc, and inuse are on by default in the SDK; goroutine, mutex, and block 
 - **Identity** = the OTel resource `obsx` builds for every signal (`resourceAttributes(ConfigFromEnv())`): `service.name` → the Pyroscope application name (`service_name`), and exactly three labels — `service.namespace` → `service_namespace`, `deployment.environment.name` → `deployment_environment`, `service.version` → `service_version`. Empty values are omitted; no other resource attribute (pod, instance id, Kubernetes identity) becomes a profile label.
 - **Runtime sampling** after successful start — `runtime.SetMutexProfileFraction(100)` and `runtime.SetBlockProfileRate(100_000_000)` (blocking events ≥ 100 ms). Only on success avoids overhead when misconfigured.
 - **Strict helper validation** — empty `PYROSCOPE_ENDPOINT` returns an error; `sync.Once` guards startup and **caches the error permanently** (a second call after a failed first call returns the same error without retrying).
+- **Upload cadence** — the SDK default: profiles are pushed every 15 s (`UploadRate` is not set). Before each heap upload the SDK checks whether a GC has run in that window and calls `runtime.GC()` itself if none has, so an idle service pays one small forced GC per 15 s and a busy one pays nothing extra (`DisableGCRuns` stays `false`; read from the SDK source, 2026-12-15).
+- **Upload errors** go to the standard `log` package as plain `pyroscope: …` lines on stderr — not through the service's `slogx` JSON logger, so they carry no level, `trace_id` or `service.name` field.
 - Verified signature (`duynhlab/pkg`, 2026-07-29): `obsx.SetupProfiling() (func(context.Context) error, error)` — no arguments; the returned stop function flushes and stops the profiler (its context is currently ignored).
 
 ## Failure, readiness, and shutdown policy
@@ -179,7 +180,7 @@ Full env table: [Application observability § Environment variables](./observabi
 1. Check startup log: `Profiling initialized` (with the `endpoint` field), or `Failed to initialize profiling` when setup failed, or `Profiling disabled (PROFILING_ENABLED=false)`
 2. Confirm env: `PROFILING_ENABLED=true`, `PYROSCOPE_ENDPOINT` reachable
 
-Backend troubleshooting (Pyroscope pods, RustFS, Grafana datasource): [Profiling (platform) § Troubleshooting](../observability/profiling/README.md#runbook--profiles-not-appearing).
+Backend troubleshooting (Pyroscope pods, RustFS, Grafana datasource): [Profiling (platform) § Runbook — profiles not appearing](../observability/profiling/README.md#runbook--profiles-not-appearing).
 
 ---
 

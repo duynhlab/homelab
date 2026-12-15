@@ -482,7 +482,7 @@ and extend Adoption instead.
 | [ADR-071](ADR-071-telemetry-event-data-contract/) | Fix One Canonical Event, Access and Privacy Data Contract | Accepted | Complete | [RFC-0031](../rfc/RFC-0031/) |
 | [ADR-072](ADR-072-telemetry-clean-cutover/) | Cut the Fleet Over in One Release with No Migration Mechanism | Accepted | Complete | [RFC-0031](../rfc/RFC-0031/) |
 | [ADR-073](ADR-073-application-metrics-contract/) | Bound Application Metrics by Instrument, Cardinality and Replay Rules | Accepted | Complete | [RFC-0031](../rfc/RFC-0031/) |
-| [ADR-074](ADR-074-continuous-profiling-contract/) | Govern Continuous Profiling Identity, Labels and Overhead | Accepted (amended 2026-12-15) | Partial | [RFC-0031](../rfc/RFC-0031/) |
+| [ADR-074](ADR-074-continuous-profiling-contract/) | Govern Continuous Profiling Identity, Labels and Overhead | Accepted (amended 2026-12-15) | Complete | [RFC-0031](../rfc/RFC-0031/) |
 | [ADR-075](ADR-075-application-tracing-contract/) | Sample at the Edge and Govern Spans and Baggage from the Shared Package | Accepted | Complete | [RFC-0031](../rfc/RFC-0031/) |
 | [ADR-076](ADR-076-semantic-convention-registry/) | Declare Platform Telemetry Names in a Registry and Keep Bare Namespaces as Registered Exceptions | Accepted | Complete | [RFC-0031](../rfc/RFC-0031/) |
 | [ADR-077](ADR-077-image-volume-schema-delivery/) | Deliver Bootstrap DDL as Digest-Pinned OCI Image Volumes | Accepted | **Complete** — Kind gate 2026-09-29 (1.35.8) | [RFC-0032](../rfc/RFC-0032/) |

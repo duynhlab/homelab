@@ -440,36 +440,8 @@ spec:
 
 ## 10. Troubleshooting & validation
 
-```bash
-# cert-manager pods
-kubectl -n cert-manager get pods
-
-# ClusterIssuers ready
-kubectl describe clusterissuer letsencrypt-staging
-
-# All certificates & challenges
-kubectl get certificate,certificaterequest,order,challenge -A
-
-# One certificate detail
-kubectl -n envoy-gateway describe certificate platform-edge-tls
-
-# cert-manager logs
-kubectl -n cert-manager logs deploy/cert-manager -f
-
-# Flux
-flux get kustomizations
-flux reconcile kustomization cert-manager-local --with-source
-```
-
-**Common issues (DNS-01)**
-
-| Symptom | Check |
-|--------|--------|
-| `Secret "cloudflare-api-token" not found` on ClusterIssuer | OpenBAO not seeded → see §9 step 1; or `ClusterSecretStore openbao` NotReady (ESO can't auth to OpenBAO — see [ESO sync failure runbook](./runbooks/eso-sync-failure.md)) |
-| Order stuck in `pending` | DNS-01 challenge waiting on Cloudflare TXT propagation — cert-manager retries automatically (1–2 min) |
-| `cloudflare API call failed` | Token revoked or scope wrong (needs Zone\:Read + DNS\:Edit on `duynh.me`); regenerate and re-seed OpenBAO |
-| LE prod rate-limit (429) | Iterate on `letsencrypt-staging` first; switch `issuerRef` to `prod` only when SANs are stable |
-| Cert SAN mismatch in browser | Check `kubectl describe cert platform-edge-tls -n envoy-gateway` — SANs must include the host being browsed; add to `dnsNames` and reissue |
+Validation commands and the DNS-01 symptom table live in the
+[cert-manager and trust-manager troubleshooting runbook](./runbooks/cert-manager-troubleshooting.md).
 
 ---
 
@@ -644,20 +616,8 @@ kubectl get secret homelab-ca-secret -n cert-manager \
 
 ### 11.6 Bundle troubleshooting
 
-General pod/Flux dialect is §10; Bundle-specific symptoms:
-
-```bash
-kubectl -n cert-manager logs deploy/trust-manager -f
-kubectl describe bundle homelab-ca-bundle
-```
-
-| Symptom | Check |
-|---|---|
-| Bundle status `False` | `kubectl describe bundle homelab-ca-bundle` — usually missing source ConfigMap or wrong key |
-| ConfigMap not appearing in target ns | Namespace missing `platform.duynhlab.dev/needs-trust=true` |
-| ConfigMap exists but is empty | trust-manager pod logs — most often the Mozilla pkg image failed to pull |
-| Old CA still in bundle after rotation | Rebuild not triggered — `flux reconcile kustomization cert-manager-local --with-source` |
-| In-cluster TLS to `*.duynh.me` fails `x509: … candidate authority "homelab-ca"` after a cluster rebuild | The committed `ca-source/homelab-ca.crt` predates this cluster's CA — re-export per §11.5, or have the consumer trust a live-issuer Certificate instead (the ADR-062 / PR #933 pattern) |
+trust-manager `homelab-ca-bundle` symptoms are in the
+[cert-manager and trust-manager troubleshooting runbook](./runbooks/cert-manager-troubleshooting.md#trust-manager-bundle-troubleshooting).
 
 ---
 

@@ -6,7 +6,7 @@ description: >-
   contribution conventions. Use when naming a branch, committing, opening or
   updating a PR, or summarizing a branch for reviewers.
 metadata:
-  version: "2.3.0"
+  version: "2.4.0"
 ---
 
 # Git commits and pull requests
@@ -72,8 +72,21 @@ Co-Authored-By: duynhbot <bot@duynh.me>
 
 - `Co-Authored-By: duynhbot <bot@duynh.me>` is the **only** permitted
   attribution trailer. Forbid `Signed-off-by`, `Assisted-by`, `Generated-by`,
-  and any tool-injected co-author (for example `Cursor
-  <cursoragent@cursor.com>`) — strip those and keep only `duynhbot`.
+  and any tool-injected co-author (for example `Grok Build` or `Cursor`
+  `<cursoragent@cursor.com>`) — strip those and keep only `duynhbot`.
+- Some agent commit paths **re-inject** `Co-authored-by: ... <cursoragent@cursor.com>`
+  on every `git commit`, including `git commit --amend -F <file> --no-verify`,
+  so amending cannot remove it. Rewrite the commit object directly instead,
+  which bypasses that path:
+
+  ```bash
+  git commit-tree "$(git rev-parse HEAD^{tree})" -p "$(git rev-parse HEAD^)" \
+    -F clean-message.txt   # author/committer via GIT_AUTHOR_*/GIT_COMMITTER_* env
+  git reset --hard <new-sha>
+  ```
+
+  Then confirm `git log -1 --format=%B | grep -ci cursoragent` prints `0`
+  before you push.
 - GitHub squash-merge already credits duynhne as author, so setting `--author`
   matters most for commits pushed directly or carried on the PR branch.
 

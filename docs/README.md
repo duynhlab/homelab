@@ -515,6 +515,7 @@ most of what the rest of the platform does; all are `Accepted` and adopted.
 - [Secrets hub](./secrets/README.md) - Homelab-wide OpenBAO → ESO → cert-manager → trust-manager flow, secret catalog, and runbook index
 - [OpenBAO Architecture](./secrets/openbao.md) - OpenBAO HA/Raft internals, auth, engines, policies
 - [Secrets runbooks](./secrets/runbooks/) - OpenBAO/ESO troubleshooting and recovery
+- [cert-manager and trust-manager troubleshooting](./secrets/runbooks/cert-manager-troubleshooting.md) - Certificate, ClusterIssuer, DNS-01, and CA bundle symptoms
 - [Secrets hardening & boundaries](./secrets/README.md#current-boundaries--production-hardening) - Deployed vs planned: TLS, KMS, OIDC, AppRole, database-engine credentials
 - [cert-manager + Flux](./secrets/cert-manager.md) - TLS with Let's Encrypt, HelmRelease, and trust-manager `homelab-ca-bundle` (§11, dual-PKI split)
 - [Secrets decisions & hardening](./proposals/) - ADR-004 (audit) + ADR-005 (OpenBAO HA); [RFC-0008](./proposals/rfc/RFC-0008/) production hardening + parity/testing matrix; RFC backlog for rotation / PushSecret

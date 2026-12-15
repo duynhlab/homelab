@@ -4,7 +4,7 @@ Continuous profiling contract for every Go service and worker in the platform se
 
 | Attribute | Value | RFC / ADR |
 |-----------|-------|-----------|
-| **Client** | `obsx.SetupProfiling()` (`duynhlab/pkg`), `pyroscope-go` SDK — push every 15s | — |
+| **Client** | `obsx.SetupProfiling()` (`duynhlab/pkg`), `pyroscope-go` SDK — push every 15s. Service `main` branches pin `obsx` v0.49.0 (pyroscope-go v1.5.0) since 2026-12-15; a running image moves with its service's next release | — |
 | **Default** | On in cluster and local-stack (`PROFILING_ENABLED=true`) | — |
 | **Correlation** | `pyroscope.profile.id` on the root server span via `otel-profiling-go` — not on the four Temporal identities ([§ Trace correlation](#trace-correlation-app-side)) | — |
 | **Platform backend** | [Profiling (platform)](../observability/profiling/README.md) — Pyroscope Helm, RustFS, Grafana | — |
@@ -44,7 +44,7 @@ Shared bootstrap and cross-signal label rules: [Application observability](./obs
 | `ProfileAllocSpace` | alloc | What allocates the most *bytes*? |
 | `ProfileInuseObjects` | heap | What is holding live objects (leaks)? |
 | `ProfileInuseSpace` | heap | What is holding live bytes (resident heap)? |
-| `ProfileGoroutines` | goroutine | Where are goroutines piling up (leaks/stalls)? |
+| `ProfileGoroutines` | goroutine | Where are goroutines piling up (leaks/stalls)? Uploaded as `goroutine` since pyroscope-go v1.5.0 (`obsx` v0.49.0); older builds wrote `goroutines`, so a query across that release needs both type IDs. |
 | `ProfileMutexCount` / `ProfileMutexDuration` | mutex | Lock contention (count + wait time) |
 | `ProfileBlockCount` / `ProfileBlockDuration` | block | Where goroutines block (chan/IO/sync) |
 

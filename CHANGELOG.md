@@ -177,6 +177,17 @@ Skeleton (copy what you need):
 
 ### Dependency
 
+#### Services
+
+- **pyroscope-go 1.3.1 → 1.5.0 on every service's `main` (`obsx` v0.49.0).**
+  Running images change with each service's next release. The goroutine
+  profile is then uploaded as `goroutine`, so its Pyroscope type ID changes
+  once and the `goroutines` series ends at that deploy. The SDK's new
+  `otel.scope.*` and `process.runtime.*` labels do not reach the stored
+  series on Pyroscope 2.5.1, so the ADR-074 label set holds. Takes
+  `klauspost/compress` v1.20.2 (CVE-2026-116591). `docs/api/pkg.md` also
+  catches up on the `dbx`, `authmw` and `migratex` tags since 2026-10-01.
+
 #### Temporal
 
 - **Temporal Worker Controller charts 0.31.0 → 0.34.0 (appVersion 1.12.0 →

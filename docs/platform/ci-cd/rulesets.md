@@ -10,7 +10,7 @@ hand edit.
 |---|---|
 | **Page type** | Reference + how-to |
 | **Applied by** | `gh-patcher`, workflow `apply-rulesets.yml`, daily at 02:00 UTC and on `workflow_dispatch` |
-| **Repositories matched** | `REPO_PATTERN: ".*-service frontend pkg"`, `REPO_EXCLUDE_PATTERN: "^$"` (nothing excluded) |
+| **Repositories matched** | `REPO_PATTERN: ".*-service frontend pkg"`, `REPO_EXCLUDE_PATTERN: "^$"`; archived repositories are always skipped |
 | **Required check** | `STATUS_CHECK_CONTEXTS: "go-check / Test"` |
 | **Evidence context** | `gh-patcher` `9d09367`; rulesets read with `gh api repos/duynhlab/<repo>/rulesets`, 2026-12-16 |
 | **Known fault** | The nightly run has failed with `401 Bad credentials` since at least 2026-10-25 and still reports success — see [Known faults](#known-faults) |
@@ -43,7 +43,7 @@ needs the admin bypass (`gh pr merge --admin`).
 | 11 Go services, `pkg` | `gh-standard-branch-ruleset` | `go-check / Test` |
 | `frontend` | `gh-standard-branch-ruleset` | None |
 | `admin-service` | **None** — created 2026-08-13, never patched | None |
-| `auth-service` (archived) | `gh-standard-branch-ruleset` | `go-check / Test` |
+| `auth-service` (archived, skipped) | `gh-standard-branch-ruleset` from before it was archived | `go-check / Test` |
 
 ## How the check name is matched
 
@@ -93,10 +93,9 @@ run fails with `401 Bad credentials`.
 
 | Fault | Effect | Fix |
 |---|---|---|
-| `GH_PATCHER_TOKEN` rejected (`401 Bad credentials`) on every run checked from 2026-10-25 to 2026-12-15 | No ruleset has been created or updated since; `admin-service` has none | Issue a new token and update the secret; run with `dry_run: false` |
-| `CONTINUE_ON_ERROR: "true"` with an exit code of 0 | The failed run shows success, so the fault went unnoticed | Fail the job when the worker fails to start |
-| One required context for every matched repository | `frontend` and `admin-service` have no `go-check / Test` job; `frontend`'s ruleset has no required checks | Apply a separate context list to Node repositories |
-| `REPO_EXCLUDE_PATTERN: "^$"` | Archived `auth-service` is still patched | Exclude `^auth-service$` |
+| `GH_PATCHER_TOKEN` rejected (`401 Bad credentials`) on every run checked from 2026-10-25 to 2026-12-15 | No ruleset has been created or updated since; `admin-service` has none | Issue a new token and update the secret; run with `dry_run: false` — [gh-patcher#31](https://github.com/duynhlab/gh-patcher/issues/31) |
+| A failed run exits 0: `worker.go` logs the start error and shuts down with the default exit code, and per-repository failures under `CONTINUE_ON_ERROR: "true"` also end in 0 | The failed run shows success, so the fault went unnoticed | Exit non-zero on a start error or any failed patch — [gh-patcher#31](https://github.com/duynhlab/gh-patcher/issues/31) |
+| One required context for every matched repository | `frontend` and `admin-service` have no `go-check / Test` job; `frontend`'s ruleset has no required checks | Apply a separate context list to Node repositories — [gh-patcher#32](https://github.com/duynhlab/gh-patcher/issues/32) |
 
 ## Planned rules
 

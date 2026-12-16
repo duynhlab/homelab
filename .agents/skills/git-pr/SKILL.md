@@ -6,7 +6,7 @@ description: >-
   contribution conventions. Use when naming a branch, committing, opening or
   updating a PR, or summarizing a branch for reviewers.
 metadata:
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # Git commits and pull requests
@@ -82,8 +82,12 @@ Co-Authored-By: duynhbot <bot@duynh.me>
   ```bash
   git commit-tree "$(git rev-parse HEAD^{tree})" -p "$(git rev-parse HEAD^)" \
     -F clean-message.txt   # author/committer via GIT_AUTHOR_*/GIT_COMMITTER_* env
-  git reset --hard <new-sha>
+  git reset --soft <new-sha>
   ```
+
+  The new commit has the same tree as `HEAD`, so `--soft` only moves the
+  branch; uncommitted and staged work stays as it was. Do not use `--hard`
+  here: it would discard them.
 
   Then confirm `git log -1 --format=%B | grep -ci cursoragent` prints `0`
   before you push.

@@ -144,13 +144,16 @@ def quantize_png(path: str) -> str:
         return "pillow"
     magick = shutil.which("magick") or shutil.which("convert")
     if magick:
-        subprocess.run([magick, path, "+dither", "-colors", "256", f"PNG8:{path}"], check=True)
+        subprocess.run([magick, path, "+dither", "-colors", "256", f"PNG8:{path}"], check=True, timeout=120)
         return os.path.basename(magick)
     return ""
 
 
 def _run(drawio: str, args: list[str]) -> None:
-    proc = subprocess.run([*drawio_command(drawio), *args], capture_output=True, text=True)
+    try:
+        proc = subprocess.run([*drawio_command(drawio), *args], capture_output=True, text=True, timeout=300)
+    except subprocess.TimeoutExpired:
+        raise SystemExit(f"drawio export timed out after 300s ({' '.join(args)})")
     if proc.returncode != 0:
         sys.stderr.write(proc.stdout + proc.stderr)
         raise SystemExit(f"drawio export failed ({' '.join(args)})")
@@ -186,7 +189,7 @@ def main() -> int:
     os.makedirs(out_dir, exist_ok=True)
     name = os.path.basename(src)[:-7] if src.endswith(".drawio") else os.path.basename(src)
 
-    ver = subprocess.run([*drawio_command(drawio), "--version"], capture_output=True, text=True)
+    ver = subprocess.run([*drawio_command(drawio), "--version"], capture_output=True, text=True, timeout=60)
     print(f"drawio {ver.stdout.strip() or ver.stderr.strip() or '(unknown version)'}")
 
     pages = page_count(src)

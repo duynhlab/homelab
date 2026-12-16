@@ -346,7 +346,10 @@ def run_dot(src: str) -> dict:
     dot = shutil.which("dot")
     if not dot:
         raise SystemExit("generate.py: Graphviz `dot` not found -- sudo apt install graphviz (brew install graphviz)")
-    res = subprocess.run([dot, "-Tjson"], input=src, capture_output=True, text=True, check=False)
+    try:
+        res = subprocess.run([dot, "-Tjson"], input=src, capture_output=True, text=True, check=False, timeout=120)
+    except subprocess.TimeoutExpired:
+        raise SystemExit("generate.py: dot timed out after 120s")
     if res.returncode != 0:
         raise SystemExit(f"generate.py: dot failed: {res.stderr.strip()}")
     return json.loads(res.stdout)

@@ -13,13 +13,14 @@ This page states requirements. How the pipeline runs is in
 | **Page type** | Reference (normative) |
 | **Applies to** | The 13 application repositories listed in the [CI/CD hub](README.md) |
 | **Mirrors** | `.github/workflows/{check,build}.yml` in each repo; `duynhlab/gha-workflows` |
-| **Evidence context** | Workflows read on `origin/main` of all 13 repos and `gha-workflows` `4eb6afe`, 2026-12-16 |
+| **Evidence context** | Caller workflows of the 13 repos and `gha-workflows` `d65de35`, 2026-12-16 |
 | **Not this page** | The pipeline walkthrough ([Pipeline](pipeline.md)); test conventions ([Testing and quality gates](testing-and-quality.md)) |
 
 ## Overview
 
 A repository runs two workflow files. `check.yml` runs on pull requests and
-proves the change: tests, lint, secret scan, code analysis. `build.yml` runs on
+proves the change: tests, lint, dependency vulnerability scan, secret scan,
+code analysis. `build.yml` runs on
 pushes and tags and produces the artifact: it builds the image, scans it before
 pushing, pushes it, and signs it. Both files call reusable workflows from
 `duynhlab/gha-workflows`, so the logic lives in one place and each repository
@@ -60,8 +61,8 @@ used as in RFC 2119. A rule marked **Gap** is not met by every repository today;
 - A repository **MUST NOT** add `pull_request` to `build.yml`. Mixing events
   appends `(pull_request)` or `(push)` to check names, and the rulesets match
   the bare name.
-- A repository **MUST** call shared workflows for test, secret scan, analysis,
-  image build, scan and sign. It **MUST NOT** copy their steps inline.
+- A repository **MUST** call shared workflows for test, dependency scan,
+  secret scan, analysis, image build, scan and sign. It **MUST NOT** copy their steps inline.
 - A repository **SHOULD** start from [`templates/check.yml`](templates/check.yml)
   and [`templates/build.yml`](templates/build.yml).
 
@@ -93,10 +94,11 @@ Branch triggers follow [ADR-091](../../proposals/adr/ADR-091-dev-and-main-branch
 
 | Job | Permissions |
 |---|---|
-| `go-check`, `pr-checks`, lint | `contents: read` |
+| `check`, `pr-checks` | `contents: read` |
+| `security` | `contents: read`, `security-events: write` |
 | `gitleaks`, `trivy-report` | `contents: read`, `security-events: write` |
 | `sonar` | `contents: read`, `pull-requests: read` |
-| `docker-build` | `contents: read`, `packages: write`, `actions: read` |
+| `build` | `contents: read`, `packages: write`, `actions: read` |
 | `docker-sign` | `contents: read`, `packages: write`, `id-token: write` |
 | `release-binary` | `contents: write`, `id-token: write` |
 | `notify` | `actions: read` |
@@ -131,7 +133,10 @@ the pull request.
 ## Image security
 
 - The image **MUST** be scanned by Trivy before it is pushed, and pushed only if
-  the scan passes. The scanned image **SHOULD** be the pushed digest. **Gap.** A `CRITICAL` finding with a fix available blocks the push
+  the scan passes. Every platform in the pushed index **MUST** be scanned: the
+  amd64 image before the push, the arm64 image by digest right after it. The
+  scanned image **SHOULD** be the pushed digest. **Gap.** A `CRITICAL` finding
+  with a fix available blocks the push or fails the arm64 scan
   (`scan-block-severity`, default `CRITICAL`); `HIGH` and below are reported in
   the job summary and do not block.
 - An accepted finding **MUST** go in `.trivyignore.yaml` with an expiry date and
@@ -141,8 +146,10 @@ the pull request.
 - The image **MUST** be named `ghcr.io/duynhlab/<repo>/<repo>`. Database
   migrations ship inside that image; there is no second image per service.
 - A branch push **MUST** publish only `sha-<short>`. A `vX.Y.Z` tag **MUST**
-  publish `X.Y.Z` and **MAY** publish `X.Y`. No workflow **MUST** publish
-  `latest` or a branch-name tag. **Gap:** see [Limits and gaps](#limits-and-gaps).
+  publish `X.Y.Z` and **MAY** publish `X.Y`; it **MUST NOT** move
+  `sha-<short>`. No workflow **MUST** publish `latest` or a branch-name tag.
+- A release **SHOULD** promote the digest `main` built and tested instead of
+  rebuilding the commit. **Gap:** see [Limits and gaps](#limits-and-gaps).
 - A pin **MUST** name `sha-<short>` or `X.Y.Z`, never `X.Y` (it moves) and never
   `latest` (admission rejects it).
 - Admission **SHOULD** verify the Cosign signature against the expected
@@ -157,14 +164,13 @@ pass these checks before it merges:
 
 | Repository type | Required checks |
 |---|---|
-| Go service | `go-check / Test` (enforced today). `gitleaks / Gitleaks Scan` and `sonar / SonarCloud Analysis` run on every pull request but are not required |
-| React SPA | No required check is configured yet. **Gap** |
+| Go service, React SPA, `pkg` | `check / Test`. `security / Security Gate`, `gitleaks / Gitleaks Scan` and `sonar / SonarCloud Analysis` run on every application pull request but are not required |
 
 - A required check **MUST** run on every pull request. A check skipped by a path
   filter never reports, and the pull request waits forever.
-- The SonarCloud gate **SHOULD** fail the job (`fail-on-quality-gate: true`).
+- The SonarQube Cloud gate **SHOULD** fail the job (`fail-on-quality-gate: true`).
   **Gap:** every repository passes `false`, so the gate is measured, not
-  enforced. See [Testing and quality gates](testing-and-quality.md#sonarcloud-gate).
+  enforced. See [Testing and quality gates](testing-and-quality.md#sonarqube-cloud-gate).
 
 ## Branches and releases
 
@@ -181,6 +187,8 @@ The full procedure is in [Branching and release](branching-and-release.md).
 
 - Dependabot **MUST** cover `github-actions`, the language ecosystem (`gomod` or
   `npm`) and `docker` base images.
+- The repository's dependency graph **MUST** be enabled; Dependency Review in
+  `security.yml` reads it.
 - A base image **SHOULD** be pinned by digest and rebuilt on a schedule, so base
   fixes land without a code change.
 
@@ -205,23 +213,26 @@ compromised `gha-workflows` merge that a reviewer approves.
 
 ## Limits and gaps
 
-Checked 2026-12-16 against `origin/main` of the 13 application repositories.
+Checked 2026-12-16 against the caller workflows of the 13 application
+repositories and `gha-workflows` `d65de35`.
 
 | Rule | Who does not meet it |
 |---|---|
-| Third-party actions pinned by SHA | `frontend`, `admin-service` (`actions/checkout@v7`, `actions/setup-node@v7`) |
-| A caller's SHA pin freezes everything it runs | `gha-workflows` `go-check.yml` calls its own `.github/actions/coverage-summary@main`, so that step follows `main` whatever SHA the caller pins |
+| Third-party actions pinned by SHA | `checkout-service`: `promote-region.yml` uses `docker/login-action@v4` |
 | Top-level permissions are least-privilege | All 13: `build.yml` grants `packages: write` and `id-token: write` at the top level |
 | `check.yml` cancels superseded runs | All 13: no `concurrency:` block |
-| SonarCloud gate enforced | All 11 Go services pass `fail-on-quality-gate: false`; the SPAs have no SonarCloud job |
-| SPA required checks | `frontend`, `admin-service` |
+| SonarQube Cloud gate enforced | All 13 pass `fail-on-quality-gate: false` |
+| `check / Test` required by the live ruleset | All: until the `gh-patcher` token is fixed, the live rulesets require `go-check / Test` (Go services, `pkg`) or nothing (`frontend`), and `admin-service` has no ruleset ([Rulesets § Known faults](rulesets.md#known-faults)) |
 | Signature verified at admission | Platform-wide: no Kyverno verify policy |
 | `dev` branch | All 13 ([ADR-091](../../proposals/adr/ADR-091-dev-and-main-branch-promotion/README.md) not adopted) |
-| No `latest` tag | Go builder: a `v*` tag also publishes `latest` (`docker/metadata-action` default `flavor: latest=auto`); on GHCR `user-service:latest` = `2.5.8`. Node builder: every push to the default branch publishes `main` and `latest` |
-| `sha-<short>` names one digest | The `v*` build rebuilds the commit and moves `sha-<short>` to the new digest (`user-service:sha-77eca75` = `2.5.8`); the digest the `main` push signed loses its tag |
-| The scanned image is the pushed digest | `docker-build-*` scans a single-platform `--load` build, then pushes a second, multi-platform build; arm64 is never scanned |
-| Test jobs hold no publish rights | `go-check.yml`, `status.yml`, `pr-checks.yml` declare no job `permissions:`, so under the top-level grant above, test and notify code can mint an OIDC token and push to GHCR |
-| Secret-scan output is redacted | `gitleaks` runs without `--redact` and writes the matched snippet to the job summary |
+| The scanned image is the pushed digest | `build.yml` scans a single-platform amd64 `--load` build, then pushes a second, multi-platform build; the arm64 leg is scanned by digest after the push |
+| A release promotes the tested digest | All 13: a `v*` tag rebuilds the commit instead of retagging the digest `main` built and tested; open design topic "build once, promote by digest", alongside [ADR-091](../../proposals/adr/ADR-091-dev-and-main-branch-promotion/README.md) |
+
+The shared library meets these rules for every caller as of `d65de35`
+(`gha-workflows` #164–#171): shared workflows call each other by SHA, never
+`@main`; test, status and pr-checks jobs declare job-level `permissions:`; the
+arm64 image is scanned; no workflow publishes `latest`; a tag build leaves
+`sha-<short>` on the digest `main` built; and `gitleaks` runs with `--redact`.
 
 ## Relationship to other approaches
 
@@ -241,11 +252,11 @@ A compliant privileged job:
 
 ```yaml
 docker-sign:
-  needs: [docker-build]
-  uses: duynhlab/gha-workflows/.github/workflows/docker-sign.yml@33b9ec623c4a61dd1e107cd715ccdff1ca28ab78 # main
+  needs: [build]
+  uses: duynhlab/gha-workflows/.github/workflows/docker-sign.yml@d65de359b8ba670b0c726607db9e427d3e7e16fb # main
   with:
-    tags: ${{ needs.docker-build.outputs.tags }}
-    digest: ${{ needs.docker-build.outputs.digest }}
+    tags: ${{ needs.build.outputs.tags }}
+    digest: ${{ needs.build.outputs.digest }}
   permissions:
     contents: read
     packages: write
@@ -267,9 +278,9 @@ Violations:
 | Snippet | Result |
 |---|---|
 | `uses: actions/checkout@v7` | Violates SHA pinning. |
-| `uses: duynhlab/gha-workflows/.github/workflows/go-check.yml@main` | Violates shared-workflow pinning; a merge in `gha-workflows` changes this repo unreviewed. |
+| `uses: duynhlab/gha-workflows/.github/workflows/check.yml@main` | Violates shared-workflow pinning; a merge in `gha-workflows` changes this repo unreviewed. |
 | `run: echo "${{ github.event.pull_request.title }}"` | Violates untrusted input; the title runs as shell. |
-| `on: pull_request` with `docker-build` and `packages: write` | Violates privileged-job gating. |
+| `on: pull_request` with `build` and `packages: write` | Violates privileged-job gating. |
 | `image_tag: "2.5"` | Violates pinning; `X.Y` moves with the next patch. |
 | `scan-block-severity: ''` to get one image out | Violates image security; use `.trivyignore.yaml` with an expiry. |
 
@@ -281,7 +292,8 @@ For a new application repository:
 - [ ] Per-job `permissions:`; privileged jobs only on `push`.
 - [ ] `.github/CODEOWNERS` present; the repository matches the `gh-patcher` pattern so the [ruleset](rulesets.md) applies.
 - [ ] Dependabot for `github-actions`, the language ecosystem and `docker`.
-- [ ] SonarCloud project `duynhlab_<repo>` created, Automatic Analysis off.
+- [ ] SonarQube Cloud project `duynhlab_<repo>` created in the US region, Automatic Analysis off.
+- [ ] Dependency graph enabled, so Dependency Review can run.
 - [ ] Namespace and InputProvider added in homelab ([Application delivery](../application-delivery.md)).
 
 ## References

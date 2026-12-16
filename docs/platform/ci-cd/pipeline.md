@@ -79,17 +79,21 @@ flowchart LR
 
 1. **`go-check`, `gitleaks`, `sonar`** run again on the merged commit, because
    the merge result is not the commit the pull request tested.
-2. **`docker-build`** builds the image into the runner's Docker (`--load`), not
-   the registry. Trivy scans that local image. If a fixable `CRITICAL` finding
-   exists, the job fails and the image is never pushed. Otherwise it pushes and
-   outputs `tags`, `digest` and `scan-status`.
+2. **`docker-build`** builds a single-platform image into the runner's Docker
+   (`--load`), not the registry. Trivy scans that local image. If a fixable
+   `CRITICAL` finding exists, the job fails and nothing is pushed. Otherwise it
+   runs a second, multi-platform build, pushes it, and outputs `tags`, `digest`
+   and `scan-status`. The pushed digest is therefore a rebuild, not the scanned
+   image ([standard § Limits and gaps](standard.md#limits-and-gaps)).
 3. **`docker-sign`** signs the pushed digest with Cosign keyless signing. The
    signing certificate names the workflow and commit that built the image.
 4. **`trivy-report`** rescans the pushed digest for `CRITICAL`, `HIGH` and
    `MEDIUM`, without failing, and uploads SARIF to the Security tab.
 5. **`notify`** runs even when an earlier job failed.
 
-A push to `main` publishes one tag: `sha-<short>`.
+A push to `main` publishes `sha-<short>` from the Go builder. The Node builder
+also publishes `main` and `latest`, and `frontend` and `admin-service` add
+`main-<run>-<sha>`.
 
 ## On a release tag `vX.Y.Z`
 
@@ -98,7 +102,7 @@ signed fresh from the tagged commit rather than copied from an earlier build.
 
 | Output | Value |
 |---|---|
-| Image tags | `X.Y.Z`, `X.Y` (no leading `v`), and `sha-<short>` |
+| Image tags | `X.Y.Z`, `X.Y` (no leading `v`), `sha-<short>` moved to this rebuild, and `latest` (Go builder — a gap) |
 | Binary (Go services) | `release-binary` runs `goreleaser.yml`: `<repo>-<version>-linux-amd64.tar.gz`, `checksums.txt`, and a Cosign keyless signature over the checksums, attached to a GitHub Release |
 
 `X.Y` moves to the newest patch. Pin `X.Y.Z`.

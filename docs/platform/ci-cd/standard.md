@@ -130,8 +130,8 @@ the pull request.
 
 ## Image security
 
-- The image **MUST** be built with `--load`, scanned by Trivy, and pushed only if
-  the scan passes. A `CRITICAL` finding with a fix available blocks the push
+- The image **MUST** be scanned by Trivy before it is pushed, and pushed only if
+  the scan passes. The scanned image **SHOULD** be the pushed digest. **Gap.** A `CRITICAL` finding with a fix available blocks the push
   (`scan-block-severity`, default `CRITICAL`); `HIGH` and below are reported in
   the job summary and do not block.
 - An accepted finding **MUST** go in `.trivyignore.yaml` with an expiry date and
@@ -140,8 +140,9 @@ the pull request.
   workflow's OIDC identity, on the digest the build produced.
 - The image **MUST** be named `ghcr.io/duynhlab/<repo>/<repo>`. Database
   migrations ship inside that image; there is no second image per service.
-- A branch push **MUST** publish only `sha-<short>`. A `vX.Y.Z` tag publishes
-  `X.Y.Z` and `X.Y`. No workflow publishes `latest`.
+- A branch push **MUST** publish only `sha-<short>`. A `vX.Y.Z` tag **MUST**
+  publish `X.Y.Z` and **MAY** publish `X.Y`. No workflow **MUST** publish
+  `latest` or a branch-name tag. **Gap:** see [Limits and gaps](#limits-and-gaps).
 - A pin **MUST** name `sha-<short>` or `X.Y.Z`, never `X.Y` (it moves) and never
   `latest` (admission rejects it).
 - Admission **SHOULD** verify the Cosign signature against the expected
@@ -216,6 +217,11 @@ Checked 2026-12-16 against `origin/main` of the 13 application repositories.
 | SPA required checks | `frontend`, `admin-service` |
 | Signature verified at admission | Platform-wide: no Kyverno verify policy |
 | `dev` branch | All 13 ([ADR-091](../../proposals/adr/ADR-091-dev-and-main-branch-promotion/README.md) not adopted) |
+| No `latest` tag | Go builder: a `v*` tag also publishes `latest` (`docker/metadata-action` default `flavor: latest=auto`); on GHCR `user-service:latest` = `2.5.8`. Node builder: every push to the default branch publishes `main` and `latest` |
+| `sha-<short>` names one digest | The `v*` build rebuilds the commit and moves `sha-<short>` to the new digest (`user-service:sha-77eca75` = `2.5.8`); the digest the `main` push signed loses its tag |
+| The scanned image is the pushed digest | `docker-build-*` scans a single-platform `--load` build, then pushes a second, multi-platform build; arm64 is never scanned |
+| Test jobs hold no publish rights | `go-check.yml`, `status.yml`, `pr-checks.yml` declare no job `permissions:`, so under the top-level grant above, test and notify code can mint an OIDC token and push to GHCR |
+| Secret-scan output is redacted | `gitleaks` runs without `--redact` and writes the matched snippet to the job summary |
 
 ## Relationship to other approaches
 

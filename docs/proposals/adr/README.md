@@ -499,6 +499,7 @@ and extend Adoption instead.
 | [ADR-088](ADR-088-platform-owns-database-authorization/) | Apply Database Authorization from the Platform, Not from Service Code | Accepted | Complete | [RFC-0029](../rfc/RFC-0029/) |
 | [ADR-089](ADR-089-postgresql-access-contract/) | Define the PostgreSQL Access Contract Between Applications and the Platform | Accepted | Partial | [RFC-0029](../rfc/RFC-0029/) |
 | [ADR-090](ADR-090-homelab-docs-skill/) | Keep the Documentation Procedure in a Dedicated homelab-docs Skill | Accepted (partly supersedes [ADR-083](ADR-083-documentation-steward/)) | Complete | [RFC-0033](../rfc/RFC-0033/) |
+| [ADR-091](ADR-091-dev-and-main-branch-promotion/) | Promote Service Changes from dev to main | Proposed | Not started | — |
 
 Principles:
 

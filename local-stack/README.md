@@ -337,9 +337,9 @@ candidate eligible for a tag. A failed row is never a partial pass.
 
 See [Application Delivery — Promote a validated release to local
 Kind](../docs/platform/application-delivery.md#promote-a-validated-release-to-local-kind)
-for the authoritative manifest and Flux procedure. The organization-wide
-branching target remains documented separately in
-[Git Branching & Release](../docs/platform/gitflow.md).
+for the authoritative manifest and Flux procedure. The branch model of the
+application repositories is in
+[Branching and release](../docs/platform/ci-cd/branching-and-release.md).
 
 ## Operations
 

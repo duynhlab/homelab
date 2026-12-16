@@ -1,0 +1,292 @@
+# CI/CD standard
+
+The rules every application repository's GitHub Actions pipeline follows. A
+repository that meets them produces images that are scanned before they reach
+the registry, signed, traceable to one commit, and released only from a tag.
+
+This page states requirements. How the pipeline runs is in
+[Pipeline](pipeline.md); how to move a change to a release is in
+[Branching and release](branching-and-release.md).
+
+| Quick facts | |
+|---|---|
+| **Page type** | Reference (normative) |
+| **Applies to** | The 13 application repositories listed in the [CI/CD hub](README.md) |
+| **Mirrors** | `.github/workflows/{check,build}.yml` in each repo; `duynhlab/gha-workflows` |
+| **Evidence context** | Workflows read on `origin/main` of all 13 repos and `gha-workflows` `4eb6afe`, 2026-12-16 |
+| **Not this page** | The pipeline walkthrough ([Pipeline](pipeline.md)); test conventions ([Testing and quality gates](testing-and-quality.md)) |
+
+## Overview
+
+A repository runs two workflow files. `check.yml` runs on pull requests and
+proves the change: tests, lint, secret scan, code analysis. `build.yml` runs on
+pushes and tags and produces the artifact: it builds the image, scans it before
+pushing, pushes it, and signs it. Both files call reusable workflows from
+`duynhlab/gha-workflows`, so the logic lives in one place and each repository
+supplies only inputs.
+
+A pushed image is never released by being pushed. A release is a `vX.Y.Z` tag,
+and an environment runs an image only when the homelab repository pins it.
+
+## Motivation
+
+The pipeline holds two kinds of power: a token that can push to the registry,
+and an OIDC identity that can sign. Anything that runs in a privileged job can
+use both. Most of these rules exist to keep untrusted input — a pull request
+from a fork, a branch name, a mutable action tag — away from that power.
+
+The rest exist so that a running image can be traced back: from the pin in
+homelab to a tag, from the tag to a commit, from the commit to the checks that
+passed on it.
+
+## Conventions
+
+The key words **MUST**, **MUST NOT**, **SHOULD**, **SHOULD NOT** and **MAY** are
+used as in RFC 2119. A rule marked **Gap** is not met by every repository today;
+[Limits and gaps](#limits-and-gaps) lists who does not meet it.
+
+| Term | Meaning |
+|---|---|
+| **Application repository** | A service or SPA repository that ships an image: 11 Go services, `frontend`, `admin-service` |
+| **Shared workflow** | A reusable workflow in `duynhlab/gha-workflows`, called with `uses:` at job level |
+| **Caller** | The workflow file in the application repository that calls a shared workflow |
+| **Privileged job** | A job that holds `packages: write`, `contents: write` or `id-token: write` |
+| **Pin** | The `image_tag` value in `kubernetes/apps/services/<name>.yaml` that decides what an environment runs |
+
+## Workflow files
+
+- A repository **MUST** have exactly two pipeline files: `check.yml`, triggered
+  only by `pull_request`, and `build.yml`, triggered only by `push`.
+- A repository **MUST NOT** add `pull_request` to `build.yml`. Mixing events
+  appends `(pull_request)` or `(push)` to check names, and the rulesets match
+  the bare name.
+- A repository **MUST** call shared workflows for test, secret scan, analysis,
+  image build, scan and sign. It **MUST NOT** copy their steps inline.
+- A repository **SHOULD** start from [`templates/check.yml`](templates/check.yml)
+  and [`templates/build.yml`](templates/build.yml).
+
+Branch triggers follow [ADR-091](../../proposals/adr/ADR-091-dev-and-main-branch-promotion/README.md):
+
+| File | Today | Proposed (ADR-091, not adopted) |
+|---|---|---|
+| `check.yml` | `pull_request` to `main` | `pull_request` to `dev`, `main` |
+| `build.yml` | `push` to `main`, tags `v*` | `push` to `dev`, `main`, tags `v*` |
+
+## References to actions and workflows
+
+- A third-party action **MUST** be referenced by its full 40-character commit
+  SHA, followed by a version comment: `uses: docker/build-push-action@<sha> # v7`.
+  A tag such as `@v7` can be moved to different code after you review it.
+  **Gap.**
+- A shared workflow **MUST** be referenced by commit SHA with a `# main`
+  comment. Dependabot opens the pull request that moves the SHA, so a change in
+  `gha-workflows` reaches a repository only through a reviewed bump.
+- Dependabot **MUST** be enabled for the `github-actions` ecosystem so that SHA
+  pins do not go stale.
+
+## Permissions
+
+- The workflow **SHOULD** set `permissions:` at the top level to the least that
+  any job needs, normally `contents: read`, and widen per job.
+- Each privileged job **MUST** declare its own `permissions:` block. The table
+  is the expected scope:
+
+| Job | Permissions |
+|---|---|
+| `go-check`, `pr-checks`, lint | `contents: read` |
+| `gitleaks`, `trivy-report` | `contents: read`, `security-events: write` |
+| `sonar` | `contents: read`, `pull-requests: read` |
+| `docker-build` | `contents: read`, `packages: write`, `actions: read` |
+| `docker-sign` | `contents: read`, `packages: write`, `id-token: write` |
+| `release-binary` | `contents: write`, `id-token: write` |
+| `notify` | `actions: read` |
+
+- A privileged job **MUST** run only on `push` events to a protected branch or a
+  `v*` tag. It **MUST NOT** run on `pull_request`, on `pull_request_target`, or on
+  an unrestricted `workflow_dispatch`.
+- A caller **SHOULD** pass named secrets (`SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}`)
+  instead of `secrets: inherit`.
+
+## Untrusted input
+
+Branch names, tag names, commit messages, pull-request titles and bodies,
+labels, file paths and `workflow_dispatch` inputs can be set by whoever opens
+the pull request.
+
+- A workflow **MUST NOT** expand these values inside `run:` with `${{ }}`. It
+  **MUST** pass them through `env:` and quote the shell variable.
+- A workflow **MUST NOT** use `pull_request_target` to check out or run code
+  from the pull request's head.
+- A privileged job **MUST NOT** consume a cache or artifact written by a
+  pull-request run without checking it.
+
+## Concurrency
+
+- `check.yml` **SHOULD** cancel superseded runs:
+  `group: ${{ github.workflow }}-${{ github.ref }}`, `cancel-in-progress: true`.
+  **Gap.**
+- `build.yml` **MUST NOT** set `cancel-in-progress: true`. A run cancelled after
+  the push and before the sign leaves an unsigned image in the registry.
+
+## Image security
+
+- The image **MUST** be scanned by Trivy before it is pushed, and pushed only if
+  the scan passes. The scanned image **SHOULD** be the pushed digest. **Gap.** A `CRITICAL` finding with a fix available blocks the push
+  (`scan-block-severity`, default `CRITICAL`); `HIGH` and below are reported in
+  the job summary and do not block.
+- An accepted finding **MUST** go in `.trivyignore.yaml` with an expiry date and
+  a reason. The gate itself **MUST NOT** be loosened for one CVE.
+- Every pushed image **MUST** be signed with Cosign keyless signing, using the
+  workflow's OIDC identity, on the digest the build produced.
+- The image **MUST** be named `ghcr.io/duynhlab/<repo>/<repo>`. Database
+  migrations ship inside that image; there is no second image per service.
+- A branch push **MUST** publish only `sha-<short>`. A `vX.Y.Z` tag **MUST**
+  publish `X.Y.Z` and **MAY** publish `X.Y`. No workflow **MUST** publish
+  `latest` or a branch-name tag. **Gap:** see [Limits and gaps](#limits-and-gaps).
+- A pin **MUST** name `sha-<short>` or `X.Y.Z`, never `X.Y` (it moves) and never
+  `latest` (admission rejects it).
+- Admission **SHOULD** verify the Cosign signature against the expected
+  workflow identity. **Gap:** no Kyverno policy verifies signatures yet, so a
+  signature is recorded but never checked.
+- A repository **MAY** attach an SBOM with `sbom: true` on the build job.
+
+## Required checks
+
+Branch protection is applied by [Rulesets](rulesets.md). A pull request **MUST**
+pass these checks before it merges:
+
+| Repository type | Required checks |
+|---|---|
+| Go service | `go-check / Test` (enforced today). `gitleaks / Gitleaks Scan` and `sonar / SonarCloud Analysis` run on every pull request but are not required |
+| React SPA | No required check is configured yet. **Gap** |
+
+- A required check **MUST** run on every pull request. A check skipped by a path
+  filter never reports, and the pull request waits forever.
+- The SonarCloud gate **SHOULD** fail the job (`fail-on-quality-gate: true`).
+  **Gap:** every repository passes `false`, so the gate is measured, not
+  enforced. See [Testing and quality gates](testing-and-quality.md#sonarcloud-gate).
+
+## Branches and releases
+
+The full procedure is in [Branching and release](branching-and-release.md).
+
+- `main` **MUST NOT** accept direct pushes or force pushes.
+- A `vX.Y.Z` tag **MUST** follow semantic versioning and **MUST NOT** be moved
+  or deleted once pushed.
+- A release **MUST** pass the [Kind E2E audit](../kind-e2e-audit.md) on the
+  commits it releases, and the evidence **MUST** be in the pull request that
+  pins the release.
+
+## Supply-chain automation
+
+- Dependabot **MUST** cover `github-actions`, the language ecosystem (`gomod` or
+  `npm`) and `docker` base images.
+- A base image **SHOULD** be pinned by digest and rebuilt on a schedule, so base
+  fixes land without a code change.
+
+## Threat model
+
+The rules above defend against these cases:
+
+- **Compromised third-party action.** A tag is moved to malicious code. SHA
+  pinning means the repository keeps running the reviewed code.
+- **Malicious pull request.** A fork changes a workflow or a test to steal a
+  token. A run for a fork's pull request gets a read-only token and no
+  secrets, and no `check.yml` job holds `packages: write` or `id-token: write`.
+- **Injection through metadata.** A branch named `` a";curl…;" `` runs in a
+  shell. Passing it through `env:` makes it data.
+- **Vulnerable image reaching a cluster.** The scan runs before the push, so a
+  blocked image never exists in the registry for Flux to pull.
+- **Swapped image.** Someone pushes a different image under a known tag. Pins of
+  `sha-<short>` and `X.Y.Z` plus signature verification (a gap today) detect it.
+
+Out of scope: a compromised GitHub account with admin rights, and a
+compromised `gha-workflows` merge that a reviewer approves.
+
+## Limits and gaps
+
+Checked 2026-12-16 against `origin/main` of the 13 application repositories.
+
+| Rule | Who does not meet it |
+|---|---|
+| Third-party actions pinned by SHA | `frontend`, `admin-service` (`actions/checkout@v7`, `actions/setup-node@v7`) |
+| A caller's SHA pin freezes everything it runs | `gha-workflows` `go-check.yml` calls its own `.github/actions/coverage-summary@main`, so that step follows `main` whatever SHA the caller pins |
+| Top-level permissions are least-privilege | All 13: `build.yml` grants `packages: write` and `id-token: write` at the top level |
+| `check.yml` cancels superseded runs | All 13: no `concurrency:` block |
+| SonarCloud gate enforced | All 11 Go services pass `fail-on-quality-gate: false`; the SPAs have no SonarCloud job |
+| SPA required checks | `frontend`, `admin-service` |
+| Signature verified at admission | Platform-wide: no Kyverno verify policy |
+| `dev` branch | All 13 ([ADR-091](../../proposals/adr/ADR-091-dev-and-main-branch-promotion/README.md) not adopted) |
+| No `latest` tag | Go builder: a `v*` tag also publishes `latest` (`docker/metadata-action` default `flavor: latest=auto`); on GHCR `user-service:latest` = `2.5.8`. Node builder: every push to the default branch publishes `main` and `latest` |
+| `sha-<short>` names one digest | The `v*` build rebuilds the commit and moves `sha-<short>` to the new digest (`user-service:sha-77eca75` = `2.5.8`); the digest the `main` push signed loses its tag |
+| The scanned image is the pushed digest | `docker-build-*` scans a single-platform `--load` build, then pushes a second, multi-platform build; arm64 is never scanned |
+| Test jobs hold no publish rights | `go-check.yml`, `status.yml`, `pr-checks.yml` declare no job `permissions:`, so under the top-level grant above, test and notify code can mint an OIDC token and push to GHCR |
+| Secret-scan output is redacted | `gitleaks` runs without `--redact` and writes the matched snippet to the job summary |
+
+## Relationship to other approaches
+
+- **Trunk-based development** keeps one branch and releases from it, relying on
+  feature flags and fast rollback. These repositories release after a full
+  cluster audit, so ADR-091 adds a `dev` line in front of `main` instead.
+- **A self-built pipeline per repository** gives each team freedom and copies
+  every fix thirteen times. Shared workflows trade that freedom for one place
+  to fix and review.
+- **Supply-chain frameworks** such as SLSA describe levels of build provenance.
+  This standard covers the pieces the platform uses — pinned inputs, a hosted
+  builder, signed outputs — without claiming a level.
+
+## Examples
+
+A compliant privileged job:
+
+```yaml
+docker-sign:
+  needs: [docker-build]
+  uses: duynhlab/gha-workflows/.github/workflows/docker-sign.yml@33b9ec623c4a61dd1e107cd715ccdff1ca28ab78 # main
+  with:
+    tags: ${{ needs.docker-build.outputs.tags }}
+    digest: ${{ needs.docker-build.outputs.digest }}
+  permissions:
+    contents: read
+    packages: write
+    id-token: write
+```
+
+Untrusted input passed safely:
+
+```yaml
+- name: Validate branch name
+  env:
+    HEAD_REF: ${{ github.head_ref }}
+  run: |
+    [[ "$HEAD_REF" =~ ^(feat|fix|chore|docs|refactor|ci|hotfix)/ ]]
+```
+
+Violations:
+
+| Snippet | Result |
+|---|---|
+| `uses: actions/checkout@v7` | Violates SHA pinning. |
+| `uses: duynhlab/gha-workflows/.github/workflows/go-check.yml@main` | Violates shared-workflow pinning; a merge in `gha-workflows` changes this repo unreviewed. |
+| `run: echo "${{ github.event.pull_request.title }}"` | Violates untrusted input; the title runs as shell. |
+| `on: pull_request` with `docker-build` and `packages: write` | Violates privileged-job gating. |
+| `image_tag: "2.5"` | Violates pinning; `X.Y` moves with the next patch. |
+| `scan-block-severity: ''` to get one image out | Violates image security; use `.trivyignore.yaml` with an expiry. |
+
+## Adoption checklist
+
+For a new application repository:
+
+- [ ] `check.yml` and `build.yml` copied from the [templates](README.md#pages), shared workflows pinned by SHA.
+- [ ] Per-job `permissions:`; privileged jobs only on `push`.
+- [ ] `.github/CODEOWNERS` present; the repository matches the `gh-patcher` pattern so the [ruleset](rulesets.md) applies.
+- [ ] Dependabot for `github-actions`, the language ecosystem and `docker`.
+- [ ] SonarCloud project `duynhlab_<repo>` created, Automatic Analysis off.
+- [ ] Namespace and InputProvider added in homelab ([Application delivery](../application-delivery.md)).
+
+## References
+
+- [GitHub Actions: security hardening](https://docs.github.com/en/actions/reference/security/secure-use)
+- [GitHub Actions: workflow syntax, `permissions`](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)
+- [GitHub: about rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets)
+- [Sigstore Cosign: keyless signing](https://docs.sigstore.dev/cosign/signing/overview/)

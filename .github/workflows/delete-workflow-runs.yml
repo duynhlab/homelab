@@ -11,7 +11,7 @@ on:
     # Off the hour to dodge the top-of-hour cron stampede.
     - cron: "17 19 * * *"
 
-# Deny-all baseline; the reusable job widens to actions: write (cicd.md § permissions).
+# Deny-all baseline; the reusable job widens to actions: write (docs/platform/ci-cd/standard.md § Permissions).
 permissions: {}
 
 jobs:

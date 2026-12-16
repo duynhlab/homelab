@@ -1,6 +1,6 @@
 # Check Template — PR-only workflow
 #
-# Triggers on: pull_request to dev/uat/main
+# Triggers on: pull_request to dev/main
 # Purpose: run tests, lint, secret scanning, SonarCloud analysis
 #
 # This workflow only handles pull_request events. By not mixing push triggers,
@@ -23,14 +23,14 @@
 # Placeholders to replace:
 #   {{SLACK_CHANNEL_ID}}   — Slack channel for PR notifications
 #
-# See docs/platform/gitflow.md for the full branching & release standard.
-# See docs/platform/ruleset-automation.md for how rulesets enforce these checks.
+# See docs/platform/ci-cd/branching-and-release.md for the branch model.
+# See docs/platform/ci-cd/rulesets.md for how rulesets enforce these checks.
 
 name: Check
 
 on:
   pull_request:
-    branches: [dev, uat, main]
+    branches: [dev, main]
 
 permissions:
   contents: read
@@ -42,7 +42,7 @@ jobs:
   # 1. PR Checks (Branch Name + Slack "PR Opened")
   # ──────────────────────────────────────────────────
   pr-checks:
-    uses: duynhlab/gha-workflows/.github/workflows/pr-checks.yml@main
+    uses: duynhlab/gha-workflows/.github/workflows/pr-checks.yml@33b9ec623c4a61dd1e107cd715ccdff1ca28ab78 # main
     with:
       slack_channel_id: "{{SLACK_CHANNEL_ID}}"
     secrets:
@@ -52,17 +52,16 @@ jobs:
   # 2. Test & Lint
   # ──────────────────────────────────────────────────
   go-check:
-    uses: duynhlab/gha-workflows/.github/workflows/go-check.yml@main
+    uses: duynhlab/gha-workflows/.github/workflows/go-check.yml@33b9ec623c4a61dd1e107cd715ccdff1ca28ab78 # main
     with:
       command-test: 'go test -race -coverprofile=coverage.out ./...'
       lint: true
-    secrets: inherit
 
   # ──────────────────────────────────────────────────
   # 2b. Secret Detection (Gitleaks)
   # ──────────────────────────────────────────────────
   gitleaks:
-    uses: duynhlab/gha-workflows/.github/workflows/gitleaks.yml@main
+    uses: duynhlab/gha-workflows/.github/workflows/gitleaks.yml@33b9ec623c4a61dd1e107cd715ccdff1ca28ab78 # main
     permissions:
       contents: read
       security-events: write
@@ -72,7 +71,7 @@ jobs:
   # ──────────────────────────────────────────────────
   sonar:
     needs: [go-check, gitleaks]
-    uses: duynhlab/gha-workflows/.github/workflows/sonarqube.yml@main
+    uses: duynhlab/gha-workflows/.github/workflows/sonarqube.yml@33b9ec623c4a61dd1e107cd715ccdff1ca28ab78 # main
     with:
       project-key: 'duynhlab_${{ github.event.repository.name }}'
       organization: 'duynhlab'
@@ -86,7 +85,7 @@ jobs:
   notify:
     if: always()
     needs: [pr-checks, go-check, gitleaks, sonar]
-    uses: duynhlab/gha-workflows/.github/workflows/status.yml@main
+    uses: duynhlab/gha-workflows/.github/workflows/status.yml@33b9ec623c4a61dd1e107cd715ccdff1ca28ab78 # main
     with:
       slack_channel_id: "{{SLACK_CHANNEL_ID}}"
       slack_thread_ts: ${{ needs.pr-checks.outputs.slack_thread_ts }}

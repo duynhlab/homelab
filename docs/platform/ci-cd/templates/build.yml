@@ -1,6 +1,6 @@
 # Build Template — Push-only workflow
 #
-# Triggers on: push to dev/uat/main, tag v*
+# Triggers on: push to dev/main, tag v*
 # Purpose: build & sign Docker images; on a v* tag also build the versioned
 # image (:X.Y.Z) and publish the keyless-signed binary release.
 #
@@ -18,7 +18,8 @@
 # Binary release: the release-binary job publishes a GoReleaser binary release
 # (keyless-signed) on v* tags. Omit that job for services without one.
 #
-# UAT optional: services not using uat simply never push to that branch.
+# dev is ADR-091 (Proposed); a repo without dev never fires it. Add uat only
+# when an environment can run it (branching-and-release.md § Turn on uat).
 #
 # Dynamic naming: Uses ${{ github.event.repository.name }} so this file is
 # identical across all service repos — no placeholders to replace for image names.
@@ -27,13 +28,13 @@
 #   {{SLACK_CHANNEL_ID}}   — Slack channel for build notifications
 #   {{GSHEET_SPREADSHEET}} — Google Sheet ID for status tracking (optional)
 #
-# See docs/platform/gitflow.md for the full branching & release standard.
+# See docs/platform/ci-cd/branching-and-release.md for the branch model.
 
 name: Build
 
 on:
   push:
-    branches: [dev, uat, main]
+    branches: [dev, main]
     tags: ['v*']
 
 permissions:
@@ -50,17 +51,16 @@ jobs:
   # (a v* tag re-verifies the code before cutting the release).
   # ──────────────────────────────────────────────────
   go-check:
-    uses: duynhlab/gha-workflows/.github/workflows/go-check.yml@main
+    uses: duynhlab/gha-workflows/.github/workflows/go-check.yml@33b9ec623c4a61dd1e107cd715ccdff1ca28ab78 # main
     with:
       command-test: 'go test -race -coverprofile=coverage.out ./...'
       lint: true
-    secrets: inherit
 
   # ──────────────────────────────────────────────────
   # 1b. Secret Detection (Gitleaks)
   # ──────────────────────────────────────────────────
   gitleaks:
-    uses: duynhlab/gha-workflows/.github/workflows/gitleaks.yml@main
+    uses: duynhlab/gha-workflows/.github/workflows/gitleaks.yml@33b9ec623c4a61dd1e107cd715ccdff1ca28ab78 # main
     permissions:
       contents: read
       security-events: write
@@ -70,7 +70,7 @@ jobs:
   # ──────────────────────────────────────────────────
   sonar:
     needs: [go-check, gitleaks]
-    uses: duynhlab/gha-workflows/.github/workflows/sonarqube.yml@main
+    uses: duynhlab/gha-workflows/.github/workflows/sonarqube.yml@33b9ec623c4a61dd1e107cd715ccdff1ca28ab78 # main
     with:
       project-key: 'duynhlab_${{ github.event.repository.name }}'
       organization: 'duynhlab'
@@ -85,17 +85,16 @@ jobs:
   # ──────────────────────────────────────────────────
   docker-build:
     needs: [go-check, sonar]
-    uses: duynhlab/gha-workflows/.github/workflows/docker-build-go.yml@main
+    uses: duynhlab/gha-workflows/.github/workflows/docker-build-go.yml@33b9ec623c4a61dd1e107cd715ccdff1ca28ab78 # main
     with:
       image-name: ${{ github.event.repository.name }}
       push: true
       scan-before-push: true
-      # Gate: only CRITICAL blocks the push (cicd.md § image security).
+      # Gate: scan-block-severity (default CRITICAL) blocks the push; the rest
+      # is reported (ci-cd/standard.md § Image security).
       # HIGH/MEDIUM are still visible — trivy-report below reports them
       # non-blocking after the push.
-      scan-severity: 'CRITICAL'
-      scan-exit-code: '1'
-    secrets: inherit
+      scan-severity: 'CRITICAL,HIGH'
     permissions:
       contents: read
       packages: write
@@ -109,13 +108,16 @@ jobs:
   trivy-report:
     needs: [docker-build]
     if: needs.docker-build.outputs.scan-status == 'pass'
-    uses: duynhlab/gha-workflows/.github/workflows/trivy-scan.yml@main
+    uses: duynhlab/gha-workflows/.github/workflows/trivy-scan.yml@33b9ec623c4a61dd1e107cd715ccdff1ca28ab78 # main
     with:
       image-ref: ghcr.io/${{ github.repository }}/${{ github.event.repository.name }}@${{ needs.docker-build.outputs.digest }}
       severity: 'CRITICAL,HIGH,MEDIUM'
       exit-code: '0'
       ignore-unfixed: true
-    secrets: inherit
+    # Named, not inherited: the only secrets trivy-scan.yml declares.
+    secrets:
+      GSHEET_CLIENT_EMAIL: ${{ secrets.GSHEET_CLIENT_EMAIL }}
+      GSHEET_PRIVATE_KEY: ${{ secrets.GSHEET_PRIVATE_KEY }}
     permissions:
       contents: read
       packages: read
@@ -126,11 +128,10 @@ jobs:
   # ──────────────────────────────────────────────────
   docker-sign:
     needs: [docker-build]
-    uses: duynhlab/gha-workflows/.github/workflows/docker-sign.yml@main
+    uses: duynhlab/gha-workflows/.github/workflows/docker-sign.yml@33b9ec623c4a61dd1e107cd715ccdff1ca28ab78 # main
     with:
       tags: ${{ needs.docker-build.outputs.tags }}
       digest: ${{ needs.docker-build.outputs.digest }}
-    secrets: inherit
     permissions:
       contents: read
       packages: write
@@ -139,7 +140,7 @@ jobs:
   # NOTE: there is deliberately NO separate migration image job. Migrations
   # ship inside the app image (golang-migrate via the `migrate` subcommand,
   # run as an init container declared in the domain ResourceSets) — one image per service
-  # (AGENTS.md § image naming; cicd.md § migrations).
+  # (AGENTS.md § image naming; ci-cd/standard.md § Image security).
 
   # ──────────────────────────────────────────────────
   # 3e. Binary Release (GoReleaser, keyless-signed) — v* tags only
@@ -149,8 +150,7 @@ jobs:
   release-binary:
     needs: [go-check, sonar]
     if: startsWith(github.ref, 'refs/tags/v')
-    uses: duynhlab/gha-workflows/.github/workflows/goreleaser.yml@main
-    secrets: inherit
+    uses: duynhlab/gha-workflows/.github/workflows/goreleaser.yml@33b9ec623c4a61dd1e107cd715ccdff1ca28ab78 # main
     permissions:
       contents: write
       id-token: write
@@ -161,7 +161,7 @@ jobs:
   notify:
     if: always()
     needs: [go-check, gitleaks, sonar, docker-build, trivy-report, docker-sign, release-binary]
-    uses: duynhlab/gha-workflows/.github/workflows/status.yml@main
+    uses: duynhlab/gha-workflows/.github/workflows/status.yml@33b9ec623c4a61dd1e107cd715ccdff1ca28ab78 # main
     with:
       slack_channel_id: "{{SLACK_CHANNEL_ID}}"
       gsheet_spreadsheet_id: "{{GSHEET_SPREADSHEET}}"

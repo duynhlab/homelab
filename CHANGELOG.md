@@ -162,6 +162,19 @@ Skeleton (copy what you need):
 
 #### Docs
 
+- **CI/CD docs split into `docs/platform/ci-cd/`.** `cicd.md`, `gitflow.md`,
+  `sonarcloud.md` and `ruleset-automation.md` (about 2,200 lines) become a hub
+  and five pages: a normative standard (MUST/SHOULD, threat model, gaps,
+  compliant and violating examples), the pipeline, branching and release,
+  testing and quality gates, and rulesets. Every claim was re-read from the 13
+  application repositories and `gha-workflows`; the pages now list real gaps
+  (unpinned actions in the SPAs, no `concurrency:`, the SonarCloud gate not
+  enforced, no signature verification, `admin-service` without a ruleset, and
+  `gh-patcher` failing with `401` since at least 2026-10-25). The templates
+  move to `ci-cd/templates/`, pin `gha-workflows` by SHA and pass named
+  secrets. ADR-091 (Proposed) records the `dev` + `main` branch model, with
+  Kind as the dev environment and the RFC-0011 mini-PC homelab running tags.
+
 - **homelab-drawio 1.1.0: sequence view.** A `question: sequence` IR draws one
   scenario as participants and ordered messages, with tier frames, phase
   bands, step numbers and activation bars derived from order alone; the SVG

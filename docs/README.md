@@ -145,16 +145,13 @@ docs/
 │   ├── kind-e2e-audit.md         # The Kind cluster gate — K0–K6 audit runbook (twin of the Compose gate)
 │   ├── gke-internal-dns.md       # GKE cluster.local, Cloud DNS private zones, multi-environment
 │   ├── application-delivery.md    # ResourceSet patterns & templates
-│   ├── cicd.md                   # CI/CD pipelines + standard/policy (pinning, permissions, signing, GoReleaser)
-│   ├── gitflow.md                # Git branching & release standard
-│   ├── sonarcloud.md             # SonarCloud integration
+│   ├── ci-cd/                    # CI/CD hub: standard, pipeline, branching & release, testing, rulesets, templates
 │   ├── envoy-gateway.md          # Platform edge — Gateway API resource model, both provider modes, edge telemetry
 │   ├── worker-autoscaling.md     # KEDA + Worker Controller: who owns replicas, backlog signal, the alert traps a drill found
 │   ├── keycloak.md               # Identity provider — deployment, realm import, database, reset, signals, gaps
 │   ├── kong-gateway.md           # Archived — the platform's previous API gateway
 │   ├── kyverno.md                # Kyverno admission-policy platform guide
-│   ├── mcp-servers.md            # 4 MCP servers — not deployed since 2026-08-21
-│   └── ruleset-automation.md     # GitHub ruleset automation
+│   └── mcp-servers.md            # 4 MCP servers — not deployed since 2026-08-21
 ├── secrets/                      # Secrets, TLS & trust distribution (one chain)
 │   ├── README.md                 # Homelab secrets/TLS/trust hub
 │   ├── openbao.md                # OpenBAO HA/Raft architecture and learning notes
@@ -497,9 +494,7 @@ most of what the rest of the platform does; all are `Accepted` and adopted.
 - [Kind E2E audit](./platform/kind-e2e-audit.md) - The **cluster gate**: K0–K6 runbook proving Flux delivered the pinned images, admission/secrets/isolation, the real edge, and cluster-only telemetry. Twin of the [Compose E2E audit](../local-stack/docs/e2e-audit.md)
 - [Application Delivery](./platform/application-delivery.md) - ResourceSet patterns & templates
 - [cert-manager + Flux](./secrets/cert-manager.md) - TLS with Let's Encrypt, HelmRelease, and trust-manager CA bundle distribution (§11)
-- [CI/CD](./platform/cicd.md) - CI/CD pipelines, workflows, **and the standard/policy** (action SHA-pinning, least-privilege permissions, image signing/verification, required-checks matrix, GoReleaser binary releases)
-- [Git Branching & Release](./platform/gitflow.md) - Microservice target model (dev/uat/main + immutable tags); homelab conventions live in the [git-pr skill](../.agents/skills/git-pr/SKILL.md)
-- [SonarCloud](./platform/sonarcloud.md) - SonarCloud integration
+- [CI/CD](./platform/ci-cd/README.md) - Hub for the application repositories' pipelines: the [standard](./platform/ci-cd/standard.md) (MUST/SHOULD rules and gaps), the [pipeline](./platform/ci-cd/pipeline.md), [branching and release](./platform/ci-cd/branching-and-release.md) (`main` today, `dev` + `main` proposed in [ADR-091](./proposals/adr/ADR-091-dev-and-main-branch-promotion/README.md)), [testing and quality gates](./platform/ci-cd/testing-and-quality.md) and [rulesets](./platform/ci-cd/rulesets.md). Homelab's own branches and commits live in the [git-pr skill](../.agents/skills/git-pr/SKILL.md)
 - [Envoy Gateway](./platform/envoy-gateway.md) - The platform edge: Gateway API resource model, policy attachment, Kubernetes vs standalone providers, edge JWT, and the telemetry the proxy itself produces
 - [Worker Autoscaling](./platform/worker-autoscaling.md) - How a versioned Temporal worker gets its replica count (KEDA + Worker Controller), and five mechanics a Kind drill exposed: the two-writer replica trap, API-poll vs scrape latency, the 17-series backlog metric, why `up == 0` cannot see a vanished target, and sunset delays that add
 - [Kong API Gateway](./platform/kong-gateway.md) - **Archived.** The platform's previous API gateway, kept for reference
@@ -508,7 +503,6 @@ most of what the rest of the platform does; all are `Accepted` and adopted.
 - [Graceful Shutdown](./api/graceful-shutdown.md) - Cross-service shutdown contract: readiness drain + signal handling (moved to `docs/api/`)
 - [GKE internal & private DNS](./platform/gke-internal-dns.md) - In-cluster DNS and Cloud DNS private zones
 - [MCP Servers](./platform/mcp-servers.md) - MCP servers (VictoriaMetrics, VictoriaLogs, Flux Operator, Grafana) behind the edge — **not deployed since 2026-08-21** (`mcp.yaml` commented out)
-- [Ruleset Automation](./platform/ruleset-automation.md) - GitHub repo ruleset provisioning
 
 ### Secrets
 

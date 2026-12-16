@@ -1,24 +1,31 @@
 # Check Template — PR-only workflow
 #
 # Triggers on: pull_request to dev/main
-# Purpose: run tests, lint, secret scanning, SonarCloud analysis
+# Purpose: run tests, lint, dependency scanning, secret scanning, SonarQube
+# Cloud analysis
 #
 # This workflow only handles pull_request events. By not mixing push triggers,
 # GitHub status check names stay clean (no "(pull_request)" suffix), making
 # ruleset required-check matching predictable.
 #
 # Resulting check run names (for ruleset matching):
-#   go-check / Test
-#   go-check / Lint
+#   check / Test              (the required check, Go and Node)
+#   check / Lint
+#   check / Integration Test  (Go, integration: true)
+#   security / Security Gate
 #   gitleaks / Gitleaks Scan
 #   sonar / SonarCloud Analysis
 #
 # Note: GitHub UI displays these with a prefix and suffix
-# (e.g. "Check / go-check / Test (pull_request)"), but rulesets
+# (e.g. "Check / check / Test (pull_request)"), but rulesets
 # match against the shorter name shown above.
 #
 # Dynamic naming: Uses ${{ github.event.repository.name }} so this file is
 # identical across all service repos — no placeholders for project keys.
+#
+# Language: this template is for a Go service. A React SPA sets
+# `language: node` on check and security, drops command-test, the policy-lint
+# and integration inputs, and passes `artifact-name: ''` to sonar (no coverage).
 #
 # Placeholders to replace:
 #   {{SLACK_CHANNEL_ID}}   — Slack channel for PR notifications
@@ -42,7 +49,7 @@ jobs:
   # 1. PR Checks (Branch Name + Slack "PR Opened")
   # ──────────────────────────────────────────────────
   pr-checks:
-    uses: duynhlab/gha-workflows/.github/workflows/pr-checks.yml@33b9ec623c4a61dd1e107cd715ccdff1ca28ab78 # main
+    uses: duynhlab/gha-workflows/.github/workflows/pr-checks.yml@d65de359b8ba670b0c726607db9e427d3e7e16fb # main
     with:
       slack_channel_id: "{{SLACK_CHANNEL_ID}}"
     secrets:
@@ -51,31 +58,49 @@ jobs:
   # ──────────────────────────────────────────────────
   # 2. Test & Lint
   # ──────────────────────────────────────────────────
-  go-check:
-    uses: duynhlab/gha-workflows/.github/workflows/go-check.yml@33b9ec623c4a61dd1e107cd715ccdff1ca28ab78 # main
+  check:
+    uses: duynhlab/gha-workflows/.github/workflows/check.yml@d65de359b8ba670b0c726607db9e427d3e7e16fb # main
     with:
+      language: go
       command-test: 'go test -race -coverprofile=coverage.out ./...'
       lint: true
+      policy-lint: true
+      policy-lint-blocking: true
+      integration: true
+      integration-command: 'go test -tags=integration -covermode=atomic -coverprofile=coverage-integration.out ./internal/core/repository/...'
 
   # ──────────────────────────────────────────────────
-  # 2b. Secret Detection (Gitleaks)
+  # 2a. Dependency Security (govulncheck + Dependency Review -> Security Gate)
+  # Dependency Review needs the repository's dependency graph enabled.
   # ──────────────────────────────────────────────────
-  gitleaks:
-    uses: duynhlab/gha-workflows/.github/workflows/gitleaks.yml@33b9ec623c4a61dd1e107cd715ccdff1ca28ab78 # main
+  security:
+    uses: duynhlab/gha-workflows/.github/workflows/security.yml@d65de359b8ba670b0c726607db9e427d3e7e16fb # main
+    with:
+      language: go
     permissions:
       contents: read
       security-events: write
 
   # ──────────────────────────────────────────────────
-  # 3. SonarCloud Analysis
+  # 2b. Secret Detection (Gitleaks)
+  # ──────────────────────────────────────────────────
+  gitleaks:
+    uses: duynhlab/gha-workflows/.github/workflows/gitleaks.yml@d65de359b8ba670b0c726607db9e427d3e7e16fb # main
+    permissions:
+      contents: read
+      security-events: write
+
+  # ──────────────────────────────────────────────────
+  # 3. SonarQube Cloud Analysis (US region by default)
   # ──────────────────────────────────────────────────
   sonar:
-    needs: [go-check, gitleaks]
-    uses: duynhlab/gha-workflows/.github/workflows/sonarqube.yml@33b9ec623c4a61dd1e107cd715ccdff1ca28ab78 # main
+    needs: [check, gitleaks]
+    uses: duynhlab/gha-workflows/.github/workflows/sonarqube.yml@d65de359b8ba670b0c726607db9e427d3e7e16fb # main
     with:
       project-key: 'duynhlab_${{ github.event.repository.name }}'
       organization: 'duynhlab'
       fail-on-quality-gate: false
+      integration-coverage: true
     secrets:
       SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 
@@ -84,8 +109,8 @@ jobs:
   # ──────────────────────────────────────────────────
   notify:
     if: always()
-    needs: [pr-checks, go-check, gitleaks, sonar]
-    uses: duynhlab/gha-workflows/.github/workflows/status.yml@33b9ec623c4a61dd1e107cd715ccdff1ca28ab78 # main
+    needs: [pr-checks, check, security, gitleaks, sonar]
+    uses: duynhlab/gha-workflows/.github/workflows/status.yml@d65de359b8ba670b0c726607db9e427d3e7e16fb # main
     with:
       slack_channel_id: "{{SLACK_CHANNEL_ID}}"
       slack_thread_ts: ${{ needs.pr-checks.outputs.slack_thread_ts }}

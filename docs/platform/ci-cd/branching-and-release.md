@@ -67,7 +67,8 @@ flowchart LR
 
 The `pr-checks / validate-pr` job fails when the head branch has no allowed
 prefix (`pr-checks.yml` also accepts `feature/`, `bugfix/`, `release/`,
-`build/`, `dependabot/` and `renovate/`).
+`build/`, `dependabot/` and `renovate/`). It accepts `main` and `dev` as the
+base, and a pull request from `dev` into `main` passes as a promotion.
 
 **Why a merge commit for promotion.** A squash merge from `dev` into `main`
 creates a new commit that `dev` does not contain. The next promotion then
@@ -86,7 +87,7 @@ replays changes `main` already has and conflicts. A merge commit keeps `dev` and
 2. Commit with Conventional Commits (`feat(scope): …`, `fix(scope): …`).
 3. Before you push, run the [pre-push checklist](testing-and-quality.md#pre-push-checklist).
 4. Open a pull request into the branch you came from. `check.yml` runs; the
-   ruleset requires `go-check / Test`, one approval from a code owner, and
+   ruleset requires `check / Test`, one approval from a code owner, and
    resolved threads.
 5. Squash-merge, then delete the branch.
 
@@ -100,7 +101,7 @@ and signs it.
 
 **Planned — ADR-091.** Kind runs `dev`:
 
-1. Merge into `dev`. Note the `sha-<short>` tag from the `docker-build` job
+1. Merge into `dev`. Note the `sha-<short>` tag from the `build` job
    summary.
 2. In `homelab`, open a pin pull request that sets `image_tag: "sha-<short>"` in
    `kubernetes/apps/services/<name>.yaml`.
@@ -126,8 +127,9 @@ them.
    git push origin v2.6.0
    ```
 
-4. Wait for `build.yml` on the tag to pass. It publishes `2.6.0`, `2.6` and the
-   binary release.
+4. Wait for `build.yml` on the tag to pass. It rebuilds the tagged commit,
+   publishes `2.6.0` and `2.6` (not `latest`, and without moving `sha-<short>`),
+   and attaches the binary release.
 5. In `homelab`, pin `image_tag: "2.6.0"` (no `v`) and merge the pin pull
    request.
 

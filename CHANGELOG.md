@@ -162,6 +162,18 @@ Skeleton (copy what you need):
 
 #### Docs
 
+- **CI/CD docs describe the language-aware shared workflows.** `check.yml`
+  (`language: go | node`) replaces `go-check.yml`, `build.yml` replaces
+  `docker-build-go.yml`/`docker-build-node.yml`, and `security.yml`
+  (`govulncheck` + Dependency Review → `Security Gate`, no CodeQL) joins every
+  application pipeline. The required check is `check / Test` for Go services,
+  `pkg` and the SPAs; the SPAs gain SonarQube Cloud (US region) projects. The
+  pipeline graph, rulesets, standard and templates (pinned to `gha-workflows`
+  `d65de35`) follow; the standard's Limits and gaps drops the rows the library
+  fixed on 2026-12-16 (gha-workflows #164–#171: SHA self-references, job permissions, arm64
+  scan, no `latest`, `sha-` tag kept on tag builds, `gitleaks --redact`) and
+  keeps release-by-rebuild open.
+
 - **CI/CD docs split into `docs/platform/ci-cd/`.** `cicd.md`, `gitflow.md`,
   `sonarcloud.md` and `ruleset-automation.md` (about 2,200 lines) become a hub
   and five pages: a normative standard (MUST/SHOULD, threat model, gaps,

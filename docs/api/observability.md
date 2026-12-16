@@ -146,7 +146,7 @@ explicitly rather than treating it as an SDK bootstrap.
 in the shared-workflows repository (merged 2026-09-18) carries the table above as
 `depguard` rules — SDK, exporters and bridges only in `obsx`; contrib instrumentation
 only through `httpmw`/`grpcx`; no `client_golang`, no `pyroscope-go` — plus `forbidigo`
-for the process-global profiler sampling calls. `go-check.yml` runs it as a second,
+for the process-global profiler sampling calls. The shared `check.yml` runs it as a second,
 additive pass when a caller sets `policy-lint: true`, checking the file out at the
 workflow's own pinned SHA; `policy-lint-blocking` (default `false`) decides whether a
 finding fails the job. Each service opts in through its `check.yml`; all ten set

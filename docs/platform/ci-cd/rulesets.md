@@ -11,13 +11,14 @@ hand edit.
 | **Page type** | Reference + how-to |
 | **Applied by** | `gh-patcher`, workflow `apply-rulesets.yml`, daily at 02:00 UTC and on `workflow_dispatch` |
 | **Repositories matched** | `REPO_PATTERN: ".*-service frontend pkg"`, `REPO_EXCLUDE_PATTERN: "^$"`; archived repositories are always skipped |
-| **Required check** | `STATUS_CHECK_CONTEXTS: "go-check / Test"` |
-| **Evidence context** | `gh-patcher` `9d09367`; rulesets read with `gh api repos/duynhlab/<repo>/rulesets`, 2026-12-16 |
+| **Required check** | `STATUS_CHECK_CONTEXTS: "check / Test"` (gh-patcher #35), one context for Go and Node repositories |
+| **Evidence context** | `gh-patcher` `9d09367` plus PR #35; rulesets read with `gh api repos/duynhlab/<repo>/rulesets`, 2026-12-16 |
 | **Known fault** | The nightly run has failed with `401 Bad credentials` since at least 2026-10-25 and still reports success — see [Known faults](#known-faults) |
 
 ## What the ruleset enforces
 
-Read from `user-service` on 2026-12-16:
+The rules `gh-patcher` applies; every rule except the required check was read
+from `user-service` on 2026-12-16:
 
 | Rule | Setting |
 |---|---|
@@ -26,7 +27,7 @@ Read from `user-service` on 2026-12-16:
 | **Block deletion** | `deletion` |
 | **Require a pull request** | 1 approval; code-owner review; approval of the last push by someone other than its author; stale approvals dismissed on push; all threads resolved |
 | **Allowed merge methods** | merge, squash, rebase |
-| **Required status checks** | `go-check / Test`, branch must be up to date (strict) |
+| **Required status checks** | `check / Test`, branch must be up to date (strict) |
 | **Bypass** | Organization admins and repository admins, for pull requests only (`bypass_mode: pull_request`): they can merge a pull request that fails the rules, but cannot push directly |
 
 `refs/heads/dev` is already a target, so creating `dev` under
@@ -40,17 +41,22 @@ needs the admin bypass (`gh pr merge --admin`).
 
 | Repository | Ruleset | Required checks |
 |---|---|---|
-| 11 Go services, `pkg` | `gh-standard-branch-ruleset` | `go-check / Test` |
-| `frontend` | `gh-standard-branch-ruleset` | None |
-| `admin-service` | **None** — created 2026-08-13, never patched | None |
-| `auth-service` (archived, skipped) | `gh-standard-branch-ruleset` from before it was archived | `go-check / Test` |
+| `user-service`, `product-service`, `cart-service`, `order-service`, `review-service`, `shipping-service`, `notification-service`, `pkg`, `frontend` | `gh-standard-branch-ruleset` | `check / Test` |
+| `inventory-service`, `payment-service`, `checkout-service`, `analytics-service`, `admin-service` | **None** — `gh-patcher` creates it once its token is replaced ([`duynhlab/gh-patcher#31`](https://github.com/duynhlab/gh-patcher/issues/31)) | None |
+| `auth-service` (archived, skipped) | `gh-standard-branch-ruleset` from before it was archived | `go-check / Test` (the retired check name) |
+
+Read from the live rulesets on 2026-12-16. While the token fault in
+[Known faults](#known-faults) blocks `gh-patcher`, the existing rulesets were
+switched by hand to `check / Test`, each right before that repository's
+migration PR merged, and five repositories still have no ruleset at all.
 
 ## How the check name is matched
 
 A required check is matched by `<caller job id> / <job name>`. In `check.yml`,
-the caller job `go-check` calls `go-check.yml`, whose job is named `Test`, so
-the context is `go-check / Test`. The UI shows
-`Check / go-check / Test (pull_request)`; the ruleset matches only the short
+the caller job `check` calls the shared `check.yml`, whose job is named `Test`
+for both `language: go` and `language: node`, so the context is
+`check / Test` in every repository. The UI shows
+`Check / check / Test (pull_request)`; the ruleset matches only the short
 form. Find the exact strings with `gh pr checks <number>`.
 
 `check.yml` and `build.yml` are separate files so the check name never gets a
@@ -93,9 +99,8 @@ run fails with `401 Bad credentials`.
 
 | Fault | Effect | Fix |
 |---|---|---|
-| `GH_PATCHER_TOKEN` rejected (`401 Bad credentials`) on every run checked from 2026-10-25 to 2026-12-15 | No ruleset has been created or updated since; `admin-service` has none | Issue a new token and update the secret; run with `dry_run: false` — `duynhlab/gh-patcher#31` (private repo) |
-| A failed run exits 0: `worker.go` logs the start error and shuts down with the default exit code, and per-repository failures under `CONTINUE_ON_ERROR: "true"` also end in 0 | The failed run shows success, so the fault went unnoticed | Exit non-zero on a start error or any failed patch — `duynhlab/gh-patcher#31` (private repo) |
-| One required context for every matched repository | `frontend` and `admin-service` have no `go-check / Test` job; `frontend`'s ruleset has no required checks | Apply a separate context list to Node repositories — `duynhlab/gh-patcher#32` (private repo) |
+| `GH_PATCHER_TOKEN` rejected (`401 Bad credentials`) on every run checked from 2026-10-25 to 2026-12-15 | No ruleset has been created or updated since; five repositories have none (table above) | Issue a new token and update the secret; run with `dry_run: false` — [`duynhlab/gh-patcher#31`](https://github.com/duynhlab/gh-patcher/issues/31) |
+| A failed run exits 0: `worker.go` logs the start error and shuts down with the default exit code, and per-repository failures under `CONTINUE_ON_ERROR: "true"` also end in 0 | The failed run shows success, so the fault went unnoticed | Exit non-zero on a start error or any failed patch — [`duynhlab/gh-patcher#31`](https://github.com/duynhlab/gh-patcher/issues/31) |
 
 ## Planned rules
 

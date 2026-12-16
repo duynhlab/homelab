@@ -7,11 +7,11 @@ repositories and to reproduce a CI failure on your machine.
 | Quick facts | |
 |---|---|
 | **Page type** | How-to |
-| **Applies to** | The 11 Go services. The React SPAs run `npm run lint` and `npm run build` and have no test or coverage job |
+| **Applies to** | The 11 Go services. The React SPAs call the same `check.yml` with `language: node`: `npm run build` in `Test`, `npm run lint` in `Lint`, no unit tests or coverage yet |
 | **Unit tests** | `go test -race -coverprofile=coverage.out ./...` — stdlib `testing`, table-driven, hand-written mocks |
 | **Integration tests** | `//go:build integration`, testcontainers PostgreSQL, `./internal/core/repository/...` |
-| **Lint** | `golangci-lint` (the `go-check.yml` default is v2.14.0; a repo that pins it in `tools/go.mod` uses that) plus the fleet lint policy |
-| **Coverage gate** | SonarCloud, ≥ 80% on new code — measured, not enforced |
+| **Lint** | `golangci-lint` (the `check.yml` default is v2.14.0; a repo that pins it in `tools/go.mod` uses that) plus the fleet lint policy |
+| **Coverage gate** | SonarQube Cloud, ≥ 80% on new code — measured, not enforced |
 | **Not this page** | The pipeline jobs ([Pipeline](pipeline.md)); the release gate ([Branching and release](branching-and-release.md)) |
 
 ## Pre-push checklist
@@ -26,7 +26,7 @@ go test -tags=integration ./internal/core/repository/...   # needs a Docker daem
 ```
 
 All four must pass. Then compute new-code coverage for the lines you changed; a
-change below 80% turns the SonarCloud gate red on `main`.
+change below 80% turns the SonarQube Cloud gate red on `main`.
 
 ## What to test where
 
@@ -76,7 +76,7 @@ with the repository's own migrations applied.
    )
    ```
 
-In CI, the `go-check / Integration Test` job runs on the runner's own Docker
+In CI, the `check / Integration Test` job runs on the runner's own Docker
 daemon, and PostgreSQL starts as a sibling container. Ryuk is disabled
 (`TESTCONTAINERS_RYUK_DISABLED=true`): the runner is thrown away after the run,
 and Ryuk's connect step hung on hosted runners. Each test's `t.Cleanup` removes
@@ -96,7 +96,7 @@ The integration build tag keeps the Docker SDK out of the service binary;
 
 ## Lint
 
-The `go-check / Lint` job runs only on pull requests and runs two passes:
+The `check / Lint` job runs only on pull requests and runs two passes:
 
 1. `golangci-lint` with the repository's `.golangci.yml`.
 2. The fleet lint policy, `.github/lint/golangci-policy.yml` from
@@ -108,9 +108,10 @@ The `go-check / Lint` job runs only on pull requests and runs two passes:
 arguments production uses, `unparam` reports that the parameter always receives
 that value. Test the helper with varied arguments.
 
-## SonarCloud gate
+## SonarQube Cloud gate
 
-Each Go service has a SonarCloud project `duynhlab_<repo>` with a Quality Gate
+Each Go service has a SonarQube Cloud project `duynhlab_<repo>`, in the US
+region that `sonarqube.yml` targets by default, with a Quality Gate
 of **at least 80% coverage on new code**, plus the default reliability,
 security and duplication conditions. New code means the lines the pull request
 changed, so the gate asks for tests on what you touch, not a backfill.
@@ -120,7 +121,7 @@ code counts:
 
 ```yaml
 sonar:
-  needs: [go-check, gitleaks]
+  needs: [check, gitleaks]
   uses: duynhlab/gha-workflows/.github/workflows/sonarqube.yml@<sha> # main
   with:
     project-key: 'duynhlab_${{ github.event.repository.name }}'
@@ -133,15 +134,15 @@ sonar:
 
 - **The gate is measured, not enforced.** Every service passes
   `fail-on-quality-gate: false`, so a red gate does not fail CI or block a
-  merge. A red gate on `main` in the SonarCloud UI is still the signal to add
+  merge. A red gate on `main` in the SonarQube Cloud UI is still the signal to add
   tests. Enforcing it means setting `true` and adding the check to the
   [ruleset](rulesets.md).
 - **Coverage exclusions** count against the percentage only; the files are
   still analysed. Set them with the `coverage-exclusions` input: `**/cmd/**`,
   `**/internal/core/database.go`, `**/db/migrations/**`, `**/mocks/**`,
   `**/*_mock.go`. The repository layer is not excluded.
-- **Automatic Analysis must be off** in the SonarCloud project
-  (Administration → Analysis Method). SonarCloud refuses a CI analysis while
+- **Automatic Analysis must be off** in the SonarQube Cloud project
+  (Administration → Analysis Method). SonarQube Cloud refuses a CI analysis while
   Automatic Analysis is on.
 - The workflow needs the `SONAR_TOKEN` repository secret.
 

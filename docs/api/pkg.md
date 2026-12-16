@@ -49,8 +49,9 @@ shape it:
 > Still **planned**: (a) **machine enforcement of the version floor** — the ADR-072 rule
 > that a service runs at most one minor behind any module it imports is enforced in
 > review. The fleet lint policy exists in the shared workflows
-> (`.github/lint/golangci-policy.yml`, a second `go-check` pass behind the
-> `policy-lint` input) — since 2026-09-25 it runs **blocking** in all ten services and
+> (`.github/lint/golangci-policy.yml`, a second `check.yml` lint pass behind the
+> `policy-lint` input; `pkg` itself calls `check.yml` with lint off and lints each
+> module inside `make test`) — since 2026-09-25 it runs **blocking** in all ten services and
 > encodes the **version floor** with `gomodguard_v2` (a telemetry module more than one
 > minor behind its current release fails the lint; the floor moves with each release,
 > see pkg README § Releasing). (b) The **Weaver registry** ([ADR-076](../proposals/adr/ADR-076-semantic-convention-registry/),

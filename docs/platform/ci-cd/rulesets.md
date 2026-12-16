@@ -93,9 +93,9 @@ run fails with `401 Bad credentials`.
 
 | Fault | Effect | Fix |
 |---|---|---|
-| `GH_PATCHER_TOKEN` rejected (`401 Bad credentials`) on every run checked from 2026-10-25 to 2026-12-15 | No ruleset has been created or updated since; `admin-service` has none | Issue a new token and update the secret; run with `dry_run: false` — [gh-patcher#31](https://github.com/duynhlab/gh-patcher/issues/31) |
-| A failed run exits 0: `worker.go` logs the start error and shuts down with the default exit code, and per-repository failures under `CONTINUE_ON_ERROR: "true"` also end in 0 | The failed run shows success, so the fault went unnoticed | Exit non-zero on a start error or any failed patch — [gh-patcher#31](https://github.com/duynhlab/gh-patcher/issues/31) |
-| One required context for every matched repository | `frontend` and `admin-service` have no `go-check / Test` job; `frontend`'s ruleset has no required checks | Apply a separate context list to Node repositories — [gh-patcher#32](https://github.com/duynhlab/gh-patcher/issues/32) |
+| `GH_PATCHER_TOKEN` rejected (`401 Bad credentials`) on every run checked from 2026-10-25 to 2026-12-15 | No ruleset has been created or updated since; `admin-service` has none | Issue a new token and update the secret; run with `dry_run: false` — `duynhlab/gh-patcher#31` (private repo) |
+| A failed run exits 0: `worker.go` logs the start error and shuts down with the default exit code, and per-repository failures under `CONTINUE_ON_ERROR: "true"` also end in 0 | The failed run shows success, so the fault went unnoticed | Exit non-zero on a start error or any failed patch — `duynhlab/gh-patcher#31` (private repo) |
+| One required context for every matched repository | `frontend` and `admin-service` have no `go-check / Test` job; `frontend`'s ruleset has no required checks | Apply a separate context list to Node repositories — `duynhlab/gh-patcher#32` (private repo) |
 
 ## Planned rules
 

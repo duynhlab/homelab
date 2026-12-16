@@ -6,6 +6,13 @@ Newest first.
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-16
+
+- `export.py` and `generate.py` give every `drawio`, `dot` and ImageMagick
+  call a timeout (300s export, 120s `dot` and ImageMagick, 60s version probe),
+  so a hung tool ends the run with a message instead of stalling the agent
+  (SkillSpector review).
+
 ## [1.1.0] - 2026-12-08
 
 - **Sequence view** (`question: sequence`): participants left to right,

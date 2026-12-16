@@ -6,6 +6,12 @@ Newest first.
 
 ## [Unreleased]
 
+## [2.4.1] - 2026-12-16
+
+- § Author and co-author: the `git commit-tree` rewrite moves the branch with
+  `git reset --soft`, not `--hard`, so uncommitted work survives (SkillSpector
+  TM1 finding).
+
 ## [2.4.0] - 2026-12-15
 
 - § Author and co-author: record that some agent commit paths re-inject

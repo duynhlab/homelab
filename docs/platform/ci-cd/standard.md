@@ -222,7 +222,7 @@ repositories and `gha-workflows` `d65de35`.
 | Top-level permissions are least-privilege | All 13: `build.yml` grants `packages: write` and `id-token: write` at the top level |
 | `check.yml` cancels superseded runs | All 13: no `concurrency:` block |
 | SonarQube Cloud gate enforced | All 13 pass `fail-on-quality-gate: false` |
-| `check / Test` required by the live ruleset | All: until the `gh-patcher` token is fixed, the live rulesets require `go-check / Test` (Go services, `pkg`) or nothing (`frontend`), and `admin-service` has no ruleset ([Rulesets § Known faults](rulesets.md#known-faults)) |
+| `check / Test` required by the live ruleset | `inventory-service`, `payment-service`, `checkout-service`, `analytics-service`, `admin-service`: no ruleset until the `gh-patcher` token is fixed ([Rulesets § Known faults](rulesets.md#known-faults)) |
 | Signature verified at admission | Platform-wide: no Kyverno verify policy |
 | `dev` branch | All 13 ([ADR-091](../../proposals/adr/ADR-091-dev-and-main-branch-promotion/README.md) not adopted) |
 | The scanned image is the pushed digest | `build.yml` scans a single-platform amd64 `--load` build, then pushes a second, multi-platform build; the arm64 leg is scanned by digest after the push |

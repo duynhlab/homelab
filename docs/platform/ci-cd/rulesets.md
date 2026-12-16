@@ -41,14 +41,14 @@ needs the admin bypass (`gh pr merge --admin`).
 
 | Repository | Ruleset | Required checks |
 |---|---|---|
-| 11 Go services, `pkg`, `frontend` | `gh-standard-branch-ruleset` | `check / Test` |
-| `admin-service` | **None** — created 2026-08-13, never patched; `gh-patcher` creates it once its token is replaced (`duynhlab/gh-patcher#31`) | None |
+| `user-service`, `product-service`, `cart-service`, `order-service`, `review-service`, `shipping-service`, `notification-service`, `pkg`, `frontend` | `gh-standard-branch-ruleset` | `check / Test` |
+| `inventory-service`, `payment-service`, `checkout-service`, `analytics-service`, `admin-service` | **None** — `gh-patcher` creates it once its token is replaced ([`duynhlab/gh-patcher#31`](https://github.com/duynhlab/gh-patcher/issues/31)) | None |
 | `auth-service` (archived, skipped) | `gh-standard-branch-ruleset` from before it was archived | `go-check / Test` (the retired check name) |
 
-The table is the configuration `gh-patcher` applies. Until the token fault in
-[Known faults](#known-faults) is fixed, the live rulesets keep the last
-successful run's contexts: `go-check / Test` on the Go services and `pkg`, none
-on `frontend` (read 2026-12-16).
+Read from the live rulesets on 2026-12-16. While the token fault in
+[Known faults](#known-faults) blocks `gh-patcher`, the existing rulesets were
+switched by hand to `check / Test`, each right before that repository's
+migration PR merged, and five repositories still have no ruleset at all.
 
 ## How the check name is matched
 
@@ -99,8 +99,8 @@ run fails with `401 Bad credentials`.
 
 | Fault | Effect | Fix |
 |---|---|---|
-| `GH_PATCHER_TOKEN` rejected (`401 Bad credentials`) on every run checked from 2026-10-25 to 2026-12-15 | No ruleset has been created or updated since; `admin-service` has none | Issue a new token and update the secret; run with `dry_run: false` — `duynhlab/gh-patcher#31` (private repo) |
-| A failed run exits 0: `worker.go` logs the start error and shuts down with the default exit code, and per-repository failures under `CONTINUE_ON_ERROR: "true"` also end in 0 | The failed run shows success, so the fault went unnoticed | Exit non-zero on a start error or any failed patch — `duynhlab/gh-patcher#31` (private repo) |
+| `GH_PATCHER_TOKEN` rejected (`401 Bad credentials`) on every run checked from 2026-10-25 to 2026-12-15 | No ruleset has been created or updated since; five repositories have none (table above) | Issue a new token and update the secret; run with `dry_run: false` — [`duynhlab/gh-patcher#31`](https://github.com/duynhlab/gh-patcher/issues/31) |
+| A failed run exits 0: `worker.go` logs the start error and shuts down with the default exit code, and per-repository failures under `CONTINUE_ON_ERROR: "true"` also end in 0 | The failed run shows success, so the fault went unnoticed | Exit non-zero on a start error or any failed patch — [`duynhlab/gh-patcher#31`](https://github.com/duynhlab/gh-patcher/issues/31) |
 
 ## Planned rules
 

@@ -142,6 +142,7 @@ for its own sake.
 | [RFC-0032](RFC-0032/) | Move the Kind baseline to Kubernetes 1.36 — **closed at 1.35.8** (feature evaluation for 1.35/1.36; OCI image volumes adopted for schema delivery) | infra | P1 | **implemented** 2026-09-30 — closed at `v1.35.8`: 1.36/1.37 kubelets crash on this ZFS host until a release vendors cAdvisor ≥ v0.60.6 ([amendment](RFC-0032/README.md#amendment-2026-09-30--close-at-1358)); Phase 1 (1.35.8 baseline) and Phase 2 ([ADR-077](../adr/ADR-077-image-volume-schema-delivery/) Complete) landed |
 | [RFC-0033](RFC-0033/) | Claude-native autonomous engineering organization | platform-wide | P1 | **Accepted** 2026-10-01 — bounded jobs + GitHub ledger selected; [ADR-079](../adr/ADR-079-version-agent-task-contracts/) through [ADR-083](../adr/ADR-083-documentation-steward/) are `Accepted / Not started`. Publishing stays human-operated in Phases 0–1; no runtime, workflow, schema, App, routine, hook, or agent definition is installed |
 | [RFC-0034](RFC-0034/) | Kubernetes labels and annotations standard | platform-wide | P2 | researching |
+| [RFC-0035](RFC-0035/) | Application event bus on Apache Kafka | platform-wide | P2 | researching |
 
 ## Backlog — candidate RFCs
 

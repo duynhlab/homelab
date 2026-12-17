@@ -337,6 +337,7 @@ Implementation evidence: **[Telemetry implementation audit (2026-10-23)](./obser
 
 7. **[RFCs — research then decide](./proposals/rfc/)** — owner approves next `RFC-NNNN` → `research.md` (plain-language + Context7) → `README.md` → optional `docs/<area>/` spin-off
    - [RFC-0033 — Claude-native autonomous engineering organization](./proposals/rfc/RFC-0033/) — human-gated coordination, evidence, recovery, and Documentation Steward design
+   - [RFC-0035 — Application event bus on Apache Kafka (research)](./proposals/rfc/RFC-0035/research.md) — outbox to Kafka, consumer semantics, Strimzi on Kind, and the RabbitMQ comparison; researching, nothing deployed
 
 ### Databases
 

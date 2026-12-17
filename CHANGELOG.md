@@ -194,6 +194,17 @@ Skeleton (copy what you need):
   the skill) and the `geometry.short_segment` rule. First diagram:
   `docs/architecture/api/product-cache-miss`, embedded in `api/caching.md`.
 
+#### Proposals
+
+- **ADR-091 accepted; ADR-092 added and accepted: release the tested image.**
+  ADR-091 (`dev` + `main`, merge-commit promotion) now blocks a promotion
+  while a hotfix is not merged back, and no longer claims `build.yml` signs.
+  ADR-092 makes `build.yml` build once per source tree (`tree-<hash>` tag)
+  and release by adding `X.Y.Z` to that digest instead of rebuilding: on
+  `gha-workflows-e2e` the same commit `a913f07` gave `sha256:0f8276be…` on
+  push and `sha256:81672840…` on tag. Trackers #1686 and #1687 with
+  sub-issues #1688–#1695; both at Adoption Not started.
+
 ### Bugfix
 
 #### Observability

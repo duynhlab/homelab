@@ -9,8 +9,8 @@
 
 | Attribute | Value |
 |-----------|-------|
-| **Status** | Proposed |
-| **Decision date** | — |
+| **Status** | Accepted |
+| **Decision date** | 2026-12-17 |
 | **Owners** | `duynhne` |
 | **Deciders** | `duynhne` |
 | **Scope** | Branch model, CI triggers, image tags and environment mapping of the application repositories |
@@ -19,7 +19,7 @@
 | **Related research** | — |
 | **Supersedes** | — |
 | **Superseded by** | — |
-| **Implementation tracking** | — (an `adr` tracker is opened when the decision is accepted) |
+| **Implementation tracking** | [#1686](https://github.com/duynhlab/homelab/issues/1686) |
 | **Adoption** | Not started |
 
 ## Context
@@ -89,17 +89,20 @@ exists.
 
 - **`dev`** is the default branch and the integration line. Feature branches
   start from `dev` and are squash-merged into it. A push to `dev` builds,
-  scans, signs and publishes `sha-<short>`. The Kind cluster is the dev
+  scans and publishes `sha-<short>`. The Kind cluster is the dev
   environment: homelab pins `dev` images there for integration and the E2E
   audit.
 - **`main`** is the release line. It changes only through a promotion pull
   request from `dev` or a hotfix pull request. Promotion uses a **merge
   commit**, so `dev` and `main` keep a shared history and the next promotion
-  does not conflict with the last one. A `vX.Y.Z` tag on `main` publishes the
-  release image and binary. The mini-PC homelab pins only `X.Y.Z`
+  does not conflict with the last one. A `vX.Y.Z` tag on `main` releases the
+  image that was already built and tested from the same content; it does not
+  build again ([ADR-092](../ADR-092-promote-the-tested-image-on-release/)). The
+  mini-PC homelab pins only `X.Y.Z`
   (reference — RFC-0011 is provisional and nothing is deployed there).
 - **Hotfixes** branch from `main`, merge into `main`, are tagged, and are then
-  merged back into `dev` through a pull request.
+  merged back into `dev` through a pull request. A promotion pull request is
+  blocked while `main` holds a commit that `dev` does not.
 - **`uat`** is optional per repository. A repository turns it on only when a UAT
   environment can run it; until then promotion goes `dev → main`.
 
@@ -186,11 +189,12 @@ needs a candidate line in front of `main`.
 
 | Obligation | Owner | Tracking | Completion signal |
 |------------|-------|----------|-------------------|
-| Create `dev` from `main` and make it the default branch in each application repo | `duynhne` | tracker sub-issue | `gh repo view --json defaultBranchRef` returns `dev` on 13 repos |
-| Run `check.yml` on PRs to `dev` and `main`; `build.yml` on pushes to `dev` and `main` and on `v*` | `duynhne` | tracker sub-issue | A `dev` push publishes `sha-<short>` |
-| Allow only `dev`, `uat` and `hotfix/*` heads into `main` (`pr-checks.yml`) | `duynhne` | tracker sub-issue | A PR from `feat/*` into `main` fails `pr-checks` |
-| Rulesets: Base Protection on `dev` and `main`; Release Tags on `v*` | `duynhne` | tracker sub-issue | `gh api repos/<repo>/rulesets` lists both |
-| Point Dependabot at `dev` | `duynhne` | tracker sub-issue | New bot PRs target `dev` |
+| Create `dev` from `main` and make it the default branch in each application repo | `duynhne` | #1692 (pilot), #1693 | `gh repo view --json defaultBranchRef` returns `dev` on 13 repos |
+| Run `check.yml` on PRs to `dev` and `main`; `build.yml` on pushes to `dev` and `main` and on `v*` | `duynhne` | #1692, #1693 | A `dev` push publishes `sha-<short>` |
+| Allow only `dev`, `uat` and `hotfix/*` heads into `main` (`pr-checks.yml`) | `duynhne` | #1690 | A PR from `feat/*` into `main` fails `pr-checks` |
+| Block a promotion while a hotfix is not merged back into `dev` (`pr-checks.yml`) | `duynhne` | #1690 | A promotion PR fails while `git rev-list --no-merges dev..main` is not empty |
+| Rulesets: Base Protection on `dev` and `main`; Release Tags on `v*` | `duynhne` | #1691 | `gh api repos/<repo>/rulesets` lists both |
+| Point Dependabot at `dev` | `duynhne` | #1692, #1693 | New bot PRs target `dev` |
 | CI/CD docs describe this model | `duynhne` | this PR | [`docs/platform/ci-cd/`](../../../platform/ci-cd/README.md) |
 
 ## Validation and compliance
@@ -200,6 +204,7 @@ needs a candidate line in front of `main`.
 | `dev` is the default branch | `gh repo view <repo> --json defaultBranchRef` |
 | No direct pushes | Ruleset `non_fast_forward` + pull request rule on `dev` and `main` |
 | `main` heads are restricted | `pr-checks` job result on a PR from a feature branch into `main` |
+| Hotfixes are back-merged | `pr-checks` job result on a promotion PR while `main` has a commit `dev` lacks |
 | Release audit ran on the promoted commits | The promotion PR body carries the Kind E2E evidence table for the `dev` SHAs |
 | Documentation | [`docs/platform/ci-cd/branching-and-release.md`](../../../platform/ci-cd/branching-and-release.md) links this ADR |
 
@@ -228,3 +233,5 @@ requires a new ADR that supersedes this one.
 | Date | Status / adoption | Change |
 |------|-------------------|--------|
 | 2026-12-16 | Proposed / Not started | Initial draft |
+| 2026-12-17 | Proposed / Not started | Tag releases the tested image (ADR-092); promotions blocked until hotfixes are merged back; removed the signing claim (`build.yml` does not sign) |
+| 2026-12-17 | Accepted / Not started | Accepted by the owner; tracker #1686 |

@@ -11,7 +11,7 @@ day-2 platform patterns for the duynhlab homelab.
 | **App onboarding** | Domain ResourceSets + InputProviders — [`application-delivery.md`](application-delivery.md) |
 | **Edge** | Envoy Gateway on the Gateway API — [`envoy-gateway.md`](envoy-gateway.md) |
 | **Worker scaling** | KEDA per worker version — [`worker-autoscaling.md`](worker-autoscaling.md) |
-| **Planned (not in homelab yet)** | Prod cluster overlay (`kubernetes/clusters/production/` stub); `dev` → `main` branch promotion — **planned**, [ADR-091](../proposals/adr/ADR-091-dev-and-main-branch-promotion/README.md) (Proposed); see [CI/CD](ci-cd/README.md) |
+| **Planned (not in homelab yet)** | Prod cluster overlay (`kubernetes/clusters/production/` stub); `dev` → `main` branch promotion — **planned**, [ADR-091](../proposals/adr/ADR-091-dev-and-main-branch-promotion/README.md) and [ADR-092](../proposals/adr/ADR-092-promote-the-tested-image-on-release/README.md) (Accepted, not adopted); see [CI/CD](ci-cd/README.md) |
 
 > **Homelab vs target:** docs in this folder describe both what runs on **local Kind
 > today** and **policy targets** (prod TLS, dev→uat→main promotion). When a section

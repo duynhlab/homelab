@@ -170,7 +170,7 @@ sweep() { # $1=cluster-label $2=namespace $3=host $4=roles... (uses EXPECT)
   fi
 }
 
-echo "== product-db (6 allow / 30 reject expected)"
+echo "== product-db (20 allow / 127 reject expected)"
 sweep product product "product-db-rw.product.svc.cluster.local"
 echo "== platform-db (16 allow / 89 reject expected)"
 sweep platform platform "platform-db-rw.platform.svc.cluster.local"

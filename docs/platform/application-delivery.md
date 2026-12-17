@@ -76,7 +76,7 @@ flowchart TD
 
 ## 3. File Layout
 
-```
+```text
 kubernetes/apps/
 ├── domains/                       # Domain ResourceSets (template + inputsFrom selector)
 │   ├── identity-rs.yaml           # rs-identity: user
@@ -262,32 +262,41 @@ All 5 domain ResourceSets share the same `resourcesTemplate`. This is duplicated
 
 ### Pinned Tags (Current Default)
 
-Each service's `ResourceSetInputProvider` supplies an explicit `image_tag` input that the domain ResourceSet renders into the HelmRelease (`tag: "<< inputs.image_tag >>"`). Tags are pinned to a specific `sha` or `vX.Y.Z` per service — `:latest` is banned as a **platform rule** (AGENTS.md admission rules) and never used. Note the Kyverno `disallow-latest-tag` policy (a `ValidatingPolicy` since ADR-078) currently runs in **Audit** mode (`validationActions: [Audit]`): a `:latest` tag would be reported in PolicyReports, not blocked at admission. Flipping it to Enforce is planned per the [Kyverno rollout strategy](kyverno.md#rollout-strategy).
+Each service's `ResourceSetInputProvider` supplies an explicit `image_tag` input that the domain ResourceSet renders into the HelmRelease (`tag: "<< inputs.image_tag >>"`). Tags are pinned to a specific `sha-<short>` or `X.Y.Z` per service — `:latest` is banned as a **platform rule** (AGENTS.md admission rules) and never used. Note the Kyverno `disallow-latest-tag` policy (a `ValidatingPolicy` since ADR-078) currently runs in **Audit** mode (`validationActions: [Audit]`): a `:latest` tag would be reported in PolicyReports, not blocked at admission. Flipping it to Enforce is planned per the [Kyverno rollout strategy](kyverno.md#rollout-strategy).
 
-### Promote a validated release to local Kind
+### Run dev images on Kind
 
-The current local delivery path is explicit and reviewable. A `vX.Y.Z` tag
-builds the immutable release image, but it does **not** update this repository or
-deploy to Kind automatically. The `$imagepolicy` comments are update markers;
-without active `ImagePolicy` and `ImageUpdateAutomation` resources they have no
-runtime effect.
+Kind is the dev environment: it runs the `sha-<short>` images that each
+application repository's `dev` branch builds
+([Branching and release](ci-cd/branching-and-release.md#run-a-change-on-kind)).
+A push to `dev` does **not** update this repository or deploy to Kind
+automatically; a pin pull request does. The `$imagepolicy` comments are update
+markers; without active `ImagePolicy` and `ImageUpdateAutomation` resources they
+have no runtime effect.
 
-1. Run the mandatory [local-stack E2E release
-   audit](../../local-stack/docs/e2e-audit.md) against the exact commit intended
-   for the tag. Every Phase A, B, and C row must pass.
-2. Create the signed `vX.Y.Z` tag in the owning application repository and wait
-   for CI to test, scan, build, and sign the `X.Y.Z` image.
-3. Update every homelab consumer of that image:
+1. Merge the change into the application repository's `dev` and read the
+   `sha-<short>` tag from the `build` job summary.
+2. Update every homelab consumer of that image in one pin pull request, then
+   `make validate`, `make flux-push` and `make flux-sync`.
+3. Run the [local-stack E2E audit](../../local-stack/docs/e2e-audit.md) and the
+   [Kind E2E audit](kind-e2e-audit.md) on the pinned commits. Every row must pass
+   before those commits are promoted and tagged.
 
-   | Release | Required homelab pin |
-   |---------|----------------------|
-   | Standard service | `kubernetes/apps/services/<service>.yaml` → `image_tag` |
-   | Checkout | Checkout service pin **and** `kubernetes/apps/checkout-worker.yaml` |
-   | Payment | Payment service pin **and** `kubernetes/apps/mockpay.yaml` |
-   | Frontend | `kubernetes/apps/frontend-rs.yaml` |
-   | Backoffice portal | `kubernetes/apps/backoffice-rs.yaml` — the tag is only deployable if its build carried the cluster build args (see the file's comment) |
-   | Order API | `kubernetes/apps/services/order.yaml` → `image_tag` |
-   | Order worker | **One line**: the `image:` tag in `kubernetes/apps/order-worker.yaml`. Nothing else — see below |
+A release tag adds `X.Y.Z` to the same digest, so Kind does not need a new pin
+after the release; pinning `X.Y.Z` instead of the `sha-<short>` changes the
+name, not the image.
+
+Consumers of one image:
+
+| Image | Required homelab pin |
+|-------|----------------------|
+| Standard service | `kubernetes/apps/services/<service>.yaml` → `image_tag` |
+| Checkout | Checkout service pin **and** `kubernetes/apps/checkout-worker.yaml` |
+| Payment | Payment service pin **and** `kubernetes/apps/mockpay.yaml` |
+| Frontend | `kubernetes/apps/frontend-rs.yaml` |
+| Backoffice portal | `kubernetes/apps/backoffice-rs.yaml` — the tag is only deployable if its build carried the cluster build args (see the file's comment) |
+| Order API | `kubernetes/apps/services/order.yaml` → `image_tag` |
+| Order worker | **One line**: the `image:` tag in `kubernetes/apps/order-worker.yaml`. Nothing else — see below |
 
 ### Releasing the order worker
 

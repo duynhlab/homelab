@@ -600,14 +600,16 @@ cannot be derived from a single file — they get their own row (K2.3).
   role×database `pg_hba` matrix ADR-015 promised would run "at each bring-up", and
   no document other than this one schedules it.
   `./scripts/db-isolation-sweep.sh`
-  Expect **84 rows, all PASS**: 36 on product-db (6 roles x 6 databases) and 48 on
-  platform-db (8 roles x 6 databases), of which 6 + 8 are `allow`. review counts
-  three roles (RFC-0029): `review_runtime` and `review_migrator` are allowed into
-  `review` only, and `review_owner` is rejected everywhere because it has no
-  `pg_hba` line. The row count is itself an assertion: the script fails if it
+  Expect **252 rows, all PASS**: 147 on product-db (21 roles x 7 databases) and
+  105 on platform-db (15 roles x 7 databases), of which 20 + 16 are `allow`
+  (counts from the script's matrix, 2026-12-17). Every service has three roles
+  (RFC-0029): `<svc>_runtime` and `<svc>_migrator` are allowed into the service's
+  own database only, and `<svc>_owner` is rejected everywhere because it has no
+  `pg_hba` line; `db_authz` (ADR-088) is allowed into `postgres` and every service
+  database. The row count is itself an assertion: the script fails if it
   parses fewer verdicts than the matrix has pairs, so "PASS" cannot mean "probed
   nothing". Run it with no cluster reachable and it says `FAIL … parsed 0
-  verdicts, expected 36`, not `PASS`. Two defects that used to sit on this row were fixed on
+  verdicts, expected 147`, not `PASS`. Two defects that used to sit on this row were fixed on
   2026-08-21 and should not be re-diagnosed: the arrays carried a retired
   **`auth`** role and database expecting an `allow` that pg_hba no longer has, and
   the script needed **bash 4** for `declare -A` while this machine ships bash 3.2
@@ -957,7 +959,11 @@ breaks a command copied from the Compose audit:
   sudo security delete-certificate -c homelab-ca -t /Library/Keychains/System.keychain
   ```
   Linux/NSS hosts use `certutil -d sql:$HOME/.pki/nssdb -A -t "C,," -n homelab-ca
-  -i /tmp/homelab-ca.crt` instead.
+  -i /tmp/homelab-ca.crt` instead. Delete the previous cluster's CA first with
+  `certutil -d sql:$HOME/.pki/nssdb -D -n homelab-ca || true`, repeated until it
+  fails when several entries exist: every fresh cluster mints a
+  new `homelab-ca`, and an old entry under the same nickname leaves the browser
+  rejecting the new chain (seen 2026-12-17).
   This is not a re-run of Compose Phase B. Compose proved the SPA works against
   services on localhost; what only the cluster can prove is the SPA talking to the
   **real edge** over **self-signed TLS** with an `iss` derived from
@@ -1553,7 +1559,7 @@ Preconditions: Compose gate <link/date> · tags pinned · previous cluster torn 
 | K0 machine | 8 | | tools present; ports free; N/N route hostnames resolve; multi-arch legs |
 | K1 bring-up | 8 | | `make up` <time> exit 0; N/N Kustomizations Ready; seed 8/8; worker version Current |
 | K2 delivery | 7 | | image↔pin table N/N exact; `auth` absent; 8/8 ResourceSets Ready |
-| K3 admission/secrets | 14 | | exceptions 2/2 live; OpenBAO self-unsealed; 4/4 MCP Ready + glsa_ token; K3.4 84/84; K3.7 guard 2/2; K3.8–K3.9 db-authz 10/10; K3.13 CDC path up; K3.14 slots failover/synced |
+| K3 admission/secrets | 14 | | exceptions 2/2 live; OpenBAO self-unsealed; 4/4 MCP Ready + glsa_ token; K3.4 252/252; K3.7 guard 2/2; K3.8–K3.9 db-authz 10/10; K3.13 CDC path up; K3.14 slots failover/synced |
 | K4 edge/identity | 13 | | 301 → 200; issuer `CN = homelab-ca`; both realms; both browser flows |
 | K5 signals | 11 | | traces rooted at edge; both log legs; 33/33 dashboards resolve; N VERIFY-AT-KIND markers closed |
 | K6 wrap | 3 | | `make down` removes cluster **and** registry |

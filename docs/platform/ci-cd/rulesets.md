@@ -41,8 +41,8 @@ flowchart TD
 | Without `dev` (trunk) | `~DEFAULT_BRANCH`, `refs/heads/main`, `refs/heads/dev` | Strict | Not created |
 | With `dev` (ADR-091) | `~DEFAULT_BRANCH`, `refs/heads/dev`; **excludes** `refs/heads/main` | Loose | `refs/heads/main` |
 
-On 2026-12-17 no application repository has `dev`, so all 14 have the trunk
-shape and `gh-main-branch-ruleset` exists nowhere yet.
+Since 2026-12-17 the 13 application repositories have `dev` and the dev/main
+shape; `pkg` has no `dev` and keeps the trunk shape.
 
 ## What the branch rulesets enforce
 
@@ -104,7 +104,9 @@ the base — is guarded for `main` by two other checks, both verified on
 | Release by tree ([ADR-092](../../proposals/adr/ADR-092-promote-the-tested-image-on-release/README.md), gha-workflows #179) | A release whose tree differs from the tree built and tested on a branch: no image exists, so the tag fails | e2e run 49965406458 |
 
 So in the dev/main model only a hotfix needs a back-merge, and `pr-checks`
-forces it. `dev` stays strict: that is where feature pull requests merge in
+fails every promotion until it lands. `pr-checks / validate-pr` is not a
+required check, so that failure is a red check to read, not a merge block (see
+[Planned rules](#planned-rules)). `dev` stays strict: that is where feature pull requests merge in
 parallel and can break each other.
 
 Rulesets stack, and when two rulesets cover one branch the stricter rule wins.
@@ -151,11 +153,13 @@ window.
 
 | Repository | Rulesets | Required checks |
 |---|---|---|
-| All 14: the 12 `*-service` repositories (`admin-service` included), `frontend`, `pkg` | `gh-standard-branch-ruleset` (trunk shape), `gh-release-tag-ruleset` | `check / Test`, strict |
+| The 13 application repositories: the 12 `*-service` repositories (`admin-service` included) and `frontend` | `gh-standard-branch-ruleset` (dev/main shape: `~DEFAULT_BRANCH`, `refs/heads/dev`, excludes `refs/heads/main`), `gh-main-branch-ruleset`, `gh-release-tag-ruleset` | `check / Test`; strict on `dev`, loose on `main` |
+| `pkg` | `gh-standard-branch-ruleset` (trunk shape), `gh-release-tag-ruleset` | `check / Test`, strict |
 | `auth-service` (archived, skipped) | `gh-standard-branch-ruleset` from before it was archived | `go-check / Test` (the retired check name) |
 
-Read from the live rulesets on 2026-12-17, after run 49986495067 (14 created,
-14 updated).
+Read from the live rulesets on 2026-12-17, after the 13 repositories created
+`dev` (`gh api repos/duynhlab/<repo>/rulesets` and
+`rules/branches/{dev,main}`).
 
 ## How the check name is matched
 
@@ -216,13 +220,14 @@ These are not applied by `gh-patcher` today.
 | Rule | Target | Purpose | Record |
 |---|---|---|---|
 | `gitleaks / Gitleaks Scan` required | `main`, `dev` | Secrets block a merge | [CI/CD standard](standard.md#required-checks) |
+| `pr-checks / validate-pr` required | `main`, `dev` | A wrong head branch or an unmerged hotfix blocks the merge, not only turns the check red | [CI/CD standard](standard.md#limits-and-gaps) |
 
 Two rules that used to be listed here are now in place:
 
 - Release tags cannot be moved or deleted: `gh-release-tag-ruleset`, above.
 - Only `dev`, `uat` and `hotfix/*` may open a pull request into `main`: this is
-  enforced by `pr-checks.yml` (gha-workflows #180), not by a ruleset rule, and
-  only in a repository that has `dev`.
+  checked by `pr-checks.yml` (gha-workflows #180), not by a ruleset rule, and
+  only in a repository that has `dev`. The check is not required yet.
 
 `main` does not require linear history: ADR-091 promotes `dev` into `main` with
 merge commits.

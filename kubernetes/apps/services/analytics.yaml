@@ -11,7 +11,7 @@ spec:
   defaultValues:
     name: analytics
     # The edge route and Admin navigation are live (RFC-0030 phases 9-10).
-    image_tag: "0.1.2" # {"$imagepolicy": "flux-system:analytics:tag"}
+    image_tag: "sha-e006f75" # {"$imagepolicy": "flux-system:analytics:tag"}
     namespace: analytics
     replicaCount: 1
     # Serves only /protected/ (staff realm); there is no customer-realm

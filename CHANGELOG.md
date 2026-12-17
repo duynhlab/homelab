@@ -198,7 +198,7 @@ Skeleton (copy what you need):
 
 - **ADR-091 accepted; ADR-092 added and accepted: release the tested image.**
   ADR-091 (`dev` + `main`, merge-commit promotion) now blocks a promotion
-  while a hotfix is not merged back, and no longer claims `build.yml` signs.
+  while a hotfix is not merged back.
   ADR-092 makes `build.yml` build once per source tree (`tree-<hash>` tag)
   and release by adding `X.Y.Z` to that digest instead of rebuilding: on
   `gha-workflows-e2e` the same commit `a913f07` gave `sha256:0f8276be…` on

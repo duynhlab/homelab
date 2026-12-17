@@ -37,9 +37,9 @@ The two builds do not produce the same image. On `gha-workflows-e2e`, tag
 change between two builds.
 
 The build attaches provenance and SBOM attestations to the pushed image index,
-and Trivy scans the image before push. It does not sign with cosign. Every
-result is tied to one digest, so a rebuilt release image carries none of the
-evidence gathered on the tested one.
+Trivy scans the image before push, and the caller's `docker-sign.yml` job signs
+the digest with keyless cosign. Every result is tied to one digest, so a
+rebuilt release image carries none of the evidence gathered on the tested one.
 
 [ADR-091](../ADR-091-dev-and-main-branch-promotion/) adds a `dev` integration
 line: Kind runs `dev` images for the E2E release audit, and `main` receives
@@ -58,9 +58,9 @@ as long as `main` holds no commit that `dev` lacks.
 ### Out of scope
 
 - The branch model; [ADR-091](../ADR-091-dev-and-main-branch-promotion/) owns it.
-- Image signing with cosign and signature verification at admission. They are
-  tracked in the CI/CD standard; this decision keeps them possible, because a
-  promoted image keeps its digest.
+- Signature verification at admission. It is tracked in the CI/CD standard;
+  this decision keeps it meaningful, because a promoted image keeps the digest
+  that was signed on the branch.
 - Binary release assets of tool repositories (`gh-patcher`), which are not
   deployed images.
 - Reproducible builds. They would make two builds match, but need pinned base
@@ -153,8 +153,9 @@ breaks it without any failure to notice. Option A fails loudly instead.
 
 - `X.Y.Z` and the `sha-<short>` that passed the Kind E2E audit point to the
   same digest; `crane digest` or `docker buildx imagetools inspect` proves it.
-- Provenance, SBOM and the pre-push scan stay valid for the release, and
-  cosign signing can be added later without re-signing at release time.
+- Provenance, SBOM, the pre-push scan and the cosign signature stay valid for
+  the release; signing it again at release time only adds a signature to the
+  same digest.
 - A promotion push builds nothing, so it runs in seconds.
 
 ### Negative consequences and accepted trade-offs

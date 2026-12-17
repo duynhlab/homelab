@@ -89,7 +89,7 @@ exists.
 
 - **`dev`** is the default branch and the integration line. Feature branches
   start from `dev` and are squash-merged into it. A push to `dev` builds,
-  scans and publishes `sha-<short>`. The Kind cluster is the dev
+  scans, signs and publishes `sha-<short>`. The Kind cluster is the dev
   environment: homelab pins `dev` images there for integration and the E2E
   audit.
 - **`main`** is the release line. It changes only through a promotion pull
@@ -233,5 +233,5 @@ requires a new ADR that supersedes this one.
 | Date | Status / adoption | Change |
 |------|-------------------|--------|
 | 2026-12-16 | Proposed / Not started | Initial draft |
-| 2026-12-17 | Proposed / Not started | Tag releases the tested image (ADR-092); promotions blocked until hotfixes are merged back; removed the signing claim (`build.yml` does not sign) |
+| 2026-12-17 | Proposed / Not started | Tag releases the tested image (ADR-092); promotions blocked until hotfixes are merged back |
 | 2026-12-17 | Accepted / Not started | Accepted by the owner; tracker #1686 |

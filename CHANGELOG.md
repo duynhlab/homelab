@@ -205,6 +205,19 @@ Skeleton (copy what you need):
   push and `sha256:81672840…` on tag. Trackers #1686 and #1687 with
   sub-issues #1688–#1695; both at Adoption Not started.
 
+#### CI
+
+- **Rulesets for the dev/main model and release tags.** `gh-patcher` #41 adds
+  `gh-release-tag-ruleset` (`refs/tags/v*`: no update, no deletion), applied
+  to all 14 application repositories on 2026-12-17. A repository with a `dev`
+  branch now gets `dev` strict and `main` loose (`gh-main-branch-ruleset`,
+  `main` excluded from the strict ruleset): every promotion leaves a merge
+  commit on `main` that `dev` lacks, so a strict `main` would need a
+  `main → dev` sync pull request after every release. The `pr-checks`
+  back-merge check and the tree-pinned release of ADR-092 guard what strict
+  guarded. `docs/platform/ci-cd/rulesets.md` is rewritten around the two
+  shapes and drops the fixed token fault.
+
 ### Bugfix
 
 #### Observability

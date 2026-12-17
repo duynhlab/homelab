@@ -33,7 +33,7 @@ flowchart LR
     dev -->|"promotion PR<br/>merge commit"| main["main"]
     main -->|"tag vX.Y.Z<br/>adds X.Y.Z to the same digest"| img
     img -.->|"pin X.Y.Z, planned"| mini["mini-PC homelab<br/>RFC-0011, not deployed"]
-    hotfix["hotfix/*"] -->|"squash PR"| main
+    hotfix["hotfix/*"] -->|"merge-commit PR"| main
     main -.->|"back-merge PR after a hotfix"| dev
 
     classDef service fill:#cffafe,color:#164e63,stroke:#0891b2;
@@ -54,17 +54,16 @@ flowchart LR
 | `main` | — | — | — | `gh-main-branch-ruleset`, checks loose |
 | `uat` | `dev` | `main` | Merge commit | Optional; off until an environment can run it |
 | `feat/*`, `fix/*`, `chore/*`, `docs/*`, `refactor/*`, `ci/*`, `test/*`, `perf/*` | `dev` | `dev` | Squash | None; deleted on merge |
-| `hotfix/*` | `main` | `main`, then back-merged into `dev` | Squash into `main`, merge commit into `dev` | None; deleted on merge |
+| `hotfix/*` | `main` | `main`, then back-merged into `dev` | Merge commit into `main` and into `dev` | None; deleted on merge |
 
 `dev` is the default branch, so a new clone, a new pull request and Dependabot
 all start from `dev`. Every repository's `dependabot.yml` sets
 `target-branch: dev`.
 
 The `pr-checks / validate-pr` job checks the model in a repository that has
-`dev` (gha-workflows #180). It is **not a required check**: a red
-`validate-pr` does not stop a merge, and the merge method is not checked at
-all, so the maintainer reads the job before merging
-([standard § Limits and gaps](standard.md#limits-and-gaps)):
+`dev` (gha-workflows #180). It is a **required check** there, together with
+`check / Test` and `gitleaks / Gitleaks Scan`, and `gh-main-branch-ruleset`
+allows only merge commits into `main` ([Rulesets](rulesets.md)):
 
 | Pull request | Result |
 |---|---|
@@ -80,6 +79,8 @@ creates a commit `dev` does not contain, and the next promotion replays changes
 the merge commit's tree equals the `dev` tree, so `build.yml` on `main` finds
 the image `dev` built and does not rebuild it
 ([Pipeline § Build once per tree](pipeline.md#build-once-per-source-tree)).
+A hotfix also lands with a merge commit, since `main` allows no other method;
+its own commits still have one parent each, so the back-merge check finds them.
 
 ## Start a change
 
@@ -102,9 +103,10 @@ the image `dev` built and does not rebuild it
 `ghcr.io/duynhlab/<repo>/<repo>:sha-<short>` and `tree-<hash>` and signs the
 digest.
 
-With one maintainer, step 4's approval comes from the admin bypass
-(`gh pr merge --admin`); a reviewer team is tracked in
-[#1698](https://github.com/duynhlab/homelab/issues/1698).
+Step 4's approval comes from a `platform-team` member other than the author,
+the code owner of every application repository. Until that path is exercised
+the admin bypass (`gh pr merge --admin`) stands in for it
+([#1698](https://github.com/duynhlab/homelab/issues/1698)).
 
 ## Run a change on Kind
 
@@ -138,10 +140,9 @@ them. On 2026-12-17 Kind ran all 13 `dev` images this way (homelab #1699).
      --match-head-commit <tested dev SHA>
    ```
 
-   `--admin` is the bypass a single maintainer needs, because the author cannot
-   approve their own pull request
-   ([#1698](https://github.com/duynhlab/homelab/issues/1698)); drop it once a
-   reviewer approves.
+   Drop `--admin` once a `platform-team` member other than the author has
+   approved; the author cannot approve their own pull request
+   ([#1698](https://github.com/duynhlab/homelab/issues/1698)).
 
    `main` does not require the pull request to be up to date with `main`: each
    promotion leaves a merge commit that `dev` lacks, and a strict check would
@@ -193,7 +194,8 @@ and the next patch version. A tag is never moved.
 Use a hotfix when a release is broken and the next promotion is too far away.
 
 1. Branch from `main`: `git switch -c hotfix/<short-description> origin/main`.
-2. Fix it with a test, open a pull request into `main`, and squash-merge.
+2. Fix it with a test, open a pull request into `main`, and merge it with a
+   merge commit (the only method `main` allows).
    The `main` push runs `mode=build`, because the hotfix tree is new.
 3. Pin its `sha-<short>` on Kind and run the release gates on that commit, as in
    [Cut a release](#cut-a-release).

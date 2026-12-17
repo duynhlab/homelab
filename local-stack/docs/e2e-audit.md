@@ -656,6 +656,9 @@ $TCLI workflow list --namespace mop \
 #      is reached. If the session's TTL has not elapsed yet the read below returns
 #      200 — that is `pending`, not a failure. Leave the session untouched and
 #      re-run these three lines later; anything that mutates it re-arms the timer.
+#      The arming token outlives neither the TTL nor Phase B, so mint a fresh one
+#      for bob: a GET does not touch the session.
+TAT=$(USERNAME=bob $KCT)
 audit_curl -s -o /dev/null -w "A13 timer-410: %{http_code} (want 410)\n" \
   "$BASE/checkout/v1/private/checkout/sessions/$TSID" -H "Authorization: Bearer $TAT"
 docker compose exec -T postgres psql -U postgres -d checkout -t -c \
@@ -1134,6 +1137,10 @@ audit_curl -s -o /dev/null -X DELETE $BASE/cart/v1/private/cart -H "Authorizatio
 #      issues (admin-service src/routes/_authenticated/index.tsx), so a renamed
 #      filter or a dropped `total_items` fails here with the endpoint named
 #      rather than surfacing as a blank card nobody can attribute.
+#      A22 runs before A17 in this block, so it mints the staff token itself.
+KCT_STAFF=$(bash -c 'export KC_REALM=duynhlab-staff KC_CLIENT_ID=admin-portal \
+  KC_REDIRECT=http://localhost:3009/ USERNAME=duyne PASSWORD=p@ss1234; \
+  bash scripts/keycloak-token.sh')
 for q in \
   "inventory/v1/protected/balances?page=1&page_size=1&low_stock=true" \
   "order/v1/protected/orders?page=1&page_size=1&status=manual_review" \
@@ -1228,6 +1235,7 @@ done   # <svc>-migrate-1 → <svc>-migrate, <svc>-seed-1 → <svc>-seed, <svc>-a
 > the seeded realm user `bob` instead of a freshly registered one, which is why
 > A13 now clears bob's leftover session before arming.
 
+```bash
 # A25. THE ANALYTICS PROTECTED SURFACE (RFC-0030 / ADR-069). One endpoint,
 #      three proofs. (1) The guard chain: tokenless 401, customer-realm 401 at
 #      the edge, and -- the part only this row has -- a VALID staff login that
@@ -1255,6 +1263,7 @@ GATE=compose scripts/analytics-failure-drill.sh     # ClickHouse paused: 503 in 
 # want: every A25 check `rate==1.0`; the drills print PASS with the measured
 # transition ages. A stale transition under 120 s or an unavailable one under
 # 300 s is a contract failure, not a timing nit.
+```
 
 ## Phase B — real browser (agent-browser, ~8 min)
 

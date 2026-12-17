@@ -51,10 +51,10 @@ feature pull requests target `dev`, a promotion pull request moves `dev` into
 
 | Job | Shared workflow | What it proves | Blocks the merge |
 |---|---|---|---|
-| `pr-checks` | `pr-checks.yml` | Into `dev`: the branch name starts with an allowed prefix (`feat/`, `fix/`, `chore/`, `docs/`, `refactor/`, `ci/`, …) or is `main` (back-merge). Into `main`: the head is `dev`, `uat` or `hotfix/*`, and a promotion fails while `main` holds a hotfix that `dev` lacks ([Branching and release](branching-and-release.md#branches)). Posts the PR to Slack | No |
+| `pr-checks` | `pr-checks.yml` | Into `dev`: the branch name starts with an allowed prefix (`feat/`, `fix/`, `chore/`, `docs/`, `refactor/`, `ci/`, …) or is `main` (back-merge). Into `main`: the head is `dev`, `uat` or `hotfix/*`, and a promotion fails while `main` holds a hotfix that `dev` lacks ([Branching and release](branching-and-release.md#branches)). Posts the PR to Slack | Yes, in a repository with `dev` |
 | `check` | `check.yml` | Go: unit tests with `-race` (`Test`), `golangci-lint` plus the fleet lint policy (`Lint`), integration tests (`Integration Test`). Node: `npm ci` and `npm run build` (`Test`), `npm run lint` (`Lint`) | `check / Test` only |
 | `security` | `security.yml` | Go: `govulncheck` finds no reachable vulnerability. Both languages: Dependency Review finds no new vulnerable dependency in the pull request. `Security Gate` sums the two | No |
-| `gitleaks` | `gitleaks.yml` | No secret in the commits; findings go to the Security tab as SARIF, redacted | No |
+| `gitleaks` | `gitleaks.yml` | No secret in the commits; findings go to the Security tab as SARIF, redacted | Yes, in a repository with `dev` |
 | `sonar` | `sonarqube.yml` | SonarQube Cloud analysis (code, tests and workflow YAML); Go services upload unit and integration coverage; waits for `check` and `gitleaks` | No (gate not enforced) |
 | `notify` | `status.yml` | Posts the run's result to Slack and a Google Sheet | No |
 
@@ -122,7 +122,7 @@ The diagram shows a Go service. `release-binary` (tags only) and the
 4. **`trivy-report`** rescans the pushed digest for `CRITICAL`, `HIGH` and
    `MEDIUM`, without failing, and uploads SARIF to the Security tab. The SPAs
    call it `trivy-scan` and fail on `CRITICAL` or `HIGH`; their `docker-sign`
-   waits for it.
+   waits for it after a build.
 5. **`notify`** runs even when an earlier job failed.
 
 A branch push publishes `sha-<short>`, plus `tree-<hash>` when it built the
@@ -150,11 +150,10 @@ is `build`. `reuse` and `promote` copy the index with
 `docker buildx imagetools create` and then check that every new tag resolves to
 the source digest, so the tags cannot drift apart.
 
-`docker-sign` signs the digest the job outputs in every mode in the Go
-services. In `reuse` and `promote` the `scan-status` output is not `pass`, so
-`trivy-report` is skipped; in `frontend` and `admin-service` `docker-sign`
-waits for `trivy-scan` and is skipped with it, and the digest keeps only the
-signature of its `dev` build ([standard § Limits and gaps](standard.md#limits-and-gaps)).
+`docker-sign` signs the digest the job outputs in every mode. In `reuse` and
+`promote` the `scan-status` output is `skipped`, so the scan job is skipped. In
+`frontend` and `admin-service`, `docker-sign` runs when `trivy-scan` passed or
+was skipped for that reason, and never after a failed scan.
 
 ## On a release tag `vX.Y.Z`
 
@@ -169,10 +168,8 @@ since that build fails the release before any tag is added.
 | Image tags | `X.Y.Z` and `X.Y` (no leading `v`) on the tested digest; the tag run does not publish `sha-<short>` |
 | Binary (Go services) | `release-binary` runs `goreleaser.yml`: `<repo>-<version>-linux-amd64.tar.gz`, `checksums.txt`, and a Cosign keyless signature over the checksums, attached to a GitHub Release |
 
-`release-binary` needs `check` and `sonar`, not `build`. A tag whose `build`
-fails still publishes its binary release; this was seen on
-`gha-workflows-e2e` and is open on
-[#1687](https://github.com/duynhlab/homelab/issues/1687).
+`release-binary` needs `build`, so a tag whose image step fails publishes no
+binary release.
 
 `X.Y` moves to the newest patch. Pin `X.Y.Z`.
 

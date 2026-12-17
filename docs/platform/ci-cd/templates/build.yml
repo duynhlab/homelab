@@ -47,13 +47,9 @@ on:
     branches: [dev, main]
     tags: ['v*']
 
+# Least privilege at the top; each job widens its own scope.
 permissions:
   contents: read
-  packages: write
-  pull-requests: read
-  id-token: write
-  actions: read
-  security-events: write
 
 jobs:
   # ──────────────────────────────────────────────────
@@ -70,6 +66,8 @@ jobs:
       policy-lint-blocking: true
       integration: true
       integration-command: 'go test -tags=integration -covermode=atomic -coverprofile=coverage-integration.out ./internal/core/repository/...'
+    permissions:
+      contents: read
 
   # ──────────────────────────────────────────────────
   # 1a. Dependency Security (govulncheck; Dependency Review runs on PRs only)
@@ -104,6 +102,9 @@ jobs:
       integration-coverage: true
     secrets:
       SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+    permissions:
+      contents: read
+      pull-requests: read
 
   # ──────────────────────────────────────────────────
   # 3a. Build, Scan & Push Docker Image
@@ -175,7 +176,8 @@ jobs:
   # signature. Opt out by removing this job (and its entry in notify.needs).
   # ──────────────────────────────────────────────────
   release-binary:
-    needs: [check, sonar]
+    # After build: a tag whose image step failed publishes no release.
+    needs: [check, sonar, build]
     if: startsWith(github.ref, 'refs/tags/v')
     uses: duynhlab/gha-workflows/.github/workflows/goreleaser.yml@8862a21c7de9207ce7a60f38235e018f27c6a421 # main
     permissions:
@@ -196,3 +198,6 @@ jobs:
       SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
       GSHEET_CLIENT_EMAIL: ${{ secrets.GSHEET_CLIENT_EMAIL }}
       GSHEET_PRIVATE_KEY: ${{ secrets.GSHEET_PRIVATE_KEY }}
+    permissions:
+      actions: read
+      contents: read

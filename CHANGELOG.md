@@ -162,6 +162,12 @@ Skeleton (copy what you need):
 
 #### Docs
 
+- **CI/CD pages match the enforced gates.** `standard.md`, `rulesets.md`,
+  `branching-and-release.md` and `pipeline.md` describe the required
+  `pr-checks` and `gitleaks` checks, merge-commit-only `main` (hotfixes
+  included), the `platform-team` code owner, and the SPA signing and
+  `release-binary` fixes; the workflow templates carry the same hardening.
+
 - **CI/CD docs describe the adopted dev/main model and release by digest.**
   `branching-and-release.md` is rewritten around `dev` (default branch, run on
   Kind) and `main` (promotion by merge commit, then a tag), with the
@@ -212,6 +218,11 @@ Skeleton (copy what you need):
 
 #### Proposals
 
+- **ADR-091 and ADR-092 History** record the enforced dev/main gates and the
+  signing and binary-release fixes; the CI/CD standard's gap list shrinks to
+  the SonarQube Cloud gate, `dev` analysis, admission-time signature checks, the
+  pushed-digest scan and the unexercised reviewer path.
+
 - **ADR-091 and ADR-092 adopted.** All 13 application repositories run
   `dev` + `main` with `gha-workflows` `8862a21`, and the first release on
   2026-12-17 promoted 13 `dev` heads by merge commit (`main` builds
@@ -229,6 +240,17 @@ Skeleton (copy what you need):
   sub-issues #1688–#1695; both at Adoption Not started.
 
 #### CI
+
+- **dev/main gates enforced** (gh-patcher #42; the 13 application
+  repositories' `ci: harden the pipeline for the dev/main model` pull
+  requests). In a repository with `dev`, `pr-checks / validate-pr` and
+  `gitleaks / Gitleaks Scan` are required checks, `main` accepts merge commits
+  only, and `platform-team` is granted `push` and listed in `CODEOWNERS` so an
+  approval need not come from the author (#1698). The callers grant only
+  `contents: read` at the top of `build.yml`, cancel superseded `check.yml`
+  runs, sign the digest in the SPAs' `reuse` and `promote` runs, and make
+  `release-binary` wait for `build` (#1687). A failed `gh-patcher` run now
+  exits 1 (gh-patcher #31).
 
 - **Rulesets for the dev/main model and release tags.** `gh-patcher` #41 adds
   `gh-release-tag-ruleset` (`refs/tags/v*`: no update, no deletion), applied
@@ -267,6 +289,15 @@ Skeleton (copy what you need):
 ### Dependency
 
 #### Services
+
+- **Dependency wave on `dev` (2026-12-17).** The 10 Postgres services move to
+  `pgx` 5.13 (GHSA-w9rp-vfrh-q8vv; a connection-closed error is no longer
+  retried as safe) and `testcontainers-go` 0.45, nine of them to `grpc` 1.86; order and
+  checkout to `go.temporal.io/sdk` 1.53; product to `go-redis` 9.24.1 (the
+  cache's SCAN loop ranges over `Vals`); analytics to `clickhouse-go` 2.52 and
+  `ch-go` 0.76; nine services to `pkg/authmw` 0.39 (error codes on 401/503).
+  The SPAs take their minor-and-patch groups and Node 26.14. Gated by one
+  local-stack E2E audit on the merged `dev` SHAs.
 
 - **Services pinned to the workload-profile-label release** (user 2.5.8,
   product 1.16.9, inventory 0.9.8, cart 2.4.8, order 2.10.9, review 2.6.7,

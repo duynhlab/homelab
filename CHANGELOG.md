@@ -168,9 +168,10 @@ Skeleton (copy what you need):
   `pr-checks` table, `--match-head-commit` promotion, the `mode=reuse` and
   `mode=promote` checks and the hotfix back-merge. `pipeline.md` adds § Build
   once per source tree; `standard.md` makes build-once and release-by-promotion
-  MUST rules and lists three new gaps: the SPAs' `main` and tag runs skip
-  `docker-sign`, `release-binary` does not wait for `build` (#1687), and merges
-  go through the admin bypass (#1698). `rulesets.md` shows the live dev/main
+  MUST rules and lists four new gaps: `pr-checks / validate-pr` is not a
+  required check and no rule forces a merge commit, the SPAs' `main` and tag
+  runs skip `docker-sign`, `release-binary` does not wait for `build` (#1687),
+  and merges go through the admin bypass (#1698). `rulesets.md` shows the live dev/main
   shape, the templates pin `gha-workflows` `8862a21`, and
   `application-delivery.md` and `local-stack/README.md` pin `dev` images on
   Kind. Runbooks: K3.4 expects 252 pairs (the matrix grew with RFC-0029),

@@ -290,6 +290,15 @@ Skeleton (copy what you need):
 
 #### Services
 
+- **Dependency wave on `dev` (2026-12-17).** The 10 Postgres services move to
+  `pgx` 5.13 (GHSA-w9rp-vfrh-q8vv; a connection-closed error is no longer
+  retried as safe) and `testcontainers-go` 0.45, nine of them to `grpc` 1.86; order and
+  checkout to `go.temporal.io/sdk` 1.53; product to `go-redis` 9.24.1 (the
+  cache's SCAN loop ranges over `Vals`); analytics to `clickhouse-go` 2.52 and
+  `ch-go` 0.76; nine services to `pkg/authmw` 0.39 (error codes on 401/503).
+  The SPAs take their minor-and-patch groups and Node 26.14. Gated by one
+  local-stack E2E audit on the merged `dev` SHAs.
+
 - **Services pinned to the workload-profile-label release** (user 2.5.8,
   product 1.16.9, inventory 0.9.8, cart 2.4.8, order 2.10.9, review 2.6.7,
   shipping 1.10.7, notification 2.4.7, payment 2.8.7, checkout 0.13.9,

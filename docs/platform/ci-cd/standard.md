@@ -178,7 +178,11 @@ The full procedure is in [Branching and release](branching-and-release.md).
 
 - `main` **MUST NOT** accept direct pushes or force pushes.
 - A `vX.Y.Z` tag **MUST** follow semantic versioning and **MUST NOT** be moved
-  or deleted once pushed.
+  or deleted once pushed (enforced by `gh-release-tag-ruleset`).
+- In the dev/main model, `dev` **MUST** require pull requests to be up to date
+  (strict); `main` **MUST NOT**, and a promotion **MUST** fail while `main`
+  holds a hotfix not merged back into `dev`
+  ([Rulesets](rulesets.md#why-main-is-loose-in-the-devmain-model)).
 - A release **MUST** pass the [Kind E2E audit](../kind-e2e-audit.md) on the
   commits it releases, and the evidence **MUST** be in the pull request that
   pins the release.
@@ -222,7 +226,6 @@ repositories and `gha-workflows` `d65de35`.
 | Top-level permissions are least-privilege | All 13: `build.yml` grants `packages: write` and `id-token: write` at the top level |
 | `check.yml` cancels superseded runs | All 13: no `concurrency:` block |
 | SonarQube Cloud gate enforced | All 13 pass `fail-on-quality-gate: false` |
-| `check / Test` required by the live ruleset | `inventory-service`, `payment-service`, `checkout-service`, `analytics-service`, `admin-service`: no ruleset until the `gh-patcher` token is fixed ([Rulesets § Known faults](rulesets.md#known-faults)) |
 | Signature verified at admission | Platform-wide: no Kyverno verify policy |
 | `dev` branch | All 13 ([ADR-091](../../proposals/adr/ADR-091-dev-and-main-branch-promotion/README.md) not adopted) |
 | The scanned image is the pushed digest | `build.yml` scans a single-platform amd64 `--load` build, then pushes a second, multi-platform build; the arm64 leg is scanned by digest after the push |

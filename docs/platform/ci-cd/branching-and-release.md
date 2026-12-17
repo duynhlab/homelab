@@ -137,7 +137,12 @@ them.
 
 1. With the candidate running on Kind and the Kind E2E audit `ELIGIBLE`, open a
    pull request from `dev` into `main`. Paste the evidence table into its body.
-2. Merge it with a **merge commit**.
+2. Merge it with a **merge commit**. `main` does not require the pull request to
+   be up to date with `main`: each promotion leaves a merge commit that `dev`
+   lacks, and a strict check would demand a `main → dev` sync after every
+   release. `pr-checks` blocks the promotion instead when a hotfix is not
+   merged back — see
+   [Rulesets](rulesets.md#why-main-is-loose-in-the-devmain-model).
 3. Tag the merge commit on `main` as above.
 4. Pin `X.Y.Z` in the mini-PC homelab's overlay (reference — RFC-0011, not
    deployed). Kind keeps running `dev`.
@@ -173,8 +178,8 @@ Use a hotfix when a release is broken and the next promotion is too far away.
 
 - Tags are annotated, `vX.Y.Z`, on a commit of `main`.
 - A pushed tag is never moved or deleted; fix a bad release with the next patch.
-  The ruleset does not yet block tag updates — see
-  [Rulesets](rulesets.md#planned-rules).
+  `gh-release-tag-ruleset` enforces this on `v*` tags in every application
+  repository — see [Rulesets](rulesets.md#release-tags).
 - Image tags drop the `v`: tag `v2.6.0` publishes `2.6.0`.
 
 ## Turn on `uat`

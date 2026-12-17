@@ -11,7 +11,7 @@ decides which image each environment runs.
 | **Workflow files per repo** | `check.yml` (pull requests) and `build.yml` (pushes and `v*` tags) |
 | **Shared library** | `duynhlab/gha-workflows`, pinned by commit SHA and bumped by Dependabot. One `check.yml` (`language: go` or `node`), `security.yml` and `build.yml` serve every repository |
 | **Branches today** | `main` only — feature branches squash-merge into `main` |
-| **Branches proposed** | `dev` + `main`, optional `uat` — [ADR-091](../../proposals/adr/ADR-091-dev-and-main-branch-promotion/README.md) (Proposed, not adopted) |
+| **Branches planned** | `dev` + `main`, optional `uat` — [ADR-091](../../proposals/adr/ADR-091-dev-and-main-branch-promotion/README.md) (Accepted, not adopted); a release tags the tested image — [ADR-092](../../proposals/adr/ADR-092-promote-the-tested-image-on-release/README.md) (Accepted, not adopted) |
 | **Environments** | Kind runs the `homelab` pins; the mini-PC homelab that will run tags is [RFC-0011](../../proposals/rfc/RFC-0011/) (provisional, not deployed) |
 | **Release artifact** | Image `ghcr.io/duynhlab/<repo>/<repo>:X.Y.Z`, Cosign-signed; Go services also publish a GoReleaser binary on GitHub Releases |
 

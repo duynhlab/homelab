@@ -68,7 +68,7 @@ used as in RFC 2119. A rule marked **Gap** is not met by every repository today;
 
 Branch triggers follow [ADR-091](../../proposals/adr/ADR-091-dev-and-main-branch-promotion/README.md):
 
-| File | Today | Proposed (ADR-091, not adopted) |
+| File | Today | Planned (ADR-091, Accepted, not adopted) |
 |---|---|---|
 | `check.yml` | `pull_request` to `main` | `pull_request` to `dev`, `main` |
 | `build.yml` | `push` to `main`, tags `v*` | `push` to `dev`, `main`, tags `v*` |
@@ -226,7 +226,7 @@ repositories and `gha-workflows` `d65de35`.
 | Signature verified at admission | Platform-wide: no Kyverno verify policy |
 | `dev` branch | All 13 ([ADR-091](../../proposals/adr/ADR-091-dev-and-main-branch-promotion/README.md) not adopted) |
 | The scanned image is the pushed digest | `build.yml` scans a single-platform amd64 `--load` build, then pushes a second, multi-platform build; the arm64 leg is scanned by digest after the push |
-| A release promotes the tested digest | All 13: a `v*` tag rebuilds the commit instead of retagging the digest `main` built and tested; open design topic "build once, promote by digest", alongside [ADR-091](../../proposals/adr/ADR-091-dev-and-main-branch-promotion/README.md) |
+| A release promotes the tested digest | All 13: a `v*` tag rebuilds the commit instead of retagging the digest `main` built and tested; **planned** — [ADR-092](../../proposals/adr/ADR-092-promote-the-tested-image-on-release/README.md) (Accepted, not adopted) |
 
 The shared library meets these rules for every caller as of `d65de35`
 (`gha-workflows` #164–#171): shared workflows call each other by SHA, never

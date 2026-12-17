@@ -22,7 +22,7 @@
 # Binary release: the release-binary job publishes a GoReleaser binary release
 # (keyless-signed) on v* tags. Omit that job for services without one.
 #
-# dev is ADR-091 (Proposed); a repo without dev never fires it. Add uat only
+# dev is ADR-091 (Accepted, not adopted); a repo without dev never fires it. Add uat only
 # when an environment can run it (branching-and-release.md § Turn on uat).
 #
 # Dynamic naming: Uses ${{ github.event.repository.name }} so this file is

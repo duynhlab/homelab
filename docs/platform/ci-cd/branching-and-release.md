@@ -11,8 +11,8 @@ proposes.
 | **Page type** | How-to |
 | **Applies to** | The 13 application repositories. Library and infrastructure repos (`pkg`, `helm-charts`, `gha-workflows`, `images`, `homelab`) stay trunk-based on `main` |
 | **Today** | One long-lived branch, `main`. No repository has `dev` (checked 2026-12-16) |
-| **Proposed** | `dev` (default, runs on Kind) + `main` (releases), optional `uat` — ADR-091, Proposed, not adopted |
-| **Release** | Annotated tag `vX.Y.Z` on `main` → image `X.Y.Z` |
+| **Planned** | `dev` (default, runs on Kind) + `main` (releases), optional `uat` — ADR-091, Accepted, not adopted ([#1686](https://github.com/duynhlab/homelab/issues/1686)) |
+| **Release** | Annotated tag `vX.Y.Z` on `main` → image `X.Y.Z`, rebuilt today; **planned** — [ADR-092](../../proposals/adr/ADR-092-promote-the-tested-image-on-release/README.md): the tag adds `X.Y.Z` to the tested digest |
 | **Who decides what runs** | A pin pull request in `homelab` (`kubernetes/apps/services/<name>.yaml`, `image_tag`) |
 | **Not this page** | What the CI jobs do ([Pipeline](pipeline.md)); homelab's own branches and commits ([git-pr skill](../../../.agents/skills/git-pr/SKILL.md)) |
 

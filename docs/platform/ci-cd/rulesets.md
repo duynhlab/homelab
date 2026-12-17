@@ -54,12 +54,16 @@ only the strictness of the required check differs.
 | **Block force pushes** | `non_fast_forward` |
 | **Block deletion** | `deletion` |
 | **Require a pull request** | 1 approval; code-owner review; approval of the last push by someone other than its author; stale approvals dismissed on push; all threads resolved |
-| **Allowed merge methods** | merge, squash, rebase (repository settings allow all three in all 14 repositories, read 2026-12-17) |
-| **Required status checks** | `check / Test`. **Strict** (the branch must be up to date with its base) in `gh-standard-branch-ruleset`; **loose** in `gh-main-branch-ruleset` |
+| **Allowed merge methods** | `gh-main-branch-ruleset`: merge commit only. `gh-standard-branch-ruleset`: merge, squash, rebase (the repository settings allow all three) |
+| **Required status checks** | `check / Test`, plus `pr-checks / validate-pr` and `gitleaks / Gitleaks Scan` in a repository that has `dev`. **Strict** (the branch must be up to date with its base) in `gh-standard-branch-ruleset`; **loose** in `gh-main-branch-ruleset` |
 | **Bypass** | Organization admins and repository admins, for pull requests only (`bypass_mode: pull_request`): they can merge a pull request that fails the rules, but cannot push directly |
 
-The author of a pull request cannot approve it. With one maintainer, merging
-needs the admin bypass (`gh pr merge --admin`).
+The author of a pull request cannot approve it. `gh-patcher` grants
+`platform-team` `push` on every repository, and each application repository's
+`CODEOWNERS` lists `@duynhlab/platform-team`, so a member who did not write the
+pull request gives the code-owner approval. Until that path is exercised,
+merges use the admin bypass (`gh pr merge --admin`,
+[#1698](https://github.com/duynhlab/homelab/issues/1698)).
 
 `deletion` on `main` is also what keeps `main` alive in the back-merge: every
 repository has "Automatically delete head branches" on, and the back-merge pull
@@ -104,9 +108,8 @@ the base — is guarded for `main` by two other checks, both verified on
 | Release by tree ([ADR-092](../../proposals/adr/ADR-092-promote-the-tested-image-on-release/README.md), gha-workflows #179) | A release whose tree differs from the tree built and tested on a branch: no image exists, so the tag fails | e2e run 49965406458 |
 
 So in the dev/main model only a hotfix needs a back-merge, and `pr-checks`
-fails every promotion until it lands. `pr-checks / validate-pr` is not a
-required check, so that failure is a red check to read, not a merge block (see
-[Planned rules](#planned-rules)). `dev` stays strict: that is where feature pull requests merge in
+fails every promotion until it lands. `pr-checks / validate-pr` is a required
+check, so that failure blocks the merge. `dev` stays strict: that is where feature pull requests merge in
 parallel and can break each other.
 
 Rulesets stack, and when two rulesets cover one branch the stricter rule wins.
@@ -153,7 +156,7 @@ window.
 
 | Repository | Rulesets | Required checks |
 |---|---|---|
-| The 13 application repositories: the 12 `*-service` repositories (`admin-service` included) and `frontend` | `gh-standard-branch-ruleset` (dev/main shape: `~DEFAULT_BRANCH`, `refs/heads/dev`, excludes `refs/heads/main`), `gh-main-branch-ruleset`, `gh-release-tag-ruleset` | `check / Test`; strict on `dev`, loose on `main` |
+| The 13 application repositories: the 12 `*-service` repositories (`admin-service` included) and `frontend` | `gh-standard-branch-ruleset` (dev/main shape: `~DEFAULT_BRANCH`, `refs/heads/dev`, excludes `refs/heads/main`), `gh-main-branch-ruleset`, `gh-release-tag-ruleset` | `check / Test`, `pr-checks / validate-pr`, `gitleaks / Gitleaks Scan`; strict on `dev`, loose on `main`; `main` merge commit only |
 | `pkg` | `gh-standard-branch-ruleset` (trunk shape), `gh-release-tag-ruleset` | `check / Test`, strict |
 | `auth-service` (archived, skipped) | `gh-standard-branch-ruleset` from before it was archived | `go-check / Test` (the retired check name) |
 
@@ -210,7 +213,6 @@ run fails with `401 Bad credentials`. The token was replaced on 2026-12-16.
 
 | Fault | Effect | Fix |
 |---|---|---|
-| A failed run exits 0: `worker.go` logs the start error and shuts down with the default exit code, and per-repository failures under `CONTINUE_ON_ERROR: "true"` also end in 0 | A failed run shows success; an expired token went unnoticed from 2026-10-25 until it was replaced on 2026-12-16 | Exit non-zero on a start error or any failed patch — [`duynhlab/gh-patcher#31`](https://github.com/duynhlab/gh-patcher/issues/31) |
 | `PATCH_STANDARD_RULESET_DISABLED` is parsed but never read | Only `PATCH_RULESET_DISABLED` turns the branch rulesets off | Not tracked yet |
 
 ## Planned rules
@@ -219,15 +221,16 @@ These are not applied by `gh-patcher` today.
 
 | Rule | Target | Purpose | Record |
 |---|---|---|---|
-| `gitleaks / Gitleaks Scan` required | `main`, `dev` | Secrets block a merge | [CI/CD standard](standard.md#required-checks) |
-| `pr-checks / validate-pr` required | `main`, `dev` | A wrong head branch or an unmerged hotfix blocks the merge, not only turns the check red | [CI/CD standard](standard.md#limits-and-gaps) |
 
 Two rules that used to be listed here are now in place:
 
 - Release tags cannot be moved or deleted: `gh-release-tag-ruleset`, above.
 - Only `dev`, `uat` and `hotfix/*` may open a pull request into `main`: this is
   checked by `pr-checks.yml` (gha-workflows #180), not by a ruleset rule, and
-  only in a repository that has `dev`. The check is not required yet.
+  only in a repository that has `dev`, where the check is required.
+- `pr-checks / validate-pr` and `gitleaks / Gitleaks Scan` are required in
+  every repository that has `dev` (gh-patcher #42, 2026-12-17).
+- A failed `gh-patcher` run exits 1 (gh-patcher #31).
 
 `main` does not require linear history: ADR-091 promotes `dev` into `main` with
 merge commits.

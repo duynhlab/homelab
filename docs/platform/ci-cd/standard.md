@@ -171,7 +171,8 @@ pass these checks before it merges:
 
 | Repository type | Required checks |
 |---|---|
-| Go service, React SPA, `pkg` | `check / Test`. `security / Security Gate`, `gitleaks / Gitleaks Scan` and `sonar / SonarCloud Analysis` run on every application pull request but are not required |
+| Go service, React SPA (repositories with `dev`) | `check / Test`, `pr-checks / validate-pr`, `gitleaks / Gitleaks Scan`. `security / Security Gate` and `sonar / SonarCloud Analysis` run on every pull request but are not required |
+| `pkg` (no `dev`) | `check / Test` |
 
 - A required check **MUST** run on every pull request. A check skipped by a path
   filter never reports, and the pull request waits forever.
@@ -228,22 +229,24 @@ compromised `gha-workflows` merge that a reviewer approves.
 
 ## Limits and gaps
 
-Checked 2026-12-16 against the caller workflows of the 13 application
-repositories and `gha-workflows` `d65de35`; the signing, binary-release and
-approval rows on 2026-12-17, from the release runs on `8862a21`.
+Checked 2026-12-17 against the caller workflows on `dev` of the 13
+application repositories, the live rulesets and SonarQube Cloud.
 
 | Rule | Who does not meet it |
 |---|---|
-| Third-party actions pinned by SHA | `checkout-service`: `promote-region.yml` uses `docker/login-action@v4` |
-| Top-level permissions are least-privilege | All 13: `build.yml` grants `packages: write` and `id-token: write` at the top level |
-| `check.yml` cancels superseded runs | All 13: no `concurrency:` block |
-| SonarQube Cloud gate enforced | All 13 pass `fail-on-quality-gate: false` |
+| SonarQube Cloud gate enforced | All 13 pass `fail-on-quality-gate: false`. The gate of `main` is `OK` in the 11 Go services; `frontend` and `admin-service` keep their main-branch analysis under the name `master` |
+| `dev` is analysed by SonarQube Cloud | All 13: the organization's plan keeps analyses of the main branch only, so `dev` is listed with no analysis and the API refuses to read it |
 | Signature verified at admission | Platform-wide: no Kyverno verify policy |
 | The scanned image is the pushed digest | `build.yml` scans a single-platform amd64 `--load` build, then pushes a second, multi-platform build; the arm64 leg is scanned by digest after the push |
-| Every run that tags a digest signs it | `frontend`, `admin-service`: `docker-sign` waits for `trivy-scan`, which is skipped in `reuse` and `promote`, so the `main` and tag runs sign nothing. The digest carries the signature of its `dev` build ([#1687](https://github.com/duynhlab/homelab/issues/1687)) |
-| A release publishes nothing when its image step fails | The 11 Go services: `release-binary` needs `check` and `sonar`, not `build`, so a tag whose `build` fails still publishes the binary release ([#1687](https://github.com/duynhlab/homelab/issues/1687)) |
-| The dev/main pull request rules block a merge | All 13: `pr-checks / validate-pr` is not a required check (the rulesets require only `check / Test`), and no rule restricts a promotion to a merge commit; `main` allows merge, squash and rebase. Not tracked yet |
-| Every pull request into `dev` or `main` has an independent approval | All 13: one maintainer, so pull requests merge through the admin bypass ([#1698](https://github.com/duynhlab/homelab/issues/1698)) |
+| Every pull request into `dev` or `main` has an independent approval | All 13: `@duynhlab/platform-team` is a code owner with `push`, so a member other than the author can approve, but until that path is exercised merges still use the admin bypass ([#1698](https://github.com/duynhlab/homelab/issues/1698)) |
+
+Closed on 2026-12-17 by gh-patcher #42 and the 13 `ci: harden the pipeline
+for the dev/main model` pull requests into `dev`: `checkout-service` pins
+`docker/login-action` by SHA; `build.yml` grants only `contents: read` at the
+top level; `check.yml` cancels superseded runs; the SPAs sign the digest in
+`reuse` and `promote` runs too; `release-binary` needs `build`;
+`pr-checks / validate-pr` and `gitleaks / Gitleaks Scan` are required; and
+`main` takes merge commits only.
 
 The shared library meets these rules for every caller as of `d65de35`
 (`gha-workflows` #164–#171): shared workflows call each other by SHA, never

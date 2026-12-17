@@ -7,10 +7,12 @@
 # This workflow only handles push events. By not mixing pull_request triggers,
 # GitHub status check names stay clean (no "(push)" suffix).
 #
-# Image tags (see gha-workflows/build.yml): branch push -> :sha-<short>;
-# tag v* -> :X.Y.Z + :X.Y. No :latest, no branch tags, and a tag build does not
-# move :sha-<short>. A v* tag runs the FULL pipeline (test, scan, build, sign),
-# so the release image is a rebuild of the commit, freshly verified.
+# Image tags (see gha-workflows/build.yml): branch push -> :sha-<short>, plus
+# :tree-<hash> when it builds; tag v* -> :X.Y.Z + :X.Y. No :latest, no branch
+# tags, and a tag build does not move :sha-<short>. Each source tree is built
+# once (ADR-092): a push whose tree has an image only adds :sha-<short>, and a
+# v* tag reruns the checks, rescans that digest and adds :X.Y.Z; it never
+# rebuilds, and fails when the tree has no image.
 #
 # Platforms: linux/amd64 + linux/arm64. The amd64 image is scanned before the
 # push; the arm64 image is scanned by digest right after it.
@@ -22,8 +24,9 @@
 # Binary release: the release-binary job publishes a GoReleaser binary release
 # (keyless-signed) on v* tags. Omit that job for services without one.
 #
-# dev is ADR-091 (Accepted, not adopted); a repo without dev never fires it. Add uat only
-# when an environment can run it (branching-and-release.md § Turn on uat).
+# dev and main follow ADR-091: features merge into dev, a promotion PR moves
+# dev into main. Add uat only when an environment can run it
+# (branching-and-release.md § Turn on uat).
 #
 # Dynamic naming: Uses ${{ github.event.repository.name }} so this file is
 # identical across all service repos — no placeholders to replace for image names.
@@ -55,10 +58,10 @@ permissions:
 jobs:
   # ──────────────────────────────────────────────────
   # 1. Test & Lint (gate before build) — runs on branches AND tags
-  # (a v* tag re-verifies the code before cutting the release).
+  # (a v* tag re-verifies the code before promoting the image).
   # ──────────────────────────────────────────────────
   check:
-    uses: duynhlab/gha-workflows/.github/workflows/check.yml@d65de359b8ba670b0c726607db9e427d3e7e16fb # main
+    uses: duynhlab/gha-workflows/.github/workflows/check.yml@8862a21c7de9207ce7a60f38235e018f27c6a421 # main
     with:
       language: go
       command-test: 'go test -race -coverprofile=coverage.out ./...'
@@ -72,7 +75,7 @@ jobs:
   # 1a. Dependency Security (govulncheck; Dependency Review runs on PRs only)
   # ──────────────────────────────────────────────────
   security:
-    uses: duynhlab/gha-workflows/.github/workflows/security.yml@d65de359b8ba670b0c726607db9e427d3e7e16fb # main
+    uses: duynhlab/gha-workflows/.github/workflows/security.yml@8862a21c7de9207ce7a60f38235e018f27c6a421 # main
     with:
       language: go
     permissions:
@@ -83,7 +86,7 @@ jobs:
   # 1b. Secret Detection (Gitleaks)
   # ──────────────────────────────────────────────────
   gitleaks:
-    uses: duynhlab/gha-workflows/.github/workflows/gitleaks.yml@d65de359b8ba670b0c726607db9e427d3e7e16fb # main
+    uses: duynhlab/gha-workflows/.github/workflows/gitleaks.yml@8862a21c7de9207ce7a60f38235e018f27c6a421 # main
     permissions:
       contents: read
       security-events: write
@@ -93,7 +96,7 @@ jobs:
   # ──────────────────────────────────────────────────
   sonar:
     needs: [check, gitleaks]
-    uses: duynhlab/gha-workflows/.github/workflows/sonarqube.yml@d65de359b8ba670b0c726607db9e427d3e7e16fb # main
+    uses: duynhlab/gha-workflows/.github/workflows/sonarqube.yml@8862a21c7de9207ce7a60f38235e018f27c6a421 # main
     with:
       project-key: 'duynhlab_${{ github.event.repository.name }}'
       organization: 'duynhlab'
@@ -105,11 +108,11 @@ jobs:
   # ──────────────────────────────────────────────────
   # 3a. Build, Scan & Push Docker Image
   # Built locally, scanned with Trivy, pushed only if the scan passes.
-  # Branch push -> :sha-<short>; tag v* -> :X.Y.Z + :X.Y (versioned release image).
+  # Branch push -> :sha-<short>; tag v* -> :X.Y.Z + :X.Y on the tested digest.
   # ──────────────────────────────────────────────────
   build:
     needs: [check, sonar]
-    uses: duynhlab/gha-workflows/.github/workflows/build.yml@d65de359b8ba670b0c726607db9e427d3e7e16fb # main
+    uses: duynhlab/gha-workflows/.github/workflows/build.yml@8862a21c7de9207ce7a60f38235e018f27c6a421 # main
     with:
       image-name: ${{ github.event.repository.name }}
       push: true
@@ -132,7 +135,7 @@ jobs:
   trivy-report:
     needs: [build]
     if: needs.build.outputs.scan-status == 'pass'
-    uses: duynhlab/gha-workflows/.github/workflows/trivy-scan.yml@d65de359b8ba670b0c726607db9e427d3e7e16fb # main
+    uses: duynhlab/gha-workflows/.github/workflows/trivy-scan.yml@8862a21c7de9207ce7a60f38235e018f27c6a421 # main
     with:
       image-ref: ghcr.io/${{ github.repository }}/${{ github.event.repository.name }}@${{ needs.build.outputs.digest }}
       severity: 'CRITICAL,HIGH,MEDIUM'
@@ -152,7 +155,7 @@ jobs:
   # ──────────────────────────────────────────────────
   docker-sign:
     needs: [build]
-    uses: duynhlab/gha-workflows/.github/workflows/docker-sign.yml@d65de359b8ba670b0c726607db9e427d3e7e16fb # main
+    uses: duynhlab/gha-workflows/.github/workflows/docker-sign.yml@8862a21c7de9207ce7a60f38235e018f27c6a421 # main
     with:
       tags: ${{ needs.build.outputs.tags }}
       digest: ${{ needs.build.outputs.digest }}
@@ -174,7 +177,7 @@ jobs:
   release-binary:
     needs: [check, sonar]
     if: startsWith(github.ref, 'refs/tags/v')
-    uses: duynhlab/gha-workflows/.github/workflows/goreleaser.yml@d65de359b8ba670b0c726607db9e427d3e7e16fb # main
+    uses: duynhlab/gha-workflows/.github/workflows/goreleaser.yml@8862a21c7de9207ce7a60f38235e018f27c6a421 # main
     permissions:
       contents: write
       id-token: write
@@ -185,7 +188,7 @@ jobs:
   notify:
     if: always()
     needs: [check, security, gitleaks, sonar, build, trivy-report, docker-sign, release-binary]
-    uses: duynhlab/gha-workflows/.github/workflows/status.yml@d65de359b8ba670b0c726607db9e427d3e7e16fb # main
+    uses: duynhlab/gha-workflows/.github/workflows/status.yml@8862a21c7de9207ce7a60f38235e018f27c6a421 # main
     with:
       slack_channel_id: "{{SLACK_CHANNEL_ID}}"
       gsheet_spreadsheet_id: "{{GSHEET_SPREADSHEET}}"

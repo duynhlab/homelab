@@ -25,12 +25,12 @@ flowchart LR
     Compose --> Audit["Full E2E audit<br/>Phases A + B + C"]
     Audit --> Decision{"Every row passes?"}
     Decision -->|"FAIL: fix and rebuild"| Worktree
-    Decision -->|"PASS"| Tag["Signed vX.Y.Z tag"]
-    Tag --> CI["CI test, scan, build,<br/>sign versioned image"]
-    CI --> Pin["Pin image in<br/>homelab manifests"]
+    Decision -->|"PASS"| CI["dev build: test, scan,<br/>sign sha-&lt;short&gt; image"]
+    CI --> Pin["Pin sha-&lt;short&gt; in<br/>homelab manifests"]
     Pin --> Validate["make validate"]
     Validate --> Kind["make up / make sync<br/>Flux → Kind"]
-    Kind --> Verify["Verify reconciliation,<br/>rollout, and image"]
+    Kind --> Verify["Kind E2E audit"]
+    Verify --> Tag["Promote dev → main,<br/>tag vX.Y.Z on the same digest"]
 
     subgraph Legend["Legend"]
         LSource["Source / decision"]
@@ -49,8 +49,9 @@ flowchart LR
     class Pin,Validate,Kind,Verify,LPlatform platform;
 ```
 
-The release tag does **not** deploy to Kind by itself. Current application
-delivery uses explicit semver pins; image automation is planned, not active.
+Kind runs the `dev` images through explicit `sha-<short>` pins; a push or a
+release tag does **not** deploy anything by itself, and image automation is
+planned, not active.
 
 ## Prerequisites
 
@@ -294,23 +295,21 @@ Every required row must pass. One row is conditional — the Worker Deployment
 Versioning drill, which applies when a change touches versioning, the saga's
 activity set, or the rollout runbook — and is recorded `N/A` when its trigger is
 absent. Record the evidence table and tested commit SHAs before declaring the
-candidate eligible for a tag. A failed row is never a partial pass.
+candidate eligible for Kind; with the Kind audit it is eligible for promotion
+and a tag. A failed row is never a partial pass.
 
 ## Promote a passing candidate to Kind
 
-1. Confirm the commit to tag is exactly the commit recorded in the audit
-   evidence. If it differs, rebuild and rerun the full audit.
-2. Create and push the signed service or frontend release tag:
+The candidate is a set of commits on the application repositories' `dev`
+branches. Kind runs the images `dev` built; the release tag comes after Kind
+passes too
+([Branching and release](../docs/platform/ci-cd/branching-and-release.md#cut-a-release)).
 
-   ```bash
-   git switch main
-   git pull --ff-only origin main
-   git tag -s vX.Y.Z -m "Release vX.Y.Z"
-   git push origin vX.Y.Z
-   ```
-
-3. Wait for release CI to test, scan, build, and sign the immutable `X.Y.Z`
-   image. Never pin `latest` or the floating `X.Y` alias.
+1. Confirm the `dev` commits you will pin are exactly the commits recorded in
+   the audit evidence. If one differs, rerun the full audit on the new set.
+2. Wait for each `dev` build to finish and sign the image.
+3. Read each candidate's `sha-<short>` image tag from the `build` job summary of
+   its `dev` push. Never pin `latest` or the floating `X.Y` alias.
 4. Update the explicit pin in homelab. Service API pins live in
    `kubernetes/apps/services/<service>.yaml`. Keep `checkout-worker` aligned
    with checkout and `mockpay` aligned with payment; frontend has its own pin.
@@ -334,11 +333,14 @@ candidate eligible for a tag. A failed row is never a partial pass.
 6. Verify the affected HelmRelease, pod rollout, and exact running image. A Kind
    failure blocks the homelab PR even though the source candidate passed
    `local-stack`.
+7. Run the [Kind E2E audit](../docs/platform/kind-e2e-audit.md) on the pinned
+   set. Both audits `ELIGIBLE` is what lets the `dev` commits be promoted and
+   tagged.
 
-See [Application Delivery — Promote a validated release to local
-Kind](../docs/platform/application-delivery.md#promote-a-validated-release-to-local-kind)
-for the authoritative manifest and Flux procedure. The branch model of the
-application repositories is in
+See [Application Delivery — Run dev images on
+Kind](../docs/platform/application-delivery.md#run-dev-images-on-kind)
+for the authoritative manifest and Flux procedure. Promotion to `main` and the
+release tag, which adds `X.Y.Z` to the same digest, are in
 [Branching and release](../docs/platform/ci-cd/branching-and-release.md).
 
 ## Operations

@@ -1528,7 +1528,8 @@ EVALEOF
 #     Cancelling, Unresolved attempts, Recon discrepancies (latest run).
 agent-browser $P read | grep -E 'Low / out of stock|Manual review|Cancelling|Unresolved attempts|Recon discrepancies'
 # ASSERTION — every card title is present AND each carries a numeral, not a dash
-# or a spinner. Run Phase A FIRST: the numbers are whatever the driven flow left
+# or a spinner. The grep proves only the titles: each numeral prints on its own
+# line, so read the numbers from the full `read` output or a screenshot. Run Phase A FIRST: the numbers are whatever the driven flow left
 # behind, so a zero is a legitimate value and only a missing/blank card is red.
 agent-browser $P network requests --type fetch | grep ':8080/'
 # want: every portal API call 200. A 401 here with the shell still rendered means
@@ -1569,8 +1570,8 @@ agent-browser $P network requests --type fetch | grep ':8080/analytics/v1/protec
 #      Then the two degraded states the page must show rather than hide. Stop
 #      the heartbeats and reload after ~2.5 minutes: the banner reads "Delayed
 #      data" and the figures stay. After ~5.5 minutes: the page shows the
-#      unavailable state with a Retry control and NO figures. Start the
-#      heartbeats; Retry within a minute shows "Data is fresh" again. (Reuse the
+#      unavailable state with a "Try again" control and NO figures. Start the
+#      heartbeats; "Try again" within a minute shows "Data is fresh" again. (Reuse the
 #      A25 drill timings; this is the browser half of the same contract.)
 docker compose stop analytics-heartbeat
 # ... wait, reload, snapshot; then:
@@ -2369,7 +2370,7 @@ make -C .. e2e-conformance          # from homelab/: stops Weaver, saves the rep
 | B7 | The realm split is a fence in the browser | in a **clean** profile (`portal-neg`, so no staff SSO cookie), the customer account `alice` / `password123` typed on the portal's realm page stays on `localhost:8081` with "Invalid username or password."; a rendered portal shell after those credentials is a FAILED row and means the two realms share a user store |
 | B8 | Browser cleanup (portal) | both the `portal` and `portal-neg` sessions are closed |
 | B9 | Portal bootstrap reaches an untracked SKU (ADR-053) | the page-level **Receive first stock** dialog accepts a free-entry SKU id with no balance row; the advisory line reads "No balance row yet — this receipt creates it." before submit; after Receive the balances table shows the new row and the ledger carries the `RECEIVE` with duyne's staff subject |
-| B11 | Analytics page shows the server's verdict (RFC-0030 / ADR-069) | `/analytics` renders the heading, the **Data freshness** region with three source lags, formatted money in the KPI cards (no dash or spinner), the trend and funnel; the "30 days" preset rewrites the URL and refetches through `:8080`; with the heartbeats stopped the banner reads **Delayed data** after ~2.5 min and the page is the **unavailable** state with Retry (no figures) after ~5.5 min, fresh again within a minute of the restart; `duyne-viewer` lands on `/forbidden` |
+| B11 | Analytics page shows the server's verdict (RFC-0030 / ADR-069) | `/analytics` renders the heading, the **Data freshness** region with three source lags, formatted money in the KPI cards (no dash or spinner), the trend and funnel; the "30 days" preset rewrites the URL and refetches through `:8080`; with the heartbeats stopped the banner reads **Delayed data** after ~2.5 min and the page is the **unavailable** state with **Try again** (no figures) after ~5.5 min, fresh again within a minute of the restart; `duyne-viewer` lands on `/forbidden` |
 | B10 | Publish warns, never gates (ADR-053) | publishing a fresh (untracked-by-construction) draft shows the amber "No inventory balance row exists for SKU …" notice inside the confirm dialog while the **Publish button stays enabled**, and the publish succeeds |
 | C1 | Collector | 0 export failures / error lines |
 | C2 | Edge span is the trace root | the discovery query returns exactly one non-application service name (`platform.envoy-gateway-system`, derived by Envoy Gateway from `<gateway>.<namespace>` — discovered, not assumed) and the ROOT span of the tagged request is the edge's `ingress` Server span; the `deployment.environment.name=local` customTag corroborates it |

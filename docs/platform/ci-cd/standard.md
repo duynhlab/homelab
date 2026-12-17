@@ -13,7 +13,7 @@ This page states requirements. How the pipeline runs is in
 | **Page type** | Reference (normative) |
 | **Applies to** | The 13 application repositories listed in the [CI/CD hub](README.md) |
 | **Mirrors** | `.github/workflows/{check,build}.yml` in each repo; `duynhlab/gha-workflows` |
-| **Evidence context** | Caller workflows of the 13 repos and `gha-workflows` `d65de35`, 2026-12-16 |
+| **Evidence context** | Caller workflows of the 13 repos and `gha-workflows` `d65de35`, 2026-12-16; branch model, triggers and release by tree re-checked against `gha-workflows` `8862a21` and the 13 callers on `dev`, 2026-12-17 |
 | **Not this page** | The pipeline walkthrough ([Pipeline](pipeline.md)); test conventions ([Testing and quality gates](testing-and-quality.md)) |
 
 ## Overview
@@ -66,12 +66,13 @@ used as in RFC 2119. A rule marked **Gap** is not met by every repository today;
 - A repository **SHOULD** start from [`templates/check.yml`](templates/check.yml)
   and [`templates/build.yml`](templates/build.yml).
 
-Branch triggers follow [ADR-091](../../proposals/adr/ADR-091-dev-and-main-branch-promotion/README.md):
+Branch triggers follow [ADR-091](../../proposals/adr/ADR-091-dev-and-main-branch-promotion/README.md),
+in all 13 repositories:
 
-| File | Today | Planned (ADR-091, Accepted, not adopted) |
-|---|---|---|
-| `check.yml` | `pull_request` to `main` | `pull_request` to `dev`, `main` |
-| `build.yml` | `push` to `main`, tags `v*` | `push` to `dev`, `main`, tags `v*` |
+| File | Triggers |
+|---|---|
+| `check.yml` | `pull_request` to `dev`, `main` |
+| `build.yml` | `push` to `dev`, `main`, tags `v*` |
 
 ## References to actions and workflows
 
@@ -145,11 +146,17 @@ the pull request.
   workflow's OIDC identity, on the digest the build produced.
 - The image **MUST** be named `ghcr.io/duynhlab/<repo>/<repo>`. Database
   migrations ship inside that image; there is no second image per service.
-- A branch push **MUST** publish only `sha-<short>`. A `vX.Y.Z` tag **MUST**
-  publish `X.Y.Z` and **MAY** publish `X.Y`; it **MUST NOT** move
-  `sha-<short>`. No workflow **MUST** publish `latest` or a branch-name tag.
-- A release **SHOULD** promote the digest `main` built and tested instead of
-  rebuilding the commit. **Gap:** see [Limits and gaps](#limits-and-gaps).
+- A branch push **MUST** publish `sha-<short>`, and `tree-<hash>` when it
+  built the image. A `vX.Y.Z` tag **MUST** publish `X.Y.Z` and **MAY** publish
+  `X.Y`; it **MUST NOT** move `sha-<short>`. No workflow **MUST** publish
+  `latest` or a branch-name tag.
+- An image **MUST** be built at most once per source tree: a push whose tree
+  already has an image adds its tag to that digest
+  ([Pipeline § Build once per source tree](pipeline.md#build-once-per-source-tree)).
+- A release **MUST** promote the digest built from the same tree and tested,
+  never rebuild it: the tag run rescans that digest and adds `X.Y.Z`, and
+  fails when the tree has no image
+  ([ADR-092](../../proposals/adr/ADR-092-promote-the-tested-image-on-release/README.md)).
 - A pin **MUST** name `sha-<short>` or `X.Y.Z`, never `X.Y` (it moves) and never
   `latest` (admission rejects it).
 - Admission **SHOULD** verify the Cosign signature against the expected
@@ -176,16 +183,20 @@ pass these checks before it merges:
 
 The full procedure is in [Branching and release](branching-and-release.md).
 
-- `main` **MUST NOT** accept direct pushes or force pushes.
+- `dev` and `main` **MUST NOT** accept direct pushes or force pushes.
+- Feature pull requests **MUST** target `dev`. `main` **MUST** take only a
+  promotion from `dev` (or `uat`) or a `hotfix/*` pull request; `pr-checks.yml`
+  fails any other head. A promotion **MUST** be merged with a merge commit;
+  nothing enforces the method. **Gap.**
 - A `vX.Y.Z` tag **MUST** follow semantic versioning and **MUST NOT** be moved
   or deleted once pushed (enforced by `gh-release-tag-ruleset`).
 - In the dev/main model, `dev` **MUST** require pull requests to be up to date
   (strict); `main` **MUST NOT**, and a promotion **MUST** fail while `main`
   holds a hotfix not merged back into `dev`
   ([Rulesets](rulesets.md#why-main-is-loose-in-the-devmain-model)).
-- A release **MUST** pass the [Kind E2E audit](../kind-e2e-audit.md) on the
-  commits it releases, and the evidence **MUST** be in the pull request that
-  pins the release.
+- A release **MUST** pass the [local-stack E2E audit](../../../local-stack/docs/e2e-audit.md)
+  and the [Kind E2E audit](../kind-e2e-audit.md) on the `dev` commits it
+  promotes, and the promotion pull request **MUST** link the evidence.
 
 ## Supply-chain automation
 
@@ -218,7 +229,8 @@ compromised `gha-workflows` merge that a reviewer approves.
 ## Limits and gaps
 
 Checked 2026-12-16 against the caller workflows of the 13 application
-repositories and `gha-workflows` `d65de35`.
+repositories and `gha-workflows` `d65de35`; the signing, binary-release and
+approval rows on 2026-12-17, from the release runs on `8862a21`.
 
 | Rule | Who does not meet it |
 |---|---|
@@ -227,21 +239,26 @@ repositories and `gha-workflows` `d65de35`.
 | `check.yml` cancels superseded runs | All 13: no `concurrency:` block |
 | SonarQube Cloud gate enforced | All 13 pass `fail-on-quality-gate: false` |
 | Signature verified at admission | Platform-wide: no Kyverno verify policy |
-| `dev` branch | All 13 ([ADR-091](../../proposals/adr/ADR-091-dev-and-main-branch-promotion/README.md) not adopted) |
 | The scanned image is the pushed digest | `build.yml` scans a single-platform amd64 `--load` build, then pushes a second, multi-platform build; the arm64 leg is scanned by digest after the push |
-| A release promotes the tested digest | All 13: a `v*` tag rebuilds the commit instead of retagging the digest `main` built and tested; **planned** — [ADR-092](../../proposals/adr/ADR-092-promote-the-tested-image-on-release/README.md) (Accepted, not adopted) |
+| Every run that tags a digest signs it | `frontend`, `admin-service`: `docker-sign` waits for `trivy-scan`, which is skipped in `reuse` and `promote`, so the `main` and tag runs sign nothing. The digest carries the signature of its `dev` build ([#1687](https://github.com/duynhlab/homelab/issues/1687)) |
+| A release publishes nothing when its image step fails | The 11 Go services: `release-binary` needs `check` and `sonar`, not `build`, so a tag whose `build` fails still publishes the binary release ([#1687](https://github.com/duynhlab/homelab/issues/1687)) |
+| The dev/main pull request rules block a merge | All 13: `pr-checks / validate-pr` is not a required check (the rulesets require only `check / Test`), and no rule restricts a promotion to a merge commit; `main` allows merge, squash and rebase. Not tracked yet |
+| Every pull request into `dev` or `main` has an independent approval | All 13: one maintainer, so pull requests merge through the admin bypass ([#1698](https://github.com/duynhlab/homelab/issues/1698)) |
 
 The shared library meets these rules for every caller as of `d65de35`
 (`gha-workflows` #164–#171): shared workflows call each other by SHA, never
 `@main`; test, status and pr-checks jobs declare job-level `permissions:`; the
 arm64 image is scanned; no workflow publishes `latest`; a tag build leaves
 `sha-<short>` on the digest `main` built; and `gitleaks` runs with `--redact`.
+Since `8862a21` (#179, #180) it also builds each tree once, promotes the tested
+digest on a tag, and enforces the `main` head and back-merge rules. All 13
+callers are on `dev` and pin `8862a21` (checked 2026-12-17).
 
 ## Relationship to other approaches
 
 - **Trunk-based development** keeps one branch and releases from it, relying on
   feature flags and fast rollback. These repositories release after a full
-  cluster audit, so ADR-091 adds a `dev` line in front of `main` instead.
+  cluster audit, so ADR-091 puts a `dev` line in front of `main` instead.
 - **A self-built pipeline per repository** gives each team freedom and copies
   every fix thirteen times. Shared workflows trade that freedom for one place
   to fix and review.
@@ -256,7 +273,7 @@ A compliant privileged job:
 ```yaml
 docker-sign:
   needs: [build]
-  uses: duynhlab/gha-workflows/.github/workflows/docker-sign.yml@d65de359b8ba670b0c726607db9e427d3e7e16fb # main
+  uses: duynhlab/gha-workflows/.github/workflows/docker-sign.yml@8862a21c7de9207ce7a60f38235e018f27c6a421 # main
   with:
     tags: ${{ needs.build.outputs.tags }}
     digest: ${{ needs.build.outputs.digest }}
@@ -292,6 +309,7 @@ Violations:
 For a new application repository:
 
 - [ ] `check.yml` and `build.yml` copied from the [templates](README.md#pages), shared workflows pinned by SHA.
+- [ ] `dev` created from `main` and made the default branch; `dependabot.yml` sets `target-branch: dev` for every ecosystem ([Rulesets § Turn on the dev/main model](rulesets.md#turn-on-the-devmain-model-in-a-repository)).
 - [ ] Per-job `permissions:`; privileged jobs only on `push`.
 - [ ] `.github/CODEOWNERS` present; the repository matches the `gh-patcher` pattern so the [ruleset](rulesets.md) applies.
 - [ ] Dependabot for `github-actions`, the language ecosystem and `docker`.

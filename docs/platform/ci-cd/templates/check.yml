@@ -49,7 +49,7 @@ jobs:
   # 1. PR Checks (Branch Name + Slack "PR Opened")
   # ──────────────────────────────────────────────────
   pr-checks:
-    uses: duynhlab/gha-workflows/.github/workflows/pr-checks.yml@d65de359b8ba670b0c726607db9e427d3e7e16fb # main
+    uses: duynhlab/gha-workflows/.github/workflows/pr-checks.yml@8862a21c7de9207ce7a60f38235e018f27c6a421 # main
     with:
       slack_channel_id: "{{SLACK_CHANNEL_ID}}"
     secrets:
@@ -59,7 +59,7 @@ jobs:
   # 2. Test & Lint
   # ──────────────────────────────────────────────────
   check:
-    uses: duynhlab/gha-workflows/.github/workflows/check.yml@d65de359b8ba670b0c726607db9e427d3e7e16fb # main
+    uses: duynhlab/gha-workflows/.github/workflows/check.yml@8862a21c7de9207ce7a60f38235e018f27c6a421 # main
     with:
       language: go
       command-test: 'go test -race -coverprofile=coverage.out ./...'
@@ -74,7 +74,7 @@ jobs:
   # Dependency Review needs the repository's dependency graph enabled.
   # ──────────────────────────────────────────────────
   security:
-    uses: duynhlab/gha-workflows/.github/workflows/security.yml@d65de359b8ba670b0c726607db9e427d3e7e16fb # main
+    uses: duynhlab/gha-workflows/.github/workflows/security.yml@8862a21c7de9207ce7a60f38235e018f27c6a421 # main
     with:
       language: go
     permissions:
@@ -85,7 +85,7 @@ jobs:
   # 2b. Secret Detection (Gitleaks)
   # ──────────────────────────────────────────────────
   gitleaks:
-    uses: duynhlab/gha-workflows/.github/workflows/gitleaks.yml@d65de359b8ba670b0c726607db9e427d3e7e16fb # main
+    uses: duynhlab/gha-workflows/.github/workflows/gitleaks.yml@8862a21c7de9207ce7a60f38235e018f27c6a421 # main
     permissions:
       contents: read
       security-events: write
@@ -95,7 +95,7 @@ jobs:
   # ──────────────────────────────────────────────────
   sonar:
     needs: [check, gitleaks]
-    uses: duynhlab/gha-workflows/.github/workflows/sonarqube.yml@d65de359b8ba670b0c726607db9e427d3e7e16fb # main
+    uses: duynhlab/gha-workflows/.github/workflows/sonarqube.yml@8862a21c7de9207ce7a60f38235e018f27c6a421 # main
     with:
       project-key: 'duynhlab_${{ github.event.repository.name }}'
       organization: 'duynhlab'
@@ -110,7 +110,7 @@ jobs:
   notify:
     if: always()
     needs: [pr-checks, check, security, gitleaks, sonar]
-    uses: duynhlab/gha-workflows/.github/workflows/status.yml@d65de359b8ba670b0c726607db9e427d3e7e16fb # main
+    uses: duynhlab/gha-workflows/.github/workflows/status.yml@8862a21c7de9207ce7a60f38235e018f27c6a421 # main
     with:
       slack_channel_id: "{{SLACK_CHANNEL_ID}}"
       slack_thread_ts: ${{ needs.pr-checks.outputs.slack_thread_ts }}

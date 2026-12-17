@@ -20,7 +20,7 @@
 | **Supersedes** | — |
 | **Superseded by** | — |
 | **Implementation tracking** | [#1686](https://github.com/duynhlab/homelab/issues/1686) |
-| **Adoption** | Not started |
+| **Adoption** | Complete (2026-12-17) — 13 repositories on `dev` + `main`; first release promoted and tagged |
 
 ## Context
 
@@ -235,3 +235,6 @@ requires a new ADR that supersedes this one.
 | 2026-12-16 | Proposed / Not started | Initial draft |
 | 2026-12-17 | Proposed / Not started | Tag releases the tested image (ADR-092); promotions blocked until hotfixes are merged back |
 | 2026-12-17 | Accepted / Not started | Accepted by the owner; tracker #1686 |
+| 2026-12-17 | Accepted / Partial | gha-workflows #180: `pr-checks` admits only `dev`, `uat` and `hotfix/*` into `main` and fails a promotion while a hotfix is not merged back (gha-workflows-e2e #18–#23). gh-patcher #41: `gh-main-branch-ruleset` (loose) for `main`, `dev` strict, `gh-release-tag-ruleset` on `v*` (#1690, #1691) |
+| 2026-12-17 | Accepted / Partial | Pilot on `user-service` (#1692), then the other 12 repositories (#1693): `dev` is the default branch, both workflow files trigger on `dev` and `main`, Dependabot targets `dev`, and all three rulesets apply |
+| 2026-12-17 | Accepted / Complete | First release on the model: Kind ran the 13 `dev` images (homelab #1699, #1694), the Compose and Kind gates were `ELIGIBLE`, and 13 promotion pull requests merged with merge commits whose trees equal the tested `dev` trees. `docs/platform/ci-cd/` describes the model (#1695). Still open, outside the obligations: reviewer team instead of the admin bypass (#1698) |

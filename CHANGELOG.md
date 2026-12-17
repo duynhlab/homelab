@@ -162,6 +162,22 @@ Skeleton (copy what you need):
 
 #### Docs
 
+- **CI/CD docs describe the adopted dev/main model and release by digest.**
+  `branching-and-release.md` is rewritten around `dev` (default branch, run on
+  Kind) and `main` (promotion by merge commit, then a tag), with the
+  `pr-checks` table, `--match-head-commit` promotion, the `mode=reuse` and
+  `mode=promote` checks and the hotfix back-merge. `pipeline.md` adds § Build
+  once per source tree; `standard.md` makes build-once and release-by-promotion
+  MUST rules and lists four new gaps: `pr-checks / validate-pr` is not a
+  required check and no rule forces a merge commit, the SPAs' `main` and tag
+  runs skip `docker-sign`, `release-binary` does not wait for `build` (#1687),
+  and merges go through the admin bypass (#1698). `rulesets.md` shows the live dev/main
+  shape, the templates pin `gha-workflows` `8862a21`, and
+  `application-delivery.md` and `local-stack/README.md` pin `dev` images on
+  Kind. Runbooks: K3.4 expects 252 pairs (the matrix grew with RFC-0029),
+  the Linux NSS step deletes the previous `homelab-ca` first, and Compose B6
+  and B11 match the portal (`Try again`; titles and numerals print apart).
+
 - **CI/CD docs describe the language-aware shared workflows.** `check.yml`
   (`language: go | node`) replaces `go-check.yml`, `build.yml` replaces
   `docker-build-go.yml`/`docker-build-node.yml`, and `security.yml`
@@ -195,6 +211,13 @@ Skeleton (copy what you need):
   `docs/architecture/api/product-cache-miss`, embedded in `api/caching.md`.
 
 #### Proposals
+
+- **ADR-091 and ADR-092 adopted.** All 13 application repositories run
+  `dev` + `main` with `gha-workflows` `8862a21`, and the first release on
+  2026-12-17 promoted 13 `dev` heads by merge commit (`main` builds
+  `mode=reuse`) and tagged them (`mode=promote`): every `X.Y.Z` is the digest
+  the Compose and Kind gates tested. Adoption Complete for both; #1687 keeps
+  the `release-binary` and SPA signing follow-ups.
 
 - **ADR-091 accepted; ADR-092 added and accepted: release the tested image.**
   ADR-091 (`dev` + `main`, merge-commit promotion) now blocks a promotion

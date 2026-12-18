@@ -32,7 +32,7 @@ These come from libraries wired once in `pkg` — never hand-write them
 | `db_client_operation_duration_seconds` | Histogram (`DBDurationBuckets`, pkg ≥ v0.24.0) | `pgx_operation_type` = `query`\|`batch`\|`copy`\|`connect`\|`prepare`\|`acquire`, `db_system_name` | App-side DB latency p95/p99 | [DB client metrics](../../api/metrics.md#db-client-metrics-otelpgx) |
 | `db_client_operation_errors_total` | Counter | same | Non-`ErrNoRows` DB failures | same |
 | `pgxpool_*` (13 series: `acquired/idle/total/max_connections`, `acquires_total`, `empty_acquire_total`, `empty_acquire_wait_time_nanoseconds_total`, …) | Gauges + Counters | pool name, `db_system` | Pool in-flight, saturation, contention | same |
-| `db_client_connections_*` (usage, `use_time_milliseconds`, hits/misses/timeouts/waits) | mixed | `state` | **Valkey cache pool** (redisotel, product only) — *not Postgres* | [naming trap](../../api/metrics.md#db-client-metrics-otelpgx) |
+| `db_client_operation_duration_seconds{db_system_name="redis"}` · `db_client_connection_count` · `db_client_connection_create_time_seconds` | Histogram · Gauge · Histogram | `db_operation_name`; `db_client_connection_state` = `idle`\|`used` | **Valkey cache client** (redisotel-native, product only) — *not Postgres*; select it with `db_system_name="redis"` | [shared names](../../api/metrics.md#db-client-metrics-otelpgx) |
 
 > gRPC note: the two `rpc_*_call_duration_seconds` families are the **only**
 > `rpc_*` series on the platform (verified against the live series list) —
@@ -119,7 +119,7 @@ allows no self-registration and has no token-family revocation.
 | Metric (PromQL) | Instrument | Labels | How to read / recorded when |
 |---|---|---|---|
 | ~~`product_stock_reservations_total`~~ | — | — | **REMOVED in product 1.7.0** — it counted `ReserveStock`, which no longer exists. The recording rule and the baseline dashboard panel that read it are retired/labelled rather than left to show an empty series that looks like a signal. Live stock outcomes are inventory-service's |
-| `product_cache_gets_total` | `product.cache.gets` · Counter | `result` = `hit`\|`miss`\|`error` | **Cache-Aside hit-ratio** — the semantic split redisotel can't see (it sees GETs, not their hit/miss meaning) |
+| `product_cache_gets_total` | `product.cache.gets` · Counter | `result` = `hit`\|`miss`\|`error` | **Cache-Aside hit-ratio** — the semantic split the go-redis metrics can't see (they see GETs, not their hit/miss meaning) |
 
 ### cart (3)
 

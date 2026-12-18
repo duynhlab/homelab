@@ -138,9 +138,11 @@ were inspected in the [2026-10-23 audit](../observability/audits/2026-10-23-tele
 Historical 2026-09-24 release verification recorded all ten binaries without
 zap/otelzap/zerolog/clog; that is past binary evidence, not an attestation of a
 new build. Removed logger module tags remain historical references in [pkg.md](pkg.md).
-Product's `redisotel` dependency is a vendor instrumentation adapter outside the
-literal shared-only description; review its ownership and emitted attributes
-explicitly rather than treating it as an SDK bootstrap.
+Product's go-redis instrumentation is a vendor adapter outside the literal
+shared-only description: `redisotel` hooks for cache spans and
+`redisotel-native` for cache metrics. Review its ownership and emitted
+attributes explicitly rather than treating it as an SDK bootstrap; the metric
+names and the `redis.client.*` attributes are declared in the platform registry.
 
 **Enforcement (blocking on all ten services).** `.github/lint/golangci-policy.yml`
 in the shared-workflows repository (merged 2026-09-18) carries the table above as

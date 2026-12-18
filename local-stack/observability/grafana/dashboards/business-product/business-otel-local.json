@@ -928,7 +928,7 @@
           "id": 50,
           "type": "timeseries",
           "title": "Cache pool usage (Valkey)",
-          "description": "redisotel go-redis pool: conns by state (idle/used). Old-semconv name — this is the CACHE pool, not Postgres.",
+          "description": "Valkey cache client connections by state (idle/used), from go-redis native metrics (db.client.connection.count, db_system_name=redis).",
           "datasource": {
             "type": "prometheus",
             "uid": "${DS_PROMETHEUS}"
@@ -970,8 +970,8 @@
                 "type": "prometheus",
                 "uid": "${DS_PROMETHEUS}"
               },
-              "expr": "sum by (state) (db_client_connections_usage{service_name=\"product\"})",
-              "legendFormat": "{{state}}",
+              "expr": "sum by (db_client_connection_state) (db_client_connection_count{service_name=\"product\", db_system_name=\"redis\"})",
+              "legendFormat": "{{db_client_connection_state}}",
               "refId": "A"
             }
           ]
@@ -979,8 +979,8 @@
         {
           "id": 51,
           "type": "timeseries",
-          "title": "Cache conn use-time p95 (Valkey)",
-          "description": "How long a checked-out cache conn is held per op (redisotel, ms histogram).",
+          "title": "Cache command p95 (Valkey)",
+          "description": "Per-command cache latency as the client sees it (db.client.operation.duration, db_system_name=redis).",
           "datasource": {
             "type": "prometheus",
             "uid": "${DS_PROMETHEUS}"
@@ -993,7 +993,7 @@
           },
           "fieldConfig": {
             "defaults": {
-              "unit": "ms",
+              "unit": "s",
               "custom": {
                 "fillOpacity": 12,
                 "showPoints": "never",
@@ -1022,8 +1022,8 @@
                 "type": "prometheus",
                 "uid": "${DS_PROMETHEUS}"
               },
-              "expr": "histogram_quantile(0.95, sum by (le) (rate(db_client_connections_use_time_milliseconds_bucket{service_name=\"product\"}[$rate])))",
-              "legendFormat": "p95",
+              "expr": "histogram_quantile(0.95, sum by (le, db_operation_name) (rate(db_client_operation_duration_seconds_bucket{service_name=\"product\", db_system_name=\"redis\"}[$rate])))",
+              "legendFormat": "{{db_operation_name}}",
               "refId": "A"
             }
           ]

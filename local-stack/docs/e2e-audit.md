@@ -2322,7 +2322,7 @@ curl -s "$CH" -u default:otel --data-binary "
 #      declaration, or a deprecated upstream key. Run it LAST — it judges
 #      everything the rows above produced. The base stores are not touched by
 #      the overlay; only Weaver's copy has the vendor residue removed (Temporal
-#      SDK CamelCase keys, redisotel's v1.24 names), which its comments explain.
+#      SDK CamelCase keys, redisotel tracing's v1.24 `db.system`), which its comments explain.
 #      DO NOT RECREATE otel-collector OR weaver MID-SESSION. Docker hands a freed
 #      IP to the next container, and the edge caches its Backend DNS: on
 #      2026-09-25 a recreated collector's old address went to weaver, both listen

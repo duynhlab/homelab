@@ -370,11 +370,15 @@ Alerts on this layer: `DBClientQueryP95High`, `DBClientErrorRate`,
 `PgxPoolNearExhaustion`, `PgxPoolAcquireWaitHigh`, `PgxPoolConnectFailures`
 ( [alert catalog §1](../observability/alerting/alert-catalog.md#1-microservices-red-metrics)).
 
-> **Naming trap:** the `db_client_connections_*` series (usage, use_time in
-> **milliseconds**, hits/misses/timeouts) are **not Postgres** — they come from
-> **redisotel** instrumenting product's **Valkey cache** client, which still
-> uses the older semconv connection-pool names. Postgres pool health is
-> `pgxpool_*`; treat `db_client_connections_*` as cache-pool series.
+> **Shared names:** product's **Valkey cache** client also writes the current
+> database conventions, through go-redis's native recorder
+> (`redisotel-native`, product-service#278): `db_client_operation_duration_seconds`
+> per command, `db_client_connection_count` by `db_client_connection_state`, and
+> `db_client_connection_create_time_seconds`. Its series carry
+> `db_system_name="redis"` and no `pgx_operation_type`, so a Postgres query
+> filters on `pgx_operation_type` (every panel and alert above does) and a cache
+> query on `db_system_name="redis"`. Postgres pool health stays `pgxpool_*`. The
+> older `db_client_connections_*` cache-pool names are no longer emitted.
 
 ## gRPC instrumentation (east-west)
 

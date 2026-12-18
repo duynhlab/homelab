@@ -20,7 +20,7 @@
 > the mechanism differs, including what would justify adding it later. Every
 > option below has a cost, and the cost is stated next to it.
 >
-> **Owner answers, 2026-12-17:** recorded under [Open questions](#open-questions).
+> **Owner answers, 2026-12-17 and 2026-12-18:** recorded under [Open questions](#open-questions).
 > local-stack runs Kafka first; Kind follows later through an operator.
 
 ---
@@ -1212,14 +1212,14 @@ service needs lives in `duynhlab/pkg` from the start.
 | 7 | Which goal does the RFC serve? | Learning to operate Kafka the way production does | Heavier than the present need justifies |
 | 8 | Outbox relay shape | Claim column with short transactions first; Debezium on Kafka Connect as a later learning phase | Two mechanisms to understand for a while; the Debezium slot would share `product-db`'s 1 GB WAL cap with PeerDB |
 | 9 | Outbox schema | One shared outbox shape, built fresh in `pkg`: UUID event id, aggregate key, per-aggregate sequence, order id for correlation, schema version, trace context | `payment_outbox` is replaced rather than migrated |
-| 10 | Is per-key commit order required? | **Yes, from the start** | A more complex relay and lower relay throughput; see the conflict with retry topics below |
+| 10 | Is per-key commit order required? | **Yes, from the start** | A more complex relay and lower relay throughput; how it combines with retry is settled [below](#raised-by-the-answers--settled-2026-12-18) |
 | 11 | Serialization | Protobuf in `pkg/proto` with buf | Payloads are not human-readable |
 | 12 | Schema registry | None; buf compatibility checks in CI | Nothing enforces compatibility at run time |
 | 13 | Envelope | A house envelope that borrows CloudEvents field names | CloudEvents still has to be audited before the RFC fixes the names |
-| 14 | Topic granularity and naming | Single-writer, versioned topics: `<domain>.<aggregate>.events.v1` owned by the producing domain, `<service>.commands.v1` owned by the receiving service; retry and dead-letter topics are private to the consumer | Consumers filter by type; a breaking schema change opens a `v2` topic |
+| 14 | Topic granularity and naming | Versioned topics. An event topic `<domain>.<aggregate>.events.v1` has one writer, the producing domain. A command topic `<service>.commands.v1` has one reader, the receiving service, which owns it; several callers may write to it, each granted by ACL (settled 2026-12-18). Retry and dead-letter topics are private to the consumer | Consumers filter by type; a breaking schema change opens a `v2` topic |
 | 15 | Partitions and key | 3 partitions, keyed by aggregate id | Raising the count later moves keys between partitions |
 | 16 | Retention | 7 days, time-based deletion, no compaction | A new consumer can replay 7 days only |
-| 17 | Retry and dead-lettering | Consumer groups; a consumer framework in `pkg` owns retry topics and dead-letter topics | The most intricate code in the module, written and tested in-house |
+| 17 | Retry and dead-lettering | Consumer groups; a consumer framework in `pkg` owns retry and dead-lettering. Retry topics serve command topics only; event topics retry in place and block the key on dead-letter ([below](#raised-by-the-answers--settled-2026-12-18)) | The most intricate code in the module, written and tested in-house |
 | 18 | Who owns a dead-letter topic? | The service that owns the consumer owns the topic, the runbook and replay; the platform owns shared tooling and the alert template | One runbook per consumer |
 | 27 | Go client | franz-go | One primary maintainer |
 | 28 | Shared `pkg` module timing | From the start: outbox, relay, publisher, consumer framework, designed against payment and order as the first two users | Every change is a `pkg` release plus service bumps |
@@ -1246,21 +1246,72 @@ RFC:
 - [ ] **Upgrade verification:** render diff only, or a drill?
 - [ ] **KEDA:** does the `kafka` scaler work against the pinned Kafka version? Not verified.
 
-### Raised by the answers — the RFC must resolve
+### Raised by the answers — settled 2026-12-18
 
-- [ ] **Per-key order versus retry topics.** Answers 10 and 17 pull against each
-      other: a message moved to a retry topic is overtaken by later messages for
-      the same key. The RFC has to say how ordered event topics retry (for
-      example bounded in-place retry, then dead-letter and hold later events for
-      that key) and whether retry topics are reserved for command topics, where
-      order is not required.
-- [ ] **Memory for three nodes in compose.** Nothing has been measured; the first
-      task of the local-stack phase is to measure it on the owner's machine.
-      local-stack and Kind still never run at the same time.
-- [ ] **A gate for removing the saga's notification steps** without a side-by-side
-      period: which E2E audit rows must pass first.
-- [ ] **A rule that tells a command topic from an event topic,** and what
-      ADR-001's amendment says about it.
+The first answers pulled against each other in three places. The owner settled
+them on 2026-12-18; the RFC writes each down as a decision.
+
+- [x] **Per-key order versus retry topics.** A message moved to a retry topic is
+      overtaken by later messages for the same key, so ordered topics do not use
+      retry topics. Settled:
+      - Every event carries the aggregate's `sequence`, written to the outbox in
+        the same transaction as the state change. Consumers detect late and
+        repeated events from it, without relying on broker order.
+      - Events carry the state after the change, not a delta, wherever the
+        domain allows.
+      - The `pkg` consumer framework takes a retry policy per subscription, and
+        handlers return a typed error: transient or permanent. An untyped error
+        counts as transient.
+      - **Ordered (event topics):** transient errors retry in place with backoff
+        while the partition waits, within a bounded budget (about two minutes is
+        the starting figure); then the event is dead-lettered. Permanent errors
+        dead-letter at once.
+      - **Per-key blocking, from the first version.** When an event for a key is
+        dead-lettered, the framework records the key as blocked for that
+        consumer group and parks every later event for the key, in order, until
+        an operator replays or skips the dead-lettered event. Other keys keep
+        flowing. This needs a blocked-key and parked-event store owned by the
+        consuming service (in its database, beside the dedupe table), an
+        unblock/replay/skip tool, and metrics for blocked keys and parked depth.
+      - **Unordered (command topics):** transient errors go to tiered retry
+        topics (30 seconds, then 5 minutes, as starting figures), then to the
+        dead-letter topic. The partition does not wait.
+      - Replay from a dead-letter topic goes to a topic private to that
+        consumer, never back to the shared topic, so other consumer groups do
+        not process it twice.
+
+      Cost accepted: one transient failure stalls one partition (about a third
+      of the keys) for up to the retry budget; a blocked key holds its events
+      until someone acts on it; the blocking store and its tooling are the most
+      intricate part of the consumer framework.
+- [x] **Memory for three nodes in compose.** Three nodes stand. The first task of
+      the local-stack phase is to measure them on the owner's machine and record
+      the figures in the RFC. local-stack and Kind still never run at the same
+      time.
+- [x] **The gate for removing the saga's notification steps.** The new path is
+      built and these rows are added to the local-stack E2E audit while
+      `SendNotification` and `SendReceipt` are still in the saga. Only when all
+      six pass does a separate PR remove the two activities and amend ADR-001.
+      Rolling back is reverting that PR.
+
+      | Row | Check | Pass bar |
+      |-----|-------|----------|
+      | G1 | Place 50 orders | Exactly one row per notification kind per order |
+      | G2 | Redeliver the same event (stop the consumer before it commits, restart) | Still exactly one row: a unique constraint on order and notification kind, so old and new paths running together during the build cannot double-send either |
+      | G3 | Stop Kafka, place an order, start Kafka | Checkout succeeds; the notification arrives after Kafka returns |
+      | G4 | Stop notification-service, place orders, start it | Every notification arrives, in order per order |
+      | G5 | Publish a malformed event | It lands in the dead-letter topic; later events keep flowing |
+      | G6 | Signals that replace the Temporal UI | Metrics and alerts for oldest outbox row age, consumer lag, dead-lettered count and blocked keys; one trace joined from checkout through Kafka to notification-service |
+
+      Not yet read: the notification table in notification-service, to see what
+      the unique constraint in G2 changes.
+- [x] **Command topics versus event topics.** An event topic has one writer and
+      any number of readers; its name is a past-tense fact. A command topic has
+      one reader, the service that owns it, and may have several writers granted
+      by ACL; its name is an imperative. Answer 14's single-writer rule applies
+      to event topics. ADR-001's amendment states that compensating saga steps
+      stay gRPC under Temporal and only commands without compensation travel on
+      a command topic.
 
 ### Not verified
 

@@ -234,9 +234,9 @@ Skeleton (copy what you need):
 - **RFC-0035 reserved: an application event bus on Apache Kafka (research).**
   `RFC-0035/research.md` explains the log, outbox-to-Kafka relays, consumer
   retry and dead-lettering, the saga boundary and Strimzi on Kind, and compares
-  RabbitMQ throughout. Owner answers from 2026-12-17 and 2026-12-18 are recorded (Kafka first,
-  local-stack before Kind, outbox and clients in `pkg`, per-key blocking on
-  ordered topics). Nothing is deployed.
+  RabbitMQ throughout. Owner answers from 2026-12-17 and 2026-12-18 are
+  recorded (Kafka first, local-stack before Kind, outbox and clients in `pkg`,
+  per-key blocking on ordered topics). Nothing is deployed.
 
 - **ADR-091 and ADR-092 History** record the enforced dev/main gates and the
   signing and binary-release fixes; the CI/CD standard's gap list shrinks to

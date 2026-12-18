@@ -83,7 +83,7 @@ spec:
           # one shared binary, two subcommands, one CVE surface.
           #
           # THE ONE LINE a release edits.
-          image: ghcr.io/duynhlab/checkout-service/checkout-service:sha-7cb7535
+          image: ghcr.io/duynhlab/checkout-service/checkout-service:sha-61df43b
           imagePullPolicy: IfNotPresent
           args: ["worker"]
           ports:

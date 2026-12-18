@@ -17,8 +17,10 @@ processors:
   # data; the check judges the platform's names, not its libraries':
   #   - the Temporal Go SDK stamps records with Namespace/WorkflowID/… and
   #     spans with temporalWorkflowID/…, CamelCase the naming rule rejects;
-  #   - redisotel (semconv v1.24) writes db.system and pool.name/state under
-  #     names the pinned conventions renamed or dropped;
+  #   - redisotel's tracing hooks (semconv v1.24; product's cache) write
+  #     db.system, which the pinned conventions renamed;
+  #   - redisotel-native v9.24.1 writes network.peer.port and server.port as
+  #     strings where the conventions say int (a label either way once stored);
   #   - db.connection_string is a DSN, also stripped for good by
   #     transform/privacy in the base config.
   transform/weaver-vendor:
@@ -43,14 +45,8 @@ processors:
     metric_statements:
       - context: datapoint
         statements:
-          - delete_key(attributes, "pool.name")
-          - delete_key(attributes, "state")
-  # redisotel's pool metrics carry the pre-rename db.client.connections.* names.
-  filter/weaver-vendor-metrics:
-    error_mode: ignore
-    metrics:
-      metric:
-        - 'IsMatch(name, "^db\\.client\\.connections\\.")'
+          - set(attributes["network.peer.port"], Int(attributes["network.peer.port"])) where IsString(attributes["network.peer.port"])
+          - set(attributes["server.port"], Int(attributes["server.port"])) where IsString(attributes["server.port"])
   # Live-check judges the platform's OWN instrumentation: a service is
   # "instrumented" when it passes (ADR-076). The edge and Keycloak emit their
   # vendors' names, which the platform registry does not own, so they never
@@ -75,7 +71,7 @@ service:
       exporters: [otlp/weaver]
     metrics/weaver:
       receivers: [otlp]
-      processors: [filter/fleet-only, filter/weaver-vendor-metrics, transform/weaver-vendor, batch]
+      processors: [filter/fleet-only, transform/weaver-vendor, batch]
       exporters: [otlp/weaver]
     logs/weaver:
       receivers: [otlp]

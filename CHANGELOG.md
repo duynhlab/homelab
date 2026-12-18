@@ -92,6 +92,19 @@ Skeleton (copy what you need):
 
 #### Observability
 
+- **Product cache metrics on the current DB conventions.** product-service
+  writes its Valkey cache metrics through go-redis's native recorder
+  (product-service#278): a per-command `db_client_operation_duration_seconds`
+  histogram the cache did not have, `db_client_connection_count` by state and
+  `db_client_connection_create_time_seconds`, all with
+  `db_system_name="redis"`. The legacy `db_client_connections_*` series are gone.
+  The names are in the registry (pkg#142), so the C22 live-check no longer
+  filters `db.client.connections.*` or deletes `pool.name`/`state` on its copy;
+  it only converts `network.peer.port`/`server.port` to int there, because
+  redisotel-native v9.24.1 writes them as strings.
+  The local product board reads the new series and "DB p95 by operation type"
+  keeps pgx series only; the Kind boards follow in grafana-dashboards#57.
+
 - **Workload profile labels (ADR-074 amendment).** `temporal_activity` splits
   `order-worker` and `checkout-worker` CPU by activity type (`temporalx`
   v0.46.0). `k6_test_run_id` labels k6 traffic so two runs can be diffed in

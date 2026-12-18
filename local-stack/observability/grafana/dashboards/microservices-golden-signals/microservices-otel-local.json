@@ -2797,7 +2797,7 @@
       "id": 221,
       "type": "timeseries",
       "title": "DB p95 by operation type",
-      "description": "query / batch / prepare / connect / acquire — split by op.",
+      "description": "query / batch / prepare / connect / acquire — split by op. pgx series only: the product cache writes the same histogram.",
       "datasource": {
         "type": "prometheus",
         "uid": "${DS_PROMETHEUS}"
@@ -2839,7 +2839,7 @@
             "type": "prometheus",
             "uid": "${DS_PROMETHEUS}"
           },
-          "expr": "histogram_quantile(0.95, sum by (le,pgx_operation_type) (rate(db_client_operation_duration_seconds_bucket{service_name=~\"$app\"}[$rate])))",
+          "expr": "histogram_quantile(0.95, sum by (le,pgx_operation_type) (rate(db_client_operation_duration_seconds_bucket{service_name=~\"$app\", pgx_operation_type!=\"\"}[$rate])))",
           "legendFormat": "{{pgx_operation_type}}",
           "refId": "A"
         }

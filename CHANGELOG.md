@@ -385,6 +385,12 @@ Skeleton (copy what you need):
 
 #### Observability
 
+- **Dashboards as code 0.9.3 → 0.10.0.** The product cache panels read the
+  go-redis native series (grafana-dashboards#57); twelve boards open with a
+  firing-alerts table read from VMAlert; the four Grafana-managed alert rules
+  are gone from the artifact, so `prune: true` removes their two
+  `GrafanaAlertRuleGroup`s (alerts stay VMAlert's).
+
 - **Grafana Operator 5.25.0 → 5.26.0.** On Grafana 13 the operator now passes
   datasource-declared plugins as `GF_PLUGINS_PREINSTALL_SYNC` instead of
   `GF_INSTALL_PLUGINS`; `GrafanaDashboard` with a v2 model fails as

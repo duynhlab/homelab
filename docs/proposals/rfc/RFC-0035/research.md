@@ -36,12 +36,13 @@
 7. [Worked examples](#worked-examples)
 8. [vs platform as-built](#vs-platform-as-built)
 9. [Integration paths](#integration-paths)
-10. [Alternatives](#alternatives)
-11. [Open questions](#open-questions)
-12. [FAQ](#faq)
-13. [References](#references)
-14. [Context7 audit log](#context7-audit-log)
-15. [Research review gate](#research-review-gate)
+10. [Candidate design from the owner's answers](#candidate-design-from-the-owners-answers)
+11. [Alternatives](#alternatives)
+12. [Open questions](#open-questions)
+13. [FAQ](#faq)
+14. [References](#references)
+15. [Context7 audit log](#context7-audit-log)
+16. [Research review gate](#research-review-gate)
 
 ---
 
@@ -1082,6 +1083,137 @@ That asymmetry argues for adding the consumer **alongside** the saga step and
 removing the step only after the consumer has been proven. Stopping criteria
 belong in the RFC: for example a memory ceiling on Kind, a bring-up time ceiling,
 or "no second consumer within a stated period".
+
+## Candidate design from the owner's answers
+
+The owner's answers ([Open questions](#open-questions)) narrow the candidate
+shapes above to one design. Every node, topic and table in this section is
+**reference — not deployed**; the RFC turns it into a proposal and its ADRs into
+decisions. Names follow answer 14 and are illustrative until the RFC fixes them.
+Items still open for the Kind phase are labelled **open — Kind phase**.
+
+The topologies and the three scenarios are Draw.io views generated from IRs in
+[`docs/architecture/messaging/`](../../../architecture/messaging/README.md) with
+the `homelab-drawio` skill. Their boxes are dashed and carry the word `planned`
+because the generator requires it for anything not deployed; at this stage that
+means **reference, not deployed**. The key lifecycle and the cut-over order
+branch, so they stay Mermaid.
+
+### Phase 1: local-stack topology
+
+*Which containers the first phase adds to compose, and which service writes or
+reads which topic.*
+
+<p align="center"><a href="../../../architecture/messaging/rfc0035-local-stack.svg"><img src="../../../architecture/messaging/rfc0035-local-stack.svg" alt="local-stack phase: payment and order producers, three Kafka nodes with the payment and order topics, notification and order-timeline consumers, one Postgres container" width="960"></a></p>
+<p align="center"><sub>Source <a href="../../../architecture/messaging/rfc0035-local-stack.drawio"><code>messaging/rfc0035-local-stack.drawio</code></a> · <a href="../../../architecture/messaging/img/rfc0035-local-stack.png">PNG</a></sub></p>
+
+Three nodes in compose are dual-role (controller and broker) because compose has
+no operator; their memory is the first measurement of this phase.
+
+### Phase 2: the Kind topology
+
+*Where each part would live on Kind, and which of the Kind-phase questions each
+one carries.*
+
+<p align="center"><a href="../../../architecture/messaging/rfc0035-kind.svg"><img src="../../../architecture/messaging/rfc0035-kind.svg" alt="Kind phase: Flux, cert-manager, vmagent and KEDA; KafkaTopic and KafkaUser in Git; Strimzi Cluster Operator, Entity Operator, Kafka cluster and Kafka Exporter; payment, order and notification" width="960"></a></p>
+<p align="center"><sub>Source <a href="../../../architecture/messaging/rfc0035-kind.drawio"><code>messaging/rfc0035-kind.drawio</code></a> · <a href="../../../architecture/messaging/img/rfc0035-kind.png">PNG</a></sub></p>
+
+The Flux placement of these objects is the
+[wave diagram](#where-a-broker-wave-would-sit-in-the-flux-chain). Which identity
+the `KafkaUser` carries, where its Secret comes from, and whether `apps-local`
+waits for the bus are listed under
+[Deferred to the Kind phase](#deferred-to-the-kind-phase).
+
+### The receipt, end to end
+
+*The first problem (answer 6) on the happy path: from the payment capture in the
+saga to one inbox row. Reference, not deployed.*
+
+<p align="center"><a href="../../../architecture/messaging/rfc0035-receipt.svg"><img src="../../../architecture/messaging/rfc0035-receipt.svg" alt="Sequence: CapturePayment writes ledger and outbox in one transaction, the relay claims, produces with acks=all and marks published, notification fetches, dedupes and writes one inbox row, then commits the offset" width="960"></a></p>
+<p align="center"><sub>Source <a href="../../../architecture/messaging/rfc0035-receipt.drawio"><code>messaging/rfc0035-receipt.drawio</code></a> · <a href="../../../architecture/messaging/img/rfc0035-receipt.png">PNG</a></sub></p>
+
+Steps 5 to 10 can repeat after a crash between the ack and step 9; step 13
+absorbs the duplicate. The RFC must still fix how the relay keeps per-key order
+when it claims, since the as-built relay orders by insert id
+([Outbox to Kafka](#outbox-to-kafka-three-ways-to-move-the-rows)).
+
+### An ordered event topic when a handler fails
+
+*How in-place retry, dead-lettering and per-key blocking behave on an event
+topic (answer 10, settled 2026-12-18). Reference, not deployed.*
+
+<p align="center"><a href="../../../architecture/messaging/rfc0035-ordered-failure.svg"><img src="../../../architecture/messaging/rfc0035-ordered-failure.svg" alt="Sequence: A1 exhausts its retry budget and is dead-lettered, key A is blocked and A2 parked while B1 flows, the operator replays A1 and A2 drains in order" width="960"></a></p>
+<p align="center"><sub>Source <a href="../../../architecture/messaging/rfc0035-ordered-failure.drawio"><code>messaging/rfc0035-ordered-failure.drawio</code></a> · <a href="../../../architecture/messaging/img/rfc0035-ordered-failure.png">PNG</a></sub></p>
+
+The view draws the last attempt of the in-place retry; a permanent error (a
+record that cannot be decoded) skips the retry and goes straight to the
+dead-letter topic. Replay goes to a topic private to this consumer so that other
+groups reading the shared topic do not process A1 twice.
+
+### The lifecycle of one key
+
+*The states a key moves through in one consumer group on an ordered topic.
+Reference, not deployed.*
+
+```mermaid
+stateDiagram-v2
+    [*] --> Flowing
+    Flowing --> Retrying: transient error
+    Retrying --> Flowing: handler succeeds
+    Retrying --> Blocked: retry budget spent, event dead-lettered
+    Flowing --> Blocked: permanent error, event dead-lettered
+    Blocked --> Blocked: later event for the key is parked
+    Blocked --> Draining: operator replays or skips the event
+    Draining --> Flowing: parked events applied in sequence order
+    Draining --> Blocked: a parked event fails
+```
+
+`Blocked` is the state the alert watches: the count of blocked keys and the
+depth of parked events are the two metrics the consumer framework exports for it.
+
+### A command topic when a handler fails
+
+*Unordered retry on a command topic: the partition does not wait (answer 17,
+settled 2026-12-18). Reference, not deployed.*
+
+<p align="center"><a href="../../../architecture/messaging/rfc0035-command-retry.svg"><img src="../../../architecture/messaging/rfc0035-command-retry.svg" alt="Sequence: a send-email command fails, moves to the 30 second retry topic, then the 5 minute retry topic, then the dead-letter topic, while the command partition keeps moving" width="960"></a></p>
+<p align="center"><sub>Source <a href="../../../architecture/messaging/rfc0035-command-retry.drawio"><code>messaging/rfc0035-command-retry.drawio</code></a> · <a href="../../../architecture/messaging/img/rfc0035-command-retry.png">PNG</a></sub></p>
+
+Commands carry no order between them, so moving one aside costs nothing. The
+tiered retry is written only when the first command topic exists; the first
+problem uses an event topic.
+
+### Moving the notifications out of the saga
+
+*The order of work for answer 5 (no side-by-side period) and the gate that
+protects it. Reference, not deployed.*
+
+```mermaid
+flowchart TB
+  B1["Build the new path<br/>outbox, relay, topic, consumer<br/>activities stay in the saga"]
+  B2["Unique constraint on<br/>order + notification kind"]
+  B3["Add audit rows G1–G6<br/>to the local-stack E2E audit"]
+  G{"G1–G6 all pass<br/>on local-stack?"}
+  FIX["Fix and rerun"]
+  RM["Separate PR: remove SendNotification<br/>and SendReceipt, amend ADR-001,<br/>new worker build"]
+  OK["Notifications travel<br/>on the bus only"]
+  RB["Rollback: revert the removal PR<br/>the unique constraint stops double sends"]
+
+  B1 --> B2 --> B3 --> G
+  G -->|"no"| FIX --> G
+  G -->|"yes"| RM --> OK
+  OK -.->|"reference: only if the bus path fails"| RB
+
+  classDef worker fill:#fef3c7,color:#78350f,stroke:#d97706;
+  classDef service fill:#cffafe,color:#164e63,stroke:#0891b2;
+  classDef planned fill:#fff,color:#475569,stroke:#64748b,stroke-dasharray:5 5;
+  class B1,B2,B3,FIX service;
+  class RM,OK worker;
+  class RB planned;
+```
+
+The rows G1 to G6 are listed under
+[Raised by the answers](#raised-by-the-answers--settled-2026-12-18).
 
 ---
 

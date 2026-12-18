@@ -236,7 +236,9 @@ Skeleton (copy what you need):
   retry and dead-lettering, the saga boundary and Strimzi on Kind, and compares
   RabbitMQ throughout. Owner answers from 2026-12-17 and 2026-12-18 are
   recorded (Kafka first, local-stack before Kind, outbox and clients in `pkg`,
-  per-key blocking on ordered topics). Nothing is deployed.
+  per-key blocking on ordered topics). Five Draw.io views under
+  `docs/architecture/messaging/` draw the local-stack and Kind designs and
+  three message sequences. Nothing is deployed.
 
 - **ADR-091 and ADR-092 History** record the enforced dev/main gates and the
   signing and binary-release fixes; the CI/CD standard's gap list shrinks to

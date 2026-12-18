@@ -1,0 +1,59 @@
+# Source of docs/architecture/messaging/rfc0035-local-stack.drawio -- edit this, then regenerate:
+#   python3 .agents/skills/homelab-drawio/scripts/generate.py docs/architecture/messaging/rfc0035-local-stack.ir.yaml
+# RFC-0035 research (reference, not deployed), drawn 2026-12-18 from the owner's answers in
+# docs/proposals/rfc/RFC-0035/research.md § Open questions (answers 6, 9, 10, 14, 15, 31).
+# Checked against local-stack/compose.yaml: one `postgres` service holds every service
+# database; payment, order and notification run as compose services; no broker exists.
+# Topic names follow answer 14 and are illustrative until the RFC fixes them.
+# Kafka has no logo in the catalogue, so its boxes stay plain (icon: none).
+diagram:
+  id: rfc0035-local-stack
+  title: "RFC-0035 — Kafka on local-stack (phase 1)"
+  scope: "Research reference, not deployed: what compose would add for the first problem (the payment receipt), and which service writes or reads each topic. The Kind phase is messaging/rfc0035-kind."
+  question: domain-topology
+  level: L2
+  pin_order: false
+  legend:
+    roles:
+      service: "Go service (exists in compose today)"
+      data: "Postgres (exists in compose today)"
+      planned: "RFC-0035 candidate, planned — not deployed"
+    edges:
+      data: "transaction on the service's database"
+      event: "produce to / consume from a topic"
+      replication: "partition replication between nodes"
+layers: [producers, topics, nodes, consumers, data]
+boundaries:
+  - {id: f_host, label: "local-stack · Docker Compose"}
+  - {id: f_prod, label: "Producers", parent: f_host}
+  - {id: f_kafka, label: "Kafka · KRaft · 3 nodes · RFC-0035 candidate", parent: f_host}
+  - {id: f_cons, label: "Consumers", parent: f_host}
+nodes:
+  - {id: payment, label: "payment-service\npkg outbox + relay", role: service, layer: producers, parent: f_prod, icon: go}
+  - {id: order, label: "order-service\npkg outbox + relay", role: service, layer: producers, parent: f_prod, icon: go}
+  - {id: k1, label: "kafka-1\ncontroller + broker · planned", role: platform, layer: nodes, parent: f_kafka, status: planned, icon: none}
+  - {id: k2, label: "kafka-2\ncontroller + broker · planned", role: platform, layer: nodes, parent: f_kafka, status: planned, icon: none}
+  - {id: k3, label: "kafka-3\ncontroller + broker · planned", role: platform, layer: nodes, parent: f_kafka, status: planned, icon: none}
+  - {id: tp_pay, label: "payment.payments.events.v1\n3 partitions · RF 3 · min ISR 2\nplanned", role: data, layer: topics, parent: f_kafka, status: planned}
+  - {id: tp_ord, label: "order.orders.events.v1\nsecond phase · planned", role: data, layer: topics, parent: f_kafka, status: planned}
+  - {id: notif, label: "notification-service\ngroup notification", role: service, layer: consumers, parent: f_cons, icon: go}
+  - {id: timeline, label: "order timeline consumer\ngroup order-timeline · planned", role: service, layer: consumers, parent: f_cons, status: planned}
+  - {id: pg, label: "postgres\none container, every service DB", role: data, layer: data, parent: f_host, shape: datastore, icon: postgresql}
+edges:
+  - {id: e_pay_db, source: payment, target: pg, type: data, label: "ledger + outbox row, one tx"}
+  - {id: e_ord_db, source: order, target: pg, type: data, status: planned, label: "order + outbox row (planned)"}
+  - {id: e_pay_tp, source: payment, target: tp_pay, type: event, status: planned, label: "produce, acks=all (planned)"}
+  - {id: e_ord_tp, source: order, target: tp_ord, type: event, status: planned, label: "produce (planned)"}
+  - {id: e_r12, source: k1, target: k2, type: replication, status: planned, label: "replicate (planned)"}
+  - {id: e_r23, source: k2, target: k3, type: replication, status: planned, label: "replicate (planned)"}
+  - {id: e_tp_notif, source: tp_pay, target: notif, type: event, status: planned, label: "consume (planned)"}
+  - {id: e_tp_tl, source: tp_pay, target: timeline, type: event, status: planned, label: "consume (planned)"}
+  - {id: e_to_tl, source: tp_ord, target: timeline, type: event, status: planned, label: "consume (planned)"}
+  - {id: e_notif_db, source: notif, target: pg, type: data, status: planned, label: "dedupe + inbox row, one tx (planned)"}
+notes:
+  - id: n_nodes
+    title: "Why three nodes in compose"
+    text: "Answer 31: three dual-role nodes let replication, min.insync.replicas and leader failover be drilled before Kind. Compose has no operator, so each node is a plain container. Memory for the three is the first thing this phase measures; local-stack and Kind never run at the same time."
+  - id: n_tables
+    title: "Tables the consumer framework adds"
+    text: "Each consuming service keeps a dedupe table, the last applied sequence per key, a blocked-key table and a parked-event table in its own database (settled 2026-12-18). The outbox table is one shared shape from pkg, replacing payment_outbox."

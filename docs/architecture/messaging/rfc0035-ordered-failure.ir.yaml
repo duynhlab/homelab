@@ -1,0 +1,64 @@
+# Source of docs/architecture/messaging/rfc0035-ordered-failure.drawio -- edit this, then regenerate:
+#   python3 .agents/skills/homelab-drawio/scripts/generate.py docs/architecture/messaging/rfc0035-ordered-failure.ir.yaml
+# RFC-0035 research (reference, not deployed), drawn 2026-12-18 from research.md
+# § Raised by the answers — settled 2026-12-18 (per-key order, in-place retry,
+# dead-letter, per-key blocking, private replay topic). The retry loop is drawn as its
+# last attempt; the loop itself and the key lifecycle are the Mermaid views beside it.
+diagram:
+  id: rfc0035-ordered-failure
+  title: "RFC-0035 — An ordered event topic when a handler fails"
+  scope: "Research reference, not deployed: event A1 for key A fails past its retry budget, is dead-lettered, key A is blocked and A2 parked while other keys flow, then an operator replays A1 and the key drains in order."
+  question: sequence
+  level: L3
+  animate: [event, data]
+  legend:
+    roles:
+      service: "Go service and its handler"
+      data: "Topic / database table"
+      external: "Operator"
+      planned: "RFC-0035 candidate, planned — not deployed"
+    edges:
+      event: "Kafka record / offset commit"
+      data: "blocked-key and parked-event tables"
+      traffic: "in-process call or operator command"
+boundaries:
+  - {id: f_cluster, label: "Kind cluster · homelab"}
+  - {id: f_kafka, label: "kafka · RFC-0035 candidate", parent: f_cluster}
+  - {id: f_notif, label: "notification", parent: f_cluster}
+  - {id: f_platform, label: "platform", parent: f_cluster}
+  - {id: f_dlt, label: "kafka · owned by notification", parent: f_cluster}
+nodes:
+  - {id: topic, label: "payment.payments.events.v1\nshared event topic · planned", role: data, status: planned, icon: none, parent: f_kafka}
+  - {id: cons, label: "consumer framework\npkg · group notification · planned", role: service, status: planned, icon: go, parent: f_notif}
+  - {id: handler, label: "receipt handler\nplanned", role: service, status: planned, icon: go, parent: f_notif}
+  - {id: store, label: "platform-db\nnotification DB: blocked keys, parked", role: data, icon: postgresql, parent: f_platform}
+  - {id: dlt, label: "dead-letter topic\n+ private replay topic · planned", role: data, status: planned, icon: none, parent: f_dlt}
+  - {id: op, label: "Operator\nruns the replay tool", role: external}
+edges:
+  - {id: m_a1, source: topic, target: cons, type: event, kind: async, label: "A1 (key A, seq 1)"}
+  - {id: m_h1, source: cons, target: handler, type: traffic, label: "handle A1", note: "last attempt of the in-place retry"}
+  - {id: m_e1, source: handler, target: cons, type: traffic, kind: return, reply_to: m_h1, label: "transient error", note: "budget about 2 min spent; partition waited"}
+  - {id: m_dl, source: cons, target: dlt, type: event, kind: async, label: "A1 + error headers"}
+  - {id: m_blk, source: cons, target: store, type: data, label: "mark key A blocked"}
+  - {id: m_blkok, source: store, target: cons, type: data, kind: return, reply_to: m_blk, label: "ok"}
+  - {id: m_off, source: cons, target: topic, type: event, kind: async, label: "commit offset past A1"}
+  - {id: m_a2, source: topic, target: cons, type: event, kind: async, label: "A2 (key A, seq 2)"}
+  - {id: m_park, source: cons, target: store, type: data, label: "key A blocked: park A2"}
+  - {id: m_parkok, source: store, target: cons, type: data, kind: return, reply_to: m_park, label: "parked"}
+  - {id: m_b1, source: topic, target: cons, type: event, kind: async, label: "B1 (key B)", note: "handled at once: other keys keep flowing"}
+  - {id: m_rep, source: op, target: dlt, type: traffic, label: "replay A1 to the private topic"}
+  - {id: m_repok, source: dlt, target: op, type: traffic, kind: return, reply_to: m_rep, label: "queued"}
+  - {id: m_ra1, source: dlt, target: cons, type: event, kind: async, label: "A1 from the replay topic"}
+  - {id: m_h2, source: cons, target: handler, type: traffic, label: "handle A1"}
+  - {id: m_ok2, source: handler, target: cons, type: traffic, kind: return, reply_to: m_h2, label: "ok"}
+  - {id: m_drain, source: cons, target: store, type: data, label: "drain A2, unblock A"}
+  - {id: m_drok, source: store, target: cons, type: data, kind: return, reply_to: m_drain, label: "key A flowing"}
+phases:
+  - {id: p_fail, label: "Retry budget spent", from: m_a1, to: m_e1}
+  - {id: p_block, label: "Dead-letter and block", from: m_dl, to: m_off}
+  - {id: p_park, label: "Park, others flow", from: m_a2, to: m_b1}
+  - {id: p_replay, label: "Replay and drain", from: m_rep, to: m_drok}
+notes:
+  - id: n_perm
+    title: "Left out of this view"
+    text: "A permanent error (a record that cannot be decoded) skips the retry and is dead-lettered at once. Skipping A1 instead of replaying it also drains A2. The replay goes to a topic private to this consumer, so other groups reading the shared topic never see A1 twice."

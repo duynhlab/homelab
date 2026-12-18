@@ -337,6 +337,7 @@ Implementation evidence: **[Telemetry implementation audit (2026-10-23)](./obser
 
 7. **[RFCs — research then decide](./proposals/rfc/)** — owner approves next `RFC-NNNN` → `research.md` (plain-language + Context7) → `README.md` → optional `docs/<area>/` spin-off
    - [RFC-0033 — Claude-native autonomous engineering organization](./proposals/rfc/RFC-0033/) — human-gated coordination, evidence, recovery, and Documentation Steward design
+   - [RFC-0035 — Application event bus on Apache Kafka (research)](./proposals/rfc/RFC-0035/research.md) — outbox to Kafka, consumer semantics, Strimzi on Kind, and the RabbitMQ comparison; researching, nothing deployed. [Five Draw.io views](./architecture/messaging/README.md) show the local-stack and Kind designs and three message sequences
 
 ### Databases
 
@@ -489,7 +490,7 @@ most of what the rest of the platform does; all are `Accepted` and adopted.
 ### Platform
 
 - [Platform hub](./platform/README.md) - Deployed vs planned, doc map, Flux summary
-- [Architecture diagrams](./architecture/README.md) - Draw.io (`.drawio`) diagram sources and exports by domain (api, databases, observability, platform, secrets, security, workflows; each folder's README renders its diagrams), generated with the [`homelab-drawio`](../.agents/skills/homelab-drawio/SKILL.md) skill
+- [Architecture diagrams](./architecture/README.md) - Draw.io (`.drawio`) diagram sources and exports by domain (api, databases, messaging, observability, platform, secrets, security, workflows; each folder's README renders its diagrams), generated with the [`homelab-drawio`](../.agents/skills/homelab-drawio/SKILL.md) skill
 - [Setup Guide](./platform/setup.md) - Complete deployment and configuration guide
 - [Kind E2E audit](./platform/kind-e2e-audit.md) - The **cluster gate**: K0–K6 runbook proving Flux delivered the pinned images, admission/secrets/isolation, the real edge, and cluster-only telemetry. Twin of the [Compose E2E audit](../local-stack/docs/e2e-audit.md)
 - [Application Delivery](./platform/application-delivery.md) - ResourceSet patterns & templates

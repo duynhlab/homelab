@@ -33,6 +33,14 @@ spec:
     spec:
       containers:
         - name: pgbouncer
+          # CNPG sets only a readinessProbe; require-probes needs liveness too.
+          # A TCP check restarts a PgBouncer that stops accepting connections.
+          livenessProbe:
+            tcpSocket:
+              port: 5432
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
           resources:
             requests:
               cpu: 25m

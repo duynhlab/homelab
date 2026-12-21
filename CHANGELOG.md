@@ -292,6 +292,13 @@ Skeleton (copy what you need):
   ESO syncs the OIDC secret) ran two pods' migrations on one fresh DB, and
   Grafana crash-looped on `no such column: uid` on a cold Kind bring-up.
 
+#### Databases
+
+- **The CDC pooler passes `require-probes`.** CNPG gives the `pgbouncer`
+  container of `product-db-pooler-cdc` a readinessProbe only, so Kyverno
+  reported it on every Kind bring-up. The Pooler template now adds a TCP
+  livenessProbe on 5432 (#1700).
+
 #### Local-stack
 
 - **Grafana starts again.** `GF_INSTALL_PLUGINS` named

@@ -20,7 +20,7 @@ services:
       weaver: { condition: service_started }
 
   weaver:
-    image: otel/weaver:v0.28.0
+    image: otel/weaver:v0.30.0
     environment:
       HOME: /tmp
     command:

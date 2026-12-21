@@ -474,9 +474,10 @@ the same rebalance into loss. The consumer framework's loop, in franz-go terms
 1. Poll a bounded number of records (`PollRecords`) with `BlockRebalanceOnPoll`
    set. That holds this member's rebalance callbacks until `AllowRebalance`, so
    it does not commit for a partition it has lost; it does not stop the group.
-   A member that holds the block longer than the rebalance timeout (60 s by
-   default) is removed from the group, so the whole batch, not each record, has
-   to fit under it ([Q3](#open-for-the-rfc--design-detail-raised-by-the-third-review)).
+   Once a rebalance begins, a member still holding the block must rejoin within
+   the rebalance timeout (60 s by default; the group uses the largest of its
+   members') or it is removed, so the whole batch, not each record, has to fit
+   under it ([Q3](#open-for-the-rfc--design-detail-raised-by-the-third-review)).
 2. Process each record to a durable outcome (applied, parked, failed).
 3. Mark the contiguous prefix (`AutoCommitMarks` with `MarkCommitRecords`),
    commit synchronously, then call `AllowRebalance`. A failed commit is retried
@@ -630,7 +631,7 @@ Four patterns make the two systems cooperate without overlapping:
 Whether `SendNotification`, `SendReceipt` and `SendRefundNotification` leave
 the workflows is the concrete instance of this boundary. All three are
 best-effort and uncompensated, and run after the step they report on.
-Both already send a deterministic delivery key,
+All three already send a deterministic delivery key,
 `order:<id>:type:<t>:version:1`, which notification-service backs with a partial
 unique index, so a retried activity replays the original inbox row
 (`order-service/internal/saga/activities.go`,
@@ -1225,7 +1226,7 @@ budgets separately rather than at once.
 
 | Candidate | What it exercises | What it does not | Cost to start |
 |---|---|---|---|
-| **Order outbox → notification consumer** (both post-confirm notifications on `order.confirmed`; chosen, answer 6 revised) | Outbox and relay in `pkg`, produce path, idempotent consumer, dead-letter path | Replay, fan-out | Two service repos plus `pkg`. Replaces `SendNotification` and `SendReceipt`, and later `SendRefundNotification` (answer 5 revised), so it forces the ADR-001 question. A receipt on `payment.captured` was the first candidate and was dropped: capture precedes the pivot ([below](#order-confirmed-to-notifications-end-to-end)) |
+| **Order outbox → notification consumer** (both post-confirm notifications on `order.confirmed`; chosen, answer 6 revised) | Outbox and relay in `pkg`, produce path, idempotent consumer, dead-letter path | Replay, fan-out | Two service repos plus `pkg`. Replaces `SendNotification`, `SendReceipt` and `SendRefundNotification` in one step (the refund notice was added when answer 5 was revised), so it forces the ADR-001 question. A receipt on `payment.captured` was the first candidate and was dropped: capture precedes the pivot ([below](#order-confirmed-to-notifications-end-to-end)) |
 | **Order status timeline by replay** | A second consumer group, replay from offset zero, a read model | Per-message retry | A new order outbox (`order.confirmed` and friends) — order's outboxes today only start workflows |
 | **Audit trail consumer** | Long retention, append-only sink | Anything interactive | Smallest consumer; least like a real product need |
 | **Second-consumer fan-out** | Group independence; one consumer lagging without affecting the other | — | Only meaningful after the first consumer exists |
@@ -1394,7 +1395,8 @@ That covers the converged paths only. Today a successful refund can also be
 followed by a failed step (cancelling the shipment, releasing or disposing of
 stock, or `CompleteCancellation` itself), and the order then enters
 `manual_review` instead of `failed` or `cancelled`; the refund notice has
-already been sent at that point. Which event carries the refund in that case,
+already been attempted at that point (best-effort: a send that still fails after
+its activity retries is logged and the workflow moves on). Which event carries the refund in that case,
 and whether the customer hears of it before an operator resolves the order, is
 an RFC question ([Q9](#open-for-the-rfc--design-detail-raised-by-the-third-review)).
 
@@ -1773,7 +1775,7 @@ service needs lives in `duynhlab/pkg` from the start.
 | 13 | Envelope | A house envelope that borrows CloudEvents field names | CloudEvents still has to be audited before the RFC fixes the names |
 | 14 | Topic granularity and naming | Versioned topics. An event topic `<domain>.<aggregate>.events.v1` has one writer, the producing domain. A command topic `<service>.commands.v1` has one reader, the receiving service, which owns it; several callers may write to it, each granted by ACL (settled 2026-12-18). Retry and dead-letter topics are private to the consumer | Consumers filter by type; a breaking schema change opens a `v2` topic |
 | 15 | Partitions and key | 3 partitions, keyed by aggregate id | Raising the count later moves keys between partitions |
-| 16 | Retention | 7 days, time-based deletion, no compaction | A new consumer can replay at most 7 days; less if the per-partition byte cap from the disk measurement deletes segments first |
+| 16 | Retention | 7 days, time-based deletion, no compaction | 7 days is the time target, not an exact window: Kafka deletes whole segments, so some records stay readable a little longer, and the per-partition byte cap from the disk measurement can delete segments sooner |
 | 17 | Retry and dead-lettering | Consumer groups; a consumer framework in `pkg` owns retry and dead-lettering. Retry topics serve command topics only; event topics retry in place and block the key on dead-letter ([below](#raised-by-the-answers--settled-2026-12-18)) | The most intricate code in the module, written and tested in-house |
 | 18 | Who owns a dead-letter topic? | The service that owns the consumer owns the topic, the runbook and replay; the platform owns shared tooling and the alert template | One runbook per consumer |
 | 27 | Go client | franz-go | One primary maintainer |
@@ -2138,7 +2140,7 @@ and are not stated as fact above.
 | RabbitMQ quorum queue delivery limit defaults to 20 from 4.0 | `/websites/rabbitmq` (4.3 docs) | confirmed |
 | RabbitMQ 4.3: delivery limit counts `delivery-count`; `basic.reject` increments it, a requeued `basic.nack` does not | `/websites/rabbitmq/4.3` — quorum queues, poison message handling (2026-12-21) | **corrected**: the comparison diagram and table had a counted `nack` |
 | franz-go: default reset is a one-minute rewind; below the log start it resumes at the log start; `NoResetOffset()` makes any `OffsetOutOfRange` fatal for the partition | `/twmb/franz-go` — `pkg/kgo/config.go` (`ConsumeResetOffset`) as indexed by Context7, and `pkg/kgo/config.go` at tag **v1.22.4** (commit `6cce274`, the latest release on the Go module proxy), line 715 `RewindOffset(time.Minute)`, 2026-12-21 (**web**); the RFC re-checks against the version it pins | confirmed; **corrected** the earlier `auto.offset.reset` wording |
-| franz-go: `BlockRebalanceOnPoll` holds this member's `OnPartitions{Assigned,Revoked,Lost}` callbacks until `AllowRebalance`, and a member that blocks past the rebalance timeout is kicked from the group; use `PollRecords` to bound work; commit in `OnPartitionsRevoked`; `Close` hangs while the block is held, `CloseAllowingRebalance` does not | `/twmb/franz-go` — `config.go`, `docs/producing-and-consuming.md`, `examples/group_committing`, 2026-12-21; re-read at tag v1.22.4 (`pkg/kgo/config.go` `BlockRebalanceOnPoll`, `pkg/kgo/client.go` `CloseAllowingRebalance`, **web**) | **corrected**: the consumer loop had said no rebalance can start while records are processed |
+| franz-go: `BlockRebalanceOnPoll` holds this member's `OnPartitions{Assigned,Revoked,Lost}` callbacks until `AllowRebalance`, and a member that is still blocked when an active rebalance reaches its rebalance timeout is removed from the group; use `PollRecords` to bound work; commit in `OnPartitionsRevoked`; `Close` hangs while the block is held, `CloseAllowingRebalance` does not | `/twmb/franz-go` — `config.go`, `docs/producing-and-consuming.md`, `examples/group_committing`, 2026-12-21; re-read at tag v1.22.4 (`pkg/kgo/config.go` `BlockRebalanceOnPoll`, `pkg/kgo/client.go` `CloseAllowingRebalance`, **web**) | **corrected**: the consumer loop had said no rebalance can start while records are processed |
 | franz-go `PauseFetchPartitions` pauses fetching for given partitions until resumed | pkg.go.dev `kgo` (**web**, checked by the third review, 2026-12-21) | confirmed that the call exists and pauses; the scheduling built on it is a design, not a verified fact |
 | PostgreSQL `max_slot_wal_keep_size` is per slot at checkpoint; `wal_status` reserved / extended / unreserved / lost | `/websites/postgresql` — runtime-config-replication, `pg_replication_slots`, 2026-12-21 | confirmed; **corrected** "invalidated at checkpoint" |
 | Flux `healthChecks` accepts kstatus-compatible custom resources; `healthCheckExprs` adds CEL; `wait: true` ignores `healthChecks` | `/websites/fluxcd_io_flux` — Kustomization API, 2026-12-21 | confirmed |
@@ -2174,7 +2176,7 @@ claims were read from the sibling checkouts on 2026-12-21.
 - [ ] **Platform as-built** section filled from manifests/docs (not boilerplate) — reopened 2026-12-21 by review; corrected, awaiting an independent check
 - [x] Primary use-case direction stated (may remain "undecided")
 - [ ] **Context7 audit** complete; scope, source versions and verification date recorded with the evidence — reopened 2026-12-21 by review; corrected, awaiting an independent check
-- [ ] At least **one Mermaid** diagram; labels match deployed vs **planned** reality — reopened 2026-12-21 by review; relabelled **reference**, awaiting an independent check
+- [x] At least **one Mermaid** diagram; labels match deployed vs **planned** reality — reopened 2026-12-21 by review; relabelled **reference**; passed the fifth independent check the same day
 - [x] No Kubernetes manifest changes smuggled into this research file
 - [ ] Owner sign-off: **ready for RFC**
 

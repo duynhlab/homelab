@@ -216,9 +216,10 @@ Each has bounded retries and no compensation. Three consequences define the cont
 
 ### Owner scoping (anti-IDOR)
 
-Every customer-facing read and mutation of the inbox is scoped
-`WHERE id = $1 AND user_id = $2`; no inbox path fetches a notification without
-the owner. The one owner-free lookup is the delivery-key replay on the trusted
+Every customer-facing read and mutation of the inbox filters by `user_id`
+(list, counts, mark all read); the single-notification paths (get, mark one
+read) filter by `id` and `user_id` together. No inbox path fetches a
+notification without the owner. The one owner-free lookup is the delivery-key replay on the trusted
 send path ([Delivery semantics](#delivery-semantics--at-least-once-best-effort-never-blocking)). Enumeration
 returns `404` uniformly.
 

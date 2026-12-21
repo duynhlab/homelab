@@ -11,8 +11,13 @@ Newest first.
 - `status: reference` for nodes and edges: not deployed, design still in
   research (AGENTS.md step 2). Drawn like `planned`, with its own legend line;
   the label must say `reference`, as `planned` must say `planned`.
-- The lifecycle word must stand alone: "Unplanned outage" and "User
-  preferences" no longer pass. `validate_house.py` names the word it found.
+- The lifecycle word must be a marker, its own segment of a line
+  (`relay · reference`, `search (planned)`, or a line that is only the word):
+  "Unplanned outage", "Reference data", "reference_id" and prose such as
+  "planned route" no longer pass, and a label carrying both markers is an
+  error. Every committed diagram already used the marker form.
+  `validate_house.py` reads the HTML label line by line and names the marker
+  it found.
 - `diagram.lifecycle: research | accepted` refuses the other lifecycle's word
   in a view (`house.lifecycle_word`).
 - Catalogue: Apache Kafka (Simple Icons) and Strimzi (CNCF Artwork),

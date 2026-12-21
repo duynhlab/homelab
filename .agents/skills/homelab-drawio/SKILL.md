@@ -179,11 +179,13 @@ skill-creator format; they are a judgement aid, not a gate.
   - Grouping frames and concept boxes stay plain.
   - Never invent or counterfeit a vendor mark.
   - The catalogue covers deployed products and explicitly labelled RFC/ADR candidates; a logo never establishes adoption.
-- **Not deployed = dashed + its word.** `status: planned` says "planned",
-  `status: reference` says "reference", as a whole word ("Unplanned" and
-  "preferences" do not count). The generator refuses a node or edge without
-  its word. `validate_house.py`, which has no IR, errors on a dashed slate box
-  that says neither word and warns on either word without the dash.
+- **Not deployed = dashed + its marker.** `status: planned` carries the
+  marker "planned", `status: reference` the marker "reference", as its own
+  segment of a line (`relay · reference`, `search (planned)`); prose such as
+  "planned route" or "Reference data" is not a marker. The generator refuses a
+  node or edge without its marker or with both. `validate_house.py`, which has
+  no IR, errors on a dashed slate box with neither marker or with both, and
+  warns on a marker without the dash.
 - **Architecture rules are declared, never assumed.** Only the rules an IR lists
   under `tests` run. A common best practice becomes a rule here when an ADR says
   so.

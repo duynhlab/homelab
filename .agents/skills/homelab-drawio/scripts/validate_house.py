@@ -42,7 +42,7 @@ import re
 import sys
 import xml.etree.ElementTree as ET
 
-from _common import is_frame, parent_ids, not_deployed_word
+from _common import is_frame, parent_ids, not_deployed_word, not_deployed_words
 
 # The planned role's STROKE. Matched as an attribute, never as a bare substring:
 # #64748B is also the `external` role's FILL, so a substring test flagged every
@@ -125,6 +125,8 @@ def check_file(path: str) -> tuple[list[str], list[str]]:
             errors.append(f"{path}#{cid}: styled not-deployed (dashed + slate) but label says neither 'planned' nor 'reference'")
         if word and "dashed=1" not in style and not exempt:
             warnings.append(f"{path}#{cid}: label says '{word}' but the cell is not dashed")
+        if len(not_deployed_words(low)) > 1 and not exempt:
+            errors.append(f"{path}#{cid}: label carries both 'planned' and 'reference' markers")
 
         # A legend sample is named by the text cell beside it.
         if is_edge and not value and "dashed=1" in style and c.get("parent") not in legend_ids:

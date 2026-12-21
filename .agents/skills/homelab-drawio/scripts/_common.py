@@ -7,6 +7,7 @@ the Mermaid classDef in AGENTS.md -- edit them together.
 """
 from __future__ import annotations
 
+import html
 import json
 import os
 import re
@@ -112,18 +113,35 @@ def role_dashed(role: str) -> str:
 NOT_DEPLOYED = ("planned", "reference")
 
 
+def _marker_re(word: str) -> re.Pattern:
+    # The marker is its own segment of a line: bounded by the line's start or
+    # end, a middle dot, or parentheses. 'search (planned)', 'relay · reference',
+    # a line that is only 'reference' and 'planned · more leaves' carry it;
+    # 'Reference data', 'Foreign key reference', 'reference_id' and
+    # 'Unplanned outage' do not.
+    return re.compile(rf"(?:^|·|\()[ \t]*{word}[ \t]*(?:$|·|\))", re.M)
+
+
+def _plain(label: str) -> str:
+    """A cell value as text lines: draw.io stores labels as HTML with <br>."""
+    text = re.sub(r"<br\s*/?>", "\n", label, flags=re.I)
+    return html.unescape(re.sub(r"<[^>]+>", "", text)).lower()
+
+
 def has_word(label: str, word: str) -> bool:
-    """True when `word` stands alone in the label: 'Unplanned outage' and
-    'User preferences' do not say 'planned' or 'reference'."""
-    return re.search(rf"(?<![a-z]){word}(?![a-z])", label.lower()) is not None
+    """True when the label carries `word` as a lifecycle marker."""
+    return _marker_re(word).search(_plain(label)) is not None
+
+
+def not_deployed_words(label: str) -> list[str]:
+    """Every lifecycle marker the label carries, in NOT_DEPLOYED order."""
+    return [w for w in NOT_DEPLOYED if has_word(label, w)]
 
 
 def not_deployed_word(label: str) -> str | None:
-    """The not-deployed word the label carries ('planned' or 'reference'), or None."""
-    for w in NOT_DEPLOYED:
-        if has_word(label, w):
-            return w
-    return None
+    """The lifecycle marker the label carries ('planned' or 'reference'), or None."""
+    words = not_deployed_words(label)
+    return words[0] if words else None
 
 
 LOGO_SUFFIX = "__logo"

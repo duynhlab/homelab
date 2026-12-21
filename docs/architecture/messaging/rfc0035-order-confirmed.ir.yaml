@@ -36,18 +36,18 @@ boundaries:
 nodes:
   - {id: worker, label: "order-worker\nConfirmOrder activity", role: worker, icon: go, parent: f_order}
   - {id: relay, label: "order-service\npkg relay · reference", role: service, status: reference, icon: go, parent: f_order}
-  - {id: odb, label: "product-db\norder DB + outbox", role: data, icon: postgresql, parent: f_product}
+  - {id: odb, label: "order DB on product-db\nevent outbox + cursor · reference", role: data, status: reference, icon: postgresql, parent: f_product}
   - {id: kafka, label: "Kafka\npartition leader · reference", role: platform, status: reference, icon: kafka, parent: f_kafka}
   - {id: notif, label: "notification-service\npkg consumer · reference", role: service, status: reference, icon: go, parent: f_notif}
   - {id: platdb, label: "platform-db\nnotification DB", role: data, icon: postgresql, parent: f_platform}
 edges:
   - {id: m_tx, source: worker, target: odb, type: data, label: "status confirmed + outbox row, one tx", note: "key = order id · sequence = order version"}
   - {id: m_txok, source: odb, target: worker, type: data, label: "committed", kind: return, reply_to: m_tx}
-  - {id: m_claim, source: relay, target: odb, type: data, label: "Tx 1: claim the head of each key", note: "lowest unpublished sequence per key · new claim token + lease"}
+  - {id: m_claim, source: relay, target: odb, type: data, label: "Tx 1: claim the head of each key", note: "sequence = cursor + 1 · new claim token + lease"}
   - {id: m_rows, source: odb, target: relay, type: data, label: "claimed rows", kind: return, reply_to: m_claim}
   - {id: m_prod, source: relay, target: kafka, type: event, label: "produce order.confirmed, acks=all", note: "idempotent producer · no transaction open"}
   - {id: m_ack, source: kafka, target: relay, type: event, label: "ack: partition, offset", note: "every in-sync replica has it", kind: return, reply_to: m_prod}
-  - {id: m_mark, source: relay, target: odb, type: data, label: "Tx 2: mark published if the claim token still matches"}
+  - {id: m_mark, source: relay, target: odb, type: data, label: "Tx 2: mark, advance cursor if the claim is live"}
   - {id: m_markok, source: odb, target: relay, type: data, label: "ok", kind: return, reply_to: m_mark}
   - {id: m_fetch, source: notif, target: kafka, type: event, label: "fetch, group notification"}
   - {id: m_rec, source: kafka, target: notif, type: event, label: "record", kind: return, reply_to: m_fetch}
@@ -65,4 +65,4 @@ notes:
     text: "Every order status change writes an event (created is sequence 1), so a key has no gaps. A relay that crashes after the ack and before Tx 2 publishes the row again when its lease expires; a consumer that crashes before the commit reads the record again. Step 11 absorbs both: the event id is already recorded, and the delivery key the saga uses today keeps one inbox row per order and kind. The next row for a key is claimed only after this one is marked, so first publications reach Kafka in sequence order; a stale relay can still append a late copy, which the consumer drops because its sequence is not above the last applied one."
   - id: n_scope
     title: "What this view leaves to the saga"
-    text: "When ConfirmOrder is refused (a non-retryable business error, so its transaction did not commit), no order.confirmed exists: the saga refunds and sends the refund notification as today. Confirmation and receipt count 0, refund 1. Infrastructure errors retry until the pivot settles. Both workflows' refund notifications stay activities."
+    text: "When ConfirmOrder is refused (a non-retryable business error, so its transaction did not commit), no order.confirmed exists: the saga compensates and order.failed carries the refund, from which notification sends the refund notice. Any other failure retries the same command until it answers; nothing compensates on a timeout. The refund notice of a cancellation comes from order.cancelled, on the same key, so it can never overtake a delayed confirmation."

@@ -104,18 +104,17 @@ Colour the edge by what flows, matching the node palette:
 | `request` (blue) | request / control flow |
 | `storage` (green) | reads/writes to a datastore |
 | `scaling` (amber) | autoscaling / capacity signal |
-| `planned` (slate, dashed, open arrow) | planned or optional path |
+| `planned` (slate, dashed, open arrow) | planned, reference or optional path |
 
-Solid = a current path. Dashed = optional, planned, or a documented exception —
-and a dashed edge must carry a label saying which. A planned edge's label
-contains the word `planned`, a reference edge's the word `reference` (same rule
-as nodes).
+Solid = a current path. Dashed = optional, planned, reference, or a documented
+exception — and a dashed edge must carry a label saying which. A planned or
+reference edge's label carries its status as a lifecycle marker: the word as its own segment of a line — `search (planned)`, `relay · reference`, or a line that is only the word. Prose such as `planned route`, `Reference data` or `reference_id` is not a marker, and a label may not carry both words (same rule as nodes).
 
 Moving dashes are not a dashed edge. An animated edge (`flowAnimation`, see
 [Flow animation](#flow-animation-flowanimation1)) is a current path whose dashes
 travel to mark the primary flow; its style has no `dashed=1`. The static PNG
 draws those moving dashes as a plain dash pattern, so in a PNG the legend sample
-is what tells the two apart: a planned or optional edge is slate, has an open
+is what tells the two apart: a planned, reference or optional edge is slate, has an open
 arrow and is labelled, while an animated edge keeps its type's colour.
 
 ### Relationship types
@@ -251,7 +250,7 @@ control edges (a delivery graph): there they are the flow.
   draws the moving dashes as a plain dash pattern.
 - **Never let the meaning depend on motion.** Edge type is still carried by
   colour, head and label; the motion only says "this is the flow to follow".
-- **Something must stay still.** A planned or optional edge never animates,
+- **Something must stay still.** A planned, reference or optional edge never animates,
   because moving dashes would read as flow. `validate.py` warns
   (`house.animation_overuse`) when every kind of edge moves; a graph with one
   kind of edge, like a delivery graph, may move entirely.
@@ -265,8 +264,8 @@ control edges (a delivery graph): there they are the flow.
 - Plain box (no catalogued logo): use `plain_style` / `shapes.card` from the
   preset with the role's fill/stroke/font.
 - **Not-deployed boxes must carry `dashed=1;` in the style as well as their
-  word in the label** — "planned" for an accepted design, "reference" for one
-  still in research, each as a whole word — both halves, per
+  marker in the label** — "planned" for an accepted design, "reference" for one
+  still in research, as its own segment of a line — both halves, per
   [AGENTS.md § Diagram workflow](../../../../AGENTS.md#diagram-workflow) step 5.
   `icon_style.py style --role planned` adds `dashed=1` for you; `plain_style` is
   a raw template, so add it by hand there. `validate_house.py` errors on a

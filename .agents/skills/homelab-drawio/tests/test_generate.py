@@ -104,7 +104,7 @@ class TestGenerate(unittest.TestCase):
         ir["nodes"].append({"id": "p", "label": "search (planned)", "role": "service", "layer": "apps",
                             "parent": "f_apps", "status": "planned"})
         ir["edges"].append({"id": "e6", "source": "gw", "target": "p", "type": "traffic",
-                            "status": "planned", "label": "planned route"})
+                            "status": "planned", "label": "route (planned)"})
         cells = _cells(generate.build(ir))
         self.assertIn("dashed=1", cells["p"].get("style"))
         self.assertIn("dashed=1", cells["e6"].get("style"))
@@ -144,12 +144,47 @@ class TestGenerate(unittest.TestCase):
         ir["nodes"][2]["label"] += " · reference"
         self.assertIn("house.planned_label", self._problems(ir))
 
-    def test_substring_is_not_the_word(self):
-        for label in ("Unplanned outage", "User preferences"):
+    def test_incidental_use_is_not_the_marker(self):
+        cases = {"Unplanned outage": "planned", "User preferences": "reference",
+                 "Reference data": "reference", "Foreign key reference": "reference",
+                 "reference_id": "reference", "reference123": "reference"}
+        for label, status in cases.items():
             ir = _ir()
-            ir["nodes"][2]["status"] = "reference" if "pref" in label else "planned"
+            ir["nodes"][2]["status"] = status
             ir["nodes"][2]["label"] = label
             self.assertIn("house.planned_label", self._problems(ir), label)
+
+    def test_marker_forms_accepted(self):
+        for label in ("relay · reference", "fetch (reference)", "topic\nreference"):
+            ir = _ir()
+            ir["nodes"][2]["status"] = "reference"
+            ir["nodes"][2]["label"] = label
+            self.assertEqual(self._problems(ir), [], label)
+
+    def test_mixed_markers_rejected(self):
+        ir = _ir()
+        ir["nodes"][2]["status"] = "reference"
+        ir["nodes"][2]["label"] = "relay · planned · reference"
+        self.assertIn("house.lifecycle_word", self._problems(ir))
+        ir = _ir()
+        ir["edges"][0]["status"] = "planned"
+        ir["edges"][0]["label"] = "produce (planned) (reference)"
+        self.assertIn("house.lifecycle_word", self._problems(ir))
+
+    def test_protocol_only_reference_edge_has_no_marker(self):
+        ir = _ir()
+        ir["edges"][0]["status"] = "reference"
+        ir["edges"][0].pop("label", None)
+        ir["edges"][0]["protocol"] = "Kafka"
+        self.assertIn("house.planned_label", self._problems(ir))
+
+    def test_reference_legend_override(self):
+        ir = _ir()
+        ir["edges"][0]["status"] = "reference"
+        ir["edges"][0]["label"] = "produce (reference)"
+        ir["diagram"]["legend"] = {"edges": {"reference": "research path"}}
+        cells = _cells(generate.build(ir))
+        self.assertEqual(cells["legend-edge-reference-text"].get("value"), "research path")
 
     def test_reference_edge_needs_label_and_word(self):
         ir = _ir()

@@ -1,8 +1,11 @@
 # Messaging architecture diagrams
 
 RFC-0035 research views of an application event bus on Apache Kafka. Nothing
-here is deployed: everything the design adds is dashed and labelled
-**reference**; solid boxes say only what each service does today. Explained in
+here is deployed. In the two topologies, every component and path the design
+adds is dashed and labelled **reference**; solid boxes are what exists today. In
+the three sequence views, every **message** belongs to the research design;
+the participant boxes are dashed and labelled **reference** when the component
+or table is new, and solid when it runs today. Explained in
 [RFC-0035 research § Candidate design](../../proposals/rfc/RFC-0035/research.md#candidate-design-from-the-owners-answers).
 
 [Architecture index](../README.md)

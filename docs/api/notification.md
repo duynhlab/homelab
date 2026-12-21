@@ -1,9 +1,9 @@
 # Notification Service API
 
-Notification turns machine events into a user-visible inbox: it records every
-outbound email and SMS attempt as an owned, readable notification row — and it
-does so best-effort, so a failed notice never rolls back the order that
-triggered it.
+Notification turns machine events into a user-visible inbox: it records each
+outbound email and SMS as an owned, readable notification row (a retry with the
+same delivery key returns the row already stored) — and it does so best-effort,
+so a failed notice never rolls back the order that triggered it.
 
 | Capability | Current shape | Availability | Evidence |
 |------------|---------------|--------------|----------|
@@ -14,7 +14,7 @@ triggered it.
 | **gRPC server** | `NotificationService/SendEmail`, `SendSMS` · `:9090` | Implemented | [gRPC API](#grpc-api) |
 | **gRPC clients** | None | None | — |
 | **Worker** | None | None | — |
-| **Temporal** | Post-pivot gRPC participant | Implemented | [Temporal participation](#temporal-participation) |
+| **Temporal** | gRPC participant: after the pivot, and after a refund | Implemented | [Temporal participation](#temporal-participation) |
 | **Events** | None | None | — |
 
 Known gaps: [provider, dedupe, and no-caller surfaces](#known-gaps).
@@ -35,7 +35,7 @@ Known gaps: [provider, dedupe, and no-caller surfaces](#known-gaps).
 | **Role** | Participant (gRPC) |
 | **Workflow** | `OrderFulfillmentWorkflow` and `CancellationWorkflow` (both owned by order, run by order-worker) |
 | **This service's steps** | `SendNotification`, `SendReceipt` (fulfillment, after the `ConfirmOrder` pivot); `SendRefundNotification` (fulfillment, after the refund that compensates a failed confirm; cancellation, after its refund). All call `SendEmail`; best-effort, **no compensation** |
-| **Idempotency** | `delivery_key` on `SendEmailRequest`: the saga sends `order:<id>:type:<t>:version:1`, and a retried activity replays the original inbox row ([Delivery semantics](#delivery-semantics--at-least-once-best-effort-post-pivot)) |
+| **Idempotency** | `delivery_key` on `SendEmailRequest`: the saga sends `order:<id>:type:<t>:version:1`, and a retried activity replays the original inbox row ([Delivery semantics](#delivery-semantics--at-least-once-best-effort-never-blocking)) |
 | **Deep dive** | [workflows.md](./workflows.md#registry) · [temporal.md](./temporal.md) |
 
 ## Why it exists
@@ -45,9 +45,9 @@ confirmed", "here is your receipt" — but that notice must never gate the money
 path. If sending an email could fail a confirmed order, the least important
 step in the saga would hold veto power over the most important one.
 
-Notification solves this by being the platform's **post-pivot participant**:
-the order saga calls it only *after* the order is confirmed and payment is
-captured, with bounded retries and no compensation. The service itself stays
+Notification solves this by being a **participant that never vetoes**: order's
+workflows call it after the order is confirmed and payment is captured, or
+after a refund has succeeded, with bounded retries and no compensation. The service itself stays
 deliberately small — validate the recipient, persist the notification, expose
 it as a private inbox the SPA can read and mark. There is no real email/SMS
 provider wired today: `status` is synthesized as `"sent"` at the persistence
@@ -184,7 +184,7 @@ fallback fills any blank. Storage failures map to `Internal`.
 
 ## Business rules & techniques
 
-### Delivery semantics — at-least-once, best-effort, post-pivot
+### Delivery semantics — at-least-once, best-effort, never blocking
 
 Order's workflows call `SendEmail` at three points: the confirmation and the
 receipt after the pivot (`ConfirmOrder`), and the refund notice after a

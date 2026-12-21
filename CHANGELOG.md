@@ -238,12 +238,15 @@ Skeleton (copy what you need):
   recorded (Kafka first, local-stack before Kind, outbox and clients in `pkg`,
   per-key blocking on ordered topics). Two reviews on 2026-12-21 moved the
   first problem to `order.confirmed`, made every order status change an event,
-  had the confirm pivot retry until it settles instead of compensating on
+  moved all three customer notices (confirmation, receipt, refund) onto the
+  bus, had the confirm pivot retry until it settles instead of compensating on
   infrastructure errors, and tightened ordering, replay, retry, rollback and
-  the removal gate (G1–G9). Five Draw.io views under
+  the removal gate (G1–G9); a third review left nine implementation questions
+  for the RFC. Five Draw.io views under
   `docs/architecture/messaging/` draw the local-stack and Kind designs and
-  three message sequences; homelab-drawio 1.2.0 adds `status: reference` and
-  the Kafka and Strimzi marks they use. Nothing is deployed.
+  three message sequences; homelab-drawio 1.2.0 adds `status: reference`, a
+  stricter lifecycle-marker check and the Kafka and Strimzi marks they use.
+  Nothing is deployed.
 
 - **ADR-091 and ADR-092 History** record the enforced dev/main gates and the
   signing and binary-release fixes; the CI/CD standard's gap list shrinks to

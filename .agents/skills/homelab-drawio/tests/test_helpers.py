@@ -334,9 +334,17 @@ class TestValidateHouse(unittest.TestCase):
 
     def test_word_inside_another_word_is_not_the_marker(self):
         # 'Unplanned' and 'preferences' contain the words but do not say them.
-        for label in ("Unplanned outage", "User preferences"):
+        for label in ("Unplanned outage", "User preferences", "Reference data", "Foreign key reference"):
             errors, _ = self._errs(self._dashed(label))
             self.assertTrue(any("neither 'planned' nor 'reference'" in e for e in errors), label)
+
+    def test_mixed_markers_error(self):
+        errors, _ = self._errs(self._dashed("relay · planned · reference"))
+        self.assertTrue(any("both 'planned' and 'reference'" in e for e in errors))
+
+    def test_marker_after_html_line_break(self):
+        errors, _ = self._errs(self._dashed("&lt;b&gt;topic&lt;/b&gt;&lt;br&gt;reference"))
+        self.assertEqual(errors, [])
 
     def test_undashed_word_warning_names_the_word_found(self):
         text = CLEAN.replace('value="Legend"', 'value="Legend"', 1).replace(

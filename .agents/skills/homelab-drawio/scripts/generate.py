@@ -878,7 +878,11 @@ def _word_problems(ir: dict, oid: str, what: str, word: str, label: str) -> list
     declares `lifecycle` may use only that lifecycle's word (AGENTS.md step 2)."""
     out = []
     if not has_word(label, word):
-        out.append(("house.planned_label", [oid], f"{what} '{oid}' is {word} but its label omits the word '{word}'"))
+        out.append(("house.planned_label", [oid], f"{what} '{oid}' is {word} but its label has no '{word}' marker "
+                    f"(a line segment of its own: '… · {word}', '({word})' or a line '{word}')"))
+    other = [w for w in NOT_DEPLOYED if w != word and has_word(label, w)]
+    if other:
+        out.append(("house.lifecycle_word", [oid], f"{what} '{oid}' is {word} but its label also carries the '{other[0]}' marker"))
     want = {"research": "reference", "accepted": "planned"}.get(ir["diagram"].get("lifecycle", ""))
     if want and word != want:
         out.append(("house.lifecycle_word", [oid],

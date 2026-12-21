@@ -92,7 +92,7 @@ services:
       - analytics-service-cdc-storage:/data
 
   analytics-service-cdc-bootstrap:
-    image: amazon/aws-cli:2.43.2@sha256:a78e90514d530c381797ce712a684c3213a0ef12b984837891041aa35766fd49
+    image: amazon/aws-cli:2.44.5@sha256:ac9e777bb646806860458cb4f10d89301e3208f3c0e8d44dc20fc47af12d0835
     entrypoint: ["/bin/sh", "-ec"]
     command:
       - |

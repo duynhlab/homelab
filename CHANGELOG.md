@@ -299,6 +299,12 @@ Skeleton (copy what you need):
   not list, so Grafana exited at start. Compose now installs the GitHub
   release zip, as the cluster does and as Renovate tracks.
 
+#### CI
+
+- **K4.5 no longer fails on a second boundary.** Keycloak sends
+  `expires_in` as `exp - now`, so a mint that crosses a second reads 899;
+  `make e2e` now accepts 899–900 instead of exactly 900.
+
 ### Dependency
 
 #### Services

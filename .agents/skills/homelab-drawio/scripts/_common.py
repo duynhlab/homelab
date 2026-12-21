@@ -105,6 +105,17 @@ def role_dashed(role: str) -> str:
     return "dashed=1;" if role_style(role).get("dashed") else ""
 
 
+def says_not_deployed(label: str) -> bool:
+    """True when a label states that its subject is not deployed.
+
+    AGENTS.md (Diagram workflow, step 2) words it by the design record's state:
+    `planned` once a record is accepted, `reference` (not deployed) while it is
+    still research. Either word satisfies the dashed-style rule.
+    """
+    low = label.lower()
+    return "planned" in low or "reference" in low
+
+
 LOGO_SUFFIX = "__logo"
 
 

@@ -236,10 +236,12 @@ Skeleton (copy what you need):
   retry and dead-lettering, the saga boundary and Strimzi on Kind, and compares
   RabbitMQ throughout. Owner answers from 2026-12-17 and 2026-12-18 are
   recorded (Kafka first, local-stack before Kind, outbox and clients in `pkg`,
-  per-key blocking on ordered topics). Five Draw.io views under
+  per-key blocking on ordered topics); a review on 2026-12-21 moved the first
+  problem to `order.confirmed` and tightened ordering, failure, retry,
+  rollback and the removal gate (G1–G9). Five Draw.io views under
   `docs/architecture/messaging/` draw the local-stack and Kind designs and
-  three message sequences; homelab-drawio 1.1.2 adds the Kafka and Strimzi
-  marks they use. Nothing is deployed.
+  three message sequences; homelab-drawio 1.2.0 accepts `reference` labels and
+  adds the Kafka and Strimzi marks they use. Nothing is deployed.
 
 - **ADR-091 and ADR-092 History** record the enforced dev/main gates and the
   signing and binary-release fixes; the CI/CD standard's gap list shrinks to
@@ -308,6 +310,13 @@ Skeleton (copy what you need):
   `victoriametrics-logs-datasource 0.35.0`, which the grafana.com catalog does
   not list, so Grafana exited at start. Compose now installs the GitHub
   release zip, as the cluster does and as Renovate tracks.
+
+#### Docs
+
+- **`docs/api/notification.md` records the delivery key.** It still said
+  `SendEmail` had no idempotency key. Since 2026-07 the order saga sends
+  `order:<id>:type:<t>:version:1` and notification-service replays the
+  original row on a retry (partial unique index on `delivery_key`).
 
 ### Dependency
 

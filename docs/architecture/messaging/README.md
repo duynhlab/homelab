@@ -1,8 +1,8 @@
 # Messaging architecture diagrams
 
 RFC-0035 research views of an application event bus on Apache Kafka. Nothing
-here is deployed: every Kafka part is dashed and labelled `planned`, which at
-the research stage means **reference, not deployed**. Explained in
+here is deployed: everything the design adds is dashed and labelled
+**reference**; solid boxes say only what each service does today. Explained in
 [RFC-0035 research § Candidate design](../../proposals/rfc/RFC-0035/research.md#candidate-design-from-the-owners-answers).
 
 [Architecture index](../README.md)
@@ -23,25 +23,26 @@ on Kind, and which open Kind-phase question each part carries.
 <p align="center"><a href="rfc0035-kind.svg"><img src="rfc0035-kind.svg" alt="Kind phase: Flux, cert-manager, vmagent, KEDA, KafkaTopic and KafkaUser, Strimzi operators, Kafka cluster, Kafka Exporter and three services" width="960"></a></p>
 <p align="center"><sub>Source <a href="rfc0035-kind.drawio"><code>rfc0035-kind.drawio</code></a> · <a href="img/rfc0035-kind.png">PNG</a></sub></p>
 
-## The receipt, end to end
+## Order confirmed to notifications, end to end
 
-One payment capture becomes one inbox row, through the outbox, Kafka and a
-consumer group (sequence view).
+The confirm pivot's `order.confirmed` event becomes the two customer
+notifications, through the outbox, Kafka and a consumer group (sequence view).
 
-<p align="center"><a href="rfc0035-receipt.svg"><img src="rfc0035-receipt.svg" alt="Sequence of the receipt from CapturePayment to the notification inbox row" width="960"></a></p>
-<p align="center"><sub>Source <a href="rfc0035-receipt.drawio"><code>rfc0035-receipt.drawio</code></a> · <a href="img/rfc0035-receipt.png">PNG</a></sub></p>
+<p align="center"><a href="rfc0035-order-confirmed.svg"><img src="rfc0035-order-confirmed.svg" alt="Sequence from the ConfirmOrder transaction through the order relay and Kafka to the notification inbox rows" width="960"></a></p>
+<p align="center"><sub>Source <a href="rfc0035-order-confirmed.drawio"><code>rfc0035-order-confirmed.drawio</code></a> · <a href="img/rfc0035-order-confirmed.png">PNG</a></sub></p>
 
 ## An ordered event topic when a handler fails
 
-In-place retry, dead-lettering, per-key blocking and replay (sequence view).
+In-place retry, the one-transaction failure transition, per-key blocking and
+replay (sequence view).
 
 <p align="center"><a href="rfc0035-ordered-failure.svg"><img src="rfc0035-ordered-failure.svg" alt="Sequence of a dead-lettered event, a blocked key, a parked event and a replay" width="960"></a></p>
 <p align="center"><sub>Source <a href="rfc0035-ordered-failure.drawio"><code>rfc0035-ordered-failure.drawio</code></a> · <a href="img/rfc0035-ordered-failure.png">PNG</a></sub></p>
 
 ## A command topic when a handler fails
 
-Tiered retry topics and the dead-letter topic on an unordered command topic
-(sequence view).
+Tiered retry topics and the dead-letter topic on an unordered command topic,
+each hop acknowledged before its offset is committed (sequence view).
 
 <p align="center"><a href="rfc0035-command-retry.svg"><img src="rfc0035-command-retry.svg" alt="Sequence of a command moving through two retry topics to the dead-letter topic" width="960"></a></p>
 <p align="center"><sub>Source <a href="rfc0035-command-retry.drawio"><code>rfc0035-command-retry.drawio</code></a> · <a href="img/rfc0035-command-retry.png">PNG</a></sub></p>

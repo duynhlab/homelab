@@ -264,7 +264,7 @@ control edges (a delivery graph): there they are the flow.
 - Plain box (no catalogued logo): use `plain_style` / `shapes.card` from the
   preset with the role's fill/stroke/font.
 - **`planned` boxes must carry `dashed=1;` in the style as well as the word
-  "planned" in the label** — both halves, per
+  "planned" (or "reference" for a research-stage design) in the label** — both halves, per
   [AGENTS.md § Diagram workflow](../../../../AGENTS.md#diagram-workflow) step 5.
   `icon_style.py style --role planned` adds `dashed=1` for you; `plain_style` is
   a raw template, so add it by hand there. `validate_house.py` errors on a

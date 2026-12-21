@@ -10,7 +10,7 @@ description: >-
   this skill only when Draw.io is asked for by name or a `.drawio` already
   exists. For a plain Mermaid diagram, do NOT use this skill.
 metadata:
-  version: "1.1.2"
+  version: "1.2.0"
 ---
 
 # homelab-drawio
@@ -63,7 +63,8 @@ scenario whose tiers, phases or product logos carry meaning. Branches (`alt`,
    - [`references/domains.md`](references/domains.md) says, per area, where to
      look and what is easy to get wrong.
    - Anything not deployed is `status: planned`: the generator dashes it and
-     refuses a label without the word.
+     refuses a label without the word `planned`, or `reference` for a design
+     still in research (AGENTS.md's record-state table).
    - Record what you checked in the IR's header comment.
 3. **Plan it as an IR.** Write `docs/architecture/<domain>/<name>.ir.yaml` (one
    directory per domain: `platform`, `observability`, `databases`, `security`,
@@ -176,8 +177,9 @@ skill-creator format; they are a judgement aid, not a gate.
   - Grouping frames and concept boxes stay plain.
   - Never invent or counterfeit a vendor mark.
   - The catalogue covers deployed products and explicitly labelled RFC/ADR candidates; a logo never establishes adoption.
-- **Planned = dashed + the word "planned".** The generator refuses a planned
-  node or edge without the word. `validate_house.py` errors on a planned-styled
+- **Planned = dashed + the word "planned"** (or "reference" while the design
+  record is still research). The generator refuses a planned node or edge
+  without the word. `validate_house.py` errors on a planned-styled
   box that omits it, and warns on the word without the dash.
 - **Architecture rules are declared, never assumed.** Only the rules an IR lists
   under `tests` run. A common best practice becomes a rule here when an ADR says

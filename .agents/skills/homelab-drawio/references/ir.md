@@ -62,7 +62,7 @@ tests:                            # architecture rules to enforce
 | `layer` | Every node sits in one tier. Peers in a tier share a row. |
 | `parent` | A boundary id. The frame owns the box (`container=1`), so moving it moves them. Every platform node has one: the canvas root is only for `external` nodes, and the outermost boundary is the cluster. |
 | `icon` | A catalogue name ([icons.md](icons.md)). On a card the logo sits in the style; on a `datastore` cylinder the generator draws it as a child image cell (`<id>__logo`), because draw.io paints no `image=` on `cylinder3`. `none` keeps a box that names a product without being it plain (`house.missing_logo` skips it). |
-| `status: planned` | Drawn dashed; the label must contain the word `planned` (AGENTS.md step 5). |
+| `status: planned` | Drawn dashed; the label must contain the word `planned`, or `reference` for a research-stage design (AGENTS.md step 2 and 5). `legend.edges.planned` renames the dashed-path legend line. |
 | edge `type` | One of eight relationship types ([house-style.md](house-style.md#relationship-types)). |
 | edge `status` | `planned` or `optional` draws it dashed, and it must then carry a label. |
 | edge `signal` | Telemetry only: colour by metric / log / trace / profile. |

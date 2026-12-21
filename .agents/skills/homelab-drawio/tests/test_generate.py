@@ -120,6 +120,13 @@ class TestGenerate(unittest.TestCase):
             generate.build(ir)
         self.assertIn("house.planned_label", [p[0] for p in cm.exception.problems])
 
+    def test_reference_word_satisfies_planned(self):
+        # A research-stage node says "reference" instead of "planned" (AGENTS.md).
+        ir = _ir()
+        ir["nodes"][2]["status"] = "planned"
+        ir["nodes"][2]["label"] += " · reference"
+        generate.build(ir)
+
     def test_rejects_dangling_edge(self):
         ir = _ir()
         ir["edges"].append({"id": "bad", "source": "a", "target": "nope", "type": "data"})

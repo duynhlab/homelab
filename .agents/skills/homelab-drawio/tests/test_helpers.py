@@ -326,6 +326,14 @@ class TestValidateHouse(unittest.TestCase):
         errors, _ = self._errs(text)
         self.assertTrue(any("omits 'planned'" in e for e in errors))
 
+    def test_reference_style_with_word(self):
+        text = CLEAN.replace(
+            '<mxCell id="lg" value="Legend"',
+            '<mxCell id="p" value="checkout-worker · reference" style="dashed=1;strokeColor=#64748B;fillColor=#FFFFFF;fontFamily=Helvetica;" vertex="1" parent="1"><mxGeometry x="0" y="140" width="120" height="40" as="geometry"/></mxCell>\n<mxCell id="lg" value="Legend"',
+        )
+        errors, _ = self._errs(text)
+        self.assertEqual(errors, [])
+
     def test_planned_legend_is_not_flagged(self):
         # A legend that lists 'planned' as a role must not be forced dashed.
         text = CLEAN.replace('value="Legend"', 'value="Legend: service, data, planned"')

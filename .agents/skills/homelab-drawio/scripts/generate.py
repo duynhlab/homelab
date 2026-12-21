@@ -40,6 +40,7 @@ from _common import (
     load_manifest,
     load_preset,
     resolve_icon,
+    says_not_deployed,
     role_style,
     text_width,
 )
@@ -176,8 +177,8 @@ def ir_problems(ir: dict) -> list[tuple[str, list[str], str]]:
         if node_icon(n) and n["icon"] not in icons:
             out.append(("structural.unknown_icon", [n["id"]], f"node '{n['id']}' icon '{n['icon']}' is not in the catalogue"))
         planned = n.get("status") == "planned" or n["role"] == "planned"
-        if planned and "planned" not in n["label"].lower():
-            out.append(("house.planned_label", [n["id"]], f"node '{n['id']}' is planned but its label omits the word 'planned'"))
+        if planned and not says_not_deployed(n["label"]):
+            out.append(("house.planned_label", [n["id"]], f"node '{n['id']}' is planned but its label omits the word 'planned' (or 'reference')"))
     for e in ir["edges"]:
         if e["source"] not in nodes:
             out.append(("connectivity.dangling_edge", [e["id"]], f"edge '{e['id']}' source '{e['source']}' is not a node"))
@@ -189,8 +190,8 @@ def ir_problems(ir: dict) -> list[tuple[str, list[str], str]]:
             out.append(("structural.frame_edge_via", [e["id"]], f"edge '{e['id']}' into a frame cannot take `via`"))
         if e.get("status") in ("planned", "optional") and not (e.get("label") or e.get("protocol")):
             out.append(("house.dashed_unlabelled", [e["id"]], f"edge '{e['id']}' is {e['status']} (dashed) and needs a label"))
-        if e.get("status") == "planned" and "planned" not in (e.get("label") or "").lower():
-            out.append(("house.planned_label", [e["id"]], f"edge '{e['id']}' is planned but its label omits the word 'planned'"))
+        if e.get("status") == "planned" and not says_not_deployed(e.get("label") or ""):
+            out.append(("house.planned_label", [e["id"]], f"edge '{e['id']}' is planned but its label omits the word 'planned' (or 'reference')"))
         if e.get("signal") and e["type"] != "telemetry":
             out.append(("structural.signal_type", [e["id"]], f"edge '{e['id']}': `signal` only applies to telemetry edges"))
     if seq and not out:
@@ -1154,7 +1155,7 @@ def _legend(root: ET.Element, ir: dict, P: dict, x: int, y: int, width: int, fra
         if k not in types:
             types.append(k)
     for t, sig in types:
-        text = "planned path (dashed)" if t == "planned" else (
+        text = legend.get("edges", {}).get("planned", "planned path (dashed)") if t == "planned" else (
             legend.get("edges", {}).get(f"telemetry:{sig}", f"telemetry: {SIGNAL_LABEL[sig]}") if sig
             else legend.get("edges", {}).get(t, LEGEND_EDGE[t]))
         items.append(("edge", f"{t}{'-' + sig if sig else ''}", text))

@@ -35,7 +35,7 @@ Known gaps: [provider, dedupe, and no-caller surfaces](#known-gaps).
 | **Role** | Participant (gRPC) |
 | **Workflow** | `OrderFulfillmentWorkflow` (owned by order) |
 | **This service's steps** | `SendNotification`, `SendReceipt` — both call `SendEmail`; post-pivot, best-effort, **no compensation** |
-| **Idempotency** | None — a retried activity inserts a fresh inbox row (accepted duplicate; see [Known gaps](#known-gaps)) |
+| **Idempotency** | `delivery_key` on `SendEmailRequest`: the saga sends `order:<id>:type:<t>:version:1`, and a retried activity replays the original inbox row ([Delivery semantics](#delivery-semantics--at-least-once-best-effort-post-pivot)) |
 | **Deep dive** | [workflows.md](./workflows.md#registry) · [temporal.md](./temporal.md) |
 
 ## Why it exists
@@ -194,10 +194,13 @@ bounded retries and no compensation. Three consequences define the contract:
 | Receipt email fails | Activity is best-effort post-pivot; bounded retries, then logged |
 | Refund notice fails | Compensation result remains valid; the notice can be retried separately |
 
-- **At-least-once, no dedupe.** `SendEmail` carries no idempotency key: if an
-  activity persists the row but the response is lost, the Temporal retry
-  inserts a second row. A duplicate "order confirmed" inbox entry is the
-  accepted cost of never blocking or rolling back a confirmed order.
+- **At-least-once, deduplicated by delivery key.** `SendEmailRequest` carries
+  an optional `delivery_key`. The order saga sets a deterministic one,
+  `order:<id>:type:<t>:version:1`, on all three of its sends. The insert uses
+  a partial unique index on `delivery_key` (`ON CONFLICT DO NOTHING`), and a
+  conflicting send returns the original row, so a Temporal retry after a lost
+  response does not add a second inbox entry. A send without a key keeps the
+  older behaviour: a retry can insert a duplicate.
 - **Best-effort ordering.** The workflow runs `SendNotification` then
   `SendReceipt` sequentially, but the inbox orders by `created_at` — retries
   can reorder entries relative to wall-clock expectations. No consumer relies
@@ -242,8 +245,8 @@ Cluster gRPC address: `dns:///notification.notification.svc.cluster.local:9090`
   the twins remain as transport parity, fenced off the edge.
 - **No real email/SMS provider** — `status` is hardcoded `"sent"`; delivery
   is persistence. The latency histogram already wraps the seam.
-- **No send-side idempotency key** — duplicate inbox rows are possible on
-  activity retry (accepted; see delivery semantics above).
+- **`SendSMS` has no delivery key** — only `SendEmailRequest` carries
+  `delivery_key`; an SMS send has no caller today, so nothing retries it.
 
 ## Operations
 

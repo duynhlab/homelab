@@ -6,8 +6,12 @@ Newest first.
 
 ## [Unreleased]
 
-## [1.1.2] - 2026-12-21
+## [1.2.0] - 2026-12-21
 
+- A not-deployed node or edge may say `reference` instead of `planned`, the
+  word AGENTS.md asks for while a design is still in research. The generator
+  and `validate_house.py` accept either; `legend.edges.planned` renames the
+  dashed-path legend line.
 - Catalogue: Apache Kafka (Simple Icons) and Strimzi (CNCF Artwork),
   explicitly labelled RFC-0035 candidates, for the messaging views.
 

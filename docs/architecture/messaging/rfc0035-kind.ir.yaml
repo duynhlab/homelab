@@ -8,6 +8,8 @@
 # (db_host pgdog-product.product), notification.yaml (platform-db-pooler-rw.platform);
 # cert-manager ClusterIssuer homelab-ca (infra/configs/cert-manager/clusterissuers.yaml);
 # KEDA chart under infra/controllers/keda; vmagent under observability/metrics.
+# Revised 2026-12-21 after review: solid boxes say only what is deployed today; the
+# node count is open; credential delivery to app namespaces is drawn as open.
 # Strimzi boxes and its custom resources carry the Strimzi mark; the cluster
 # carries the Kafka mark. Kafka Exporter is its own project: plain box.
 diagram:
@@ -22,53 +24,55 @@ diagram:
       service: "Go service (deployed)"
       platform: "Platform controller (deployed)"
       metric: "Metrics (deployed)"
-      planned: "RFC-0035 candidate, planned — not deployed"
+      planned: "RFC-0035 reference — not deployed"
     edges:
       control: "applies / reconciles"
       traffic: "Kafka protocol over the TLS listener"
       trust: "listener certificate"
       telemetry: "scrape"
       dependency: "reads"
+      planned: "reference path (dashed)"
 layers: [delivery, operators, broker, apps]
 boundaries:
   - {id: f_cluster, label: "Kind cluster · homelab"}
   - {id: f_plat, label: "Platform (deployed)", parent: f_cluster}
-  - {id: f_git, label: "kafka-config wave · RFC-0035 candidate", parent: f_cluster}
-  - {id: f_kafka, label: "kafka namespace · RFC-0035 candidate", parent: f_cluster}
+  - {id: f_git, label: "kafka-config wave · RFC-0035 research", parent: f_cluster}
+  - {id: f_kafka, label: "kafka namespace · RFC-0035 research", parent: f_cluster}
   - {id: f_apps, label: "App namespaces", parent: f_cluster}
 nodes:
-  - {id: flux, label: "Flux\nkafka-operator → kafka →\nkafka-config waves", role: platform, layer: delivery, parent: f_plat, icon: flux}
+  - {id: flux, label: "Flux\nGitOps", role: platform, layer: delivery, parent: f_plat, icon: flux}
   - {id: cm, label: "cert-manager\nhomelab-ca", role: platform, layer: delivery, parent: f_plat, icon: cert-manager}
   - {id: vm, label: "vmagent\nVictoriaMetrics", role: metric, layer: delivery, parent: f_plat, icon: victoriametrics}
-  - {id: kt, label: "KafkaTopic\none per topic · planned", role: platform, layer: operators, parent: f_git, status: planned, icon: strimzi}
-  - {id: ku, label: "KafkaUser + ACLs\none per service · planned", role: platform, layer: operators, parent: f_git, status: planned, icon: strimzi}
-  - {id: co, label: "Strimzi Cluster Operator\nplanned", role: platform, layer: operators, parent: f_kafka, status: planned, icon: strimzi}
-  - {id: eo, label: "Entity Operator\nTopic + User Operator · planned", role: platform, layer: broker, parent: f_kafka, status: planned, icon: strimzi}
-  - {id: kc, label: "Kafka + KafkaNodePool\n3 nodes, layout open · planned", role: platform, layer: broker, parent: f_kafka, status: planned, icon: kafka}
-  - {id: ke, label: "Kafka Exporter\nconsumer lag · planned", role: platform, layer: broker, parent: f_kafka, status: planned, icon: none}
-  - {id: payment, label: "payment\nproducer", role: service, layer: apps, parent: f_apps, icon: go}
-  - {id: order, label: "order\nproducer, second phase", role: service, layer: apps, parent: f_apps, icon: go}
-  - {id: notif, label: "notification\nconsumer", role: service, layer: apps, parent: f_apps, icon: go}
-  - {id: keda, label: "KEDA kafka scaler\nopen, Kind phase · planned", role: platform, layer: delivery, parent: f_plat, status: planned, icon: keda}
+  - {id: kt, label: "KafkaTopic\none per topic · reference", role: platform, layer: operators, parent: f_git, status: planned, icon: strimzi}
+  - {id: ku, label: "KafkaUser + ACLs\none per service · reference", role: platform, layer: operators, parent: f_git, status: planned, icon: strimzi}
+  - {id: co, label: "Strimzi Cluster Operator\nreference", role: platform, layer: operators, parent: f_kafka, status: planned, icon: strimzi}
+  - {id: eo, label: "Entity Operator\nTopic + User Operator · reference", role: platform, layer: broker, parent: f_kafka, status: planned, icon: strimzi}
+  - {id: kc, label: "Kafka + KafkaNodePool\nnode count and layout open · reference", role: platform, layer: broker, parent: f_kafka, status: planned, icon: kafka}
+  - {id: ke, label: "Kafka Exporter\nconsumer lag · reference", role: platform, layer: broker, parent: f_kafka, status: planned, icon: none}
+  - {id: payment, label: "payment\nAPI", role: service, layer: apps, parent: f_apps, icon: go}
+  - {id: order, label: "order\nAPI + order-worker", role: service, layer: apps, parent: f_apps, icon: go}
+  - {id: notif, label: "notification\nAPI", role: service, layer: apps, parent: f_apps, icon: go}
+  - {id: keda, label: "KEDA kafka scaler\nopen, Kind phase · reference", role: platform, layer: delivery, parent: f_plat, status: planned, icon: keda}
 edges:
-  - {id: c_op, source: flux, target: co, type: control, status: planned, label: "applies operator (planned)"}
-  - {id: c_cfg, source: flux, target: kt, type: control, status: planned, label: "applies topics, users (planned)"}
-  - {id: c_kc, source: co, target: kc, type: control, status: planned, label: "reconciles (planned)"}
-  - {id: c_eo, source: co, target: eo, type: control, status: planned, label: "deploys (planned)"}
-  - {id: c_kt, source: kt, target: eo, type: control, status: planned, label: "Topic Operator applies (planned)"}
-  - {id: c_ku, source: ku, target: eo, type: control, status: planned, label: "User Operator applies, writes Secret (planned)"}
-  - {id: t_cert, source: cm, target: kc, type: trust, status: planned, label: "listener cert, open (planned)"}
-  - {id: m_kc, source: vm, target: kc, type: telemetry, signal: metric, status: planned, label: "scrape brokers (planned)"}
-  - {id: m_ke, source: vm, target: ke, type: telemetry, signal: metric, status: planned, label: "scrape lag (planned)"}
-  - {id: d_ke, source: ke, target: kc, type: dependency, status: planned, label: "reads offsets (planned)"}
-  - {id: p_pay, source: payment, target: kc, type: traffic, status: planned, label: "produce (planned)"}
-  - {id: p_ord, source: order, target: kc, type: traffic, status: planned, label: "produce (planned)"}
-  - {id: p_notif, source: notif, target: kc, type: traffic, status: planned, label: "consume (planned)"}
-  - {id: s_keda, source: keda, target: notif, type: control, status: planned, label: "scale on lag (planned)"}
+  - {id: c_op, source: flux, target: co, type: control, status: planned, label: "kafka-operator wave (reference)"}
+  - {id: c_cfg, source: flux, target: kt, type: control, status: planned, label: "kafka-config wave (reference)"}
+  - {id: c_kc, source: co, target: kc, type: control, status: planned, label: "reconciles (reference)"}
+  - {id: c_eo, source: co, target: eo, type: control, status: planned, label: "deploys (reference)"}
+  - {id: c_kt, source: kt, target: eo, type: control, status: planned, label: "Topic Operator applies (reference)"}
+  - {id: c_ku, source: ku, target: eo, type: control, status: planned, label: "User Operator applies, writes Secret (reference)"}
+  - {id: t_cert, source: cm, target: kc, type: trust, status: planned, label: "listener cert, open (reference)"}
+  - {id: m_kc, source: vm, target: kc, type: telemetry, signal: metric, status: planned, label: "scrape brokers (reference)"}
+  - {id: m_ke, source: vm, target: ke, type: telemetry, signal: metric, status: planned, label: "scrape lag (reference)"}
+  - {id: d_ke, source: ke, target: kc, type: dependency, status: planned, label: "reads offsets (reference)"}
+  - {id: p_pay, source: payment, target: kc, type: traffic, status: planned, label: "produce, second phase (reference)"}
+  - {id: p_ord, source: order, target: kc, type: traffic, status: planned, label: "produce order.confirmed (reference)"}
+  - {id: p_notif, source: notif, target: kc, type: traffic, status: planned, label: "consume (reference)"}
+  - {id: s_cred, source: ku, target: notif, type: trust, status: planned, label: "credentials and CA to the app namespace: open (reference)"}
+  - {id: s_keda, source: keda, target: notif, type: control, status: planned, label: "scale on lag (reference)"}
 notes:
   - id: n_open
     title: "Open until the Kind phase"
-    text: "One broker or three, dual-role or dedicated controllers; Strimzi and Kafka pins; TLS root (Strimzi CAs, a homelab-ca listener certificate, or cert-manager-issued CAs); client identity (mTLS, SCRAM or tls-external); whether User Operator Secrets are an accepted exception to OpenBAO/ESO; whether apps-local waits for the bus; whether the KEDA kafka scaler works on the pinned Kafka."
+    text: "One broker or three, dual-role or dedicated controllers; Strimzi and Kafka pins; TLS root (Strimzi CAs, a homelab-ca listener certificate, or cert-manager-issued CAs); client identity (mTLS, SCRAM or tls-external); how User Operator Secrets reach app namespaces and rotate, and whether they are an accepted exception to OpenBAO/ESO; whether apps-local waits for the bus; whether the KEDA kafka scaler works on the pinned Kafka."
   - id: n_data
     title: "Out of this picture"
     text: "Each service's own database: payment and order through pgdog-product to product-db, notification through the platform-db pooler. Their outbox, dedupe and blocked-key tables live there, as on local-stack."

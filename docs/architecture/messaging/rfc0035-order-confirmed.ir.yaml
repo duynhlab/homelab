@@ -1,0 +1,67 @@
+# Source of docs/architecture/messaging/rfc0035-order-confirmed.drawio -- edit this, then regenerate:
+#   python3 .agents/skills/homelab-drawio/scripts/generate.py docs/architecture/messaging/rfc0035-order-confirmed.ir.yaml
+# RFC-0035 research (reference, not deployed), redrawn 2026-12-21 after review: the first
+# problem (answer 6, revised) is the two post-confirm notifications, triggered by
+# order.confirmed, not by payment.captured. Checked against order-service at the pinned
+# order-worker commit: ConfirmOrder is an activity that writes the order row itself
+# (internal/saga/activities.go), the saga sends SendNotification and SendReceipt only after
+# ConfirmOrder (internal/saga/workflow.go), and both carry DeliveryKey
+# "order:<id>:type:<t>:version:1" backed by notification-service's partial unique index
+# (db/migrations/sql/000002_delivery_key). Data placement: order on product-db through
+# pgdog-product, notification on platform-db (kubernetes/apps/services/*.yaml).
+diagram:
+  id: rfc0035-order-confirmed
+  title: "RFC-0035 — Order confirmed to notifications, end to end"
+  scope: "Research reference, not deployed: the confirm pivot writes order.confirmed to the outbox in the same transaction, the relay publishes it in key order, and notification-service writes the two customer notifications once. Happy path only; failures are messaging/rfc0035-ordered-failure."
+  question: sequence
+  level: L3
+  animate: [data, event]
+  legend:
+    roles:
+      worker: "Temporal worker (deployed)"
+      service: "Go service (deployed)"
+      data: "Database (deployed)"
+      planned: "RFC-0035 reference — not deployed"
+    edges:
+      data: "SQL transaction"
+      event: "Kafka produce / fetch / offset commit"
+boundaries:
+  - {id: f_cluster, label: "Kind cluster · homelab"}
+  - {id: f_order, label: "order", parent: f_cluster}
+  - {id: f_product, label: "product", parent: f_cluster}
+  - {id: f_kafka, label: "kafka · RFC-0035 research", parent: f_cluster}
+  - {id: f_notif, label: "notification", parent: f_cluster}
+  - {id: f_platform, label: "platform", parent: f_cluster}
+nodes:
+  - {id: worker, label: "order-worker\nConfirmOrder activity", role: worker, icon: go, parent: f_order}
+  - {id: relay, label: "order-service\npkg relay · reference", role: service, status: planned, icon: go, parent: f_order}
+  - {id: odb, label: "product-db\norder DB + outbox", role: data, icon: postgresql, parent: f_product}
+  - {id: kafka, label: "Kafka\npartition leader · reference", role: platform, status: planned, icon: kafka, parent: f_kafka}
+  - {id: notif, label: "notification-service\npkg consumer · reference", role: service, status: planned, icon: go, parent: f_notif}
+  - {id: platdb, label: "platform-db\nnotification DB", role: data, icon: postgresql, parent: f_platform}
+edges:
+  - {id: m_tx, source: worker, target: odb, type: data, label: "status confirmed + outbox row, one tx", note: "key = order id · sequence = order version"}
+  - {id: m_txok, source: odb, target: worker, type: data, label: "committed", kind: return, reply_to: m_tx}
+  - {id: m_claim, source: relay, target: odb, type: data, label: "Tx 1: claim the head of each key", note: "lowest unpublished sequence per key · lease"}
+  - {id: m_rows, source: odb, target: relay, type: data, label: "claimed rows", kind: return, reply_to: m_claim}
+  - {id: m_prod, source: relay, target: kafka, type: event, label: "produce order.confirmed, acks=all", note: "idempotent producer · no transaction open"}
+  - {id: m_ack, source: kafka, target: relay, type: event, label: "ack: partition, offset", note: "every in-sync replica has it", kind: return, reply_to: m_prod}
+  - {id: m_mark, source: relay, target: odb, type: data, label: "Tx 2: mark published if the lease is still ours"}
+  - {id: m_markok, source: odb, target: relay, type: data, label: "ok", kind: return, reply_to: m_mark}
+  - {id: m_fetch, source: notif, target: kafka, type: event, label: "fetch, group notification"}
+  - {id: m_rec, source: kafka, target: notif, type: event, label: "record", kind: return, reply_to: m_fetch}
+  - {id: m_inbox, source: notif, target: platdb, type: data, label: "one tx: event id, sequence, two inbox rows", note: "delivery_key order:<id>:type:<t>:version:1"}
+  - {id: m_inok, source: platdb, target: notif, type: data, label: "committed", kind: return, reply_to: m_inbox}
+  - {id: m_commit, source: notif, target: kafka, type: event, label: "commit the next offset", kind: async}
+phases:
+  - {id: p_confirm, label: "Confirm pivot", from: m_tx, to: m_txok}
+  - {id: p_claim, label: "Claim in key order", from: m_claim, to: m_rows}
+  - {id: p_produce, label: "Produce and mark", from: m_prod, to: m_markok}
+  - {id: p_consume, label: "Consume once", from: m_fetch, to: m_commit}
+notes:
+  - id: n_dup
+    title: "Where duplicates come from, and where they stop"
+    text: "A relay that crashes after the ack and before Tx 2 publishes the row again when its lease expires; a consumer that crashes before the commit reads the record again. Step 11 absorbs both: the event id is already recorded, and the delivery key the saga uses today keeps one inbox row per order and kind. The next row for a key is claimed only after this one is marked, so a key's events reach Kafka in sequence order."
+  - id: n_scope
+    title: "What this view leaves to the saga"
+    text: "No order.confirmed exists when CapturePayment succeeds and ConfirmOrder fails: the saga refunds and no customer notification is sent, as today. The refund notification of the cancellation workflow stays an activity."

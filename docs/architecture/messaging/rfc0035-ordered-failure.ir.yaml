@@ -28,11 +28,11 @@ boundaries:
   - {id: f_platform, label: "platform", parent: f_cluster}
   - {id: f_dlt, label: "kafka · owned by notification", parent: f_cluster}
 nodes:
-  - {id: topic, label: "payment.payments.events.v1\nshared event topic · planned", role: data, status: planned, icon: none, parent: f_kafka}
+  - {id: topic, label: "payment.payments.events.v1\nshared event topic · planned", role: data, status: planned, icon: kafka, parent: f_kafka}
   - {id: cons, label: "consumer framework\npkg · group notification · planned", role: service, status: planned, icon: go, parent: f_notif}
   - {id: handler, label: "receipt handler\nplanned", role: service, status: planned, icon: go, parent: f_notif}
   - {id: store, label: "platform-db\nnotification DB: blocked keys, parked", role: data, icon: postgresql, parent: f_platform}
-  - {id: dlt, label: "dead-letter topic\n+ private replay topic · planned", role: data, status: planned, icon: none, parent: f_dlt}
+  - {id: dlt, label: "dead-letter topic\n+ private replay topic · planned", role: data, status: planned, icon: kafka, parent: f_dlt}
   - {id: op, label: "Operator\nruns the replay tool", role: external}
 edges:
   - {id: m_a1, source: topic, target: cons, type: event, kind: async, label: "A1 (key A, seq 1)"}

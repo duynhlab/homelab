@@ -274,6 +274,22 @@
       "label": "PeerDB",
       "source": "https://github.com/PeerDB-io.png",
       "license": "PeerDB (PeerDB-io) brand mark from the GitHub organisation avatar, logomark separated from its dark tile; identification use only."
+    },
+    "kafka": {
+      "file": "kafka.png",
+      "bytes": 2536,
+      "sha256": "50c726ba425f42acd92a809c6193454bdfc1288aaeac7e63a957b58f05cc1e1a",
+      "label": "Apache Kafka",
+      "source": "https://cdn.simpleicons.org/apachekafka",
+      "license": "simple-icons (simpleicons.org, CC0); brand trademark - identification use only"
+    },
+    "strimzi": {
+      "file": "strimzi.png",
+      "bytes": 2673,
+      "sha256": "ea83ac8c9dcfc99062df25f73728edf549b2a96a8d4c1cfb8c559ccf1047e86f",
+      "label": "Strimzi",
+      "source": "https://github.com/cncf/artwork/blob/main/projects/strimzi/icon/color/strimzi-icon-color.svg",
+      "license": "CNCF Artwork (github.com/cncf/artwork), project trademark - identification use only"
     }
   },
   "none": {},

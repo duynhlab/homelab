@@ -238,7 +238,8 @@ Skeleton (copy what you need):
   recorded (Kafka first, local-stack before Kind, outbox and clients in `pkg`,
   per-key blocking on ordered topics). Five Draw.io views under
   `docs/architecture/messaging/` draw the local-stack and Kind designs and
-  three message sequences. Nothing is deployed.
+  three message sequences; homelab-drawio 1.1.2 adds the Kafka and Strimzi
+  marks they use. Nothing is deployed.
 
 - **ADR-091 and ADR-092 History** record the enforced dev/main gates and the
   signing and binary-release fixes; the CI/CD standard's gap list shrinks to

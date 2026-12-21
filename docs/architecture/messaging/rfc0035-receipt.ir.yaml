@@ -36,7 +36,7 @@ nodes:
   - {id: worker, label: "order-worker\nfulfillment saga", role: worker, icon: go, parent: f_order}
   - {id: payment, label: "payment-service\nAPI + pkg relay", role: service, icon: go, parent: f_pay}
   - {id: pdb, label: "product-db\npayment DB + outbox", role: data, icon: postgresql, parent: f_product}
-  - {id: kafka, label: "Kafka\npartition leader + ISR · planned", role: platform, status: planned, icon: none, parent: f_kafka}
+  - {id: kafka, label: "Kafka\npartition leader + ISR · planned", role: platform, status: planned, icon: kafka, parent: f_kafka}
   - {id: notif, label: "notification-service\npkg consumer · planned", role: service, status: planned, icon: go, parent: f_notif}
   - {id: platdb, label: "platform-db\nnotification DB", role: data, icon: postgresql, parent: f_platform}
 edges:

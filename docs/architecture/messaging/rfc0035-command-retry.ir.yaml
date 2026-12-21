@@ -25,10 +25,10 @@ boundaries:
   - {id: f_notif, label: "notification", parent: f_cluster}
 nodes:
   - {id: caller, label: "caller service\npkg outbox + relay", role: service, icon: go, parent: f_caller}
-  - {id: cmd, label: "notification.commands.v1\nplanned", role: data, status: planned, icon: none, parent: f_kafka}
-  - {id: r1, label: "retry topic 30 s\nplanned", role: data, status: planned, icon: none, parent: f_kafka}
-  - {id: r2, label: "retry topic 5 min\nplanned", role: data, status: planned, icon: none, parent: f_kafka}
-  - {id: dlt, label: "dead-letter topic\nplanned", role: data, status: planned, icon: none, parent: f_kafka}
+  - {id: cmd, label: "notification.commands.v1\nplanned", role: data, status: planned, icon: kafka, parent: f_kafka}
+  - {id: r1, label: "retry topic 30 s\nplanned", role: data, status: planned, icon: kafka, parent: f_kafka}
+  - {id: r2, label: "retry topic 5 min\nplanned", role: data, status: planned, icon: kafka, parent: f_kafka}
+  - {id: dlt, label: "dead-letter topic\nplanned", role: data, status: planned, icon: kafka, parent: f_kafka}
   - {id: cons, label: "notification consumer\npkg framework · planned", role: service, status: planned, icon: go, parent: f_notif}
 edges:
   - {id: m_send, source: caller, target: cmd, type: event, kind: async, label: "send-email X", note: "writer granted by ACL"}

@@ -52,9 +52,9 @@ grouped by which source would supply each logo.
 that product; pass whatever `--role` the box actually plays.
 
 Kubernetes, Flux, Helm, OpenTelemetry, cert-manager, Kyverno, KEDA,
-CloudNativePG, External Secrets Operator (CNCF Artwork, colour); Grafana,
-Keycloak, Go, PostgreSQL, ClickHouse, Temporal, Envoy, VictoriaMetrics, OpenBao
-(simple-icons); Valkey (valkey.io brand mark), PgDog (project brand, logomark
+CloudNativePG, External Secrets Operator, Strimzi (CNCF Artwork, colour); Grafana,
+Keycloak, Go, PostgreSQL, ClickHouse, Temporal, Envoy, VictoriaMetrics, OpenBao,
+Apache Kafka (simple-icons); Valkey (valkey.io brand mark), PgDog (project brand, logomark
 cropped from the lockup), PgBouncer (pgbouncer.org project SVG), PeerDB
 (PeerDB-io organisation mark, separated from its dark tile). Run `icon_style.py list` for the exact names and aliases.
 

@@ -6,6 +6,11 @@ Newest first.
 
 ## [Unreleased]
 
+## [1.1.2] - 2026-12-21
+
+- Catalogue: Apache Kafka (Simple Icons) and Strimzi (CNCF Artwork),
+  explicitly labelled RFC-0035 candidates, for the messaging views.
+
 ## [1.1.1] - 2026-12-16
 
 - `export.py` and `generate.py` give every `drawio`, `dot` and ImageMagick

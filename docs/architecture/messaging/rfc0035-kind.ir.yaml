@@ -8,7 +8,8 @@
 # (db_host pgdog-product.product), notification.yaml (platform-db-pooler-rw.platform);
 # cert-manager ClusterIssuer homelab-ca (infra/configs/cert-manager/clusterissuers.yaml);
 # KEDA chart under infra/controllers/keda; vmagent under observability/metrics.
-# Strimzi and Kafka have no logo in the catalogue, so their boxes stay plain.
+# Strimzi boxes and its custom resources carry the Strimzi mark; the cluster
+# carries the Kafka mark. Kafka Exporter is its own project: plain box.
 diagram:
   id: rfc0035-kind
   title: "RFC-0035 — Kafka on Kind (phase 2)"
@@ -39,11 +40,11 @@ nodes:
   - {id: flux, label: "Flux\nkafka-operator → kafka →\nkafka-config waves", role: platform, layer: delivery, parent: f_plat, icon: flux}
   - {id: cm, label: "cert-manager\nhomelab-ca", role: platform, layer: delivery, parent: f_plat, icon: cert-manager}
   - {id: vm, label: "vmagent\nVictoriaMetrics", role: metric, layer: delivery, parent: f_plat, icon: victoriametrics}
-  - {id: kt, label: "KafkaTopic\none per topic · planned", role: platform, layer: operators, parent: f_git, status: planned, icon: none}
-  - {id: ku, label: "KafkaUser + ACLs\none per service · planned", role: platform, layer: operators, parent: f_git, status: planned, icon: none}
-  - {id: co, label: "Strimzi Cluster Operator\nplanned", role: platform, layer: operators, parent: f_kafka, status: planned, icon: none}
-  - {id: eo, label: "Entity Operator\nTopic + User Operator · planned", role: platform, layer: broker, parent: f_kafka, status: planned, icon: none}
-  - {id: kc, label: "Kafka + KafkaNodePool\n3 nodes, layout open · planned", role: platform, layer: broker, parent: f_kafka, status: planned, icon: none}
+  - {id: kt, label: "KafkaTopic\none per topic · planned", role: platform, layer: operators, parent: f_git, status: planned, icon: strimzi}
+  - {id: ku, label: "KafkaUser + ACLs\none per service · planned", role: platform, layer: operators, parent: f_git, status: planned, icon: strimzi}
+  - {id: co, label: "Strimzi Cluster Operator\nplanned", role: platform, layer: operators, parent: f_kafka, status: planned, icon: strimzi}
+  - {id: eo, label: "Entity Operator\nTopic + User Operator · planned", role: platform, layer: broker, parent: f_kafka, status: planned, icon: strimzi}
+  - {id: kc, label: "Kafka + KafkaNodePool\n3 nodes, layout open · planned", role: platform, layer: broker, parent: f_kafka, status: planned, icon: kafka}
   - {id: ke, label: "Kafka Exporter\nconsumer lag · planned", role: platform, layer: broker, parent: f_kafka, status: planned, icon: none}
   - {id: payment, label: "payment\nproducer", role: service, layer: apps, parent: f_apps, icon: go}
   - {id: order, label: "order\nproducer, second phase", role: service, layer: apps, parent: f_apps, icon: go}

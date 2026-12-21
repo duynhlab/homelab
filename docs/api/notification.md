@@ -33,8 +33,8 @@ Known gaps: [provider, dedupe, and no-caller surfaces](#known-gaps).
 | Field | Value |
 |-------|-------|
 | **Role** | Participant (gRPC) |
-| **Workflow** | `OrderFulfillmentWorkflow` (owned by order) |
-| **This service's steps** | `SendNotification`, `SendReceipt` — both call `SendEmail`; post-pivot, best-effort, **no compensation** |
+| **Workflow** | `OrderFulfillmentWorkflow` and `CancellationWorkflow` (both owned by order, run by order-worker) |
+| **This service's steps** | `SendNotification`, `SendReceipt` (fulfillment, after the `ConfirmOrder` pivot); `SendRefundNotification` (fulfillment, after the refund that compensates a failed confirm; cancellation, after its refund). All call `SendEmail`; best-effort, **no compensation** |
 | **Idempotency** | `delivery_key` on `SendEmailRequest`: the saga sends `order:<id>:type:<t>:version:1`, and a retried activity replays the original inbox row ([Delivery semantics](#delivery-semantics--at-least-once-best-effort-post-pivot)) |
 | **Deep dive** | [workflows.md](./workflows.md#registry) · [temporal.md](./temporal.md) |
 
@@ -62,7 +62,7 @@ One question: who writes into the inbox, and who reads it?
 flowchart LR
     SPA["Browser SPA"] --> Edge["Envoy Gateway<br/>(edge JWT)"]
     Edge -->|"/notification/v1/private/notifications…"| NOTIF["notification-service<br/>:8080 HTTP · :9090 gRPC"]
-    Worker["order-worker<br/>(SendNotification / SendReceipt)"] -->|"gRPC SendEmail :9090"| NOTIF
+    Worker["order-worker<br/>(SendNotification / SendReceipt /<br/>SendRefundNotification)"] -->|"gRPC SendEmail :9090"| NOTIF
     NOTIF --> Logic["logic layer<br/>(shared by HTTP + gRPC)"]
     Logic --> DB[("notification DB<br/>on platform-db")]
     Logic -.->|"status synthesized 'sent' — no real provider wired"| DB
@@ -94,6 +94,7 @@ One table, owner-scoped by `user_id`:
 | `message` | `TEXT` | Email body / SMS text |
 | `type` | `VARCHAR(50)` | `email` or `sms` from the send path; seed also uses domain types (`order_placed`, …) |
 | `read` | `BOOLEAN DEFAULT FALSE` | The only mutable field |
+| `delivery_key` | `VARCHAR(255)`, nullable | Send idempotency key; partial unique index `uq_notifications_delivery_key` where not null (migration `000002_delivery_key`) |
 | `created_at` | `TIMESTAMP DEFAULT CURRENT_TIMESTAMP` | RFC3339 on the wire |
 
 Two quirks worth knowing:
@@ -171,7 +172,7 @@ user id in the query, so foreign ids behave exactly like missing ids.
 
 | RPC | Request → Response | Saga | Notes |
 |-----|--------------------|------|-------|
-| `SendEmail` | `{user_id, to, subject, body}` → `{notification}` | step (post-pivot, best-effort — **no compensation**) | Live caller: order-worker (`SendNotification` + `SendReceipt` activities). `user_id` is `string` since RFC-0024 P3 (was `int32`) |
+| `SendEmail` | `{user_id, to, subject, body, delivery_key?}` → `{notification}` | step (best-effort — **no compensation**) | Live caller: order-worker (`SendNotification`, `SendReceipt`, `SendRefundNotification` activities). A repeated `delivery_key` returns the original row. `user_id` is `string` since RFC-0024 P3 (was `int32`) |
 | `SendSMS` | `{user_id, to, message}` → `{notification}` | — | **No caller** — wired end-to-end, kept documented. `user_id` is `string` since RFC-0024 P3 |
 
 Validation lives in the **logic layer** so both transports share it: email
@@ -185,8 +186,10 @@ fallback fills any blank. Storage failures map to `Internal`.
 
 ### Delivery semantics — at-least-once, best-effort, post-pivot
 
-The order saga calls `SendEmail` only after the pivot (`ConfirmOrder`), with
-bounded retries and no compensation. Three consequences define the contract:
+Order's workflows call `SendEmail` at three points: the confirmation and the
+receipt after the pivot (`ConfirmOrder`), and the refund notice after a
+successful refund — the compensation of a failed confirm, or a cancellation.
+Each has bounded retries and no compensation. Three consequences define the contract:
 
 | Scenario | Order effect |
 |----------|--------------|
@@ -231,7 +234,7 @@ no ids, no recipient text.
 | Direction | Peer | Transport | Purpose |
 |-----------|------|-----------|---------|
 | Inbound | Browser SPA via the edge | HTTP `/notification/v1/private/` | Inbox read + mark-read |
-| Inbound | order-worker | gRPC `SendEmail` `:9090` | Saga notify + receipt steps |
+| Inbound | order-worker | gRPC `SendEmail` `:9090` | Fulfillment confirmation and receipt; refund notice from fulfillment compensation and from cancellation |
 | Outbound | `notification` DB on platform-db | SQL via pooler | Only dependency — no east-west client calls |
 
 Cluster gRPC address: `dns:///notification.notification.svc.cluster.local:9090`

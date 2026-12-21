@@ -8,10 +8,13 @@ Newest first.
 
 ## [1.2.0] - 2026-12-21
 
-- A not-deployed node or edge may say `reference` instead of `planned`, the
-  word AGENTS.md asks for while a design is still in research. The generator
-  and `validate_house.py` accept either; `legend.edges.planned` renames the
-  dashed-path legend line.
+- `status: reference` for nodes and edges: not deployed, design still in
+  research (AGENTS.md step 2). Drawn like `planned`, with its own legend line;
+  the label must say `reference`, as `planned` must say `planned`.
+- The lifecycle word must stand alone: "Unplanned outage" and "User
+  preferences" no longer pass. `validate_house.py` names the word it found.
+- `diagram.lifecycle: research | accepted` refuses the other lifecycle's word
+  in a view (`house.lifecycle_word`).
 - Catalogue: Apache Kafka (Simple Icons) and Strimzi (CNCF Artwork),
   explicitly labelled RFC-0035 candidates, for the messaging views.
 

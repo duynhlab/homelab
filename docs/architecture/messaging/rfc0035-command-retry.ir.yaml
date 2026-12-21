@@ -11,12 +11,13 @@ diagram:
   scope: "Research reference, not deployed: a send-email command fails three times and moves through two retry tiers to the dead-letter topic; each hop is acknowledged before the offset it came from is committed, and the command partition keeps moving."
   question: sequence
   level: L3
+  lifecycle: research
   animate: [event]
   legend:
     roles:
       service: "Go service"
       data: "Kafka topic"
-      planned: "RFC-0035 reference — not deployed"
+      reference: "RFC-0035 reference — not deployed"
     edges:
       event: "Kafka record / ack / offset commit"
 boundaries:
@@ -25,12 +26,12 @@ boundaries:
   - {id: f_kafka, label: "kafka · owned by notification", parent: f_cluster}
   - {id: f_notif, label: "notification", parent: f_cluster}
 nodes:
-  - {id: caller, label: "caller service\npkg relay · reference", role: service, status: planned, icon: go, parent: f_caller}
-  - {id: cmd, label: "notification.commands.v1\nreference", role: data, status: planned, icon: kafka, parent: f_kafka}
-  - {id: r1, label: "retry topic 30 s\nreference", role: data, status: planned, icon: kafka, parent: f_kafka}
-  - {id: r2, label: "retry topic 5 min\nreference", role: data, status: planned, icon: kafka, parent: f_kafka}
-  - {id: dlt, label: "dead-letter topic\nreference", role: data, status: planned, icon: kafka, parent: f_kafka}
-  - {id: cons, label: "notification consumer\npkg framework · reference", role: service, status: planned, icon: go, parent: f_notif}
+  - {id: caller, label: "caller service\npkg relay · reference", role: service, status: reference, icon: go, parent: f_caller}
+  - {id: cmd, label: "notification.commands.v1\nreference", role: data, status: reference, icon: kafka, parent: f_kafka}
+  - {id: r1, label: "retry topic 30 s\nreference", role: data, status: reference, icon: kafka, parent: f_kafka}
+  - {id: r2, label: "retry topic 5 min\nreference", role: data, status: reference, icon: kafka, parent: f_kafka}
+  - {id: dlt, label: "dead-letter topic\nreference", role: data, status: reference, icon: kafka, parent: f_kafka}
+  - {id: cons, label: "notification consumer\npkg framework · reference", role: service, status: reference, icon: go, parent: f_notif}
 edges:
   - {id: m_send, source: caller, target: cmd, type: event, kind: async, label: "send-email X (command id)", note: "writer granted by ACL"}
   - {id: m_x, source: cmd, target: cons, type: event, kind: async, label: "X"}
@@ -38,7 +39,7 @@ edges:
   - {id: m_to1, source: cons, target: r1, type: event, label: "X, attempt 1, due +30 s"}
   - {id: m_ack1, source: r1, target: cons, type: event, kind: return, reply_to: m_to1, label: "ack"}
   - {id: m_off, source: cons, target: cmd, type: event, kind: async, label: "commit offset past X", note: "only after the ack; next command proceeds"}
-  - {id: m_back1, source: r1, target: cons, type: event, kind: async, label: "X when due", note: "partition paused until the due time"}
+  - {id: m_back1, source: r1, target: cons, type: event, kind: async, label: "X when due", note: "partition paused until the head is due"}
   - {id: m_f2, source: cons, target: cons, type: event, kind: self, label: "transient error"}
   - {id: m_to2, source: cons, target: r2, type: event, label: "X, attempt 2, due +5 min"}
   - {id: m_ack2, source: r2, target: cons, type: event, kind: return, reply_to: m_to2, label: "ack"}
@@ -56,4 +57,4 @@ phases:
 notes:
   - id: n_why
     title: "Why commands may leave the line, and what it costs"
-    text: "Commands carry no order between them, so moving one aside gives up nothing they need, and the command partition never waits. It does cost two extra topics and a duplicate whenever the consumer crashes between an ack and its commit; the command id makes the handler and each hop idempotent. A publish that fails is retried in place and its source offset stays uncommitted. Ordered event topics never use retry topics (messaging/rfc0035-ordered-failure)."
+    text: "Commands carry no order between them, so moving one aside gives up nothing they need, and the command partition does not wait while handoff to a retry topic succeeds. A failed handoff is retried in place and holds the offset. A crash between an ack and its commit puts a second copy on the retry topic: hops do not dedupe; the handler records the command id with its business effect, so the duplicate does nothing. Due times are approximate: a late copy can sit behind the head. Ordered event topics never use retry topics."

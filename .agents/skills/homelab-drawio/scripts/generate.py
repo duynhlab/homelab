@@ -40,7 +40,8 @@ from _common import (
     load_manifest,
     load_preset,
     resolve_icon,
-    says_not_deployed,
+    NOT_DEPLOYED,
+    has_word,
     role_style,
     text_width,
 )
@@ -73,6 +74,7 @@ LEGEND_ROLE = {
     "platform": "Platform controller", "data": "Datastore", "external": "External / off-platform",
     "metric": "Metrics store", "log": "Logs store", "trace": "Traces store",
     "profile": "Profiles store", "collector": "Collector", "planned": "planned (not deployed)",
+    "reference": "reference (research, not deployed)",
 }
 LEGEND_EDGE = {
     "traffic": "request / traffic", "data": "reads · writes", "control": "manages / reconciles",
@@ -176,9 +178,9 @@ def ir_problems(ir: dict) -> list[tuple[str, list[str], str]]:
             out.append(("structural.broken_parent", [n["id"]], f"node '{n['id']}' parent '{n['parent']}' is not a boundary"))
         if node_icon(n) and n["icon"] not in icons:
             out.append(("structural.unknown_icon", [n["id"]], f"node '{n['id']}' icon '{n['icon']}' is not in the catalogue"))
-        planned = n.get("status") == "planned" or n["role"] == "planned"
-        if planned and not says_not_deployed(n["label"]):
-            out.append(("house.planned_label", [n["id"]], f"node '{n['id']}' is planned but its label omits the word 'planned' (or 'reference')"))
+        word = lifecycle_word(n)
+        if word:
+            out += _word_problems(ir, n["id"], "node", word, n["label"])
     for e in ir["edges"]:
         if e["source"] not in nodes:
             out.append(("connectivity.dangling_edge", [e["id"]], f"edge '{e['id']}' source '{e['source']}' is not a node"))
@@ -188,10 +190,10 @@ def ir_problems(ir: dict) -> list[tuple[str, list[str], str]]:
                         ("not a participant" if seq else "neither a node nor a boundary")))
         elif e["target"] in bounds and e.get("via"):
             out.append(("structural.frame_edge_via", [e["id"]], f"edge '{e['id']}' into a frame cannot take `via`"))
-        if e.get("status") in ("planned", "optional") and not (e.get("label") or e.get("protocol")):
+        if e.get("status") in ("planned", "reference", "optional") and not (e.get("label") or e.get("protocol")):
             out.append(("house.dashed_unlabelled", [e["id"]], f"edge '{e['id']}' is {e['status']} (dashed) and needs a label"))
-        if e.get("status") == "planned" and not says_not_deployed(e.get("label") or ""):
-            out.append(("house.planned_label", [e["id"]], f"edge '{e['id']}' is planned but its label omits the word 'planned' (or 'reference')"))
+        if e.get("status") in NOT_DEPLOYED:
+            out += _word_problems(ir, e["id"], "edge", e["status"], e.get("label") or "")
         if e.get("signal") and e["type"] != "telemetry":
             out.append(("structural.signal_type", [e["id"]], f"edge '{e['id']}': `signal` only applies to telemetry edges"))
     if seq and not out:
@@ -863,9 +865,30 @@ def _style(template: str, role: str, dashed: bool, icon: str | None, font: dict)
     return template.format(**fmt)
 
 
+def lifecycle_word(n: dict) -> str | None:
+    """'planned' or 'reference' for a node drawn as not deployed, else None.
+    `role: planned` without a status keeps meaning planned."""
+    if n.get("status") in NOT_DEPLOYED:
+        return n["status"]
+    return "planned" if n["role"] == "planned" else None
+
+
+def _word_problems(ir: dict, oid: str, what: str, word: str, label: str) -> list[tuple[str, list[str], str]]:
+    """A not-deployed node or edge must say its own word, and a diagram that
+    declares `lifecycle` may use only that lifecycle's word (AGENTS.md step 2)."""
+    out = []
+    if not has_word(label, word):
+        out.append(("house.planned_label", [oid], f"{what} '{oid}' is {word} but its label omits the word '{word}'"))
+    want = {"research": "reference", "accepted": "planned"}.get(ir["diagram"].get("lifecycle", ""))
+    if want and word != want:
+        out.append(("house.lifecycle_word", [oid],
+                    f"{what} '{oid}' is {word}, but a {ir['diagram']['lifecycle']} diagram marks what is not deployed '{want}'"))
+    return out
+
+
 def node_style(n: dict, P: dict) -> str:
     font = P["font"]
-    dashed = n.get("status") == "planned" or n["role"] == "planned"
+    dashed = lifecycle_word(n) is not None
     if n.get("shape") == "datastore":
         rs = role_style(n["role"])
         # A logo is a child cell (logo_cell); the text moves right to clear it.
@@ -892,14 +915,14 @@ def logo_cell(n: dict, h: float) -> tuple[str, tuple[float, float, float, float]
 def animated(e: dict, ir: dict) -> bool:
     """Primary-flow edges move in the SVG. A dashed (planned/optional) edge
     never does: moving dashes would read as flow, and it is not one."""
-    if e.get("status") in ("planned", "optional"):
+    if e.get("status") in ("planned", "reference", "optional"):
         return False
     return e.get("animate", e["type"] in ir["diagram"].get("animate", []))
 
 
 def edge_style(e: dict, P: dict, ir: dict | None = None) -> str:
     edges = P["edges"]
-    if e.get("status") == "planned":
+    if e.get("status") in NOT_DEPLOYED:
         st = edges["planned"]
     else:
         st = edges[e["type"]] + ("dashed=1;" if e.get("status") == "optional" else "")
@@ -1143,7 +1166,7 @@ def _legend(root: ET.Element, ir: dict, P: dict, x: int, y: int, width: int, fra
     items: list[tuple[str, str, str]] = []   # (kind, key, text)
     roles = []
     for n in ir["nodes"]:
-        r = "planned" if n.get("status") == "planned" else n["role"]
+        r = lifecycle_word(n) or n["role"]
         if r not in roles:
             roles.append(r)
     legend = ir["diagram"].get("legend", {})
@@ -1151,11 +1174,11 @@ def _legend(root: ET.Element, ir: dict, P: dict, x: int, y: int, width: int, fra
         items.append(("role", r, legend.get("roles", {}).get(r, LEGEND_ROLE[r])))
     types = []
     for e in ir["edges"]:
-        k = ("planned" if e.get("status") == "planned" else e["type"], e.get("signal"))
+        k = (e["status"] if e.get("status") in NOT_DEPLOYED else e["type"], e.get("signal"))
         if k not in types:
             types.append(k)
     for t, sig in types:
-        text = legend.get("edges", {}).get("planned", "planned path (dashed)") if t == "planned" else (
+        text = legend.get("edges", {}).get(t, f"{t} path (dashed)") if t in NOT_DEPLOYED else (
             legend.get("edges", {}).get(f"telemetry:{sig}", f"telemetry: {SIGNAL_LABEL[sig]}") if sig
             else legend.get("edges", {}).get(t, LEGEND_EDGE[t]))
         items.append(("edge", f"{t}{'-' + sig if sig else ''}", text))
@@ -1178,8 +1201,8 @@ def _legend(root: ET.Element, ir: dict, P: dict, x: int, y: int, width: int, fra
     _cell(root, "legend", "Legend", frame_style, "1", (x, y, width, h))
     for kind, key, label, ix, iy, tw in cells:
         if kind == "role":
-            rs = role_style(key)
-            st = (P["shapes"]["card"] + ("dashed=1;" if key == "planned" else "") +
+            rs = role_style("planned" if key in NOT_DEPLOYED else key)
+            st = (P["shapes"]["card"] + ("dashed=1;" if key in NOT_DEPLOYED else "") +
                   f"fillColor={rs['fillColor']};strokeColor={rs['strokeColor']};strokeWidth=1.5;")
             _cell(root, f"legend-{kind}-{key}", "", st, "legend", (ix, iy + 4, 26, 14))
         else:
@@ -1187,11 +1210,11 @@ def _legend(root: ET.Element, ir: dict, P: dict, x: int, y: int, width: int, fra
                 st = extra[key]
             elif key == "optional":
                 st = P["edges"]["dependency"] + "dashed=1;"
-            elif key == "planned":
+            elif key in NOT_DEPLOYED:
                 st = P["edges"]["planned"]
             else:
                 t, _, sig = key.partition("-")
-                st = P["edges"][t]
+                st = P["edges"]["planned" if t in NOT_DEPLOYED else t]
                 if sig:
                     st = _replace_attr(st, "strokeColor", role_style(sig)["strokeColor"])
                 if t in ir["diagram"].get("animate", []):

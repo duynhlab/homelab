@@ -229,7 +229,7 @@
         <mxCell id="step-m_back1" value="7" style="ellipse;html=1;aspect=fixed;fillColor=#FFFFFF;strokeColor=#D97706;strokeWidth=1;fontFamily=Helvetica;fontSize=8;fontStyle=1;fontColor=#1E293B;" vertex="1" parent="1">
           <mxGeometry x="813" y="611" width="14" height="14" as="geometry" />
         </mxCell>
-        <mxCell id="msgnote-m_back1" value="partition paused until the due time" style="text;html=1;whiteSpace=nowrap;align=center;verticalAlign=top;fontFamily=Helvetica;fontSize=9;fontStyle=2;fontColor=#64748B;" vertex="1" parent="1">
+        <mxCell id="msgnote-m_back1" value="partition paused until the head is due" style="text;html=1;whiteSpace=nowrap;align=center;verticalAlign=top;fontFamily=Helvetica;fontSize=9;fontStyle=2;fontColor=#64748B;" vertex="1" parent="1">
           <mxGeometry x="805" y="621" width="600" height="14" as="geometry" />
         </mxCell>
         <mxCell id="step-m_f2" value="8" style="ellipse;html=1;aspect=fixed;fillColor=#FFFFFF;strokeColor=#D97706;strokeWidth=1;fontFamily=Helvetica;fontSize=8;fontStyle=1;fontColor=#1E293B;" vertex="1" parent="1">
@@ -259,16 +259,16 @@
         <mxCell id="step-m_off2" value="16" style="ellipse;html=1;aspect=fixed;fillColor=#FFFFFF;strokeColor=#D97706;strokeWidth=1;fontFamily=Helvetica;fontSize=8;fontStyle=1;fontColor=#1E293B;" vertex="1" parent="1">
           <mxGeometry x="1383" y="1085" width="14" height="14" as="geometry" />
         </mxCell>
-        <mxCell id="n_why" value="&lt;b&gt;Why commands may leave the line, and what it costs&lt;/b&gt;&lt;br&gt;Commands carry no order between them, so moving one aside gives up nothing they need, and the command partition never waits. It does cost two extra topics and a duplicate whenever the consumer crashes between an ack and its commit; the command id makes the handler and each hop idempotent. A publish that fails is retried in place and its source offset stays uncommitted. Ordered event topics never use retry topics (messaging/rfc0035-ordered-failure)." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontFamily=Helvetica;fontSize=11;fontColor=#475569;" vertex="1" parent="1">
+        <mxCell id="n_why" value="&lt;b&gt;Why commands may leave the line, and what it costs&lt;/b&gt;&lt;br&gt;Commands carry no order between them, so moving one aside gives up nothing they need, and the command partition does not wait while handoff to a retry topic succeeds. A failed handoff is retried in place and holds the offset. A crash between an ack and its commit puts a second copy on the retry topic: hops do not dedupe; the handler records the command id with its business effect, so the duplicate does nothing. Due times are approximate: a late copy can sit behind the head. Ordered event topics never use retry topics." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontFamily=Helvetica;fontSize=11;fontColor=#475569;" vertex="1" parent="1">
           <mxGeometry x="40" y="1176" width="1533.24" height="60" as="geometry" />
         </mxCell>
         <mxCell id="legend" value="Legend" style="rounded=1;absoluteArcSize=1;arcSize=12;verticalAlign=top;html=1;container=1;collapsible=0;fillColor=#F8FAFC;strokeColor=#CBD5E1;strokeWidth=1;fontColor=#334155;fontFamily=Helvetica;fontSize=13;fontStyle=1;align=left;spacingLeft=10;spacingTop=2;" vertex="1" parent="1">
           <mxGeometry x="40" y="1266" width="1533.24" height="66" as="geometry" />
         </mxCell>
-        <mxCell id="legend-role-planned" value="" style="rounded=1;absoluteArcSize=1;arcSize=10;shadow=0;whiteSpace=wrap;html=1;dashed=1;fillColor=#FFFFFF;strokeColor=#64748B;strokeWidth=1.5;" vertex="1" parent="legend">
+        <mxCell id="legend-role-reference" value="" style="rounded=1;absoluteArcSize=1;arcSize=10;shadow=0;whiteSpace=wrap;html=1;dashed=1;fillColor=#FFFFFF;strokeColor=#64748B;strokeWidth=1.5;" vertex="1" parent="legend">
           <mxGeometry x="14" y="38" width="26" height="14" as="geometry" />
         </mxCell>
-        <mxCell id="legend-role-planned-text" value="RFC-0035 reference — not deployed" style="text;html=1;whiteSpace=nowrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=#334155;" vertex="1" parent="legend">
+        <mxCell id="legend-role-reference-text" value="RFC-0035 reference — not deployed" style="text;html=1;whiteSpace=nowrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=#334155;" vertex="1" parent="legend">
           <mxGeometry x="48" y="34" width="200" height="22" as="geometry" />
         </mxCell>
         <mxCell id="legend-edge-event" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#D97706;strokeWidth=1;endArrow=block;endFill=0;" edge="1" parent="legend">

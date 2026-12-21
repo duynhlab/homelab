@@ -62,9 +62,10 @@ tests:                            # architecture rules to enforce
 | `layer` | Every node sits in one tier. Peers in a tier share a row. |
 | `parent` | A boundary id. The frame owns the box (`container=1`), so moving it moves them. Every platform node has one: the canvas root is only for `external` nodes, and the outermost boundary is the cluster. |
 | `icon` | A catalogue name ([icons.md](icons.md)). On a card the logo sits in the style; on a `datastore` cylinder the generator draws it as a child image cell (`<id>__logo`), because draw.io paints no `image=` on `cylinder3`. `none` keeps a box that names a product without being it plain (`house.missing_logo` skips it). |
-| `status: planned` | Drawn dashed; the label must contain the word `planned`, or `reference` for a research-stage design (AGENTS.md step 2 and 5). `legend.edges.planned` renames the dashed-path legend line. |
+| `status: planned` / `status: reference` | Not deployed. `planned`: the design record is accepted; `reference`: it is still research (AGENTS.md step 2). Both draw dashed, and the label must contain that status's word as a whole word. The legend lists each with its own line; `legend.roles.<status>` and `legend.edges.<status>` rename them. |
+| `diagram.lifecycle` | Optional, `research` or `accepted`. A research view may mark what is not deployed only `reference`, an accepted one only `planned` (`house.lifecycle_word`). |
 | edge `type` | One of eight relationship types ([house-style.md](house-style.md#relationship-types)). |
-| edge `status` | `planned` or `optional` draws it dashed, and it must then carry a label. |
+| edge `status` | `planned`, `reference` or `optional` draws it dashed, and it must then carry a label; `planned` and `reference` also need their word. |
 | edge `signal` | Telemetry only: colour by metric / log / trace / profile. |
 | `diagram.animate`, edge `animate` | Edge types whose dashes move in the SVG: the primary flow, meaning what travels (`traffic`, `data`, `replication`, `event`, `telemetry`), never what governs. `animate: true/false` overrides one edge; planned and optional edges never move ([house-style.md](house-style.md#flow-animation-flowanimation1)). |
 | edge `target` = a boundary | One arrow that means "every box in this frame" (e.g. the gateway's :8080 allow into every fenced namespace). It ends on the frame's top border, clear of its title, and counts as reaching every box inside. Use it instead of fanning the same edge out to each box. |
@@ -134,7 +135,7 @@ canvas size.
 - an unknown role or type;
 - a dangling edge;
 - a parent cycle;
-- a planned box without the word "planned";
+- a planned or reference box without its own word ("planned" / "reference"), or the other lifecycle's word in a view that declares `lifecycle`;
 - a duplicate id across nodes, edges, frames, notes, bands and phases;
 - a band on an unknown layer, on layers that are not contiguous, or on a layer
   another band holds;

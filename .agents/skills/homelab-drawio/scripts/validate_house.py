@@ -42,7 +42,7 @@ import re
 import sys
 import xml.etree.ElementTree as ET
 
-from _common import is_frame, parent_ids, says_not_deployed
+from _common import is_frame, parent_ids, not_deployed_word
 
 # The planned role's STROKE. Matched as an attribute, never as a bare substring:
 # #64748B is also the `external` role's FILL, so a substring test flagged every
@@ -118,13 +118,13 @@ def check_file(path: str) -> tuple[list[str], list[str]]:
         # 'planned' must be dashed (warning -- the word has innocent uses, so
         # legends and text annotations are exempt).
         is_planned_style = "dashed=1" in style and PLANNED_STROKE_RE.search(style)
-        says_planned = says_not_deployed(low)
+        word = not_deployed_word(low)
         exempt = is_annotation or cid in legend_ids or c.get("parent") in legend_ids
 
-        if is_planned_style and value and not says_planned:
-            errors.append(f"{path}#{cid}: styled planned (dashed + slate) but label omits 'planned' (or 'reference')")
-        if says_planned and "dashed=1" not in style and not exempt:
-            warnings.append(f"{path}#{cid}: label says 'planned' but the cell is not dashed")
+        if is_planned_style and value and not word:
+            errors.append(f"{path}#{cid}: styled not-deployed (dashed + slate) but label says neither 'planned' nor 'reference'")
+        if word and "dashed=1" not in style and not exempt:
+            warnings.append(f"{path}#{cid}: label says '{word}' but the cell is not dashed")
 
         # A legend sample is named by the text cell beside it.
         if is_edge and not value and "dashed=1" in style and c.get("parent") not in legend_ids:

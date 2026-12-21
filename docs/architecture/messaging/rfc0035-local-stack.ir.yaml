@@ -14,16 +14,17 @@ diagram:
   scope: "Research reference, not deployed: what compose would add for the first problem (notifications after the order is confirmed), and which service writes or reads each topic. The Kind phase is messaging/rfc0035-kind."
   question: domain-topology
   level: L2
+  lifecycle: research
   pin_order: false
   legend:
     roles:
       worker: "Temporal worker (exists in compose today)"
       service: "Go service (exists in compose today)"
       data: "Postgres (exists in compose today)"
-      planned: "RFC-0035 reference — not deployed"
+      reference: "RFC-0035 reference — not deployed"
     edges:
       data: "transaction on the service's database"
-      planned: "reference path (dashed)"
+      reference: "reference path (dashed)"
 layers: [producers, topics, nodes, consumers, data]
 boundaries:
   - {id: f_host, label: "local-stack · Docker Compose"}
@@ -34,26 +35,26 @@ nodes:
   - {id: worker, label: "order-worker\nfulfillment saga", role: worker, layer: producers, parent: f_prod, icon: go}
   - {id: order, label: "order-service\nAPI", role: service, layer: producers, parent: f_prod, icon: go}
   - {id: payment, label: "payment-service\noutbox relay logs today", role: service, layer: producers, parent: f_prod, icon: go}
-  - {id: tp_ord, label: "order.orders.events.v1\n3 partitions · RF 3 · min ISR 2\nfirst problem · reference", role: data, layer: topics, parent: f_kafka, status: planned, icon: kafka}
-  - {id: tp_pay, label: "payment.payments.events.v1\nsecond phase · reference", role: data, layer: topics, parent: f_kafka, status: planned, icon: kafka}
-  - {id: k1, label: "kafka-1\nleader of one example partition · reference", role: platform, layer: nodes, parent: f_kafka, status: planned, icon: kafka}
-  - {id: k2, label: "kafka-2\ncontroller + broker · reference", role: platform, layer: nodes, parent: f_kafka, status: planned, icon: kafka}
-  - {id: k3, label: "kafka-3\ncontroller + broker · reference", role: platform, layer: nodes, parent: f_kafka, status: planned, icon: kafka}
+  - {id: tp_ord, label: "order.orders.events.v1\n3 partitions · RF 3 · min ISR 2\nfirst problem · reference", role: data, layer: topics, parent: f_kafka, status: reference, icon: kafka}
+  - {id: tp_pay, label: "payment.payments.events.v1\nsecond phase · reference", role: data, layer: topics, parent: f_kafka, status: reference, icon: kafka}
+  - {id: k1, label: "kafka-1\nleader of one example partition · reference", role: platform, layer: nodes, parent: f_kafka, status: reference, icon: kafka}
+  - {id: k2, label: "kafka-2\ncontroller + broker · reference", role: platform, layer: nodes, parent: f_kafka, status: reference, icon: kafka}
+  - {id: k3, label: "kafka-3\ncontroller + broker · reference", role: platform, layer: nodes, parent: f_kafka, status: reference, icon: kafka}
   - {id: notif, label: "notification-service\ngRPC SendEmail today", role: service, layer: consumers, parent: f_cons, icon: go}
-  - {id: timeline, label: "order timeline consumer\nsecond phase · reference", role: service, layer: consumers, parent: f_cons, status: planned}
+  - {id: timeline, label: "order timeline consumer\nsecond phase · reference", role: service, layer: consumers, parent: f_cons, status: reference}
   - {id: pg, label: "postgres\none container, every service DB", role: data, layer: data, parent: f_host, shape: datastore, icon: postgresql}
 edges:
-  - {id: e_wk_db, source: worker, target: pg, type: data, status: planned, label: "confirm + outbox row, one tx (reference)"}
-  - {id: e_ord_db, source: order, target: pg, type: data, status: planned, label: "relay claims in key order (reference)"}
-  - {id: e_ord_tp, source: order, target: tp_ord, type: event, status: planned, label: "produce, acks=all (reference)"}
+  - {id: e_wk_db, source: worker, target: pg, type: data, status: reference, label: "confirm + outbox row, one tx (reference)"}
+  - {id: e_ord_db, source: order, target: pg, type: data, status: reference, label: "relay claims in key order (reference)"}
+  - {id: e_ord_tp, source: order, target: tp_ord, type: event, status: reference, label: "produce, acks=all (reference)"}
   - {id: e_pay_db, source: payment, target: pg, type: data, label: "ledger + outbox row, one tx"}
-  - {id: e_pay_tp, source: payment, target: tp_pay, type: event, status: planned, label: "produce (reference)"}
-  - {id: e_f2, source: k2, target: k1, type: replication, status: planned, label: "fetch (reference)"}
-  - {id: e_f3, source: k3, target: k1, type: replication, status: planned, label: "fetch (reference)"}
-  - {id: e_tp_notif, source: tp_ord, target: notif, type: event, status: planned, label: "consume (reference)"}
-  - {id: e_to_tl, source: tp_ord, target: timeline, type: event, status: planned, label: "consume (reference)"}
-  - {id: e_tp_tl, source: tp_pay, target: timeline, type: event, status: planned, label: "consume (reference)"}
-  - {id: e_notif_db, source: notif, target: pg, type: data, status: planned, label: "event id + inbox rows, one tx (reference)"}
+  - {id: e_pay_tp, source: payment, target: tp_pay, type: event, status: reference, label: "produce (reference)"}
+  - {id: e_f2, source: k2, target: k1, type: replication, status: reference, label: "fetch (reference)"}
+  - {id: e_f3, source: k3, target: k1, type: replication, status: reference, label: "fetch (reference)"}
+  - {id: e_tp_notif, source: tp_ord, target: notif, type: event, status: reference, label: "consume (reference)"}
+  - {id: e_to_tl, source: tp_ord, target: timeline, type: event, status: reference, label: "consume (reference)"}
+  - {id: e_tp_tl, source: tp_pay, target: timeline, type: event, status: reference, label: "consume (reference)"}
+  - {id: e_notif_db, source: notif, target: pg, type: data, status: reference, label: "event id + inbox rows, one tx (reference)"}
 notes:
   - id: n_nodes
     title: "Why three nodes in compose"

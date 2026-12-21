@@ -121,8 +121,9 @@ Suggested order through this file:
 
 If you only have ten minutes: read
 [Candidate design from the owner's answers](#candidate-design-from-the-owners-answers)
-(the first problem, the key lifecycle and the removal gate), then
-[Revised after review](#revised-after-review--2026-12-21), then
+(the first problem, the order-service refactor it needs and the key
+lifecycle), the [removal gate G1–G9](#raised-by-the-answers--settled-2026-12-18),
+then [Revised after review](#revised-after-review--2026-12-21), then
 [Open questions](#open-questions).
 
 ---
@@ -244,10 +245,13 @@ flowchart LR
 
 Four consequences follow directly from this picture:
 
-1. **Ordering is per key within one topic.** Records with the same key land in
-   the same partition of that topic and are read in order. Records with different
-   keys have no order relative to each other, and two topics have no order between
-   them even when they use the same key.
+1. **Ordering is per partition, and therefore per key within one topic.** Kafka
+   orders records within a partition. Records with the same key land in the same
+   partition, as long as every producer serializes the key the same way, uses
+   the same partitioner and the partition count does not change, so they are read
+   in order. Different keys may share a partition, but an application must not
+   depend on that coincidence; records in different partitions, and in different
+   topics even with the same key, have no order between them.
 2. **Parallelism is capped by the partition count.** A consumer group cannot use
    more members than partitions; the extra members sit idle. (Share groups lift
    this cap — see below.)
@@ -378,10 +382,14 @@ itself — but it lands on the same database with the same risk. `payment` lives
 sets `max_replication_slots: "10"` and `max_slot_wal_keep_size: "1GB"`. Debezium's
 documentation is explicit that a slot retains WAL while its consumer is down and
 that each connector needs its own slot and publication. `max_slot_wal_keep_size`
-is not a budget the slots share: at each checkpoint PostgreSQL compares every slot's
-restart position with the current WAL position, and a slot that lags by more
-than 1 GB is invalidated. What the slots do share is the WAL volume, so a stalled
-Debezium slot and a stalled PeerDB slot each hold up to 1 GB on the same disk.
+is not a budget the slots share: it caps how much WAL each slot may hold back
+from removal at checkpoint. A slot whose restart position falls further behind
+than that is no longer guaranteed its WAL; `pg_replication_slots.wal_status`
+moves from `reserved` or `extended` to `unreserved` (some required WAL will be
+removed at the next checkpoint; it can still recover) and to `lost` once that WAL
+is gone; a lost slot cannot continue. What the slots do share
+is the WAL volume, so a stalled Debezium slot and a stalled PeerDB slot each pin
+WAL on the same disk, and their worst cases overlap rather than simply add.
 The existing alerts in
 [`cdc-alerts.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/postgres/cdc-alerts.yaml)
 select `peerflow_slot_analytics_service_.+` and would not see a Debezium slot;
@@ -456,10 +464,24 @@ that was mid-batch may try to commit offsets for a partition it no longer owns
 (the commit fails), and the new owner re-reads from the last committed offset.
 With the commit rule above, the result is duplicates, not loss — one more reason
 the dedupe table is not optional. A consumer that commits ahead of its work turns
-the same rebalance into loss. The consumer framework therefore finishes or
-abandons in-flight records and commits synchronously when partitions are revoked
-(franz-go: `OnPartitionsRevoked`, `BlockRebalanceOnPoll`), and the gate drills a
-rebalance during processing. Kafka 4.0 made the
+the same rebalance into loss. The consumer framework's loop, in franz-go terms
+(Context7, 2026-12-21):
+
+1. Poll a bounded number of records (`PollRecords`) with `BlockRebalanceOnPoll`
+   set, so no rebalance can start while they are processed.
+2. Process each record to a durable outcome (applied, parked, failed) within a
+   per-record deadline shorter than the group's rebalance timeout.
+3. Mark the contiguous prefix (`AutoCommitMarks` with `MarkCommitRecords`),
+   commit synchronously, then call `AllowRebalance`. A failed commit is retried
+   while the partitions are still owned; the records are idempotent, so giving
+   up only costs a redelivery.
+4. In `OnPartitionsRevoked`, commit what is marked; in `OnPartitionsLost`
+   (ownership already gone), commit nothing and drop in-flight work.
+5. On shutdown, stop polling, finish or abandon the current records, commit,
+   and close the client so the group sees the member leave.
+
+The gate drills both a killed member and a graceful revocation during
+processing (G4). Kafka 4.0 made the
 next-generation rebalance protocol (KIP-848) generally available on the broker;
 the Java client's `group.protocol` still defaults to `classic` in 4.3, so a client
 opts in.
@@ -525,7 +547,7 @@ flowchart LR
   ST --> C3
   C1 -.->|"reject: redelivered, counted, optionally delayed"| Q1
   Q1 -.->|"delivery limit reached"| DLX
-  DLX -.-> DLQ
+  DLX -.->|"routed by the dead-letter binding"| DLQ
 
   classDef service fill:#cffafe,color:#164e63,stroke:#0891b2;
   classDef worker fill:#fef3c7,color:#78350f,stroke:#d97706;
@@ -673,21 +695,27 @@ Names are illustrative.
 ```json
 {
   "id": "0195f3c2-7b1e-7c44-9d2a-5a1f0c9e2b10",
-  "type": "payment.captured",
+  "type": "order.confirmed",
   "schema_version": 1,
-  "occurred_at": "2026-12-17T09:30:00Z",
-  "aggregate_type": "payment",
-  "aggregate_id": "4821",
-  "data": { "order_id": "9137", "amount_minor": 125000, "currency": "VND" }
+  "occurred_at": "2026-12-21T09:30:00Z",
+  "aggregate_type": "order",
+  "aggregate_id": "9137",
+  "sequence": 3,
+  "traceparent": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01",
+  "data": { "user_id": "…", "total_minor": 125000, "currency": "VND" }
 }
 ```
+
+(The owner chose Protobuf for the payload, answer 11; JSON is used here only to
+be readable.)
 
 | Field | Carried as (Kafka) | Would be carried as (RabbitMQ) | Used for |
 |---|---|---|---|
 | `id` | Payload and a record header | Payload and the `message-id` property | Consumer dedupe key. Must be stable across republish — the as-built `BIGINT` identity is stable but only unique within one table. |
 | `aggregate_id` | The **record key** | Routing key component, or a stream partition key | Partitioning and per-key ordering |
 | `type`, `schema_version` | Payload or headers | Payload, headers, or the routing key | Routing inside the consumer; compatibility checks |
-| Trace context | Record headers (`traceparent`) | Message headers | Linking the consumer span to the producer's trace |
+| `sequence` | Payload | Payload | Per-key order and duplicate detection at the consumer |
+| Trace context | Payload, copied into the `traceparent` record header by the relay | Payload and message headers | Linking the consumer span to the producer's trace. Kept in the payload so a replay days later still carries it; the header is what `kotel` reads |
 
 ### Topic design choices
 
@@ -701,7 +729,7 @@ Names are illustrative.
 | Retention | Time (delete) | Replay window; bounded disk | History disappears on schedule |
 | | Compaction | Latest state per key, forever | Not an audit log; intermediate events vanish |
 | Replication | RF 3, `min.insync.replicas` 2 | Keeps accepting writes after one broker loss, once the partition's leader election completes | Three copies of everything; needs three brokers |
-| | RF 1 | Smallest footprint | A broker restart is a write outage; nothing to learn about ISR |
+| | RF 1 | Smallest footprint | A broker restart is a write outage; the ISR is only the leader, so nothing to learn about it |
 
 ### Declared in Git (illustrative shape)
 
@@ -710,7 +738,7 @@ Names are illustrative.
 apiVersion: kafka.strimzi.io/v1
 kind: KafkaTopic
 metadata:
-  name: payments.events
+  name: order.orders.events.v1
   namespace: kafka
   labels:
     strimzi.io/cluster: events
@@ -720,6 +748,9 @@ spec:
   config:
     min.insync.replicas: 2
     retention.ms: 604800000
+---
+# On the Kafka resource: ACLs do nothing without this.
+#   spec.kafka.authorization: { type: simple }
 ---
 apiVersion: kafka.strimzi.io/v1
 kind: KafkaUser
@@ -737,8 +768,11 @@ spec:
       # the shared event topic it reads
       - resource: { type: topic, name: order.orders.events.v1, patternType: literal }
         operations: [Read, Describe]
-      # its own command topic, and its private retry, dead-letter and replay topics
-      - resource: { type: topic, name: notification., patternType: prefix }
+      # its command topic: it reads; callers get Write in their own KafkaUser
+      - resource: { type: topic, name: notification.commands.v1, patternType: literal }
+        operations: [Read, Describe]
+      # its private retry, dead-letter and replay topics
+      - resource: { type: topic, name: notification.private., patternType: prefix }
         operations: [Read, Write, Describe]
       - resource: { type: group, name: notification, patternType: literal }
         operations: [Read]
@@ -754,9 +788,10 @@ ACLs only bite when the `Kafka` resource also enables `authorization: simple`.
 |---|---|---|---|
 | `order` (relay) | Write, Describe on `order.orders.events.v1` | — | The only writer of the order event topic |
 | `payment` (relay) | Write, Describe on `payment.payments.events.v1` | — | Second phase |
-| `notification` | Read on `order.orders.events.v1`; Read, Write on `notification.*` | Read on `notification` | Write on its own prefix covers retry, dead-letter and replay; its relay publishes dead-letter copies |
+| `notification` | Read on `order.orders.events.v1`; Read on `notification.commands.v1`; Read, Write on `notification.private.*` | Read on `notification` | Writes only its private retry, dead-letter and replay topics; no Write on its own command topic |
+| a caller of a command | Write on `notification.commands.v1` | — | Granted per caller, reviewed in Git |
 | `order-timeline` | Read on both event topics | Read on `order-timeline` | Second phase |
-| replay tool | none of its own | — | Runs as the consuming service's principal, so it can only touch that service's private topics |
+| replay tool | none on Kafka | — | Does not touch Kafka: it writes a replay request into the consuming service's database, and the service's relay publishes it with the service's principal. Whoever may run it is therefore an application-level permission, not a Kafka ACL |
 | KEDA | Describe on the topics; Describe on the groups it scales | — | Reads lag only |
 | Kafka Exporter | Describe on all topics and groups | — | Deployed by Strimzi with its own identity |
 
@@ -764,6 +799,11 @@ A `KafkaUser` lives in the namespace the User Operator watches (`kafka` here),
 and its Secret is written there. Getting the credential and the CA bundle into
 `order`, `payment` and `notification`, and rotating them without a restart
 storm, is an open Kind-phase question ([Deferred to the Kind phase](#deferred-to-the-kind-phase)).
+A candidate to start from: an External Secrets `ClusterSecretStore` of the
+Kubernetes provider that copies each `KafkaUser` Secret and the cluster CA
+certificate into the consuming namespace, with the client reloading its TLS
+material on change rather than restarting; revocation is deleting the
+`KafkaUser`. Not verified.
 Compose runs one plaintext listener with no ACLs: a stated compose-only gap.
 Denial tests (a principal writing to a topic it does not own is refused) belong
 to the Kind phase.
@@ -777,7 +817,8 @@ fulfillment saga, the payment outbox and CDC, and where each one ends.* Other
 asynchronous paths exist and stay as they are: `checkout-worker` running
 `AbandonedCheckoutWorkflow` ([`docs/api/checkout.md`](../../../api/checkout.md)),
 order's `CancellationWorkflow` with its own start-outbox and its refund
-notification activity ([`docs/api/order.md`](../../../api/order.md)), and payment
+notification activity ([`docs/api/order.md`](../../../api/order.md)), the fulfillment
+saga's own refund notification after a failed confirm, and payment
 webhooks and reconciliation ([`docs/api/payments.md`](../../../api/payments.md)).
 
 ```mermaid
@@ -840,11 +881,11 @@ no edges on purpose: it carries no events.
 | Aspect | Platform today (deployed, with source) | Kafka event bus (candidate — reference, not deployed) |
 |--------|----------------|------------------------|
 | **Message broker** | None. No Kafka, RabbitMQ, Strimzi or Redpanda object exists under `kubernetes/` or `local-stack/` (grep, 2026-12-17). [RFC-0015 Non-Goals](../RFC-0015/README.md): "No message bus"; [RFC-0021](../RFC-0021/README.md): "No broker/Kafka — outbox events keep their log publisher until a real consumer exists". | Strimzi-managed Kafka in its own namespace |
-| **Client libraries** | No Kafka or AMQP module in any `*-service/go.mod` or `pkg/*/go.mod` (grep on the sibling checkouts, 2026-12-17). | One Go client, chosen in the RFC |
-| **Multi-step business flow** | Temporal saga, orchestration chosen and choreography rejected in [ADR-001](../../adr/ADR-001-adopt-temporal-for-order-fulfillment/README.md). Ten forward steps around the `ConfirmOrder` pivot ([`docs/api/temporal.md`](../../../api/temporal.md)). | Unchanged. The bus carries facts, not saga steps |
-| **Payment events** | `payment_outbox(id, event_type, payload, created_at, published_at)` written with the ledger posting; relay ticks every 10 s, batch 100, sink is a log publisher behind a `Publisher` interface (`payment-service/db/migrations/sql/000005_outbox.up.sql`, `cmd/main.go`, `internal/logic/v1/outbox_relay.go`). | Same outbox, sink becomes a Kafka producer |
+| **Client libraries** | No Kafka or AMQP module in any `*-service/go.mod` or `pkg/*/go.mod` (grep on the sibling checkouts, 2026-12-17). | franz-go (answer 27) |
+| **Multi-step business flow** | Temporal saga, orchestration chosen and choreography rejected in [ADR-001](../../adr/ADR-001-adopt-temporal-for-order-fulfillment/README.md). Ten forward steps around the `ConfirmOrder` pivot ([`docs/api/temporal.md`](../../../api/temporal.md)). | Same orchestration; the two success notifications leave it, `ConfirmOrder` retries until it settles, and order status changes write events. The bus carries facts, not saga steps |
+| **Payment events** | `payment_outbox(id, event_type, payload, created_at, published_at)` written with the ledger posting; relay ticks every 10 s, batch 100, sink is a log publisher behind a `Publisher` interface (`payment-service/db/migrations/sql/000005_outbox.up.sql`, `cmd/main.go`, `internal/logic/v1/outbox_relay.go`). | Replaced by the shared `pkg` outbox and relay (answer 9), second phase |
 | **Doc drift (not fixed here)** | [`docs/api/payments.md`](../../../api/payments.md) names the table `outbox_events`; the migration and repository name it `payment_outbox`. | — |
-| **Order outboxes** | Start-outboxes only: they guarantee a workflow start, they do not announce facts ([ADR-031](../../adr/ADR-031-fulfillment-start-outbox/README.md), [`docs/api/order.md`](../../../api/order.md)). | A new `order.confirmed` outbox would be additional, not a reuse |
+| **Order outboxes** | Start-outboxes only: they guarantee a workflow start, they do not announce facts ([ADR-031](../../adr/ADR-031-fulfillment-start-outbox/README.md), [`docs/api/order.md`](../../../api/order.md)). | A new event outbox in the shared `pkg` shape, written on every status change; the start-outboxes stay |
 | **Notification** | No events, no worker. The saga calls gRPC `SendEmail` twice after `ConfirmOrder`, each with `DeliveryKey` `order:<id>:type:<t>:version:1`; a partial unique index on `delivery_key` replays the original row on retry (`order-service/internal/saga/activities.go`, `notification-service/db/migrations/sql/000002_delivery_key.up.sql`, `internal/core/repository/notification.go`; in the commits pinned by `kubernetes/apps/order-worker.yaml` and `kubernetes/apps/services/notification.yaml`, checked 2026-12-21). No real provider; `status` is synthesized ([`docs/api/notification.md`](../../../api/notification.md), corrected in the same change as this revision). | The first consumer: it keeps the delivery key and adds event-id dedupe |
 | **Change data capture** | PeerDB mirrors `order`, `checkout`, `payment` from `product-db` to ClickHouse ([ADR-066](../../adr/ADR-066-adopt-peerdb-for-commerce-cdc/README.md), [`cdc.yaml`](../../../../kubernetes/clusters/local/cdc.yaml)). ADR-066: "an analytical integration path, not an application event bus". | Not replaced. A log-based outbox relay would add slots on the same cluster |
 | **WAL budget** | `product-db`: `wal_level: logical`, `max_replication_slots: "10"`, `max_slot_wal_keep_size: "1GB"` ([`instance.yaml`](../../../../kubernetes/infra/configs/databases/clusters/product-db/instance.yaml)). | Only relevant to a Debezium relay |
@@ -881,8 +922,8 @@ All of this is a **candidate** shape: **reference — not deployed**. A node bec
 
 ### Where a broker wave would sit in the Flux chain
 
-*Planned integration (candidate) — which existing waves a Kafka wave would depend
-on, and what would depend on it.*
+*Reference integration (not deployed) — which existing waves a Kafka wave would
+depend on, and what would depend on it.*
 
 ```mermaid
 flowchart TB
@@ -940,8 +981,12 @@ Dotted arrows are the candidate's edges. Two points the RFC must settle:
   hides a broken bus longer.
 - **Gate on real readiness.** Strimzi creates pods after the `Kafka` resource is
   applied, through `StrimziPodSet` resources rather than StatefulSets. Per the
-  repository's own gotcha, the wave must list what it waits on in `healthChecks`
-  and omit `wait`, or it reports Ready with zero brokers. The candidate target is
+  repository's own gotcha, the wave lists what it waits on in `healthChecks` and
+  omits `wait`; with `wait` alone it risks reporting Ready before any broker
+  exists, as the ClickHouse wave did, unless Flux reads the `Kafka` resource's
+  conditions. Flux can assess them: `healthChecks` accepts custom resources
+  compatible with kstatus, and `healthCheckExprs` takes CEL for a resource
+  whose conditions need spelling out (Flux docs, Context7, 2026-12-21). The candidate target is
   the `Kafka` resource's `Ready` condition at the current `observedGeneration`,
   and the `KafkaTopic`/`KafkaUser` resources' own `Ready`. Whether Flux reads
   those conditions without a custom health check is checked on Kind, with a
@@ -954,7 +999,7 @@ Dotted arrows are the candidate's edges. Two points the RFC must settle:
 | **Operator** | Strimzi | A second-largest operator surface after CNPG. Kafka's version is bounded by the operator's: Strimzi 1.3.1 supports Kafka 4.2.0 – 4.3.2 and Strimzi 1.4.0 supports 4.3.0 – 4.4.0, on Kubernetes 1.32 – 1.37 (Strimzi supported-versions table, read 2026-12-17). Every bump is two coupled pins. |
 | **Node roles** | Dual-role nodes (`roles: [controller, broker]`) | Fewest pods. Kafka's docs: combined mode "is not recommended in critical deployment environments" because controllers cannot be rolled or scaled apart from brokers. |
 | | Dedicated controller pool + broker pool | Production shape; roughly doubles the pod count for the same replication |
-| **Node count** | 1 | Smallest. RF 1: no ISR, no leader election, nothing to drill. A broker restart is an outage. |
+| **Node count** | 1 | Smallest. RF 1: the ISR is the leader alone, there is no replica to fail over to, nothing to drill. A broker restart is an outage. |
 | | 3 | The smallest cluster where RF 3 / `min.insync.replicas` 2 and a controller quorum that tolerates one failure exist. Three JVMs on Kind. **Memory is unmeasured** and is the main feasibility risk. |
 | **Storage** | Persistent volumes (`standard` class, as CNPG uses) | Survives pod restarts. Kind is recreated often, so nothing survives a rebuild — the same as every other store here. |
 | **Listener TLS** | Strimzi's own cluster CA (default) | Works out of the box. A second CA: every client mounts a Strimzi-specific trust bundle, alongside `homelab-ca`. |
@@ -1018,7 +1063,7 @@ phase is called done:
 | Baseline: the whole stack's working set, without Kafka, under the E2E audit load | `docker stats` sampled through `make e2e GATE=compose` | — (the reference) |
 | Per-node working set with an explicit heap (`KAFKA_HEAP_OPTS`) and `mem_limit`, idle and under the audit load | Three settings, from small to large | A node OOM-killed or restarting at a setting rules it out |
 | Peak during one-node loss and its recovery (leader election, follower catch-up) | Stop one node mid-load, start it again | A limit that only survives steady state is not a limit |
-| Disk growth per topic at RF 3 | Byte size of the log directories after the audit, plus `retention.bytes` set per partition | Time-based retention alone has no byte ceiling: each topic also gets a byte cap |
+| Disk growth per topic at RF 3 | Byte size of the log directories after a fixed-length run (for example 30 minutes of the k6 load) and after one node's loss and recovery, plus `retention.bytes` set per partition | Each topic gets a byte cap, and the owner records two limits before the run: minimum free disk on the host, and the largest combined size of the three nodes' log directories. Crossing either stops the phase |
 | Host headroom left with the full stack plus Kafka | Free memory and swap during the run | The owner records a ceiling before the first run; crossing it stops the phase |
 
 **To measure on Kind (Kafka):**
@@ -1052,10 +1097,10 @@ expensive once several services depend on them. None requires RabbitMQ to exist.
 | Choice | Broker-neutral form | What it costs now | What it saves later |
 |---|---|---|---|
 | **Event envelope** | Identity, type, schema version, time, aggregate key and trace context are fields of the event (see [the envelope](#an-event-envelope)), mapped onto broker metadata by the adapter. Nothing a consumer needs lives only in a Kafka header, partition number or offset. | A little duplication (id in payload and header). | The same event can be published to an exchange or read from a queue without changing the consumer's code or its dedupe key. |
-| **`Publisher` / consumer seam** | Services depend on an interface — `Publish(ctx, event)` exists already in payment — and a handler signature `Handle(ctx, event) error` whose return value means "done", "retry" or "give up". The Kafka client appears only in the adapter. | Discipline: handlers may not reach for offsets, partitions or commit calls. Some Kafka features (transactions, exactly-once chains) stay unused behind a neutral seam. | A second adapter instead of a second implementation. It is also the rollback seam back to the log publisher. |
+| **`Publisher` / consumer seam** | Services depend on an interface — `Publish(ctx, event)` exists already in payment — and a handler signature `Handle(ctx, event) error` whose return value means "done", "retry" or "give up". The Kafka client appears only in the adapter. | Discipline: handlers may not reach for offsets, partitions or commit calls. Some Kafka features (transactions, exactly-once chains) stay unused behind a neutral seam. | A second adapter instead of a second implementation. It is **not** a rollback seam: switching back to the log publisher would mark unsent rows published ([Rollback](#moving-the-notifications-out-of-the-saga)). |
 | **Naming** | Name the *event stream*, not the broker object: `<domain>.<aggregate>.events` style names with dots work as a Kafka topic name and as an AMQP routing key or exchange name. No `kafka-` prefixes, no partition numbers, no consumer-group names inside event names. | Agreeing on a scheme before there is much to name. | No rename across services, ACLs, dashboards and alerts when a second broker carries a subset of the same streams. |
-| **Dedupe** | The consumer's `processed_events` table keyed on the event id, written in the same transaction as the side effect. It does not rely on the idempotent producer, on Kafka transactions, or on a RabbitMQ delivery tag. | One table and one insert per event in every consumer. | Correctness is identical on either broker, across a relay restart, a rebalance, a redelivery, or the same event arriving through both brokers during a migration. |
-| **Retry policy as data** | "N attempts, this back-off, then dead-letter" is a consumer configuration, implemented by retry topics on Kafka. | Writing the retry adapter once. | The same policy maps onto RabbitMQ's delivery limit, delayed retry and dead-letter exchange without touching handlers. |
+| **Dedupe** | The consumer's event table keyed on subscription and event id, with the event's state, written in the same transaction as the side effect. It does not rely on the idempotent producer, on Kafka transactions, or on a RabbitMQ delivery tag. | One table and one insert per event in every consumer. | Correctness is identical on either broker, across a relay restart, a rebalance, a redelivery, or the same event arriving through both brokers during a migration. |
+| **Retry policy as data** | "N attempts, this back-off, then dead-letter" is a consumer configuration: in place with key blocking on event topics, retry topics on command topics. | Writing the retry adapter once. | The same policy maps onto RabbitMQ's delivery limit, delayed retry and dead-letter exchange without touching handlers. |
 
 The honest cost of neutrality: an abstraction over two brokers when only one
 exists is exactly the premature abstraction the Go-client section warns about. The
@@ -1092,7 +1137,7 @@ first two users.
 | Schema governance | Buys | Costs |
 |---|---|---|
 | **CI-time compatibility only** | No new runtime component; breaking changes fail in the producer's PR; broker-neutral | A producer that skips CI, or a hand-published message, is not stopped |
-| **Schema registry** | Runtime enforcement at publish; schema ids in messages; discovery | A stateful service plus its storage and memory. Apicurio Registry is Apache-2.0, stores in PostgreSQL or Kafka, and implements the Confluent registry API. Confluent Schema Registry is under the Confluent Community License. Karapace was not audited. |
+| **Schema registry** | Compatibility checked when a schema is registered; serializers that use it refuse to encode with an unregistered schema; schema ids in messages; discovery | A stateful service plus its storage and memory. Apicurio Registry is Apache-2.0, stores in PostgreSQL or Kafka, and implements the Confluent registry API. Confluent Schema Registry is under the Confluent Community License. Karapace was not audited. |
 
 With one producing team and every schema in one repository, a registry enforces
 what code review already sees. ADR-066's revisit trigger names the condition under
@@ -1119,8 +1164,10 @@ for the day a broker exists and forbids message bodies and unrestricted headers.
 The owner ruled on the key (answer 29): it is not recorded on spans. That needs
 code, not only a convention: the `kotel` plugin records the key through its
 `KeyFormatter` option, whose documented default renders the key as a string
-(pkg.go.dev, read 2026-12-21), so the consumer framework sets a formatter that
-records nothing, and gate row G6 checks exported spans for the key.
+(pkg.go.dev, read 2026-12-21), so the `pkg` module sets a formatter that records
+nothing on both the producer and the consumer side, and gate row G6 checks the
+exported spans of both for the key, the payload and headers outside the allowed
+set.
 
 For the first problem a single trace id is achievable without span links: the
 outbox row stores the trace context of the `ConfirmOrder` activity, the relay
@@ -1230,19 +1277,70 @@ confirm pivot to the two customer notifications. Reference, not deployed.*
 Why `order.confirmed` and not `payment.captured`: the saga sends both
 notifications only after `ConfirmOrder`, the pivot
 ([`docs/api/temporal.md`](../../../api/temporal.md)). Capture comes before the
-pivot, and if confirmation fails the saga refunds; a receipt triggered by
-capture would tell the customer about an order that then failed. The capture
-event also carries only `payment_id` and `amount_minor`, not the user or the
-order the email needs. `order.confirmed` is written by the `ConfirmOrder`
-activity in the same transaction as the status change, and carries what both
-emails need: `order_id`, `user_id`, `total_minor`, the order `version` as the
-sequence, and the trace context. `payment.captured` stays on the bus for the
-order timeline (second phase).
+pivot, and if confirmation fails the saga refunds and sends a refund
+notification instead; a receipt triggered by capture would tell the customer
+about an order that then failed. The capture event also carries only
+`payment_id` and `amount_minor`, not the user or the order the email needs.
+`order.confirmed` is written by the `ConfirmOrder` activity in the same
+transaction as the status change, and carries what both emails need:
+`order_id`, `user_id`, `total_minor`, the order `version` as the sequence, and
+the trace context. `payment.captured` stays on the bus for the order timeline
+(second phase).
 
 The consumer writes the same delivery keys the saga writes today, so the
 existing unique index keeps one row per order and kind even if the old and the
 new path ever both ran. The event-id dedupe table covers everything else the
 consumer writes (the sequence per key, the failure tables).
+
+### Every order status change is an event
+
+The relay's ordering rule needs gap-free sequences per key, and the order's
+`version` column is not gap-free from the point of view of `order.confirmed`:
+it starts at 1 when the order is created and rises on every status change
+(`order-service/db/migrations/sql/000011_order_status_model.up.sql`,
+`internal/core/repository/postgres_order_status_writer.go`, the only statement
+that increments it). Publishing only `order.confirmed` would give a new
+order's first event a sequence of 2 or more with nothing before it.
+
+The candidate, chosen by the owner on 2026-12-21 together with a refactor of
+order-service: **every write that changes `version` also writes an outbox
+row**, in the same transaction, with the new version as its sequence. Order
+creation writes `order.created` with sequence 1. The status writer is the single
+place both happen, and a repository test fails any status change that leaves
+no outbox row. Consequences:
+
+- The stream `order.orders.events.v1` carries every lifecycle step, which the
+  order timeline (second phase) needs anyway.
+- A consumer that cares about one type still reads all of them: for any other
+  type it only advances the key's last applied sequence. Notification sends
+  email only on `order.confirmed`.
+- Each order produces several events, not one. At this platform's volume that
+  is a few rows per checkout; the relay batch and the cleanup absorb it.
+- The removal gate can test order, because each key now has three or more
+  consecutive sequences (G4).
+
+### The confirm pivot settles before anything is published
+
+Moving notifications onto the bus changes what a failed `ConfirmOrder` means.
+Today the activity runs with the saga's default options, five attempts
+(`activityOptions()` in `internal/saga/workflow.go`), and any failure takes the
+compensation branch: refund, cancel shipment, release stock. If the transaction
+committed but the completion never reached Temporal and the attempts ran out,
+the saga would refund an order whose `order.confirmed` row was already
+committed and published: the customer receives a confirmation, a receipt and a
+refund notice.
+
+The candidate, also part of the order-service refactor:
+
+| Outcome of `ConfirmOrder` | How it is signalled | What the saga does |
+|---|---|---|
+| Business refusal (the order is no longer pending, the compare-and-set lost) | Non-retryable application error; the transaction did not commit | Compensate, as today, including the refund notification |
+| Infrastructure failure (database, pooler, network) | Retryable error | Retry with unlimited attempts and a long elapsed bound. The command is already idempotent (`applyOrderCommandOnce` replays a committed command), so a retry after a lost completion returns success |
+| Elapsed bound reached | Timeout | Read the order's status before deciding: `confirmed` → continue forward; `pending` → compensate (the order status machine has no `confirmed → failed` transition, so a late confirm and the compensation cannot both win); status unreadable → `MarkManualReview`, the branch the saga already has |
+
+The cost is that a long database outage leaves workflows waiting at the pivot
+instead of refunding; an alert on the activity's attempt count or the
+workflow's age covers it. Gate row G8 drills both outcomes.
 
 ### How the relay keeps key order
 
@@ -1251,23 +1349,28 @@ order records were appended in; it cannot recover the order the database
 committed them in. The candidate invariant for the claim-column relay:
 
 1. **Sequence in the business transaction.** The outbox row's `sequence` is the
-   aggregate's version, written in the transaction that changes it. Two
-   transactions on one aggregate already serialize on its row, so sequences per
-   key are gap-free and in commit order.
+   aggregate's version, written in the transaction that changes it
+   ([every status change is an event](#every-order-status-change-is-an-event)).
+   Two transactions on one aggregate already serialize on its row, so sequences
+   per key are gap-free and in commit order.
 2. **Claim only the head of each key.** Tx 1 claims, per key, the lowest
-   unpublished sequence whose predecessor is published, stamping
-   `claimed_by` and `claimed_until`. A second relay replica cannot claim the
-   next row for that key until this one is marked.
+   unpublished sequence whose predecessor is published, stamping a fresh
+   **claim token** (unique per attempt) and `claimed_until`. A second relay
+   replica cannot claim the next row for that key until this one is marked.
 3. **Produce with no transaction open**, idempotent producer, `acks=all`, one
    record per key in flight.
-4. **Mark only if the lease is still ours.** Tx 2 sets `published_at` with
-   `WHERE claimed_by = $me`. A relay whose lease expired mid-publish finds no row
-   to mark; the new owner publishes the same event again.
-5. **The consumer is the last line.** A stale relay can still deliver a
-   duplicate after the new owner has moved on, so the consumer drops any event
-   whose sequence is at or below the last applied one for its key. An event that
-   skips a sequence is a transient error: it waits in place, and past the budget
-   it blocks the key like any other failure.
+4. **Mark only the attempt that still holds the claim.** Tx 2 sets
+   `published_at` with `WHERE claim_token = $token AND published_at IS NULL`.
+   An expired lease lets another attempt re-claim the row with a new token, so a
+   late completion of the old attempt finds no row to mark; the new owner
+   publishes the same event again. A token rather than the replica's name keeps a
+   replica's own earlier attempt from marking a row it re-claimed.
+5. **The consumer is the last line.** This orders **first publications**. A
+   stale attempt can still append a copy after the new owner has moved on, so
+   the physical log may hold an older sequence after a newer one. The consumer
+   drops any event whose sequence is at or below the last applied one for its
+   key. An event that skips a sequence is a transient error: it waits in place,
+   and past the budget it blocks the key like any other failure.
 
 The lease must be longer than the produce timeout, and the RFC fixes both
 numbers. Gate row G4 covers two relays and a lease expiry.
@@ -1278,37 +1381,58 @@ numbers. Gate row G4 covers two relays and a lease expiry.
 topic (answer 10, settled 2026-12-18, revised 2026-12-21). Reference, not
 deployed.*
 
-<p align="center"><a href="../../../architecture/messaging/rfc0035-ordered-failure.svg"><img src="../../../architecture/messaging/rfc0035-ordered-failure.svg" alt="Sequence: A1 exhausts its retry budget; one transaction stores it, blocks key A and records a dead-letter intent; the offset is committed and the relay publishes the dead-letter copy; A2 is parked while B1 flows; the operator replays A1 and one transaction applies it, drains A2 and unblocks the key" width="960"></a></p>
+<p align="center"><a href="../../../architecture/messaging/rfc0035-ordered-failure.svg"><img src="../../../architecture/messaging/rfc0035-ordered-failure.svg" alt="Sequence: A1 exhausts its retry budget; one transaction under key A's lock records it as failed, blocks key A and records a dead-letter intent; the offset is committed and the relay publishes the dead-letter copy; A2 is parked while B1 flows; the operator replays A1 with a new request id and the key drains in bounded batches until no parked rows remain" width="960"></a></p>
 <p align="center"><sub>Source <a href="../../../architecture/messaging/rfc0035-ordered-failure.drawio"><code>messaging/rfc0035-ordered-failure.drawio</code></a> · <a href="../../../architecture/messaging/img/rfc0035-ordered-failure.png">PNG</a></sub></p>
 
-**The failure transition is one database transaction.** Storing the failed
-event, marking the key blocked and recording the dead-letter intent commit
-together, in the consuming service's database, before the offset is committed.
-The dead-letter copy then leaves through the service's own `pkg` relay, like any
-outbox row. Each crash point has one outcome:
+**One row per key serializes everything.** The consumer keeps, per subscription
+and key, a key-state row: the last applied sequence, whether the key is
+flowing, blocked or draining, and a drain cursor. The normal handler, parking,
+replay, skip and unblock all lock that row first (`SELECT … FOR UPDATE`), so a
+live event cannot be parked after the drain decided the key was empty.
+
+**The failure transition is one database transaction.** Under that lock,
+storing the failed event, marking the key blocked and recording the dead-letter
+intent commit together, in the consuming service's database, before the offset
+is committed. The dead-letter copy then leaves through the service's own `pkg`
+relay, like any outbox row. Each crash point has one outcome:
 
 | Crash | What happens next |
 |---|---|
 | Before the transaction commits | The record is read again and retried |
-| After the commit, before the offset commit | The record is read again; its event id is already stored, so nothing changes |
-| Before the dead-letter copy is acked | The relay sends it again; the event id absorbs the repeat |
+| After the commit, before the offset commit | The record is read again; it is already stored as failed, so nothing changes |
+| Before the dead-letter copy is acked | The relay sends it again; the consumer side ignores the repeat |
 
-Replay follows the same rule: the operator's tool records a replay intent with a
-request id (repeating the request is harmless), the relay sends the stored event
-to the consumer's private replay topic, and the consumer applies it, drains the
-parked events in sequence order and unblocks the key in one transaction. Live
-events for the key stay parked until that transaction commits.
+**Events have states, replays have their own identity.** A stored event is
+`failed`, `parked`, `applied` or `skipped` for its subscription. A normal
+delivery of an event that is already stored changes nothing. A replay is a
+separate request with its own id that names the failed event: the operator's
+tool records it (repeating the request is harmless), the relay sends the event
+to the consumer's private replay topic with the request id in a header, and the
+consumer applies it once per request id, which is how it tells a replay from a
+redelivery even though the event id is the same. Skipping marks the event
+`skipped` and advances the key's sequence past it.
+
+**Draining is bounded.** Recovery does not apply every parked event in one
+transaction: the key moves to `draining`, and each transaction applies at most
+a fixed batch in sequence order and moves the cursor with it. A parked event
+that fails in a batch blocks the key again at that event, keeping the earlier
+batches. The key returns to `flowing` only in the transaction, under the lock,
+that finds no parked event left; live events for the key are parked until
+then. The consumer framework also caps parked events per key, and crossing the
+cap is an alert, so a key cannot accumulate an unrecoverable backlog unseen.
 
 **When the record cannot be read.** Three cases, decided per case:
 
 | Case | Outcome |
 |---|---|
-| Key readable, payload undecodable or schema version unknown | Permanent error: the failure transition at once, key blocked |
-| Key missing or unreadable | The key cannot be blocked. The record is stored and dead-lettered, a page fires, and the partition continues; this is counted as an ordering exception, because later events for the unknown key are not held |
-| Envelope unreadable | Same as a missing key |
+| Key and envelope readable, payload undecodable or schema version unknown | Permanent error: the failure transition at once, key blocked |
+| Key readable, envelope unreadable | Blocks that key like the case above, stored under the fallback identity below |
+| Key missing or unreadable | The key cannot be blocked. The record is stored under the fallback identity, dead-lettered and alerted, and the partition continues; this is counted as an ordering exception, because later events for the unknown key are not held |
 
-Producers are the platform's own relays, so the last two are producer bugs; the
-page says so.
+A record without a readable event id is stored by its fallback identity — topic,
+partition and offset — with the raw bytes, the headers and the decoding error,
+so redelivery still finds it. Producers are the platform's own relays, so these
+cases are producer bugs; the alert says so.
 
 ### The lifecycle of one key
 
@@ -1317,56 +1441,82 @@ Reference, not deployed.*
 
 ```mermaid
 stateDiagram-v2
+    direction LR
     [*] --> Flowing
     Flowing --> Retrying: transient error or sequence gap
     Retrying --> Flowing: handler succeeds
     Retrying --> Blocked: retry budget spent, failure stored
-    Flowing --> Blocked: permanent error, failure stored
-    Blocked --> Blocked: later event for the key is parked
-    Blocked --> Draining: operator replays or skips the event
-    Draining --> Flowing: replayed and parked events applied, key unblocked in one tx
+    Flowing --> Blocked: permanent or undecodable, failure stored
+    Blocked --> Blocked: park later events
+    Blocked --> Draining: operator replay or skip
+    Draining --> Draining: one bounded batch
+    Draining --> Flowing: none parked, unblock under lock
     Draining --> Blocked: a parked event fails
 ```
 
 `Blocked` is the state the alert watches: the count of blocked keys and the
-depth of parked events are the two metrics the consumer framework exports for it.
+depth of parked events are the two metrics the consumer framework exports for
+it. A record with no readable key never enters this machine; it is dead-lettered
+and counted separately.
 
 ### A command topic when a handler fails
 
-*Unordered retry on a command topic: the partition does not wait (answer 17,
-settled 2026-12-18, revised 2026-12-21). Reference, not deployed.*
+*Unordered retry on a command topic (answer 17, settled 2026-12-18, revised
+2026-12-21). Reference, not deployed.*
 
 <p align="center"><a href="../../../architecture/messaging/rfc0035-command-retry.svg"><img src="../../../architecture/messaging/rfc0035-command-retry.svg" alt="Sequence: a send-email command fails, is written to the 30 second retry topic and acknowledged before its offset is committed, then to the 5 minute retry topic, then to the dead-letter topic, while the command partition keeps moving" width="960"></a></p>
 <p align="center"><sub>Source <a href="../../../architecture/messaging/rfc0035-command-retry.drawio"><code>messaging/rfc0035-command-retry.drawio</code></a> · <a href="../../../architecture/messaging/img/rfc0035-command-retry.png">PNG</a></sub></p>
 
 Every hop waits for the broker's ack before the offset it came from is
-committed; a publish that fails is retried in place and the offset stays put.
-A crash between an ack and its commit sends the command twice, so every command
-carries a stable command id that the handler and each hop dedupe on. A retry
-topic holds one delay, so due times arrive in order: its reader pauses the
-partition until the head is due (franz-go `PauseFetchPartitions`) without
-holding up other retry topics. Moving a command aside gives up order, which
-commands do not need; it costs two extra topics per command topic and those
-duplicates. The tiered retry is written only when the first command topic
-exists; the first problem uses an event topic.
+committed; a publish that fails is retried in place and the offset stays put, so
+the command partition keeps moving only while handoff to the retry topic
+succeeds. A crash between an ack and its commit puts a second copy on the next
+topic. Hops do not try to dedupe that copy, since a durable record of each hop
+would be a second write beside the publish; instead the handler records the
+command id together with the command's business effect, and a copy of a command
+already done does nothing.
+
+A retry topic holds one delay, so due times arrive **roughly** in order. Its
+reader pauses the partition until the head is due (franz-go
+`PauseFetchPartitions`), which delays a record behind a late head: concurrent
+publishers and send retries can append an older due time after a newer one. The
+RFC states the acceptable lateness rather than an exact delay. Moving a command
+aside gives up order, which commands do not need; it costs two extra topics per
+command topic and those duplicates. The tiered retry is written only when the
+first command topic exists; the first problem uses an event topic.
 
 ### Retention and recovery
 
-Kafka's 7-day retention (answer 16) bounds what Kafka can replay, so nothing
-that must outlive it may live only in Kafka:
+Kafka's 7-day retention (answer 16) bounds what Kafka can replay, and with a
+per-partition byte cap a burst can delete segments sooner: Kafka deletes a
+segment once either the time or the size limit is passed. Nothing that must
+outlive that may live only in Kafka:
 
 | State | Where it lives | Kept |
 |---|---|---|
 | Unresolved failures and parked events | The consuming service's database | Until an operator resolves them; Kafka retention cannot expire them |
-| Dead-letter topic | Kafka | 7 days; an inspection copy, not the source of truth |
-| Event-id dedupe rows | The consuming service's database | At least the topic retention plus the longest replay window (14 days as a starting figure) |
-| Last applied sequence per key | The consuming service's database | While the aggregate can still change |
-| Published outbox rows | The producing service's database | At least the topic retention, so a lost topic can be re-published from them |
+| Dead-letter topic | Kafka | 7 days or its byte cap; an inspection copy, not the source of truth |
+| Event-id dedupe rows | The consuming service's database | Until no event older than them can arrive: not before the topic's retention has passed, and never while an unresolved failure or an open replay request for that key exists |
+| Business-effect keys (delivery keys, command ids) | Beside the effect | For the life of the effect, so a very late duplicate still does nothing |
+| Key-state rows (last applied sequence) | The consuming service's database | While the aggregate can still change |
+| Published outbox rows | The producing service's database | At least the topic's retention |
 
-A consumer that falls behind retention must fail loudly, not jump: the framework
-sets `auto.offset.reset` so that a missing offset is an error and an alert, and
-recovery is a deliberate re-publish from the producer's outbox or a rebuild from
-the source database, chosen by the RFC.
+**Recovery horizon.** Inside it (the topic still holds the records), a consumer
+recovers by reading again. Beyond it, recovery is a rebuild: re-publish from the
+producer's outbox for the window it still holds, or rebuild the consumer's state
+from the source database, chosen per consumer in the RFC.
+
+**A consumer must not jump silently.** In franz-go (Context7, 2026-12-21) the
+default reset is a one-minute rewind, and a committed offset below the log start
+resumes at the log start, skipping records retention already deleted. The
+framework sets `ConsumeResetOffset(kgo.NoResetOffset())`, which makes any
+`OffsetOutOfRange` fatal for that partition, and alerts on it. A group with no
+commit at all starts from the configured start offset, so a new group and a
+group whose commits expired look the same to the client; the framework
+therefore records in its own database that a group was initialized, and refuses
+to start from the beginning when that record exists but Kafka has no commit.
+The three cases — new group, expired commits, offset below the log start — are
+separate rows in the RFC's test plan.
 
 ### Moving the notifications out of the saga
 
@@ -1375,16 +1525,17 @@ protects it. Reference, not deployed.*
 
 ```mermaid
 flowchart TB
-  B1["Build the new path<br/>order outbox, relay, topic, consumer<br/>same delivery keys as the saga"]
+  B0["Refactor order-service:<br/>every status change writes an event,<br/>pivot retries until it settles"]
+  B1["Build the new path<br/>relay, topic, consumer<br/>same delivery keys as the saga"]
   B2["Activities read a switch:<br/>notify through the bus, so they<br/>return without sending"]
   B3["Add audit rows G1–G9<br/>to the local-stack E2E audit"]
   G{"G1–G9 all pass on local-stack<br/>with the switch on?"}
   FIX["Fix and rerun"]
   RM["Separate PR: remove SendNotification<br/>and SendReceipt, amend ADR-001,<br/>new worker build"]
   OK["Notifications travel<br/>on the bus only"]
-  RB["Rollback (reference): before removal, switch off<br/>after removal: revert, new worker build;<br/>the paused relay keeps the backlog"]
+  RB["Rollback (reference): before removal, switch off<br/>after removal: revert, new worker build;<br/>then resume the relay and drain"]
 
-  B1 --> B2 --> B3 --> G
+  B0 --> B1 --> B2 --> B3 --> G
   G -->|"no"| FIX --> G
   G -->|"yes"| RM --> OK
   OK -.->|"reference: only if the bus path fails"| RB
@@ -1392,7 +1543,7 @@ flowchart TB
   classDef worker fill:#fef3c7,color:#78350f,stroke:#d97706;
   classDef service fill:#cffafe,color:#164e63,stroke:#0891b2;
   classDef planned fill:#fff,color:#475569,stroke:#64748b,stroke-dasharray:5 5;
-  class B1,B2,B3,FIX service;
+  class B0,B1,B2,B3,FIX service;
   class RM,OK worker;
   class RB planned;
 ```
@@ -1400,20 +1551,26 @@ flowchart TB
 **Why a switch, and why it keeps answer 5.** The gate must prove that the bus
 path delivers on its own. If the saga kept sending while the gate ran, the
 delivery key would make the old path produce exactly one row even with a dead
-consumer, and every row would pass. The switch makes the two activities return
-without calling notification-service; they stay scheduled, so workflow history
-and versioning do not change. Only one path sends at any time, which is what
-answer 5 asked for. Gate row G7 proves the gate can fail.
+consumer, and every row would pass. The switch makes the two success
+activities return without calling notification-service; they stay scheduled,
+so workflow history and versioning do not change. `SendRefundNotification` is
+not switched: both refund paths (confirm failure in the fulfillment saga, and
+`CancellationWorkflow`) keep sending it as an activity. Only one path sends each
+kind at any time, which is what answer 5 asked for. Gate row G7 proves the gate
+can fail.
 
-**Rollback.** Before the removal PR, rollback is turning the switch off: the
-activities send again, and the delivery key absorbs any overlap with events the
-consumer still delivers. After the removal PR, rollback is reverting it and
-rolling out a new worker build; workflows already past the pivot keep the
-version they started on, so orders confirmed during a bus outage are delivered
-from the outbox once the bus returns, not by the saga. In both cases the relay
-is **paused**, never switched back to the log publisher: the log publisher marks
-rows published and the cleanup deletes them, so switching would drop the
-backlog silently. The rollback drill (G9) runs an outage across the rollback.
+**Rollback and recovery are two procedures.** *Rollback* stops depending on the
+bus. Before the removal PR it is turning the switch off; after it, reverting
+the PR and rolling out a new worker build. Workflows already past the pivot keep
+the version they started on, so orders confirmed during a bus outage are not
+picked up by the saga. Throughout, the relay is **paused**, never switched back
+to the log publisher: the log publisher marks rows published and the cleanup
+deletes them, so switching would drop the backlog silently. *Recovery* then
+delivers what the bus owes: record the oldest unpublished outbox row (the
+watermark) and the orders behind it, resume the relay, and verify that every
+order from the watermark on has exactly one row per notification kind — the
+delivery key makes any overlap with the saga's own sends harmless. Gate row G9
+runs both.
 
 The rows G1 to G9 are listed under
 [Raised by the answers](#raised-by-the-answers--settled-2026-12-18).
@@ -1422,9 +1579,8 @@ The rows G1 to G9 are listed under
 
 ## Alternatives
 
-The decision stays open. The owner's stated direction is **Kafka first**, with
-RabbitMQ not rejected; this section is what that direction is being weighed
-against, in two layers: which broker strategy, and what else could do the job.
+The owner chose **Kafka first** (answer 1), with RabbitMQ not rejected; this
+section records what that choice was weighed against, in two layers: which broker strategy, and what else could do the job.
 
 ### Broker strategy: one broker, two, or one then the other
 
@@ -1536,14 +1692,14 @@ came with them: the codebase may be refactored or rebuilt without migrations
 (Kind and local-stack are always built from scratch), and code that more than one
 service needs lives in `duynhlab/pkg` from the start.
 
-### Answered by the owner (2026-12-17)
+### Answered by the owner (2026-12-17, revisions dated in the rows)
 
 | # | Question | Owner's answer | Cost the owner accepted |
 |---|----------|----------------|-------------------------|
 | 1 | Which broker first, and what triggers the second? | Kafka first. **No trigger is set** for RabbitMQ; it stays a compared alternative | No scheduled point to revisit the choice |
 | 2 | How much coexistence discipline now? | A thin broker-neutral seam in `pkg`: envelope, publisher and handler interfaces, dedupe in a database table. Kafka is the only implementation | Kafka transactions and exactly-once chains stay unused behind the seam |
 | 4 | What may travel on the bus? | Committed facts, **and** asynchronous commands outside the saga (one receiver, no compensation — for example a send-email request). Saga steps with compensation stay gRPC under Temporal | A rule separating command topics from event topics; ADR-001 is amended, not replaced |
-| 5 | Do `SendNotification` / `SendReceipt` leave the saga? | Yes, in one step — no side-by-side period. `ClearCart` stays in the saga. The refund notification in `CancellationWorkflow` stays an activity | No comparison window; the gate rows must pass, with the activities switched off, before they are removed |
+| 5 | Do `SendNotification` / `SendReceipt` leave the saga? | Yes, in one step — no side-by-side period. `ClearCart` stays in the saga. Both refund notifications (fulfillment after a failed confirm, and `CancellationWorkflow`) stay activities | No comparison window; the gate rows must pass, with the activities switched off, before they are removed |
 | 6 | Which first problem? | The two post-confirm notifications through notification, triggered by `order.confirmed`; then the order timeline as a second consumer. **Revised 2026-12-21:** first answered as "the payment receipt" on `payment.captured`; changed because capture precedes the confirm pivot | Starts on the queue-shaped side, where Kafka is weakest; order, not payment, is the first producer |
 | 7 | Which goal does the RFC serve? | Learning to operate Kafka the way production does | Heavier than the present need justifies |
 | 8 | Outbox relay shape | Claim column with short transactions first; Debezium on Kafka Connect as a later learning phase | Two mechanisms to understand for a while; the Debezium slot would sit beside PeerDB's on `product-db`, each allowed to retain up to 1 GB of WAL on the same volume, and would need its own alerts |
@@ -1582,6 +1738,7 @@ RFC:
 - [ ] **Namespace tier and admission** for Strimzi's images; the image-source rule's scope for a new platform namespace was not traced.
 - [ ] **Upgrade verification:** render diff only, or a drill?
 - [ ] **KEDA:** does the `kafka` scaler work against the pinned Kafka version? Not verified.
+- [ ] **Delivery of pages** for the consumer alerts (G5 on Kind): compose discards them by design.
 
 ### Raised by the answers — settled 2026-12-18
 
@@ -1638,15 +1795,15 @@ on 2026-12-21 ([why](#revised-after-review--2026-12-21)).
 
       | Row | Check | Pass bar |
       |-----|-------|----------|
-      | G1 | Place 50 orders | Exactly one row per notification kind per order; each matches an event id in the consumer's dedupe table; outbox rows published; consumer lag back to 0 |
+      | G1 | Place 50 orders on a fresh stack | Exactly one row per notification kind per order; each matches an event id in the consumer's event table; every order's first event has sequence 1; outbox rows published; consumer lag back to 0 |
       | G2 | Redeliver the same event (stop the consumer before it commits, restart) | Still exactly one row; the dedupe-hit counter rises |
-      | G3 | Stop Kafka, place an order, start Kafka | Checkout succeeds; the outbox-age alert fires and clears; the notifications arrive after Kafka returns |
-      | G4 | Two relay replicas with one lease expired mid-publish; one Kafka node killed; one of two consumer instances killed mid-batch | Every notification arrives once; the applied sequence per key never goes backwards |
-      | G5 | Publish three malformed records: bad payload with a valid key, unknown schema version, no key | First two: stored, key blocked, dead-letter copy published. Third: stored, dead-lettered, page raised, partition keeps flowing |
-      | G6 | Signals that replace the Temporal UI | Metrics and alerts for oldest outbox row age, consumer lag, dead-lettered count, blocked keys and parked depth; one trace id from `ConfirmOrder` through the relay to the consumer; no record key in exported spans |
+      | G3 | Stop Kafka, place an order, start Kafka | Checkout succeeds; the outbox-age alert is active in vmalert and resolves; the notifications arrive after Kafka returns |
+      | G4 | Drive orders through three or more status changes each, with two relay replicas and one lease expired mid-publish, one Kafka node killed, one consumer member killed mid-batch and one revoked gracefully | Every expected sequence is published at least once; every key's events are applied in sequence order with none missing; late copies are dropped without suppressing a legitimate event; other keys keep progressing; one row per notification kind |
+      | G5 | Publish malformed records: bad payload with a valid key, unknown schema version, unreadable envelope with a valid key, no key | First three: stored (the third under its fallback identity), key blocked, dead-letter copy published. Fourth: stored, dead-lettered, partition keeps flowing. Each raises its alert, active in vmalert's `/api/v1/alerts` and resolving after the operator acts; compose discards notifications (`-notifier.blackhole`), so delivery of a page is a Kind drill |
+      | G6 | Signals that replace the Temporal UI | Metrics and alerts for oldest outbox row age, consumer lag, dead-lettered count, blocked keys and parked depth; one trace id from `ConfirmOrder` through the relay to the consumer; with an identifiable test key, payload and header, none appears in exported spans from either side |
       | G7 | Negative control: stop the consumer group, place orders | G1 fails within its window: no notification rows. A gate that passes here measures nothing |
-      | G8 | Capture succeeds, confirmation forced to fail | No `order.confirmed` row and no notification; the saga refunds as today |
-      | G9 | Rollback drill: stop Kafka, place orders, turn the switch off, start Kafka | Every order ends with exactly one row per kind; the relay was paused, not switched to the log publisher; no outbox row was deleted unpublished |
+      | G8 | Two pivot drills. (a) Capture succeeds, `ConfirmOrder` refused (forced business error). (b) `ConfirmOrder` commits, its completion is withheld from Temporal until the attempts would have run out | (a) `order_confirmed` 0, `receipt` 0, `refund` 1; no `order.confirmed` event. (b) The saga continues forward: no refund, one row per success kind, `SendRefundNotification` never scheduled |
+      | G9 | Rollback and recovery: stop Kafka, place orders, turn the switch off, record the outbox watermark, start Kafka, resume the relay | Orders placed after the switch get their notifications from the saga; orders behind the watermark get them from the bus once the relay resumes; every order ends with exactly one row per kind; no outbox row was deleted unpublished |
 
       The unique constraint G2 relies on already exists: notification-service's
       partial unique index on `delivery_key`, and the consumer writes the same
@@ -1691,6 +1848,22 @@ the leader, partition keys give no order across topics, transactions need
 depends on the reuse policy, and RabbitMQ 4.3 does not count a requeued
 `basic.nack` toward the delivery limit.
 
+**Second review, same day.** A second read of the revised file confirmed the
+three blockers resolved and found two new ones, both checked against the code:
+the fulfillment saga sends a refund notification after a failed confirm
+(`refundPayment` in `workflow.go`), which the first G8 forbade; and the order's
+`version` starts at 1 at creation, so publishing only `order.confirmed` would
+leave every key's first event without a predecessor. The owner chose, with an
+order-service refactor allowed: [every status change is an
+event](#every-order-status-change-is-an-event), and [the confirm pivot
+settles](#the-confirm-pivot-settles-before-anything-is-published) by retrying
+infrastructure errors instead of compensating on them. The same round added a
+per-key lock and event states for replay, bounded draining, a claim token in
+the relay, the franz-go reset and rebalance lifecycle, approximate retry-topic
+delays, retention tied to unresolved failures, a tighter identity matrix, and
+gate rows that can detect their failures (G1, G4, G5, G8, G9). The diagram
+skill now has an explicit `status: reference`, checked as a whole word.
+
 ### Not verified
 
 - [ ] A dead-letter facility for share groups. (The default delivery-count limit is 5, from the Kafka 4.3 group configs, read 2026-12-21.)
@@ -1719,8 +1892,8 @@ observable triggers that would justify it.
 
 **If both may run eventually, why not start with the lighter one?**
 
-That is a legitimate ordering and this file does not rule it out; it is the
-owner's call. The argument for Kafka first is that the log is the capability the
+It was a legitimate ordering; the owner chose Kafka first (answer 1). The
+argument for Kafka first is that the log is the capability the
 platform has no substitute for, and the operations skill is the learning goal.
 The argument for RabbitMQ first is that today's one concrete need is queue-shaped.
 Neither broker's footprint here has been measured.
@@ -1734,7 +1907,7 @@ together they are effectively-once for database side effects.
 **Why not use Debezium, since it avoids writing a relay?**
 
 It trades a small relay for a Kafka Connect cluster and a logical replication
-slot on a database that already has a bounded WAL budget shared with PeerDB. It
+slot on a database whose WAL volume PeerDB's slots already pin. It
 is a legitimate option with the best ordering and latency; its failure mode
 (slot invalidated → events lost unless re-snapshotted) is worse than a poller's,
 and it makes the producing side Kafka-specific.
@@ -1774,10 +1947,12 @@ cache by design.
 
 **What breaks first if the broker is down?**
 
-Nothing customer-visible, if producers publish through the outbox: checkout
-commits, rows accumulate, and consumers fall behind. That is the design's main
-safety property and the reason the outbox-age metric matters more than any broker
-metric.
+Checkout keeps working, because producers publish through the outbox: orders
+commit and rows accumulate. Customers do see it: their confirmation and receipt
+arrive late, all at once when the broker returns. The outbox-age alert says how
+late, and it matters more than any broker metric. A long outage also grows the
+outbox table on the shared database, so the RFC sets the delivery age that
+pages and the table size at which it threatens checkout itself.
 
 ---
 
@@ -1813,8 +1988,10 @@ Official product documentation only.
 
 ## Context7 audit log
 
-Scope: every version or behaviour claim about an upstream product in this file.
-Verification date: **2026-12-17**. Tool: Context7; where Context7 did not return
+Scope: the version and behaviour claims about upstream products that the design
+depends on. API names given only as candidates (for example franz-go calls not
+listed below) are not verified.
+Verification dates: **2026-12-17**, with rows added on 2026-12-21 (dated in the row). Tool: Context7; where Context7 did not return
 the fact, the official product page was fetched and is marked **web**. "Confirmed"
 means the source said what this file says; "corrected" means a draft assumption
 was changed; "not verified" items were moved to [Open questions](#open-questions)
@@ -1852,11 +2029,17 @@ and are not stated as fact above.
 | confluent-kafka-go requires cgo; `-tags musl` on Alpine; KIP-848 | `/confluentinc/confluent-kafka-go` (master) | confirmed. Share-group support **not verified** |
 | Sarama: idempotent and transactional producer; version constants to 4.3.1 | `/ibm/sarama` (main; v1.60.2 indexed) | confirmed. KIP-848 / share groups **not verified** |
 | kafka-go: tested with Kafka 0.10.1.0 – 2.7.1; `ReadMessage` auto-commits | `/segmentio/kafka-go` (v0.4.51) | confirmed. Absence of idempotence/transactions is "no result", **not verified** as absent |
-| KEDA `kafka` scaler: `lagThreshold` default 10; replicas capped at partition count unless `allowIdleConsumers` | `/websites/keda_sh` — docs 2.22 | confirmed. Note: the cluster pins chart `2.21.1`; the 2.22 page was read, so parameters should be re-checked against 2.21 at RFC time |
+| KEDA `kafka` scaler: `lagThreshold` default 10; replicas capped at partition count unless `allowIdleConsumers` | `/websites/keda_sh` — docs 2.22; the second review checked the same two facts in the KEDA 2.21 docs (the pinned chart) | confirmed. Note: the cluster pins chart `2.21.1`; the 2.22 page was read, so parameters should be re-checked against 2.21 at RFC time |
 | Debezium outbox router default columns, topic `outbox.event.<aggregatetype>`, id as header, aggregateid as key | `/debezium/debezium/v3.7.1.final` | confirmed |
 | Debezium PostgreSQL: slot retains WAL during outages; unique slot and publication per connector | `/debezium/debezium/v3.7.1.final` | confirmed |
 | RabbitMQ quorum queue delivery limit defaults to 20 from 4.0 | `/websites/rabbitmq` (4.3 docs) | confirmed |
 | RabbitMQ 4.3: delivery limit counts `delivery-count`; `basic.reject` increments it, a requeued `basic.nack` does not | `/websites/rabbitmq/4.3` — quorum queues, poison message handling (2026-12-21) | **corrected**: the comparison diagram and table had a counted `nack` |
+| franz-go: default reset is a one-minute rewind; below the log start it resumes at the log start; `NoResetOffset()` makes any `OffsetOutOfRange` fatal for the partition | `/twmb/franz-go` — `pkg/kgo/config.go` (`ConsumeResetOffset`), 2026-12-21 | confirmed; **corrected** the earlier `auto.offset.reset` wording |
+| franz-go: `BlockRebalanceOnPoll` holds rebalances and `OnPartitions{Assigned,Revoked,Lost}` callbacks until `AllowRebalance`; use `PollRecords` to bound work; commit in `OnPartitionsRevoked` | `/twmb/franz-go` — `config.go`, `docs/producing-and-consuming.md`, `examples/group_committing`, 2026-12-21 | confirmed |
+| franz-go `PauseFetchPartitions` for retry-topic delay | `/twmb/franz-go` | **not verified** in this round; named as the candidate API only |
+| PostgreSQL `max_slot_wal_keep_size` is per slot at checkpoint; `wal_status` reserved / extended / unreserved / lost | `/websites/postgresql` — runtime-config-replication, `pg_replication_slots`, 2026-12-21 | confirmed; **corrected** "invalidated at checkpoint" |
+| Flux `healthChecks` accepts kstatus-compatible custom resources; `healthCheckExprs` adds CEL; `wait: true` ignores `healthChecks` | `/websites/fluxcd_io_flux` — Kustomization API, 2026-12-21 | confirmed |
+| Kafka deletes a segment when either `retention.ms` or `retention.bytes` is passed | Kafka 4.3 topic configs (**web**, via the second review) | confirmed by the reviewer's check; not re-read here |
 | Share group `share.delivery.count.limit` default 5 | Kafka 4.3 group configs (**web**, 2026-12-21) | confirmed; Context7 returned only the 4.3 upgrade note |
 | `kotel` records the record key through `KeyFormatter`, default the key as a string | `/twmb/franz-go` returned no detail; pkg.go.dev `plugin/kotel` (**web**, 2026-12-21) | confirmed from the package docs |
 | Quorum queue dead-lettering: `at-most-once` default, `at-least-once` opt-in with `reject-publish` | `/websites/rabbitmq` | confirmed |

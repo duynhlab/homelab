@@ -108,7 +108,8 @@ Colour the edge by what flows, matching the node palette:
 
 Solid = a current path. Dashed = optional, planned, or a documented exception —
 and a dashed edge must carry a label saying which. A planned edge's label
-contains the word `planned` (same rule as nodes).
+contains the word `planned`, a reference edge's the word `reference` (same rule
+as nodes).
 
 Moving dashes are not a dashed edge. An animated edge (`flowAnimation`, see
 [Flow animation](#flow-animation-flowanimation1)) is a current path whose dashes
@@ -263,13 +264,14 @@ control edges (a delivery graph): there they are the flow.
   ([`icons.md`](icons.md#rules-that-keep-the-catalog-honest)).
 - Plain box (no catalogued logo): use `plain_style` / `shapes.card` from the
   preset with the role's fill/stroke/font.
-- **`planned` boxes must carry `dashed=1;` in the style as well as the word
-  "planned" (or "reference" for a research-stage design) in the label** — both halves, per
+- **Not-deployed boxes must carry `dashed=1;` in the style as well as their
+  word in the label** — "planned" for an accepted design, "reference" for one
+  still in research, each as a whole word — both halves, per
   [AGENTS.md § Diagram workflow](../../../../AGENTS.md#diagram-workflow) step 5.
   `icon_style.py style --role planned` adds `dashed=1` for you; `plain_style` is
   a raw template, so add it by hand there. `validate_house.py` errors on a
-  planned-styled box whose label omits the word, and warns on a label that says
-  "planned" without the dash.
+  planned-styled box whose label says neither word, and warns on a label that
+  says either word without the dash.
 - Every diagram carries its own **legend** (a small box mapping the roles it
   uses). `validate_house.py` warns when one is missing.
 

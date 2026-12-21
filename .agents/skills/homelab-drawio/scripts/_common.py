@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -105,15 +106,24 @@ def role_dashed(role: str) -> str:
     return "dashed=1;" if role_style(role).get("dashed") else ""
 
 
-def says_not_deployed(label: str) -> bool:
-    """True when a label states that its subject is not deployed.
+# AGENTS.md (Diagram workflow, step 2) names what is not deployed by the design
+# record's state: `planned` once the record is accepted, `reference` while it is
+# still research. Both draw dashed; the label must carry the matching word.
+NOT_DEPLOYED = ("planned", "reference")
 
-    AGENTS.md (Diagram workflow, step 2) words it by the design record's state:
-    `planned` once a record is accepted, `reference` (not deployed) while it is
-    still research. Either word satisfies the dashed-style rule.
-    """
-    low = label.lower()
-    return "planned" in low or "reference" in low
+
+def has_word(label: str, word: str) -> bool:
+    """True when `word` stands alone in the label: 'Unplanned outage' and
+    'User preferences' do not say 'planned' or 'reference'."""
+    return re.search(rf"(?<![a-z]){word}(?![a-z])", label.lower()) is not None
+
+
+def not_deployed_word(label: str) -> str | None:
+    """The not-deployed word the label carries ('planned' or 'reference'), or None."""
+    for w in NOT_DEPLOYED:
+        if has_word(label, w):
+            return w
+    return None
 
 
 LOGO_SUFFIX = "__logo"

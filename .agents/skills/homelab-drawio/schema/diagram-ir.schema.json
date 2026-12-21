@@ -46,6 +46,13 @@
             "sequence"
           ]
         },
+        "lifecycle": {
+          "enum": [
+            "research",
+            "accepted"
+          ],
+          "description": "Optional. research: what is not deployed must be status reference; accepted: status planned"
+        },
         "level": {
           "enum": [
             "L0",
@@ -238,8 +245,10 @@
           "status": {
             "enum": [
               "deployed",
-              "planned"
+              "planned",
+              "reference"
             ],
+            "description": "planned: an accepted design not yet applied; reference: research stage, not deployed. Both draw dashed and need the word in the label",
             "default": "deployed"
           },
           "w": {
@@ -306,10 +315,11 @@
             "enum": [
               "deployed",
               "planned",
+              "reference",
               "optional"
             ],
             "default": "deployed",
-            "description": "planned/optional draw dashed and require a label"
+            "description": "planned/reference/optional draw dashed and require a label; planned and reference also require their word"
           },
           "label_pos": {
             "type": "number",

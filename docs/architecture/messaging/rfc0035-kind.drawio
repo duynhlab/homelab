@@ -214,10 +214,10 @@
         <mxCell id="legend-role-metric-text" value="Metrics (deployed)" style="text;html=1;whiteSpace=nowrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=#334155;" vertex="1" parent="legend">
           <mxGeometry x="260" y="34" width="110" height="22" as="geometry" />
         </mxCell>
-        <mxCell id="legend-role-planned" value="" style="rounded=1;absoluteArcSize=1;arcSize=10;shadow=0;whiteSpace=wrap;html=1;dashed=1;fillColor=#FFFFFF;strokeColor=#64748B;strokeWidth=1.5;" vertex="1" parent="legend">
+        <mxCell id="legend-role-reference" value="" style="rounded=1;absoluteArcSize=1;arcSize=10;shadow=0;whiteSpace=wrap;html=1;dashed=1;fillColor=#FFFFFF;strokeColor=#64748B;strokeWidth=1.5;" vertex="1" parent="legend">
           <mxGeometry x="388" y="38" width="26" height="14" as="geometry" />
         </mxCell>
-        <mxCell id="legend-role-planned-text" value="RFC-0035 reference — not deployed" style="text;html=1;whiteSpace=nowrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=#334155;" vertex="1" parent="legend">
+        <mxCell id="legend-role-reference-text" value="RFC-0035 reference — not deployed" style="text;html=1;whiteSpace=nowrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=#334155;" vertex="1" parent="legend">
           <mxGeometry x="422" y="34" width="200" height="22" as="geometry" />
         </mxCell>
         <mxCell id="legend-role-service" value="" style="rounded=1;absoluteArcSize=1;arcSize=10;shadow=0;whiteSpace=wrap;html=1;fillColor=#CFFAFE;strokeColor=#0891B2;strokeWidth=1.5;" vertex="1" parent="legend">
@@ -226,22 +226,22 @@
         <mxCell id="legend-role-service-text" value="Go service (deployed)" style="text;html=1;whiteSpace=nowrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=#334155;" vertex="1" parent="legend">
           <mxGeometry x="674" y="34" width="120" height="22" as="geometry" />
         </mxCell>
-        <mxCell id="legend-edge-planned" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748B;strokeWidth=1;endArrow=open;dashed=1;" edge="1" parent="legend">
+        <mxCell id="legend-edge-reference" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748B;strokeWidth=1;endArrow=open;dashed=1;" edge="1" parent="legend">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="812" y="45" as="sourcePoint" />
             <mxPoint x="838" y="45" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="legend-edge-planned-text" value="reference path (dashed)" style="text;html=1;whiteSpace=nowrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=#334155;" vertex="1" parent="legend">
+        <mxCell id="legend-edge-reference-text" value="reference path (dashed)" style="text;html=1;whiteSpace=nowrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=#334155;" vertex="1" parent="legend">
           <mxGeometry x="846" y="34" width="130" height="22" as="geometry" />
         </mxCell>
-        <mxCell id="legend-edge-planned-metric" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1;endArrow=open;dashed=1;strokeColor=#E8590C;" edge="1" parent="legend">
+        <mxCell id="legend-edge-reference-metric" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1;endArrow=open;dashed=1;strokeColor=#E8590C;" edge="1" parent="legend">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="994" y="45" as="sourcePoint" />
             <mxPoint x="1020" y="45" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="legend-edge-planned-metric-text" value="reference path (dashed)" style="text;html=1;whiteSpace=nowrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=#334155;" vertex="1" parent="legend">
+        <mxCell id="legend-edge-reference-metric-text" value="reference path (dashed)" style="text;html=1;whiteSpace=nowrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=#334155;" vertex="1" parent="legend">
           <mxGeometry x="1028" y="34" width="130" height="22" as="geometry" />
         </mxCell>
       </root>

@@ -9,16 +9,17 @@
 diagram:
   id: rfc0035-ordered-failure
   title: "RFC-0035 — An ordered event topic when a handler fails"
-  scope: "Research reference, not deployed: event A1 for key A fails past its retry budget; one transaction records it, blocks key A and queues the dead-letter copy; A2 is parked while other keys flow; an operator replays A1 and the key drains in order."
+  scope: "Research reference, not deployed: event A1 for key A fails past its retry budget; one transaction records it, blocks key A and queues the dead-letter copy; A2 is parked while other keys flow; an operator replays A1 and the key drains in bounded batches."
   question: sequence
   level: L3
+  lifecycle: research
   animate: [event, data]
   legend:
     roles:
       service: "Go service and its handler"
-      data: "Topic / database table"
+      data: "Topic / database"
       external: "Operator"
-      planned: "RFC-0035 reference — not deployed"
+      reference: "RFC-0035 reference — not deployed"
     edges:
       event: "Kafka record / offset commit"
       data: "transaction on the notification DB"
@@ -30,42 +31,42 @@ boundaries:
   - {id: f_platform, label: "platform", parent: f_cluster}
   - {id: f_dlt, label: "kafka · owned by notification", parent: f_cluster}
 nodes:
-  - {id: topic, label: "order.orders.events.v1\nshared event topic · reference", role: data, status: planned, icon: kafka, parent: f_kafka}
-  - {id: cons, label: "consumer framework\npkg · group notification · reference", role: service, status: planned, icon: go, parent: f_notif}
-  - {id: handler, label: "order-confirmed handler\nreference", role: service, status: planned, icon: go, parent: f_notif}
-  - {id: relay, label: "notification relay\npkg · reference", role: service, status: planned, icon: go, parent: f_notif}
-  - {id: store, label: "platform-db\nfailed, blocked, parked", role: data, icon: postgresql, parent: f_platform}
-  - {id: dlt, label: "dead-letter topic\n+ private replay topic · reference", role: data, status: planned, icon: kafka, parent: f_dlt}
-  - {id: op, label: "Operator\nreplay tool", role: external}
+  - {id: topic, label: "order.orders.events.v1\nshared event topic · reference", role: data, status: reference, icon: kafka, parent: f_kafka}
+  - {id: cons, label: "consumer framework\npkg · group notification · reference", role: service, status: reference, icon: go, parent: f_notif}
+  - {id: handler, label: "order-confirmed handler\nreference", role: service, status: reference, icon: go, parent: f_notif}
+  - {id: relay, label: "notification relay\npkg · reference", role: service, status: reference, icon: go, parent: f_notif}
+  - {id: store, label: "key-state tables · reference\non platform-db", role: data, status: reference, icon: postgresql, parent: f_platform}
+  - {id: dlt, label: "dead-letter topic\n+ private replay topic · reference", role: data, status: reference, icon: kafka, parent: f_dlt}
+  - {id: op, label: "Operator\nreplay tool · reference", role: external, status: reference}
 edges:
   - {id: m_a1, source: topic, target: cons, type: event, kind: async, label: "A1 (key A, seq 4)"}
   - {id: m_h1, source: cons, target: handler, type: traffic, label: "handle A1", note: "last attempt of the in-place retry"}
   - {id: m_e1, source: handler, target: cons, type: traffic, kind: return, reply_to: m_h1, label: "transient error", note: "budget about 2 min spent"}
-  - {id: m_fail, source: cons, target: store, type: data, label: "one tx: store A1, block A, dead-letter intent"}
+  - {id: m_fail, source: cons, target: store, type: data, label: "locked tx: fail A1, block A, dead-letter intent"}
   - {id: m_failok, source: store, target: cons, type: data, kind: return, reply_to: m_fail, label: "committed"}
   - {id: m_off, source: cons, target: topic, type: event, kind: async, label: "commit offset past A1"}
   - {id: m_dl, source: relay, target: dlt, type: event, kind: async, label: "dead-letter copy of A1, acks=all", note: "from the intent row; resent until acked"}
   - {id: m_a2, source: topic, target: cons, type: event, kind: async, label: "A2 (key A, seq 5)"}
-  - {id: m_park, source: cons, target: store, type: data, label: "key A blocked: park A2"}
+  - {id: m_park, source: cons, target: store, type: data, label: "lock key A: still blocked, park A2"}
   - {id: m_parkok, source: store, target: cons, type: data, kind: return, reply_to: m_park, label: "parked"}
   - {id: m_b1, source: topic, target: cons, type: event, kind: async, label: "B1 (key B)", note: "handled at once: other keys flow"}
-  - {id: m_rep, source: op, target: store, type: traffic, label: "replay A1 (request id)"}
-  - {id: m_repok, source: store, target: op, type: traffic, kind: return, reply_to: m_rep, label: "replay intent queued"}
+  - {id: m_rep, source: op, target: store, type: traffic, label: "replay A1 (new request id)"}
+  - {id: m_repok, source: store, target: op, type: traffic, kind: return, reply_to: m_rep, label: "key A draining, replay intent queued"}
   - {id: m_rp, source: relay, target: dlt, type: event, kind: async, label: "A1 to the private replay topic"}
-  - {id: m_ra1, source: dlt, target: cons, type: event, kind: async, label: "A1 from the replay topic"}
-  - {id: m_h2, source: cons, target: handler, type: traffic, label: "handle A1, then A2"}
+  - {id: m_ra1, source: dlt, target: cons, type: event, kind: async, label: "A1 from the replay topic (request id)"}
+  - {id: m_h2, source: cons, target: handler, type: traffic, label: "handle A1"}
   - {id: m_ok2, source: handler, target: cons, type: traffic, kind: return, reply_to: m_h2, label: "ok"}
-  - {id: m_drain, source: cons, target: store, type: data, label: "one tx: apply, drain, unblock A", note: "live A events stay parked until it commits"}
-  - {id: m_drok, source: store, target: cons, type: data, kind: return, reply_to: m_drain, label: "key A flowing"}
+  - {id: m_drain, source: cons, target: store, type: data, label: "lock key A: A1 applied, A2 in a bounded batch", note: "batches repeat; cursor moves with each"}
+  - {id: m_drok, source: store, target: cons, type: data, kind: return, reply_to: m_drain, label: "no parked rows left: key A unblocked"}
 phases:
   - {id: p_fail, label: "Retry budget spent", from: m_a1, to: m_e1}
   - {id: p_block, label: "Record, block, dead-letter", from: m_fail, to: m_dl}
   - {id: p_park, label: "Park, others flow", from: m_a2, to: m_b1}
-  - {id: p_replay, label: "Replay and drain", from: m_rep, to: m_drok}
+  - {id: p_replay, label: "Replay and drain in batches", from: m_rep, to: m_drok}
 notes:
   - id: n_crash
     title: "Crash points"
-    text: "Before step 4 commits, A1 is read again and retried. Between steps 5 and 6, A1 is read again and found already stored: nothing changes. The dead-letter copy and the replay leave through the relay, so a crash resends them and the event id absorbs the repeat. The stored row, not the topic, is the source of truth: Kafka retention never expires an unresolved failure."
+    text: "Every step that reads or changes key A locks its key-state row first, so parking, replay and unblocking cannot interleave. Before step 4 commits, A1 is read again and retried; after it, a redelivered A1 finds its event already failed and changes nothing. The replay carries its own request id, so it is applied once even though its event id is A1's. The dead-letter copy and the replay leave through the relay and are resent until acked. The stored row, not the topic, is the source of truth."
   - id: n_perm
     title: "Left out of this view"
-    text: "A record whose payload cannot be decoded, or whose schema version is unknown, skips the retry and takes step 4 at once. A record with no readable key cannot block a key: it is dead-lettered, raised as a page and counted as an ordering exception. Skipping A1 instead of replaying it also drains A2."
+    text: "A record whose payload cannot be decoded, or whose schema version is unknown, skips the retry and takes step 4 at once. A record with no readable key or envelope is stored by topic, partition and offset with its raw bytes, dead-lettered, alerted and counted as an ordering exception. Skipping A1 marks it skipped, advances key A's sequence past it and drains A2 the same way."

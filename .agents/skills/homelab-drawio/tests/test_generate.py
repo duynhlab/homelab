@@ -120,12 +120,84 @@ class TestGenerate(unittest.TestCase):
             generate.build(ir)
         self.assertIn("house.planned_label", [p[0] for p in cm.exception.problems])
 
-    def test_reference_word_satisfies_planned(self):
-        # A research-stage node says "reference" instead of "planned" (AGENTS.md).
+    def _problems(self, ir) -> list[str]:
+        try:
+            generate.build(ir)
+        except generate.IRError as e:
+            return [p[0] for p in e.problems]
+        return []
+
+    def test_reference_status_needs_its_own_word(self):
+        # status: reference (research stage, AGENTS.md step 2) is drawn dashed and
+        # must say 'reference'; saying only 'planned' is the wrong lifecycle word.
+        ir = _ir()
+        ir["nodes"][2]["status"] = "reference"
+        ir["nodes"][2]["label"] += " · reference"
+        cells = _cells(generate.build(ir))
+        self.assertIn("dashed=1", cells[ir["nodes"][2]["id"]].get("style"))
+        ir["nodes"][2]["label"] = ir["nodes"][2]["label"].replace("reference", "planned")
+        self.assertIn("house.planned_label", self._problems(ir))
+
+    def test_planned_status_no_longer_accepts_reference(self):
         ir = _ir()
         ir["nodes"][2]["status"] = "planned"
         ir["nodes"][2]["label"] += " · reference"
-        generate.build(ir)
+        self.assertIn("house.planned_label", self._problems(ir))
+
+    def test_substring_is_not_the_word(self):
+        for label in ("Unplanned outage", "User preferences"):
+            ir = _ir()
+            ir["nodes"][2]["status"] = "reference" if "pref" in label else "planned"
+            ir["nodes"][2]["label"] = label
+            self.assertIn("house.planned_label", self._problems(ir), label)
+
+    def test_reference_edge_needs_label_and_word(self):
+        ir = _ir()
+        ir["edges"][0]["status"] = "reference"
+        ir["edges"][0]["label"] = "produce (planned)"
+        self.assertIn("house.planned_label", self._problems(ir))
+        ir["edges"][0]["label"] = "produce (reference)"
+        cells = _cells(generate.build(ir))
+        st = cells[ir["edges"][0]["id"]].get("style")
+        self.assertIn("dashed=1", st)
+        self.assertNotIn("flowAnimation", st)
+
+    def test_lifecycle_research_rejects_planned(self):
+        ir = _ir()
+        ir["diagram"]["lifecycle"] = "research"
+        ir["nodes"][2]["status"] = "planned"
+        ir["nodes"][2]["label"] += " · planned"
+        self.assertIn("house.lifecycle_word", self._problems(ir))
+        ir["nodes"][2]["status"] = "reference"
+        ir["nodes"][2]["label"] = ir["nodes"][2]["label"].replace("planned", "reference")
+        self.assertEqual(self._problems(ir), [])
+
+    def test_lifecycle_accepted_rejects_reference(self):
+        ir = _ir()
+        ir["diagram"]["lifecycle"] = "accepted"
+        ir["nodes"][2]["status"] = "reference"
+        ir["nodes"][2]["label"] += " · reference"
+        self.assertIn("house.lifecycle_word", self._problems(ir))
+
+    def test_legend_names_reference_and_keeps_planned_default(self):
+        ir = _ir()
+        ir["nodes"][2]["status"] = "reference"
+        ir["nodes"][2]["label"] += " · reference"
+        ir["edges"][0]["status"] = "reference"
+        ir["edges"][0]["label"] = "produce (reference)"
+        cells = _cells(generate.build(ir))
+        self.assertIn("legend-role-reference", cells)
+        self.assertIn("legend-edge-reference", cells)
+        self.assertEqual(cells["legend-edge-reference-text"].get("value"), "reference path (dashed)")
+        self.assertIn("dashed=1", cells["legend-role-reference"].get("style"))
+        ir = _ir()
+        ir["edges"][0]["status"] = "planned"
+        ir["edges"][0]["label"] = "produce (planned)"
+        cells = _cells(generate.build(ir))
+        self.assertEqual(cells["legend-edge-planned-text"].get("value"), "planned path (dashed)")
+        ir["diagram"]["legend"] = {"edges": {"planned": "planned hop"}}
+        cells = _cells(generate.build(ir))
+        self.assertEqual(cells["legend-edge-planned-text"].get("value"), "planned hop")
 
     def test_rejects_dangling_edge(self):
         ir = _ir()

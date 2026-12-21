@@ -18,20 +18,21 @@ diagram:
   scope: "Research reference, not deployed: where Strimzi, the Kafka cluster and its Git-declared topics and users would sit on Kind, and which open Kind-phase question each part carries. Flux wave order is the Mermaid map in RFC-0035/research.md."
   question: domain-topology
   level: L2
+  lifecycle: research
   pin_order: false
   legend:
     roles:
       service: "Go service (deployed)"
       platform: "Platform controller (deployed)"
       metric: "Metrics (deployed)"
-      planned: "RFC-0035 reference — not deployed"
+      reference: "RFC-0035 reference — not deployed"
     edges:
       control: "applies / reconciles"
       traffic: "Kafka protocol over the TLS listener"
       trust: "listener certificate"
       telemetry: "scrape"
       dependency: "reads"
-      planned: "reference path (dashed)"
+      reference: "reference path (dashed)"
 layers: [delivery, operators, broker, apps]
 boundaries:
   - {id: f_cluster, label: "Kind cluster · homelab"}
@@ -43,32 +44,32 @@ nodes:
   - {id: flux, label: "Flux\nGitOps", role: platform, layer: delivery, parent: f_plat, icon: flux}
   - {id: cm, label: "cert-manager\nhomelab-ca", role: platform, layer: delivery, parent: f_plat, icon: cert-manager}
   - {id: vm, label: "vmagent\nVictoriaMetrics", role: metric, layer: delivery, parent: f_plat, icon: victoriametrics}
-  - {id: kt, label: "KafkaTopic\none per topic · reference", role: platform, layer: operators, parent: f_git, status: planned, icon: strimzi}
-  - {id: ku, label: "KafkaUser + ACLs\none per service · reference", role: platform, layer: operators, parent: f_git, status: planned, icon: strimzi}
-  - {id: co, label: "Strimzi Cluster Operator\nreference", role: platform, layer: operators, parent: f_kafka, status: planned, icon: strimzi}
-  - {id: eo, label: "Entity Operator\nTopic + User Operator · reference", role: platform, layer: broker, parent: f_kafka, status: planned, icon: strimzi}
-  - {id: kc, label: "Kafka + KafkaNodePool\nnode count and layout open · reference", role: platform, layer: broker, parent: f_kafka, status: planned, icon: kafka}
-  - {id: ke, label: "Kafka Exporter\nconsumer lag · reference", role: platform, layer: broker, parent: f_kafka, status: planned, icon: none}
+  - {id: kt, label: "KafkaTopic\none per topic · reference", role: platform, layer: operators, parent: f_git, status: reference, icon: strimzi}
+  - {id: ku, label: "KafkaUser + ACLs\none per service · reference", role: platform, layer: operators, parent: f_git, status: reference, icon: strimzi}
+  - {id: co, label: "Strimzi Cluster Operator\nreference", role: platform, layer: operators, parent: f_kafka, status: reference, icon: strimzi}
+  - {id: eo, label: "Entity Operator\nTopic + User Operator · reference", role: platform, layer: broker, parent: f_kafka, status: reference, icon: strimzi}
+  - {id: kc, label: "Kafka + KafkaNodePool\nnode count and layout open · reference", role: platform, layer: broker, parent: f_kafka, status: reference, icon: kafka}
+  - {id: ke, label: "Kafka Exporter\nconsumer lag · reference", role: platform, layer: broker, parent: f_kafka, status: reference, icon: none}
   - {id: payment, label: "payment\nAPI", role: service, layer: apps, parent: f_apps, icon: go}
   - {id: order, label: "order\nAPI + order-worker", role: service, layer: apps, parent: f_apps, icon: go}
   - {id: notif, label: "notification\nAPI", role: service, layer: apps, parent: f_apps, icon: go}
-  - {id: keda, label: "KEDA kafka scaler\nopen, Kind phase · reference", role: platform, layer: delivery, parent: f_plat, status: planned, icon: keda}
+  - {id: keda, label: "KEDA kafka scaler\nopen, Kind phase · reference", role: platform, layer: delivery, parent: f_plat, status: reference, icon: keda}
 edges:
-  - {id: c_op, source: flux, target: co, type: control, status: planned, label: "kafka-operator wave (reference)"}
-  - {id: c_cfg, source: flux, target: kt, type: control, status: planned, label: "kafka-config wave (reference)"}
-  - {id: c_kc, source: co, target: kc, type: control, status: planned, label: "reconciles (reference)"}
-  - {id: c_eo, source: co, target: eo, type: control, status: planned, label: "deploys (reference)"}
-  - {id: c_kt, source: kt, target: eo, type: control, status: planned, label: "Topic Operator applies (reference)"}
-  - {id: c_ku, source: ku, target: eo, type: control, status: planned, label: "User Operator applies, writes Secret (reference)"}
-  - {id: t_cert, source: cm, target: kc, type: trust, status: planned, label: "listener cert, open (reference)"}
-  - {id: m_kc, source: vm, target: kc, type: telemetry, signal: metric, status: planned, label: "scrape brokers (reference)"}
-  - {id: m_ke, source: vm, target: ke, type: telemetry, signal: metric, status: planned, label: "scrape lag (reference)"}
-  - {id: d_ke, source: ke, target: kc, type: dependency, status: planned, label: "reads offsets (reference)"}
-  - {id: p_pay, source: payment, target: kc, type: traffic, status: planned, label: "produce, second phase (reference)"}
-  - {id: p_ord, source: order, target: kc, type: traffic, status: planned, label: "produce order.confirmed (reference)"}
-  - {id: p_notif, source: notif, target: kc, type: traffic, status: planned, label: "consume (reference)"}
-  - {id: s_cred, source: ku, target: notif, type: trust, status: planned, label: "credentials and CA to the app namespace: open (reference)"}
-  - {id: s_keda, source: keda, target: notif, type: control, status: planned, label: "scale on lag (reference)"}
+  - {id: c_op, source: flux, target: co, type: control, status: reference, label: "kafka-operator wave (reference)"}
+  - {id: c_cfg, source: flux, target: kt, type: control, status: reference, label: "kafka-config wave (reference)"}
+  - {id: c_kc, source: co, target: kc, type: control, status: reference, label: "reconciles (reference)"}
+  - {id: c_eo, source: co, target: eo, type: control, status: reference, label: "deploys (reference)"}
+  - {id: c_kt, source: kt, target: eo, type: control, status: reference, label: "Topic Operator applies (reference)"}
+  - {id: c_ku, source: ku, target: eo, type: control, status: reference, label: "User Operator applies, writes Secret (reference)"}
+  - {id: t_cert, source: cm, target: kc, type: trust, status: reference, label: "listener cert, open (reference)"}
+  - {id: m_kc, source: vm, target: kc, type: telemetry, signal: metric, status: reference, label: "scrape brokers (reference)"}
+  - {id: m_ke, source: vm, target: ke, type: telemetry, signal: metric, status: reference, label: "scrape lag (reference)"}
+  - {id: d_ke, source: ke, target: kc, type: dependency, status: reference, label: "reads offsets (reference)"}
+  - {id: p_pay, source: payment, target: kc, type: traffic, status: reference, label: "produce, second phase (reference)"}
+  - {id: p_ord, source: order, target: kc, type: traffic, status: reference, label: "produce order.confirmed (reference)"}
+  - {id: p_notif, source: notif, target: kc, type: traffic, status: reference, label: "consume (reference)"}
+  - {id: s_cred, source: ku, target: notif, type: trust, status: reference, label: "credentials and CA to the app namespace: open (reference)"}
+  - {id: s_keda, source: keda, target: notif, type: control, status: reference, label: "scale on lag (reference)"}
 notes:
   - id: n_open
     title: "Open until the Kind phase"

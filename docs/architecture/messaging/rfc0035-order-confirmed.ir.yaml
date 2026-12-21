@@ -51,7 +51,7 @@ edges:
   - {id: m_markok, source: odb, target: relay, type: data, label: "ok", kind: return, reply_to: m_mark}
   - {id: m_fetch, source: notif, target: kafka, type: event, label: "fetch, group notification"}
   - {id: m_rec, source: kafka, target: notif, type: event, label: "record", kind: return, reply_to: m_fetch}
-  - {id: m_inbox, source: notif, target: platdb, type: data, label: "one tx: event id, sequence, two inbox rows", note: "other event types only advance the sequence · delivery_key order:<id>:type:<t>:version:1"}
+  - {id: m_inbox, source: notif, target: platdb, type: data, label: "one tx: event id, sequence, two inbox rows", note: "events with no notice only advance the sequence · delivery_key order:<id>:type:<t>:version:1"}
   - {id: m_inok, source: platdb, target: notif, type: data, label: "committed", kind: return, reply_to: m_inbox}
   - {id: m_commit, source: notif, target: kafka, type: event, label: "commit the next offset", kind: async}
 phases:

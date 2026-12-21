@@ -181,7 +181,7 @@
             <mxPoint x="1329" y="866" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="m_repok" value="key A draining, replay intent queued" style="rounded=1;html=1;strokeColor=#2563EB;strokeWidth=1;fontFamily=Helvetica;fontSize=10;fontColor=#334155;endSize=6;endArrow=open;dashed=1;align=center;verticalAlign=bottom;labelBackgroundColor=none;" edge="1" parent="1">
+        <mxCell id="m_repok" value="replay intent queued, key A still blocked" style="rounded=1;html=1;strokeColor=#2563EB;strokeWidth=1;fontFamily=Helvetica;fontSize=10;fontColor=#334155;endSize=6;endArrow=open;dashed=1;align=center;verticalAlign=bottom;labelBackgroundColor=none;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry" x="-0.42">
             <mxPoint x="1329" y="910" as="sourcePoint" />
             <mxPoint x="1825" y="910" as="targetPoint" />
@@ -211,7 +211,7 @@
             <mxPoint x="635" y="1086" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="m_drain" value="lock key A: A1 applied, A2 in a bounded batch" style="rounded=1;html=1;strokeColor=#16A34A;strokeWidth=1;fontFamily=Helvetica;fontSize=10;fontColor=#334155;endSize=6;step=18;endArrow=classic;endFill=1;align=center;verticalAlign=bottom;labelBackgroundColor=none;" edge="1" parent="1">
+        <mxCell id="m_drain" value="lock key A: A1 applied, now draining A2" style="rounded=1;html=1;strokeColor=#16A34A;strokeWidth=1;fontFamily=Helvetica;fontSize=10;fontColor=#334155;endSize=6;step=18;endArrow=classic;endFill=1;align=center;verticalAlign=bottom;labelBackgroundColor=none;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry" x="-0.6">
             <mxPoint x="635" y="1130" as="sourcePoint" />
             <mxPoint x="1321" y="1130" as="targetPoint" />
@@ -289,13 +289,13 @@
         <mxCell id="step-m_drain" value="18" style="ellipse;html=1;aspect=fixed;fillColor=#FFFFFF;strokeColor=#16A34A;strokeWidth=1;fontFamily=Helvetica;fontSize=8;fontStyle=1;fontColor=#1E293B;" vertex="1" parent="1">
           <mxGeometry x="643" y="1123" width="14" height="14" as="geometry" />
         </mxCell>
-        <mxCell id="msgnote-m_drain" value="batches repeat; cursor moves with each" style="text;html=1;whiteSpace=nowrap;align=center;verticalAlign=top;fontFamily=Helvetica;fontSize=9;fontStyle=2;fontColor=#64748B;" vertex="1" parent="1">
+        <mxCell id="msgnote-m_drain" value="bounded batches; cursor moves with each" style="text;html=1;whiteSpace=nowrap;align=center;verticalAlign=top;fontFamily=Helvetica;fontSize=9;fontStyle=2;fontColor=#64748B;" vertex="1" parent="1">
           <mxGeometry x="635" y="1133" width="686" height="14" as="geometry" />
         </mxCell>
         <mxCell id="step-m_drok" value="19" style="ellipse;html=1;aspect=fixed;fillColor=#FFFFFF;strokeColor=#16A34A;strokeWidth=1;fontFamily=Helvetica;fontSize=8;fontStyle=1;fontColor=#1E293B;" vertex="1" parent="1">
           <mxGeometry x="1299" y="1183" width="14" height="14" as="geometry" />
         </mxCell>
-        <mxCell id="n_crash" value="&lt;b&gt;Crash points&lt;/b&gt;&lt;br&gt;Every step that reads or changes key A locks its key-state row first, so parking, replay and unblocking cannot interleave. Before step 4 commits, A1 is read again and retried; after it, a redelivered A1 finds its event already failed and changes nothing. The replay carries its own request id, so it is applied once even though its event id is A1's. The dead-letter copy and the replay leave through the relay and are resent until acked. The stored row, not the topic, is the source of truth." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontFamily=Helvetica;fontSize=11;fontColor=#475569;" vertex="1" parent="1">
+        <mxCell id="n_crash" value="&lt;b&gt;Crash points&lt;/b&gt;&lt;br&gt;Every step that reads or changes key A locks its key-state row first, so parking, replay and unblocking cannot interleave. Before step 4 commits, A1 is read again and retried; after it, a redelivered A1 finds its event already failed and changes nothing. The replay carries its own request id, so the consumer tells it from a redelivery although its event id is A1's; whether a request may still apply A1 is an RFC question. Key A starts draining only once A1 is applied or skipped. The dead-letter copy and the replay leave through the relay and are resent until acked. The stored row, not the topic, is the source of truth." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontFamily=Helvetica;fontSize=11;fontColor=#475569;" vertex="1" parent="1">
           <mxGeometry x="40" y="1274" width="1869" height="60" as="geometry" />
         </mxCell>
         <mxCell id="n_perm" value="&lt;b&gt;Left out of this view&lt;/b&gt;&lt;br&gt;A record whose payload cannot be decoded, or whose schema version is unknown, skips the retry and takes step 4 at once. A record with a readable key but no readable envelope blocks that key, stored by topic, partition and offset with its raw bytes. Only a record with no readable key is dead-lettered without blocking, alerted and counted as an ordering exception. Skipping A1 marks it skipped, advances key A's sequence past it and drains A2 the same way." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontFamily=Helvetica;fontSize=11;fontColor=#475569;" vertex="1" parent="1">

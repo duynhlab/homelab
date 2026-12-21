@@ -51,12 +51,12 @@ edges:
   - {id: m_parkok, source: store, target: cons, type: data, kind: return, reply_to: m_park, label: "parked"}
   - {id: m_b1, source: topic, target: cons, type: event, kind: async, label: "B1 (key B)", note: "handled at once: other keys flow"}
   - {id: m_rep, source: op, target: store, type: traffic, label: "replay A1 (new request id)"}
-  - {id: m_repok, source: store, target: op, type: traffic, kind: return, reply_to: m_rep, label: "key A draining, replay intent queued"}
+  - {id: m_repok, source: store, target: op, type: traffic, kind: return, reply_to: m_rep, label: "replay intent queued, key A still blocked"}
   - {id: m_rp, source: relay, target: dlt, type: event, kind: async, label: "A1 to the private replay topic"}
   - {id: m_ra1, source: dlt, target: cons, type: event, kind: async, label: "A1 from the replay topic (request id)"}
   - {id: m_h2, source: cons, target: handler, type: traffic, label: "handle A1"}
   - {id: m_ok2, source: handler, target: cons, type: traffic, kind: return, reply_to: m_h2, label: "ok"}
-  - {id: m_drain, source: cons, target: store, type: data, label: "lock key A: A1 applied, A2 in a bounded batch", note: "batches repeat; cursor moves with each"}
+  - {id: m_drain, source: cons, target: store, type: data, label: "lock key A: A1 applied, now draining A2", note: "bounded batches; cursor moves with each"}
   - {id: m_drok, source: store, target: cons, type: data, kind: return, reply_to: m_drain, label: "no parked rows left: key A unblocked"}
 phases:
   - {id: p_fail, label: "Retry budget spent", from: m_a1, to: m_e1}
@@ -66,7 +66,7 @@ phases:
 notes:
   - id: n_crash
     title: "Crash points"
-    text: "Every step that reads or changes key A locks its key-state row first, so parking, replay and unblocking cannot interleave. Before step 4 commits, A1 is read again and retried; after it, a redelivered A1 finds its event already failed and changes nothing. The replay carries its own request id, so it is applied once even though its event id is A1's. The dead-letter copy and the replay leave through the relay and are resent until acked. The stored row, not the topic, is the source of truth."
+    text: "Every step that reads or changes key A locks its key-state row first, so parking, replay and unblocking cannot interleave. Before step 4 commits, A1 is read again and retried; after it, a redelivered A1 finds its event already failed and changes nothing. The replay carries its own request id, so the consumer tells it from a redelivery although its event id is A1's; whether a request may still apply A1 is an RFC question. Key A starts draining only once A1 is applied or skipped. The dead-letter copy and the replay leave through the relay and are resent until acked. The stored row, not the topic, is the source of truth."
   - id: n_perm
     title: "Left out of this view"
     text: "A record whose payload cannot be decoded, or whose schema version is unknown, skips the retry and takes step 4 at once. A record with a readable key but no readable envelope blocks that key, stored by topic, partition and offset with its raw bytes. Only a record with no readable key is dead-lettered without blocking, alerted and counted as an ordering exception. Skipping A1 marks it skipped, advances key A's sequence past it and drains A2 the same way."

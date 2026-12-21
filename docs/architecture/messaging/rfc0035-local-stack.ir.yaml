@@ -11,7 +11,7 @@
 diagram:
   id: rfc0035-local-stack
   title: "RFC-0035 — Kafka on local-stack (phase 1)"
-  scope: "Research reference, not deployed: what compose would add for the first problem (notifications after the order is confirmed), and which service writes or reads each topic. The Kind phase is messaging/rfc0035-kind."
+  scope: "Research reference, not deployed: what compose would add for the first problem (the customer notices of an order: confirmation, receipt and refund), and which service writes or reads each topic. The Kind phase is messaging/rfc0035-kind."
   question: domain-topology
   level: L2
   lifecycle: research
@@ -64,4 +64,4 @@ notes:
     text: "Each consuming service keeps an event-id dedupe table, the last applied sequence per key, and failed, blocked-key and parked-event tables in its own database. The outbox is one shared shape from pkg, replacing payment_outbox. notification-service's delivery_key unique index already exists and stays the business-level guard."
   - id: n_sec
     title: "Security on compose"
-    text: "One plaintext listener on the compose network, no authentication and no ACLs: a compose-only gap, stated so that nobody mistakes it for the target. Identities, ACLs and denial tests are Kind-phase work."
+    text: "One plaintext client listener on the compose network, beside the controller listener every combined-role KRaft node needs; no authentication and no ACLs: a compose-only gap, stated so that nobody mistakes it for the target. Identities, ACLs and denial tests are Kind-phase work."

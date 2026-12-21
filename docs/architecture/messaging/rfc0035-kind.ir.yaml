@@ -60,7 +60,7 @@ edges:
   - {id: c_kc, source: co, target: kc, type: control, status: reference, label: "reconciles (reference)"}
   - {id: c_eo, source: co, target: eo, type: control, status: reference, label: "deploys (reference)"}
   - {id: c_kt, source: kt, target: eo, type: control, status: reference, label: "Topic Operator applies (reference)"}
-  - {id: c_ku, source: ku, target: eo, type: control, status: reference, label: "User Operator applies, writes Secret (reference)"}
+  - {id: c_ku, source: ku, target: eo, type: control, status: reference, label: "User Operator applies ACLs; writes a Secret for tls/SCRAM (reference)"}
   - {id: t_cert, source: cm, target: kc, type: trust, status: reference, label: "listener cert, open (reference)"}
   - {id: m_kc, source: vm, target: kc, type: telemetry, signal: metric, status: reference, label: "scrape brokers (reference)"}
   - {id: m_ke, source: vm, target: ke, type: telemetry, signal: metric, status: reference, label: "scrape lag (reference)"}

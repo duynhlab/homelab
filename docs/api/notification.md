@@ -202,8 +202,10 @@ Each has bounded retries and no compensation. Three consequences define the cont
   `order:<id>:type:<t>:version:1`, on all three of its sends. The insert uses
   a partial unique index on `delivery_key` (`ON CONFLICT DO NOTHING`), and a
   conflicting send returns the original row, so a Temporal retry after a lost
-  response does not add a second inbox entry. A send without a key keeps the
-  older behaviour: a retry can insert a duplicate.
+  response does not add a second inbox entry. That replay lookup reads the
+  stored row by `delivery_key` alone; it serves the trusted gRPC send path, not
+  the customer inbox. A send without a key keeps the older behaviour: a retry
+  can insert a duplicate.
 - **Best-effort ordering.** The workflow runs `SendNotification` then
   `SendReceipt` sequentially, but the inbox orders by `created_at` — retries
   can reorder entries relative to wall-clock expectations. No consumer relies
@@ -214,8 +216,10 @@ Each has bounded retries and no compensation. Three consequences define the cont
 
 ### Owner scoping (anti-IDOR)
 
-Every read and mutation is scoped `WHERE id = $1 AND user_id = $2`; there is
-no code path that fetches a notification without the owner. Enumeration
+Every customer-facing read and mutation of the inbox is scoped
+`WHERE id = $1 AND user_id = $2`; no inbox path fetches a notification without
+the owner. The one owner-free lookup is the delivery-key replay on the trusted
+send path ([Delivery semantics](#delivery-semantics--at-least-once-best-effort-never-blocking)). Enumeration
 returns `404` uniformly.
 
 ### Bounded business metrics

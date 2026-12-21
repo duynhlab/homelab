@@ -7,7 +7,7 @@
         <mxCell id="title" value="RFC-0035 — Kafka on local-stack (phase 1)" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontFamily=Helvetica;fontSize=18;fontColor=#1E293B;fontStyle=1;" vertex="1" parent="1">
           <mxGeometry x="40" y="24" width="1120" height="28" as="geometry" />
         </mxCell>
-        <mxCell id="scope" value="Research reference, not deployed: what compose would add for the first problem (notifications after the order is confirmed), and which service writes or reads each topic. The Kind phase is messaging/rfc0035-kind." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontFamily=Helvetica;fontSize=12;fontColor=#475569;" vertex="1" parent="1">
+        <mxCell id="scope" value="Research reference, not deployed: what compose would add for the first problem (the customer notices of an order: confirmation, receipt and refund), and which service writes or reads each topic. The Kind phase is messaging/rfc0035-kind." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontFamily=Helvetica;fontSize=12;fontColor=#475569;" vertex="1" parent="1">
           <mxGeometry x="40" y="54" width="1120" height="36" as="geometry" />
         </mxCell>
         <mxCell id="f_host" value="local-stack · Docker Compose" style="rounded=1;absoluteArcSize=1;arcSize=12;verticalAlign=top;html=1;container=1;collapsible=0;fillColor=#F8FAFC;strokeColor=#CBD5E1;strokeWidth=1.5;fontColor=#1E293B;fontFamily=Helvetica;fontSize=14;fontStyle=1;align=left;spacingLeft=10;spacingTop=2;" vertex="1" parent="1">
@@ -173,11 +173,11 @@
         <mxCell id="n_tables" value="&lt;b&gt;Tables the design adds, and one it reuses&lt;/b&gt;&lt;br&gt;Each consuming service keeps an event-id dedupe table, the last applied sequence per key, and failed, blocked-key and parked-event tables in its own database. The outbox is one shared shape from pkg, replacing payment_outbox. notification-service's delivery_key unique index already exists and stays the business-level guard." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontFamily=Helvetica;fontSize=11;fontColor=#475569;" vertex="1" parent="1">
           <mxGeometry x="40" y="1162" width="1120" height="60" as="geometry" />
         </mxCell>
-        <mxCell id="n_sec" value="&lt;b&gt;Security on compose&lt;/b&gt;&lt;br&gt;One plaintext listener on the compose network, no authentication and no ACLs: a compose-only gap, stated so that nobody mistakes it for the target. Identities, ACLs and denial tests are Kind-phase work." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontFamily=Helvetica;fontSize=11;fontColor=#475569;" vertex="1" parent="1">
-          <mxGeometry x="40" y="1234" width="1120" height="40" as="geometry" />
+        <mxCell id="n_sec" value="&lt;b&gt;Security on compose&lt;/b&gt;&lt;br&gt;One plaintext client listener on the compose network, beside the controller listener every combined-role KRaft node needs; no authentication and no ACLs: a compose-only gap, stated so that nobody mistakes it for the target. Identities, ACLs and denial tests are Kind-phase work." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontFamily=Helvetica;fontSize=11;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1234" width="1120" height="60" as="geometry" />
         </mxCell>
         <mxCell id="legend" value="Legend" style="rounded=1;absoluteArcSize=1;arcSize=12;verticalAlign=top;html=1;container=1;collapsible=0;fillColor=#F8FAFC;strokeColor=#CBD5E1;strokeWidth=1.5;fontColor=#334155;fontFamily=Helvetica;fontSize=13;fontStyle=1;align=left;spacingLeft=10;spacingTop=2;" vertex="1" parent="1">
-          <mxGeometry x="40" y="1304" width="1120" height="88" as="geometry" />
+          <mxGeometry x="40" y="1324" width="1120" height="88" as="geometry" />
         </mxCell>
         <mxCell id="legend-role-worker" value="" style="rounded=1;absoluteArcSize=1;arcSize=10;shadow=0;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=1.5;" vertex="1" parent="legend">
           <mxGeometry x="14" y="38" width="26" height="14" as="geometry" />

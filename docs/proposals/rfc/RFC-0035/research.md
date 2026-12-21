@@ -24,8 +24,9 @@
 > local-stack runs Kafka first; Kind follows later through an operator.
 >
 > **Revised 2026-12-21 after an independent review** (owner-approved): the first
-> problem is now the two notifications sent after the order is confirmed,
-> triggered by `order.confirmed` rather than `payment.captured`; the saga's
+> problem is now the customer notices of an order (confirmation and receipt
+> on `order.confirmed` rather than `payment.captured`, and, after a third
+> review, the refund notice too); the saga's
 > notification steps already carry an idempotency key; and the failure, retry,
 > rollback and gate design was tightened. The changes are listed under
 > [Revised after review](#revised-after-review--2026-12-21).
@@ -61,7 +62,7 @@
 |---|---|
 | **Situation** | A design review asks: "payment has captured the money — who else needs to know, and how do they find out?" Today the only answer is "add another activity to the order saga". Payment already writes `payment.captured`, `payment.refunded` and `payment.capture_reversed` into a transactional outbox in the same transaction as the ledger posting, but the relay's sink is a log line ([`docs/api/payments.md`](../../../api/payments.md), `payment-service/cmd/main.go`). The events are produced correctly and then go nowhere. Three design records deferred the broker on purpose, each waiting for "a real consumer" ([RFC-0015 Non-Goals](../RFC-0015/README.md), [RFC-0021](../RFC-0021/README.md), [ADR-066 revisit triggers](../../adr/ADR-066-adopt-peerdb-for-commerce-cdc/README.md)). |
 | **Who feels it** | Service authors (every new reaction to a business fact means editing and re-versioning the order workflow), platform and on-call (no place to replay "what happened to order N" outside Temporal history and ClickHouse), and the owner as operator-in-training: running a replicated log, its failure modes and its upgrade path is a production skill the platform does not exercise yet. |
-| **Why now** | The outbox half exists and is unused; the saga's post-pivot notification steps pay orchestration cost for best-effort work (their duplicate sends were already closed by a delivery key in 2026-07, see [vs platform as-built](#vs-platform-as-built)); the platform now has the pieces a broker needs around it (KEDA, internal CA, object storage, CDC alerts). The owner asked for the research with Kafka as the primary direction. |
+| **Why now** | The outbox half exists and is unused; the order workflows' notification steps pay orchestration cost for best-effort work (their duplicate sends were already closed by a delivery key in 2026-07, see [vs platform as-built](#vs-platform-as-built)); the platform now has the pieces a broker needs around it (KEDA, internal CA, object storage, CDC alerts). The owner asked for the research with Kafka as the primary direction. |
 | **If we do nothing** | The saga keeps growing by one activity per interested party, and each removal costs a new worker build plus a drain ([ADR-030](../../adr/ADR-030-temporal-workflow-versioning/README.md), [ADR-054](../../adr/ADR-054-temporal-worker-controller/README.md)). The payment outbox stays an unproven half-pattern: its relay holds a database transaction across the publish, which is harmless for a log sink and wrong for a network sink, and nobody finds out until a broker is attached. The platform never rehearses consumer lag, poison messages, rebalances or broker loss. |
 
 > **In plain terms:** services already write down "this happened" reliably, but
@@ -198,7 +199,9 @@ anything needing a reply still needs a second mechanism, so the platform runs bo
 
 ### The log, partitions and consumer groups
 
-*Mechanism — how one topic is stored and how two independent groups read it.*
+*Mechanism — how one topic is stored and how two independent groups read it.
+Reference, not deployed: the topic and group names illustrate the mechanism and
+are not the candidate design, whose first topic is `order.orders.events.v1`.*
 
 ```mermaid
 flowchart LR
@@ -268,7 +271,8 @@ Four consequences follow directly from this picture:
 
 ### Durability: replication, not fsync
 
-*Mechanism — what "acknowledged" means when a producer uses `acks=all`.*
+*Mechanism — what "acknowledged" means when a producer uses `acks=all`.
+Reference, not deployed.*
 
 ```mermaid
 sequenceDiagram
@@ -468,9 +472,12 @@ the same rebalance into loss. The consumer framework's loop, in franz-go terms
 (Context7, 2026-12-21):
 
 1. Poll a bounded number of records (`PollRecords`) with `BlockRebalanceOnPoll`
-   set, so no rebalance can start while they are processed.
-2. Process each record to a durable outcome (applied, parked, failed) within a
-   per-record deadline shorter than the group's rebalance timeout.
+   set. That holds this member's rebalance callbacks until `AllowRebalance`, so
+   it does not commit for a partition it has lost; it does not stop the group.
+   A member that holds the block longer than the rebalance timeout (60 s by
+   default) is removed from the group, so the whole batch, not each record, has
+   to fit under it ([Q3](#open-for-the-rfc--design-detail-raised-by-the-third-review)).
+2. Process each record to a durable outcome (applied, parked, failed).
 3. Mark the contiguous prefix (`AutoCommitMarks` with `MarkCommitRecords`),
    commit synchronously, then call `AllowRebalance`. A failed commit is retried
    while the partitions are still owned; the records are idempotent, so giving
@@ -478,7 +485,8 @@ the same rebalance into loss. The consumer framework's loop, in franz-go terms
 4. In `OnPartitionsRevoked`, commit what is marked; in `OnPartitionsLost`
    (ownership already gone), commit nothing and drop in-flight work.
 5. On shutdown, stop polling, finish or abandon the current records, commit,
-   and close the client so the group sees the member leave.
+   and close with `CloseAllowingRebalance`: a plain `Close` hangs while the
+   block is held.
 
 The gate drills both a killed member and a graceful revocation during
 processing (G4). Kafka 4.0 made the
@@ -594,7 +602,7 @@ is decided or deployed.*
 sequenceDiagram
     participant WF as OrderFulfillmentWorkflow<br/>(Temporal)
     participant ACT as Activity ConfirmOrder<br/>(order-worker)
-    participant ODB as order DB<br/>(orders + outbox)
+    participant ODB as order DB<br/>(orders + event outbox · reference)
     participant K as Kafka<br/>(reference, not deployed)
     participant N as notification consumer<br/>(reference, not deployed)
     participant W2 as some waiting workflow
@@ -619,8 +627,9 @@ Four patterns make the two systems cooperate without overlapping:
 | **Workflow waits for a fact** | A workflow blocks on a signal; a consumer delivers it. | Turns an external fact into a durable wait with a timeout. |
 | **Never broker I/O in workflow code** | Workflow code only schedules activities and waits. | Workflow code must be deterministic; producing to Kafka from it would be replayed. |
 
-Whether `SendNotification` and `SendReceipt` leave the saga is the concrete
-instance of this boundary. Both are post-pivot, best-effort and uncompensated.
+Whether `SendNotification`, `SendReceipt` and `SendRefundNotification` leave
+the workflows is the concrete instance of this boundary. All three are
+best-effort and uncompensated, and run after the step they report on.
 Both already send a deterministic delivery key,
 `order:<id>:type:<t>:version:1`, which notification-service backs with a partial
 unique index, so a retried activity replays the original inbox row
@@ -796,8 +805,10 @@ ACLs only bite when the `Kafka` resource also enables `authorization: simple`.
 | KEDA | Describe on the topics; Describe on the groups it scales | — | Reads lag only |
 | Kafka Exporter | Describe on all topics and groups | — | Deployed by Strimzi with its own identity |
 
-A `KafkaUser` lives in the namespace the User Operator watches (`kafka` here),
-and its Secret is written there. Getting the credential and the CA bundle into
+A `KafkaUser` lives in the namespace the User Operator watches (`kafka` here).
+With `tls` or `scram-sha-512` authentication the User Operator writes a
+credential Secret there; with `tls-external` it writes none and manages only
+ACLs and quotas. Getting the credential and the CA bundle into
 `order`, `payment` and `notification`, and rotating them without a restart
 storm, is an open Kind-phase question ([Deferred to the Kind phase](#deferred-to-the-kind-phase)).
 A candidate to start from: an External Secrets `ClusterSecretStore` of the
@@ -903,7 +914,7 @@ no edges on purpose: it carries no events.
 | **Autoscaling** | KEDA chart `2.21.1`, `temporal` scaler per worker version ([`helmrelease.yaml`](../../../../kubernetes/infra/controllers/keda/helmrelease.yaml), [`order-fulfillment-scaler.yaml`](../../../../kubernetes/apps/order-fulfillment-scaler.yaml), [ADR-055](../../adr/ADR-055-keda-worker-autoscaling/README.md)). | KEDA `kafka` scaler on consumer lag |
 | **Internal TLS** | cert-manager `ClusterIssuer` `homelab-ca` ([`clusterissuers.yaml`](../../../../kubernetes/infra/configs/cert-manager/clusterissuers.yaml)); [RFC-0020](../RFC-0020/README.md) is `provisional`. | Listener TLS from `homelab-ca`, or Strimzi's own CAs |
 | **Secrets** | OpenBAO + External Secrets Operator. | Strimzi's User Operator writes credentials into Kubernetes Secrets itself — a second secret source |
-| **Admission** | `require-resources` and `require-probes` select eleven named app namespaces; `disallow-latest-tag` selects every namespace except `kube-system`, `flux-system` and `kyverno`; Pods only, Audit ([`cluster-policies/`](../../../../kubernetes/infra/configs/kyverno/cluster-policies/)). | Broker pods in a `kafka` namespace are outside the resource and probe selectors but inside the image-tag policy; consumer workloads in app namespaces are inside all three |
+| **Admission** | `require-resources` and `require-probes` select eleven named app namespaces; `disallow-latest-tag` selects every namespace except `kube-system`, `flux-system` and `kyverno`. All three match Pods in Audit mode; `require-resources` and `disallow-latest-tag` keep Kyverno's controller autogeneration on, so they also report on the Deployments and StatefulSets an operator creates, while `require-probes` turns it off ([`cluster-policies/`](../../../../kubernetes/infra/configs/kyverno/cluster-policies/)). | Broker pods in a `kafka` namespace are outside the resource and probe selectors but inside the image-tag policy; consumer workloads in app namespaces are inside all three |
 | **Network policy** | Kyverno generates deny-all-ingress into namespaces labelled `platform.duynhlab.dev/tier: app`; per-service policies are Ingress-only ([`default-deny-networkpolicy.yaml`](../../../../kubernetes/infra/configs/kyverno/cluster-policies/default-deny-networkpolicy.yaml), [`payment.yaml`](../../../../kubernetes/infra/configs/network-policies/payment.yaml)). | App egress is not restricted, so the control point is the broker's ingress policy |
 | **Metrics** | VictoriaMetrics operator with `ServiceMonitor` / `PodMonitor` objects under [`observability/metrics/`](../../../../kubernetes/infra/configs/observability/metrics/). | Broker metrics, lag exporter, new rules |
 | **Telemetry contract** | Messaging attributes reserved "where a real broker exists"; no message body or unrestricted headers in telemetry ([RFC-0031](../RFC-0031/README.md)). | Becomes active the day a producer exists |
@@ -1146,7 +1157,7 @@ first two users.
 | Schema governance | Buys | Costs |
 |---|---|---|
 | **CI-time compatibility only** | No new runtime component; breaking changes fail in the producer's PR; broker-neutral | A producer that skips CI, or a hand-published message, is not stopped |
-| **Schema registry** | Compatibility checked when a schema is registered; a serializer configured not to auto-register refuses an unregistered schema (auto-registration is a common default); schema ids in messages; discovery | A stateful service plus its storage and memory. Apicurio Registry is Apache-2.0, stores in PostgreSQL or Kafka, and implements the Confluent registry API. Confluent Schema Registry is under the Confluent Community License. Karapace was not audited. |
+| **Schema registry** | Compatibility checked when a schema is registered; what a serializer does with a schema that is not registered depends on its registration and lookup settings (it may register it, or use the latest registered version instead); schema ids in messages; discovery | A stateful service plus its storage and memory. Apicurio Registry is Apache-2.0, stores in PostgreSQL or Kafka, and implements the Confluent registry API. Confluent Schema Registry is under the Confluent Community License. Karapace was not audited. |
 
 With one producing team and every schema in one repository, a registry enforces
 what code review already sees. ADR-066's revisit trigger names the condition under
@@ -1214,7 +1225,7 @@ budgets separately rather than at once.
 
 | Candidate | What it exercises | What it does not | Cost to start |
 |---|---|---|---|
-| **Order outbox → notification consumer** (both post-confirm notifications on `order.confirmed`; chosen, answer 6 revised) | Outbox and relay in `pkg`, produce path, idempotent consumer, dead-letter path | Replay, fan-out | Two service repos plus `pkg`. Replaces `SendNotification` and `SendReceipt`, so it forces the ADR-001 question. A receipt on `payment.captured` was the first candidate and was dropped: capture precedes the pivot ([below](#order-confirmed-to-notifications-end-to-end)) |
+| **Order outbox → notification consumer** (both post-confirm notifications on `order.confirmed`; chosen, answer 6 revised) | Outbox and relay in `pkg`, produce path, idempotent consumer, dead-letter path | Replay, fan-out | Two service repos plus `pkg`. Replaces `SendNotification` and `SendReceipt`, and later `SendRefundNotification` (answer 5 revised), so it forces the ADR-001 question. A receipt on `payment.captured` was the first candidate and was dropped: capture precedes the pivot ([below](#order-confirmed-to-notifications-end-to-end)) |
 | **Order status timeline by replay** | A second consumer group, replay from offset zero, a read model | Per-message retry | A new order outbox (`order.confirmed` and friends) — order's outboxes today only start workflows |
 | **Audit trail consumer** | Long retention, append-only sink | Anything interactive | Smallest consumer; least like a real product need |
 | **Second-consumer fan-out** | Group independence; one consumer lagging without affecting the other | — | Only meaningful after the first consumer exists |
@@ -1346,8 +1357,8 @@ The candidate, also part of the order-service refactor:
 
 | Outcome of `ConfirmOrder` | How it is signalled | What the saga does |
 |---|---|---|
-| Business refusal (the order is no longer pending, the compare-and-set lost) | Non-retryable application error; the transaction did not commit | Compensate, as today. The refund notice now comes from the order's terminal event ([below](#customer-notices-follow-the-orders-own-order)) |
-| Infrastructure failure (database, pooler, network), a timeout, or any outcome that is not a definite refusal | Retryable error | Retry the same command, with unlimited attempts and **no elapsed bound that leads to compensation**. The command is idempotent (`applyOrderCommandOnce` replays a committed command), so a retry after a lost completion returns success |
+| Definite business refusal: the authoritative command, after its replay check, finds the order no longer `pending` and refuses the transition | Non-retryable application error; the transaction did not commit | Compensate, as today. The refund notice now comes from the order's terminal event ([below](#customer-notices-follow-the-orders-own-order)) |
+| Infrastructure failure (database, pooler, network), a concurrency conflict (`ErrConcurrencyConflict` is already retryable), a timeout, or any outcome that is not a definite refusal | Retryable error | Retry the same command, with unlimited attempts and **no elapsed bound that leads to compensation**. The command is idempotent (`applyOrderCommandOnce` replays a committed command), so a retry after a lost completion returns success |
 
 There is deliberately no third row. A read of the order's status cannot decide
 the outcome: a confirm transaction still in flight can commit after the read,
@@ -1378,6 +1389,14 @@ Notification sends the refund notice when that amount is above zero, with the
 same delivery key the saga uses today. Because every notice for an order now
 comes from one key's stream, the consumer applies confirmation, receipt and
 refund in the order they happened, whatever the outage.
+
+That covers the converged paths only. Today a successful refund can also be
+followed by a failed step (cancelling the shipment, releasing or disposing of
+stock, or `CompleteCancellation` itself), and the order then enters
+`manual_review` instead of `failed` or `cancelled`; the refund notice has
+already been sent at that point. Which event carries the refund in that case,
+and whether the customer hears of it before an operator resolves the order, is
+an RFC question ([Q9](#open-for-the-rfc--design-detail-raised-by-the-third-review)).
 
 ### How the relay keeps key order
 
@@ -1449,8 +1468,11 @@ delivery of an event that is already stored changes nothing. A replay is a
 separate request with its own id that names the failed event: the operator's
 tool records it (repeating the request is harmless), the relay sends the event
 to the consumer's private replay topic with the request id in a header, and the
-consumer applies it once per request id, which is how it tells a replay from a
-redelivery even though the event id is the same. Skipping marks the event
+request id is how the consumer tells a replay from a redelivery even though the
+event id is the same. Whether a given request may still apply the event (it may
+be stale, or the event already skipped) is a separate check
+([Q1](#open-for-the-rfc--design-detail-raised-by-the-third-review)); the key
+stays blocked until the failed event is applied or skipped. Skipping marks the event
 `skipped` and advances the key's sequence past it.
 
 **Draining is bounded.** Recovery does not apply every parked event in one
@@ -1489,7 +1511,7 @@ stateDiagram-v2
     Retrying --> Blocked: retry budget spent, failure stored
     Flowing --> Blocked: permanent or undecodable, failure stored
     Blocked --> Blocked: park later events
-    Blocked --> Draining: operator replay or skip
+    Blocked --> Draining: failed event applied or skipped
     Draining --> Draining: one bounded batch
     Draining --> Flowing: none parked, unblock under lock
     Draining --> Blocked: a parked event fails
@@ -1741,7 +1763,7 @@ service needs lives in `duynhlab/pkg` from the start.
 | 2 | How much coexistence discipline now? | A thin broker-neutral seam in `pkg`: envelope, publisher and handler interfaces, dedupe in a database table. Kafka is the only implementation | Kafka transactions and exactly-once chains stay unused behind the seam |
 | 4 | What may travel on the bus? | Committed facts, **and** asynchronous commands outside the saga (one receiver, no compensation — for example a send-email request). Saga steps with compensation stay gRPC under Temporal | A rule separating command topics from event topics; ADR-001 is amended, not replaced |
 | 5 | Do `SendNotification` / `SendReceipt` leave the saga? | Yes, in one step — no side-by-side period. `ClearCart` stays in the saga. **Revised 2026-12-21:** `SendRefundNotification` leaves both workflows too, so every customer notice for an order travels on one ordered stream ([why](#customer-notices-follow-the-orders-own-order)) | No comparison window; the gate rows must pass, with the activities switched off, before they are removed |
-| 6 | Which first problem? | The two post-confirm notifications through notification, triggered by `order.confirmed`; then the order timeline as a second consumer. **Revised 2026-12-21:** first answered as "the payment receipt" on `payment.captured`; changed because capture precedes the confirm pivot | Starts on the queue-shaped side, where Kafka is weakest; order, not payment, is the first producer |
+| 6 | Which first problem? | The customer notices of an order through notification: confirmation and receipt on `order.confirmed` (the refund notice joined them in answer 5's revision); then the order timeline as a second consumer. **Revised 2026-12-21:** first answered as "the payment receipt" on `payment.captured`; changed because capture precedes the confirm pivot | Starts on the queue-shaped side, where Kafka is weakest; order, not payment, is the first producer |
 | 7 | Which goal does the RFC serve? | Learning to operate Kafka the way production does | Heavier than the present need justifies |
 | 8 | Outbox relay shape | Claim column with short transactions first; Debezium on Kafka Connect as a later learning phase | Two mechanisms to understand for a while; the Debezium slot would sit beside PeerDB's on `product-db`, each allowed to retain up to 1 GB of WAL on the same volume, and would need its own alerts |
 | 9 | Outbox schema | One shared outbox shape, built fresh in `pkg`: UUID event id, aggregate key, per-aggregate sequence, order id for correlation, schema version, trace context | `payment_outbox` is replaced rather than migrated |
@@ -1751,7 +1773,7 @@ service needs lives in `duynhlab/pkg` from the start.
 | 13 | Envelope | A house envelope that borrows CloudEvents field names | CloudEvents still has to be audited before the RFC fixes the names |
 | 14 | Topic granularity and naming | Versioned topics. An event topic `<domain>.<aggregate>.events.v1` has one writer, the producing domain. A command topic `<service>.commands.v1` has one reader, the receiving service, which owns it; several callers may write to it, each granted by ACL (settled 2026-12-18). Retry and dead-letter topics are private to the consumer | Consumers filter by type; a breaking schema change opens a `v2` topic |
 | 15 | Partitions and key | 3 partitions, keyed by aggregate id | Raising the count later moves keys between partitions |
-| 16 | Retention | 7 days, time-based deletion, no compaction | A new consumer can replay 7 days only |
+| 16 | Retention | 7 days, time-based deletion, no compaction | A new consumer can replay at most 7 days; less if the per-partition byte cap from the disk measurement deletes segments first |
 | 17 | Retry and dead-lettering | Consumer groups; a consumer framework in `pkg` owns retry and dead-lettering. Retry topics serve command topics only; event topics retry in place and block the key on dead-letter ([below](#raised-by-the-answers--settled-2026-12-18)) | The most intricate code in the module, written and tested in-house |
 | 18 | Who owns a dead-letter topic? | The service that owns the consumer owns the topic, the runbook and replay; the platform owns shared tooling and the alert template | One runbook per consumer |
 | 27 | Go client | franz-go | One primary maintainer |
@@ -1837,23 +1859,25 @@ on 2026-12-21 ([why](#revised-after-review--2026-12-21)).
 
       | Row | Check | Pass bar |
       |-----|-------|----------|
-      | G1 | Place 50 orders on a fresh stack | Exactly one row per notification kind per order; each matches an event id in the consumer's event table; every order's first event has sequence 1; outbox rows published; consumer lag back to 0 |
-      | G2 | Redeliver the same event (stop the consumer before it commits, restart) | Still exactly one row; the dedupe-hit counter rises |
+      | G1 | Place 50 orders on a fresh stack | Per order, by delivery-key kind: confirmation 1, receipt 1, refund 0; each row matches an event id in the consumer's event table; every order's first event has sequence 1; outbox rows published; consumer lag back to 0 |
+      | G2 | Redeliver the same event (stop the consumer before it commits, restart) | Redelivery adds zero rows; the dedupe-hit counter rises |
       | G3 | Stop Kafka; place an order, let it confirm, cancel it; start Kafka | Checkout and the cancellation succeed; the outbox-age alert is active in vmalert and resolves; after Kafka returns the inbox holds confirmation, receipt and refund, applied in that order |
-      | G4 | Drive orders through three or more status changes each, with two relay replicas and one lease expired mid-publish, one Kafka node killed, one consumer member killed mid-batch and one revoked gracefully | Every expected sequence is published at least once; every key's events are applied in sequence order with none missing; late copies are dropped without suppressing a legitimate event; other keys keep progressing; one row per notification kind |
+      | G4 | Drive orders through three or more status changes each, with two relay replicas and one lease expired mid-publish, one Kafka node killed, one consumer member killed mid-batch and one revoked gracefully | Every expected sequence is published at least once; every key's events are applied in sequence order with none missing; late copies are dropped without suppressing a legitimate event; other keys keep progressing; each order has the expected rows for its scenario (table below) |
       | G5 | Publish malformed records: bad payload with a valid key, unknown schema version, unreadable envelope with a valid key, no key | First three: stored (the third under its fallback identity), key blocked, dead-letter copy published. Fourth: stored, dead-lettered, partition keeps flowing. Each raises its alert, active in vmalert's `/api/v1/alerts` and resolving after the operator acts; compose discards notifications (`-notifier.blackhole`), so delivery of a page is a Kind drill |
       | G6 | Signals that replace the Temporal UI | Metrics and alerts for oldest outbox row age, consumer lag, dead-lettered count, blocked keys and parked depth; one trace id from `ConfirmOrder` through the relay to the consumer; with an identifiable test key, payload and header, none appears in exported spans from either side |
       | G7 | Negative control: stop the consumer group, place orders | G1 fails within its window: no notification rows. A gate that passes here measures nothing |
       | G8 | Two pivot drills. (a) Capture succeeds, `ConfirmOrder` refused (forced business error). (b) `ConfirmOrder`'s transaction is held open past 10 attempts' worth of backoff (twice the old five-attempt budget) and then commits, while its completion is also lost once | (a) `order_confirmed` 0, `receipt` 0, `refund` 1 (from `order.failed`); no `order.confirmed` event. (b) The workflow is still at the pivot while the transaction is held, then continues forward; `RefundPayment` is never scheduled; one row per success kind |
-      | G9 | Rollback and recovery: stop Kafka, place orders, turn the switch off, record the outbox watermark, start Kafka, resume the relay | Orders placed after the switch get their notifications from the saga; orders behind the watermark get them from the bus once the relay resumes; every order ends with exactly one row per kind; no outbox row was deleted unpublished |
+      | G9 | Rollback and recovery: stop Kafka, place orders, turn the switch off, record the outbox watermark, start Kafka, resume the relay | Orders placed after the switch get their notifications from the saga; orders behind the watermark get them from the bus once the relay resumes; every order ends with the expected rows for its scenario; no outbox row was deleted unpublished |
+      | | *Expected rows, by delivery-key kind (confirmation / receipt / refund)* | Confirmed order 1/1/0; confirmed then cancelled with a refund 1/1/1; definite refusal with converged compensation 0/0/1; any redelivery adds 0 |
 
       The unique constraint G2 relies on already exists: notification-service's
       partial unique index on `delivery_key`, and the consumer writes the same
       keys the saga does (read 2026-12-21).
 - [x] **Command topics versus event topics.** An event topic has one writer and
-      any number of readers; its name is a past-tense fact. A command topic has
-      one reader, the service that owns it, and may have several writers granted
-      by ACL; its name is an imperative. Answer 14's single-writer rule applies
+      any number of readers, and the event **types** on it are past-tense facts
+      (`order.confirmed`). A command topic has one reader, the service that owns
+      it, and may have several writers granted by ACL; the command types on it
+      are imperatives (`send-email`). Topic names follow answer 14. Answer 14's single-writer rule applies
       to event topics. ADR-001's amendment states that compensating saga steps
       stay gRPC under Temporal and only commands without compensation travel on
       a command topic.
@@ -1875,7 +1899,7 @@ here so the RFC does not rediscover them.
 | Q6 | How long is per-key state kept for terminal aggregates, and what can a rebuild beyond Kafka retention restore? | Keep key-state and event rows for at least the outbox and topic retention after the terminal event; state plainly that a rebuild restores current notices, not historical event ids or trace context |
 | Q7 | What happens when a key's parked events reach the cap? | Not dropping and not committing past them: the partition stops with a page, so the cap is an operational limit with a runbook, not a silent one |
 | Q8 | How do G4 and G8 force the conditions they test? | Fault injection named per row: pause the relay process after produce and before Tx 2 for the lease expiry; hold the confirm transaction open with a lock for G8(b); assert producer order from the log itself, not from the consumer |
-| Q9 | Which customer effect does a later `order.confirmed` have, from `manual_review → confirmed` (operator resolve), and what about a second cancellation episode? | The event carries the actor and command; notification sends the confirmation only for the workflow pivot, and the delivery key keeps a repeat harmless |
+| Q9 | Which customer effects follow a later `order.confirmed` from `manual_review → confirmed` (operator resolve), a second cancellation episode, or a successful refund followed by `manual_review` instead of `failed` or `cancelled`? | The events carry the actor, the command and any refunded amount; notification sends the confirmation only for the workflow pivot and the refund notice whenever an event records a refund, and the delivery key keeps a repeat harmless |
 
 ### Revised after review — 2026-12-21
 
@@ -1934,6 +1958,15 @@ certificate revocation, the admission-policy scope and several smaller facts,
 and moved nine implementation questions to
 [Open for the RFC](#open-for-the-rfc--design-detail-raised-by-the-third-review).
 
+**Fourth review, same day.** Narrower, facts and consistency only. It found a
+concurrency conflict still listed as a refusal that compensates (now in the
+retry row), a refund that can precede `manual_review` rather than a terminal
+event (now stated, and added to Q9), notification counts that did not
+distinguish three notice kinds (now a per-scenario table), an overstated
+franz-go rebalance guarantee (corrected against tag v1.22.4), and smaller
+drift in the Kyverno, Strimzi, registry, retention and naming text and in the
+diagrams.
+
 ### Not verified
 
 - [ ] A dead-letter facility for share groups. (The default delivery-count limit is 5, from the Kafka 4.3 group configs, read 2026-12-21.)
@@ -1949,9 +1982,9 @@ and moved nine implementation questions to
 
 No. The saga orchestrates steps that need an outcome and compensation; ADR-001
 chose that over choreography and nothing here revisits it. The bus announces
-facts after they commit. The only overlap is the two post-pivot notification
-steps, which the owner decided to move onto the bus (answer 5) once the removal
-gate passes.
+facts after they commit. The only overlap is the three customer-notice steps
+(confirmation, receipt and refund), which the owner decided to move onto the bus
+(answer 5, revised) once the removal gate passes.
 
 **Is RabbitMQ rejected?**
 
@@ -2018,8 +2051,8 @@ cache by design.
 **What breaks first if the broker is down?**
 
 Checkout keeps working, because producers publish through the outbox: orders
-commit and rows accumulate. Customers do see it: their confirmation and receipt
-arrive late, all at once when the broker returns. The outbox-age alert says how
+commit and rows accumulate. Customers do see it: their confirmation, receipt
+and refund notices arrive late, in order, all at once when the broker returns. The outbox-age alert says how
 late, and it matters more than any broker metric. A long outage also grows the
 outbox table on the shared database, so the RFC sets the delivery age that
 pages and the table size at which it threatens checkout itself.
@@ -2093,7 +2126,7 @@ and are not stated as fact above.
 | `KafkaUser` auth types `tls`, `tls-external`, `scram-sha-512`; Secret contents | `/strimzi/strimzi-kafka-operator/1.3.1` | confirmed |
 | Listener certificate via `brokerCertChainAndKey`; rolling update on change | `/strimzi/strimzi-kafka-operator/1.3.1` | confirmed |
 | cert-manager as issuer for cluster and clients CA (`type: cert-manager`) | `/strimzi/strimzi-kafka-operator/1.3.1` | confirmed that it is documented; **maturity not verified** — open question |
-| Strimzi generates a NetworkPolicy per listener allowing all namespaces; `networkPolicyPeers`; `STRIMZI_NETWORK_POLICY_GENERATION` | `/strimzi/strimzi-kafka-operator/1.3.1` | confirmed |
+| Strimzi generates network-policy rules for the listener ports, open to all namespaces unless `networkPolicyPeers` is set per listener; `STRIMZI_NETWORK_POLICY_GENERATION` | `/strimzi/strimzi-kafka-operator/1.3.1` | confirmed; how many NetworkPolicy objects it creates (one per cluster with a rule per listener, in the current source) is **not verified** for 1.3.1 |
 | `strimziMetricsReporter` (brokers and controllers only) vs `jmxPrometheusExporter`; `kafkaExporter` | `/strimzi/strimzi-kafka-operator/1.3.1` | confirmed |
 | franz-go: pure Go, idempotent by default, transactions, KIP-848, share groups, `kotel` | `/twmb/franz-go` (master; newest tagged in Context7 v1.22.4) | confirmed |
 | confluent-kafka-go requires cgo; `-tags musl` on Alpine; KIP-848 | `/confluentinc/confluent-kafka-go` (master) | confirmed. Share-group support **not verified** |
@@ -2104,8 +2137,8 @@ and are not stated as fact above.
 | Debezium PostgreSQL: slot retains WAL during outages; unique slot and publication per connector | `/debezium/debezium/v3.7.1.final` | confirmed |
 | RabbitMQ quorum queue delivery limit defaults to 20 from 4.0 | `/websites/rabbitmq` (4.3 docs) | confirmed |
 | RabbitMQ 4.3: delivery limit counts `delivery-count`; `basic.reject` increments it, a requeued `basic.nack` does not | `/websites/rabbitmq/4.3` — quorum queues, poison message handling (2026-12-21) | **corrected**: the comparison diagram and table had a counted `nack` |
-| franz-go: default reset is a one-minute rewind; below the log start it resumes at the log start; `NoResetOffset()` makes any `OffsetOutOfRange` fatal for the partition | `/twmb/franz-go` — `pkg/kgo/config.go` (`ConsumeResetOffset`) on the default branch as indexed by Context7, 2026-12-21; the RFC re-checks against the pinned release | confirmed; **corrected** the earlier `auto.offset.reset` wording |
-| franz-go: `BlockRebalanceOnPoll` holds rebalances and `OnPartitions{Assigned,Revoked,Lost}` callbacks until `AllowRebalance`; use `PollRecords` to bound work; commit in `OnPartitionsRevoked` | `/twmb/franz-go` — `config.go`, `docs/producing-and-consuming.md`, `examples/group_committing`, 2026-12-21 | confirmed |
+| franz-go: default reset is a one-minute rewind; below the log start it resumes at the log start; `NoResetOffset()` makes any `OffsetOutOfRange` fatal for the partition | `/twmb/franz-go` — `pkg/kgo/config.go` (`ConsumeResetOffset`) as indexed by Context7, and `pkg/kgo/config.go` at tag **v1.22.4** (commit `6cce274`, the latest release on the Go module proxy), line 715 `RewindOffset(time.Minute)`, 2026-12-21 (**web**); the RFC re-checks against the version it pins | confirmed; **corrected** the earlier `auto.offset.reset` wording |
+| franz-go: `BlockRebalanceOnPoll` holds this member's `OnPartitions{Assigned,Revoked,Lost}` callbacks until `AllowRebalance`, and a member that blocks past the rebalance timeout is kicked from the group; use `PollRecords` to bound work; commit in `OnPartitionsRevoked`; `Close` hangs while the block is held, `CloseAllowingRebalance` does not | `/twmb/franz-go` — `config.go`, `docs/producing-and-consuming.md`, `examples/group_committing`, 2026-12-21; re-read at tag v1.22.4 (`pkg/kgo/config.go` `BlockRebalanceOnPoll`, `pkg/kgo/client.go` `CloseAllowingRebalance`, **web**) | **corrected**: the consumer loop had said no rebalance can start while records are processed |
 | franz-go `PauseFetchPartitions` pauses fetching for given partitions until resumed | pkg.go.dev `kgo` (**web**, checked by the third review, 2026-12-21) | confirmed that the call exists and pauses; the scheduling built on it is a design, not a verified fact |
 | PostgreSQL `max_slot_wal_keep_size` is per slot at checkpoint; `wal_status` reserved / extended / unreserved / lost | `/websites/postgresql` — runtime-config-replication, `pg_replication_slots`, 2026-12-21 | confirmed; **corrected** "invalidated at checkpoint" |
 | Flux `healthChecks` accepts kstatus-compatible custom resources; `healthCheckExprs` adds CEL; `wait: true` ignores `healthChecks` | `/websites/fluxcd_io_flux` — Kustomization API, 2026-12-21 | confirmed |

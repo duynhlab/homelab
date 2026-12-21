@@ -106,8 +106,8 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="c_ku" value="User Operator applies, writes Secret (reference)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748B;strokeWidth=1;endArrow=open;dashed=1;fontFamily=Helvetica;fontSize=10;fontColor=#334155;labelBackgroundColor=#FFFFFF;endSize=6;exitX=0.68;exitY=1;exitDx=0;exitDy=0;entryX=0.26;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="ku" target="eo">
-          <mxGeometry relative="1" as="geometry" x="-0.89">
+        <mxCell id="c_ku" value="User Operator applies ACLs; writes a Secret for tls/SCRAM (reference)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748B;strokeWidth=1;endArrow=open;dashed=1;fontFamily=Helvetica;fontSize=10;fontColor=#334155;labelBackgroundColor=#FFFFFF;endSize=6;exitX=0.68;exitY=1;exitDx=0;exitDy=0;entryX=0.26;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="ku" target="eo">
+          <mxGeometry relative="1" as="geometry" x="-0.29">
             <Array as="points">
               <mxPoint x="215" y="462" />
               <mxPoint x="625" y="462" />

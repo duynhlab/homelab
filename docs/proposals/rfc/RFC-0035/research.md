@@ -1393,8 +1393,9 @@ refund in the order they happened, whatever the outage.
 
 That covers the converged paths only. Today a successful refund can also be
 followed by a failed step (cancelling the shipment, releasing or disposing of
-stock, or `CompleteCancellation` itself), and the order then enters
-`manual_review` instead of `failed` or `cancelled`; the refund notice has
+stock, or `CompleteCancellation` itself), and the workflow then attempts to park the
+order in `manual_review` instead of `failed` or `cancelled` (if even that write
+fails, the workflow fails and the order stays `pending` or `cancelling`); the refund notice has
 already been attempted at that point (best-effort: a send that still fails after
 its activity retries is logged and the workflow moves on). Which event carries the refund in that case,
 and whether the customer hears of it before an operator resolves the order, is
@@ -2175,7 +2176,7 @@ claims were read from the sibling checkouts on 2026-12-21.
 - [x] At least **two alternatives** documented with tradeoffs
 - [ ] **Platform as-built** section filled from manifests/docs (not boilerplate) — reopened 2026-12-21 by review; corrected, awaiting an independent check
 - [x] Primary use-case direction stated (may remain "undecided")
-- [ ] **Context7 audit** complete; scope, source versions and verification date recorded with the evidence — reopened 2026-12-21 by review; corrected, awaiting an independent check
+- [x] **Context7 audit** complete; scope, source versions and verification date recorded with the evidence — reopened 2026-12-21 by review; corrected; passed the sixth independent check the same day
 - [x] At least **one Mermaid** diagram; labels match deployed vs **planned** reality — reopened 2026-12-21 by review; relabelled **reference**; passed the fifth independent check the same day
 - [x] No Kubernetes manifest changes smuggled into this research file
 - [ ] Owner sign-off: **ready for RFC**

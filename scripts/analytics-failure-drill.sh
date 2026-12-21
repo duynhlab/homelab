@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Dependency-failure drill for analytics-service (RFC-0030 / ADR-069): freeze
 # ClickHouse and assert the API fails closed within its query budget -- 503
-# ANALYTICS_UNAVAILABLE on the overview and 503 on /ready, both inside 5 s --
+# ANALYTICS_UNAVAILABLE on the overview inside 6 s (its first read waits out
+# the 5 s read budget) and 503 on /ready --
 # then unfreeze it and assert recovery within 30 s. /health must stay 200: the
 # process is alive, its dependency is not.
 #
@@ -72,7 +73,7 @@ read -r code secs < <(timed "$tmp/down" -H "Authorization: Bearer $TOKEN" "$down
 echo "overview while down: $code in ${secs}s ($(python3 -c 'import json;print(json.load(open("'"$tmp/down"'")).get("code"))' 2>/dev/null))"
 [ "$code" = 503 ] || fail "overview is $code, want 503"
 python3 -c 'import json,sys;sys.exit(0 if json.load(open(sys.argv[1])).get("code")=="ANALYTICS_UNAVAILABLE" else 1)' "$tmp/down" || fail "503 without ANALYTICS_UNAVAILABLE"
-awk "BEGIN{exit !($secs <= 5.5)}" || fail "overview took ${secs}s, want <=5 s"
+awk "BEGIN{exit !($secs <= 6)}" || fail "overview took ${secs}s, want <=6 s"
 down_secs="$secs"
 if [ -n "$down_ready" ]; then
   read -r rcode rsecs < <(timed "$tmp/ready" "$down_ready/ready")

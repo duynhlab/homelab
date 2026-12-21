@@ -299,6 +299,15 @@ Skeleton (copy what you need):
   reported it on every Kind bring-up. The Pooler template now adds a TCP
   livenessProbe on 5432 (#1700).
 
+#### Services
+
+- **The analytics overview no longer fails on one slow read.** Each
+  ClickHouse read gets 5 s instead of 2 s and the overview 10 s instead of
+  5 s (analytics-service `sha-8c3eca3`, on Kind). On a CPU-starved ClickHouse
+  one read over 2 s had failed 21% of overview calls while every source was
+  fresh (#1701). The failure drill's bound moves from 5 s to 6 s, since its
+  first read now waits out the 5 s budget.
+
 #### Local-stack
 
 - **Grafana starts again.** `GF_INSTALL_PLUGINS` named

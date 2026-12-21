@@ -162,9 +162,14 @@ The shared error shape is `{ "error": "safe message", "code": "STABLE_CODE" }`.
 
 `GET /health` is process liveness. `GET /ready` performs a serving-view read with
 a one-second context budget; it does not certify pipeline freshness. Queries
-have a two-second context/server execution budget, 512 MiB memory limit and two
-threads; the overview context budget is five seconds. Exceeded limits fail the
-whole response rather than returning partial/truncated aggregates. Pool size is
+have a five-second context/server execution budget, 512 MiB memory limit and two
+threads; the overview, which runs five reads in sequence, has a ten-second
+budget, and the server's write timeout is twelve seconds, under the edge's 15 s
+request timeout. Exceeded limits fail the whole response rather than returning
+partial/truncated aggregates. The budgets were two and five seconds until
+[homelab#1701](https://github.com/duynhlab/homelab/issues/1701) showed a
+CPU-starved ClickHouse pushing single reads past two seconds, which failed
+21% of overview calls on Kind while every source was fresh. Pool size is
 four open / two idle connections. The service connects over native `:9000`
 with `CLICKHOUSE_TLS=false` in both local-stack and Kind: the ClickHouse
 installation has no TLS listener, so the controls today are the
@@ -188,7 +193,7 @@ edge route (K4.13, 25 checks) and the Admin page (K4.14) pass the same rows, and
 [#1335](https://github.com/duynhlab/homelab/issues/1335).
 
 **Read path — accepted known limit (G8.5).** The first million-fact run found
-every overview call over the 2 s query budget: each `*_live` view recomputed
+every overview call over the then 2 s query budget: each `*_live` view recomputed
 `GROUP BY id` + `argMax` over its whole raw table per read, and the ledger
 joined on `toString()` keys. Two changes followed. The serving views now read
 `FINAL` over PeerDB's `ReplacingMergeTree(_peerdb_version)` tables

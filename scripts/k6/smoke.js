@@ -121,7 +121,9 @@ const UNITS = [
         'sub is a UUID string': () => typeof c.sub === 'string' && /^[0-9a-f-]{36}$/.test(c.sub),
         'aud includes duynhlab-platform': () => aud.indexOf('duynhlab-platform') !== -1,
         'carries a refresh token': (r) => !!r.refresh_token,
-        'expires_in is 900': (r) => r.expires_in === 900,
+        // The realm lifespan is 900 s. Keycloak sends expires_in as exp - now,
+        // so a mint that crosses a second boundary reads 899.
+        'expires_in is 899-900': (r) => r.expires_in >= 899 && r.expires_in <= 900,
       });
     },
   },

@@ -1974,7 +1974,8 @@ diagrams.
 remaining wording (a refund notice before `manual_review` is attempted, not
 delivered, and parking itself can fail; the franz-go rebalance timeout applies
 once a rebalance begins; the inbox owner filter per operation; seven days as a
-retention target) and passed the Mermaid and Context7 gate boxes.
+retention target) and passed the Mermaid and Context7 gate boxes. A seventh
+check confirmed the last correction and passed the as-built box.
 
 ### Not verified
 
@@ -2180,7 +2181,7 @@ claims were read from the sibling checkouts on 2026-12-21.
       incident, scale, compliance) — not generic vendor marketing
 - [x] **Problem statement** names situation, who feels it, and cost of doing nothing
 - [x] At least **two alternatives** documented with tradeoffs
-- [ ] **Platform as-built** section filled from manifests/docs (not boilerplate) — reopened 2026-12-21 by review; corrected, awaiting an independent check
+- [x] **Platform as-built** section filled from manifests/docs (not boilerplate) — reopened 2026-12-21 by review; corrected; passed the seventh independent check the same day
 - [x] Primary use-case direction stated (may remain "undecided")
 - [x] **Context7 audit** complete; scope, source versions and verification date recorded with the evidence — reopened 2026-12-21 by review; corrected; passed the sixth independent check the same day
 - [x] At least **one Mermaid** diagram; labels match deployed vs **planned** reality — reopened 2026-12-21 by review; relabelled **reference**; passed the fifth independent check the same day

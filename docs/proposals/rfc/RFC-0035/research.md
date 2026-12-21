@@ -1970,6 +1970,12 @@ franz-go rebalance guarantee (corrected against tag v1.22.4), and smaller
 drift in the Kyverno, Strimzi, registry, retention and naming text and in the
 diagrams.
 
+**Fifth and sixth reviews, same day.** Verification only: they closed the
+remaining wording (a refund notice before `manual_review` is attempted, not
+delivered, and parking itself can fail; the franz-go rebalance timeout applies
+once a rebalance begins; the inbox owner filter per operation; seven days as a
+retention target) and passed the Mermaid and Context7 gate boxes.
+
 ### Not verified
 
 - [ ] A dead-letter facility for share groups. (The default delivery-count limit is 5, from the Kafka 4.3 group configs, read 2026-12-21.)

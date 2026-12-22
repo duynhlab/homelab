@@ -20,7 +20,7 @@ A command without a namespace and an expected result is noise. Name both.
 | **Reversible (Kind only)** | `flux reconcile`, scaling a UI deployment, uniquely named temporary test objects | State the rollback and use unique names. Not on prod without approval. |
 | **Destructive / incident-only** | HA failover, DR promotion, PITR, drop replication slot, PVC delete, credential revoke | Explicit user approval. Route through the owning runbook. Never run as a documentation test. |
 | **Secrets** | root token use, KV writes, compromise revoke | Never echo secret values. Prefer staff-OIDC paths over root/ceremony. |
-| **Git / cluster delivery** | `make flux-push`, manifest edits | Diagnosis-first skill; implementation follows platform-engineer gates + `make validate`. |
+| **Git / cluster delivery** | `make flux-push`, manifest edits | Diagnosis-first skill; implementation follows the AGENTS.md gates + `make validate`. |
 
 ## Approval gates
 

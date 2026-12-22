@@ -14,7 +14,7 @@ remaining verification, and deferred work across duynhlab.
 | **Changes state** | Issues, relationships, labels, and Project fields |
 | **Evidence context** | Project and issue inventory inspected 2026-11-01; see linked trackers for current work |
 | **This page owns** | Work intake, selection, progress, and completion |
-| **Not this page** | [Design approval](../proposals/README.md), [release gates](../../AGENTS.md#build-test-deploy), or [PR text](../../.agents/skills/git-pr/SKILL.md) |
+| **Not this page** | [Design approval](../proposals/README.md), [release gates](../../AGENTS.md#build-test-deploy), or PR text (the duynhlab plugin's `git-pr` skill) |
 
 ## Choose the source of truth
 

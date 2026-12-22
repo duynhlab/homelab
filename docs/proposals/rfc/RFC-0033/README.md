@@ -428,7 +428,7 @@ Architecture review accepted these independent decisions on 2026-10-01. Adoption
 
 - [Research and source audit](./research.md)
 - [Repository proposal process](../../README.md)
-- [Platform-engineer operating procedure](../../../../.agents/skills/platform-engineer/SKILL.md)
+- [Platform-engineer operating procedure](https://github.com/duynhlab/homelab/blob/4d080563dc2e3f84137f4a249d0795b7f077fafa/.agents/skills/platform-engineer/SKILL.md)
 - [Local-stack E2E release audit](../../../../local-stack/docs/e2e-audit.md)
 - [Claude Code routines](https://code.claude.com/docs/en/routines)
 - [GitHub issue form syntax](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/syntax-for-issue-forms)

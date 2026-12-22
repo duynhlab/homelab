@@ -107,7 +107,7 @@ specific Kustomization or run `make sync`.
 | [`kong-gateway.md`](kong-gateway.md) | **Archived** — the previous gateway's guide, kept for reference |
 | [`keycloak.md`](keycloak.md) | The identity provider: deployment, realm import, database, reset procedure, signals |
 | [CI/CD](ci-cd/README.md) | Application-repo pipelines: standard, pipeline, branching and release, testing and quality gates, rulesets, workflow templates |
-| [Git commits and PRs](../../.agents/skills/git-pr/SKILL.md) | Current homelab branch names, commit and squash messages, PR titles and descriptions |
+| [Git commits and PRs](https://github.com/duynhlab/skills) | Branch names, commit and squash messages, PR titles and descriptions: the duynhlab plugin's `git-pr` skill |
 | [`kyverno.md`](kyverno.md) | Admission policy tiers, Audit→Enforce, PolicyExceptions |
 | [`mcp-servers.md`](mcp-servers.md) | VictoriaMetrics/Logs/Flux/Grafana MCP servers for AI-assisted ops |
 | [`gke-internal-dns.md`](gke-internal-dns.md) | **Reference only** — GKE + Cloud DNS patterns; not homelab topology |

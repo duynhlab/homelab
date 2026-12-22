@@ -16,7 +16,7 @@ and tag a version, how to ship a hotfix and how to roll back. The model is
 | **Release** | Promotion PR `dev` → `main` (merge commit), then an annotated tag `vX.Y.Z` on `main`. The tag adds `X.Y.Z` and `X.Y` to the digest `dev` built and the gates tested; nothing is rebuilt |
 | **Who decides what runs** | A pin pull request in `homelab` (`kubernetes/apps/services/<name>.yaml`, `image_tag`). Kind pins `sha-<short>` from `dev` |
 | **First release on this model** | 2026-12-17, all 13 repositories: promotions merged, `main` pushes reused the image, tag digests equal the tested digests ([#1693](https://github.com/duynhlab/homelab/issues/1693)) |
-| **Not this page** | What the CI jobs do ([Pipeline](pipeline.md)); branch protection ([Rulesets](rulesets.md)); homelab's own branches and commits ([git-pr skill](../../../.agents/skills/git-pr/SKILL.md)) |
+| **Not this page** | What the CI jobs do ([Pipeline](pipeline.md)); branch protection ([Rulesets](rulesets.md)); homelab's own branches and commits (the duynhlab plugin's `git-pr` skill) |
 
 ## The model
 

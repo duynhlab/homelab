@@ -10,7 +10,7 @@ description: >-
   recording that a design was accepted. Not for bug fixes, cleanups, dependency
   bumps, or narrow documentation corrections — those ship in a focused PR.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Homelab proposals (RFC / ADR)
@@ -21,10 +21,10 @@ step, and stop at that file's own gate. The lifecycle itself lives in
 restate the process, because a second copy of a checklist drifts from the one
 reviewers actually enforce.
 
-Read [platform-engineer](../platform-engineer/SKILL.md) first for repo scope,
-the `make validate` gate, and API truth. That skill decides *whether* a change
-needs a design record; this one decides *which* proposal file to write once it
-does.
+Read [AGENTS.md § Working in this repo](../../../AGENTS.md#working-in-this-repo)
+first for repo scope, the gate for each kind of change, and API truth. That
+section decides *whether* a change needs a design record; this skill decides
+*which* proposal file to write once it does.
 
 Three records answer three questions, so they do not merge: **research
 explains** how a mechanism works, the **RFC proposes** a target design, the
@@ -92,13 +92,13 @@ A few status facts that an agent trips on, each owned in full by `docs/proposals
 - Legacy index rows still reading `implementable` mean `Accepted`; do not
   bulk-rename live folders.
 - `docs/api/` sync happens when Adoption is `Complete` (or the RFC is
-  `implemented`) — the RFC process step says when, and platform-engineer § API
-  truth owns that sync for the implementer.
+  `implemented`) — the RFC process step says when, and the implementer syncs it
+  (AGENTS.md § Working in this repo, API truth).
 
 ## Stay out of the wrong workflow
 
 If the problem is still too vague to name a real-world trigger, do not reserve a
-number — that is platform-engineer's unclear-ask step, not a proposal yet.
+number — that is an investigation, not a proposal yet.
 
 The generic `documentation-and-adrs` and `spec-driven-development` skills default
 to `docs/decisions/` and their own templates, and their status vocabulary and

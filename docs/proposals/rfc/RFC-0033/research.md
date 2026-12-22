@@ -1001,7 +1001,7 @@ allowing an expert to jump directly to reference or operations.
 ### Homelab sources of truth
 
 - [`AGENTS.md`](../../../../AGENTS.md)
-- [Platform-engineer skill](../../../../.agents/skills/platform-engineer/SKILL.md)
+- [Platform-engineer skill](https://github.com/duynhlab/homelab/blob/4d080563dc2e3f84137f4a249d0795b7f077fafa/.agents/skills/platform-engineer/SKILL.md)
 - [Repository and platform index](../../../README.md)
 - [API contract index](../../../api/README.md)
 - [Application delivery](../../../platform/application-delivery.md)

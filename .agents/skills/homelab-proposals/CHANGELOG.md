@@ -6,6 +6,12 @@ Newest first.
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-22
+
+- Point at the duynhlab plugin's `git-pr` skill and AGENTS.md § Working in
+  this repo: `git-pr`, `git-worktrees` and `platform-engineer` left
+  homelab.
+
 ## [1.0.0] - 2026-11-01
 
 - Replace mandatory per-ADR trackers with outcome-based initiatives and optional

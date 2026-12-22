@@ -175,6 +175,16 @@ Skeleton (copy what you need):
 
 #### Docs
 
+- **Working rules and git skills moved to the duynhlab plugin.** The owner's
+  working rules, the runbooks and the `git-pr` and `git-worktrees` skills now
+  come from the [duynhlab/skills](https://github.com/duynhlab/skills) Claude
+  Code plugin, whose `platform-mode` router loads at session start.
+  `platform-engineer` is removed: its repository facts (which repo owns what,
+  `docs/api/` as API truth, matching the gate to the change, the Envoy Gateway
+  edge) moved to AGENTS.md § Working in this repo. The four `homelab-*`
+  skills stay here and point at the new homes. ADR-090 is amended in place:
+  the router and AGENTS.md dispatch to `homelab-docs` now.
+
 - **platform-engineer follows the dev/main release flow.** Its first owner
   rule described the old "merge, tag, then Kind" order; it now matches
   `docs/platform/ci-cd/branching-and-release.md`. Standing owner rules that

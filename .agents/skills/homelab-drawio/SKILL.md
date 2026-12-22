@@ -10,7 +10,7 @@ description: >-
   this skill only when Draw.io is asked for by name or a `.drawio` already
   exists. For a plain Mermaid diagram, do NOT use this skill.
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
 ---
 
 # homelab-drawio
@@ -58,8 +58,8 @@ scenario whose tiers, phases or product logos carry meaning. Branches (`alt`,
 2. **Verify deployed reality.** A diagram is an executable summary of the repo,
    not decoration.
    - Cross-check every box and edge against the manifests and
-     [`docs/api/`](../../../docs/api/README.md), the API source of truth (see the
-     [platform-engineer skill](../platform-engineer/SKILL.md)).
+     [`docs/api/`](../../../docs/api/README.md), the API source of truth (see
+     [AGENTS.md § Working in this repo](../../../AGENTS.md#working-in-this-repo)).
    - [`references/domains.md`](references/domains.md) says, per area, where to
      look and what is easy to get wrong.
    - Anything not deployed is `status: planned`: the generator dashes it and
@@ -192,8 +192,8 @@ skill-creator format; they are a judgement aid, not a gate.
   so.
 - **Never assert a path without evidence.** A packet path, a pooler or a
   hostname comes from the manifests, not from how such platforms usually look.
-- **Commit messages, branch names and PR text** follow [git-pr](../git-pr/SKILL.md).
-  Follow [platform-engineer's validation gates](../platform-engineer/SKILL.md#verification-and-release),
-  including `make validate` before every push. Commit the
+- **Commit messages, branch names and PR text** follow the duynhlab plugin's
+  `git-pr` skill. Run `make validate` before every push
+  ([AGENTS.md § Build, test, deploy](../../../AGENTS.md#build-test-deploy)). Commit the
   IR, the `.drawio` and its exports together. A source edit without a re-export
   ships a stale picture.

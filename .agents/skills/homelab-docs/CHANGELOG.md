@@ -6,6 +6,11 @@ Newest first.
 
 ## [Unreleased]
 
+## [1.3.2] - 2026-12-22
+
+- Conventions: no hub directory around a single page; a one-doc subsystem
+  lives in `docs/api/<subsystem>.md` with its Design record on top.
+
 ## [1.3.1] - 2026-12-22
 
 - Point at the duynhlab plugin's `git-pr` skill and AGENTS.md § Working in

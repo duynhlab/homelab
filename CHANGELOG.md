@@ -175,6 +175,10 @@ Skeleton (copy what you need):
 
 #### Docs
 
+- **No hub around a single page.** `homelab-docs` 1.3.2 adds the rule: a
+  subsystem with one doc lives in `docs/api/<subsystem>.md` with its Design
+  record on top; an area directory opens only when it holds several docs.
+
 - **Install the duynhlab plugin at user scope, switched off there.** AGENTS.md
   now gives the once-per-machine install: a `--scope project` install is
   recorded per folder path, so new worktrees loaded without the plugin; a user

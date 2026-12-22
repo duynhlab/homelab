@@ -1,0 +1,21 @@
+{
+  "docs/architecture/api/platform-api.drawio": 11,
+  "docs/architecture/api/product-cache-miss.drawio": 0,
+  "docs/architecture/databases/cdc.drawio": 3,
+  "docs/architecture/databases/topology.drawio": 29,
+  "docs/architecture/observability/clickhouse-engine.drawio": 4,
+  "docs/architecture/observability/delivery.drawio": 8,
+  "docs/architecture/observability/signal-flow.drawio": 15,
+  "docs/architecture/platform/rfc0011-access.drawio": 0,
+  "docs/architecture/platform/rfc0011-infrastructure.drawio": 0,
+  "docs/architecture/platform/rfc0011-network-osi.drawio": 0,
+  "docs/architecture/platform/rfc0011-platform-stack.drawio": 0,
+  "docs/architecture/platform/topology.drawio": 14,
+  "docs/architecture/secrets/pipeline.drawio": 1,
+  "docs/architecture/security/app-mesh.drawio": 5,
+  "docs/architecture/security/network-policies.drawio": 26,
+  "docs/architecture/security/tls-data-tier.drawio": 38,
+  "docs/architecture/security/tls-pki-edge.drawio": 7,
+  "docs/architecture/workflows/temporal-keda.drawio": 7,
+  "docs/architecture/workflows/temporal-worker-versions.drawio": 6
+}

@@ -267,6 +267,12 @@ Skeleton (copy what you need):
 
 #### CI
 
+- **CI checks the Draw.io diagrams.** A `diagrams` job runs the
+  `homelab-drawio` tests and `check_all.py`: every committed `.drawio` must
+  match its IR byte for byte, carry no quality-gate ERROR, and stay within its
+  warning count in `docs/architecture/validate-baseline.json`. Edgeless layer
+  maps no longer report every box as an orphan (skill 1.2.0).
+
 - **dev/main gates enforced** (gh-patcher #42; the 13 application
   repositories' `ci: harden the pipeline for the dev/main model` pull
   requests). In a repository with `dev`, `pr-checks / validate-pr` and

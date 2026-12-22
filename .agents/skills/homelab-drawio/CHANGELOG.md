@@ -6,6 +6,19 @@ Newest first.
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-22
+
+- Add `scripts/check_all.py` and run it in CI (`diagrams` job in `ci.yml`):
+  every committed `.drawio` must match its IR byte for byte, carry no ERROR,
+  and stay within its warning count in `docs/architecture/validate-baseline.json`
+  (174 warnings across 19 diagrams today). New diagrams still pass `--strict`.
+  Pin the Python dependencies in `requirements.txt`.
+- `connectivity.orphan_node` no longer fires on a diagram with no edges at all:
+  a layer or stack map places boxes without connecting them (66 false warnings
+  on the two RFC-0011 maps).
+- SKILL.md points the palette and the Mermaid default at `homelab-docs`
+  `references/conventions.md`, where they moved from AGENTS.md.
+
 ## [1.1.2] - 2026-12-22
 
 - Point the diagram-workflow links, script comments and the palette's

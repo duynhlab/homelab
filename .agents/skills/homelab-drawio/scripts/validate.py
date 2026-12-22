@@ -337,7 +337,9 @@ def gate_connectivity(d: Diagram) -> list[dict]:
         if back is not None and s < t and not (e.get("value") or "").strip() and not (back.get("value") or "").strip():
             out.append(finding("WARN", "connectivity.ambiguous_bidirectional", [e.get("id"), back.get("id")],
                                "opposite edges with no labels read as one two-way arrow", "label what flows each way"))
-    for c in d.cells:
+    # A diagram with no edges at all is a layer or stack map: its boxes are
+    # placed, not connected, so "has no edges" says nothing about any one of them.
+    for c in d.cells if edges else []:
         cid = c.get("id")
         if (d.is_vertex(c) and not d.is_frame(c) and not d.is_text(c) and not d.in_legend(cid)
                 and not d.is_edge_label(c) and (c.get("value") or "").strip() and cid not in touched):

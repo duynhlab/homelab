@@ -6,6 +6,19 @@ Newest first.
 
 ## [Unreleased]
 
+## [4.0.0] - 2026-12-22
+
+- Owner rule 1 follows the dev/main flow (ADR-091/092): Kind runs the `dev`
+  image, both gates pass on the exact SHAs, `dev` is promoted to `main` with a
+  merge commit and the tag resolves to the tested digest. It replaces "compose
+  audit on the PR head, merge, tag, then Kind as the final pass".
+- New owner rules from standing corrections: the owner decides merges, watch
+  CI after every push, dependency-PR triage, never run local-stack and Kind
+  together.
+- Drop the persona line, the contribution-workflow section and the release
+  text repeated from AGENTS.md; the skills map keeps only routes with a
+  homelab gate. 216 → 156 lines.
+
 ## [3.1.1] - 2026-11-04
 
 - The skills map names the renamed co-author bot, `duynhbot`.

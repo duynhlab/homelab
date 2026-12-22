@@ -175,6 +175,13 @@ Skeleton (copy what you need):
 
 #### Docs
 
+- **platform-engineer follows the dev/main release flow.** Its first owner
+  rule described the old "merge, tag, then Kind" order; it now matches
+  `docs/platform/ci-cd/branching-and-release.md`. Standing owner rules that
+  lived only in agent memory (merge decisions, CI watching, dependency-PR
+  triage, one stack at a time) are written down, and the text repeated from
+  AGENTS.md is gone (skill 4.0.0).
+
 - **Agent instructions are shorter.** AGENTS.md keeps repository facts and
   gates (153 lines, from 356); the docs, evidence, manifest-comment and
   diagram rules moved unchanged to `homelab-docs` `references/conventions.md`,

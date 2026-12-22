@@ -1,0 +1,13 @@
+{
+  "extraKnownMarketplaces": {
+    "duynhlab": {
+      "source": {
+        "source": "github",
+        "repo": "duynhlab/skills"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "duynhlab@duynhlab": true
+  }
+}

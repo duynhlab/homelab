@@ -9,10 +9,11 @@ IDE skills.
 The owner's working rules, the runbooks (release, gates, Kind, dependency
 review, ship) and the `git-pr` and `git-worktrees` skills come from the
 duynhlab Claude Code plugin, [duynhlab/skills](https://github.com/duynhlab/skills);
-its `platform-mode` router loads at session start. Install it once:
-`claude plugin marketplace add duynhlab/skills` then
-`claude plugin install duynhlab@duynhlab`. This file holds what is true of
-homelab itself.
+its `platform-mode` router loads at session start. The repository's
+`.claude/settings.json` declares the marketplace and enables the plugin, so
+Claude Code offers to install it when you trust the folder; personal
+permissions belong in `.claude/settings.local.json`. This file holds what is
+true of homelab itself.
 
 ## Project overview
 

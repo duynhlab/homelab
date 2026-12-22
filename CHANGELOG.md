@@ -175,6 +175,12 @@ Skeleton (copy what you need):
 
 #### Docs
 
+- **The duynhlab plugin is enabled by the repository.** `.claude/settings.json`
+  is now tracked and holds only the `duynhlab/skills` marketplace and
+  `enabledPlugins`, so a Claude Code session in homelab or any of its worktrees
+  gets the `platform-mode` router without a manual install. Personal
+  permissions move to the git-ignored `settings.local.json`.
+
 - **Working rules and git skills moved to the duynhlab plugin.** The owner's
   working rules, the runbooks and the `git-pr` and `git-worktrees` skills now
   come from the [duynhlab/skills](https://github.com/duynhlab/skills) Claude

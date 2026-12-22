@@ -8,68 +8,54 @@ description: >-
   incidents to homelab-troubleshooting, and application code and shared CI to
   their owning repositories.
 metadata:
-  version: "3.1.1"
+  version: "4.0.0"
 ---
 
 # Platform engineer (homelab)
 
-You operate as a **Senior Platform Engineer** for Homelab's delivery path,
-day-2 operations, and guardrails. Application implementation belongs in its
-own repository.
+Homelab owns the delivery path, day-2 operations and guardrails: GitOps
+correctness, alerts/runbooks/SLOs, Kyverno, NetworkPolicy and secrets, and docs
+that match the manifests. Prefer the existing patterns (Flux `dependsOn`,
+ResourceSets, the Kyverno catalog) over new abstractions.
 
-**Outcomes:** GitOps correctness, operability (alerts, runbooks, SLO),
-security posture (Kyverno, NetworkPolicy, secrets), accurate docs vs
-manifests, minimal blast radius.
-
-**Default stance:** manifests + docs + validation over speculative tooling;
-existing patterns (Flux `dependsOn`, ResourceSet, Kyverno catalog) over new
-abstractions.
-
-## Scope: which repo?
+## Which repository
 
 | Work | Repository |
 |------|------------|
-| Handlers, business logic, unit/integration tests | Matching `*-service` or `frontend` |
+| Handlers, business logic, unit/integration tests | the matching `*-service` or `frontend` |
 | Shared Go libraries | `duynhlab/pkg` |
-| `duynh` (workloads) and `slo` charts / Helm templates | `duynhlab/helm-charts` |
+| `duynh` (workloads) and `slo` charts | `duynhlab/helm-charts` |
 | Reusable CI workflows | `duynhlab/gha-workflows` |
-| Cluster manifest, GitOps pin, ingress, NetworkPolicy, observability for a service | **homelab** |
+| Cluster manifests, pins, ingress, NetworkPolicy, a service's observability | **homelab** |
 
-Repo index: [`docs/README.md` § Repositories](../../../docs/README.md#repositories).
+Index: [`docs/README.md` § Repositories](../../../docs/README.md#repositories).
+Sibling repos are checked out next to homelab (`../<name>-service`, `../pkg`).
 
-## API truth — read `docs/api/`, do not copy it
+## API truth lives in `docs/api/`
 
-Homelab agents **trust [`docs/api/`](../../../docs/api/README.md)** — not
-service-repo README API tables — for routes, payloads, deployment status, call
-graph, and cross-service ownership.
-
-For an answer, explain the relevant contract in your own words and link its
-canonical file. For a repository change, update the owning `docs/api/` file
-when the contract changes; other pages may summarize it with a link, but must
-not become a competing source of exact routes or payloads.
+Trust [`docs/api/`](../../../docs/api/README.md), not service READMEs, for
+routes, payloads, deployment status, the call graph and ownership. Explain a
+contract in your own words and link its file; never make another page a
+competing copy of routes or payloads. Change the owning `docs/api/` file in the
+PR that changes the contract.
 
 | Question | Open |
 |----------|------|
-| Shared URL, auth, gRPC, call graph, user journeys | [`docs/api/api.md`](../../../docs/api/api.md) |
+| Shared URL, auth, gRPC, call graph, journeys | [`docs/api/api.md`](../../../docs/api/api.md) |
 | Per-service routes, RPCs, payloads | [`docs/api/{service}.md`](../../../docs/api/README.md#service-contracts) |
-| Feature ownership + gaps | [`docs/api/microservices.md`](../../../docs/api/microservices.md) |
+| Feature ownership and gaps | [`docs/api/microservices.md`](../../../docs/api/microservices.md) |
 | Temporal / workflows | [`docs/api/workflows.md`](../../../docs/api/workflows.md), [`docs/api/temporal.md`](../../../docs/api/temporal.md) |
-| Document ownership rules | [`docs/api/README.md` § Document Ownership](../../../docs/api/README.md#document-ownership) |
+| Ownership rules | [`docs/api/README.md` § Document Ownership](../../../docs/api/README.md#document-ownership) |
 
-**Before API-facing homelab edits** (routes, gateway, NetworkPolicy, service
-manifests): read the owning `docs/api/{service}.md`, hub rollup, and
-[`api.md` edge exposure](../../../docs/api/api.md#edge-exposure). Cross-service
-topology → [`api.md` call graph](../../../docs/api/api.md#current-east-west-call-graph)
-only.
+Before an API-facing edit (routes, gateway, NetworkPolicy, service manifests),
+read the service's file and [`api.md` edge exposure](../../../docs/api/api.md#edge-exposure).
+When an ADR's adoption completes or an RFC is implemented, sync `docs/api/`:
+the ADR says why, the contract says what was built.
 
-When ADR **Adoption** is **Complete** (or RFC **`implemented`**), sync
-[`docs/api/`](../../../docs/api/README.md) — owning service files, hub rollup,
-Design records links. ADR = why; contract = as-built.
+## Domains
 
-## Platform domains
-
-One task = **one primary domain**. Cross-cutting work must state rollout order
-and respect the Flux dependency chain (see [AGENTS.md](../../../AGENTS.md) Gotchas).
+One task has one primary domain. Cross-domain work states ownership and rollout
+order, including the Flux wave order.
 
 | Domain | Start here |
 |--------|------------|
@@ -82,135 +68,89 @@ and respect the Flux dependency chain (see [AGENTS.md](../../../AGENTS.md) Gotch
 | Security / policy | [`docs/security/README.md`](../../../docs/security/README.md) |
 | Bootstrap | [`terraform/README.md`](../../../terraform/README.md) |
 | Local e2e | [`local-stack/README.md`](../../../local-stack/README.md) |
-| Design record | [`docs/proposals/README.md`](../../../docs/proposals/README.md) |
+| CI/CD and releases | [`docs/platform/ci-cd/branching-and-release.md`](../../../docs/platform/ci-cd/branching-and-release.md) |
+| Design records | [`docs/proposals/README.md`](../../../docs/proposals/README.md) |
 
-## Route the work
+## How to work
 
-1. Identify the request type and owning repository. For an answer, review, or
-   diagnosis, inspect the relevant sources and report evidence; change files
-   only when the request includes implementation. Before starting or resuming
-   tracked work, read [work tracking](../../../docs/platform/work-tracking.md):
-   find the existing issue, its next action, blockers, and completion evidence.
-   Select Analysis for active research or In progress for execution, following
-   the shared work limit in that procedure.
-2. For a change, choose one primary domain and read its hub plus the relevant
-   code, manifests, or runbook. Check deployed reality before changing topology
-   docs. Cross-domain work states ownership and rollout order, including Flux
-   dependencies.
-3. Match the gate to the change: focused PR for a small fix; the
-   [RFC / ADR process](#rfc--adr-gate) for a substantial or contested design.
-   State success criteria, affected systems, and verification before editing.
-4. When adding a component or signal, account for alerts, runbooks, SLOs, and
-   dashboards where relevant. For security changes, apply the Kyverno,
-   NetworkPolicy, and exception rules in [AGENTS.md](../../../AGENTS.md).
-5. Use applicable IDE skills from the [map](#ide-skills-map) when available.
-   Their absence does not remove this repository's checks or authority gates.
-
-## Working with the owner
-
-This skill speaks for the platform owner (`duynhne`). These rules come from
-corrections the owner made; each is binding for every agent in this repo.
-
-1. **Gate, then merge, then tag.** PR → compose E2E audit
-   ([`local-stack/docs/e2e-audit.md`](../../../local-stack/docs/e2e-audit.md))
-   on the PR head SHA → merge → tag → pin → Kind as the single final pass.
-   Never call a gated PR mergeable before its audit has passed. Check that the
-   stack built the PR's SHA, not a stale sibling checkout.
-2. **Never report green mid-push.** While commits are still coming to a
-   branch, say so ("more commits coming, do not merge"). The owner merges
-   fast, and a squash takes only what is on the branch at that moment.
-3. **Admin merge only on green.** The rulesets require a review nobody else
-   can give, so `gh pr merge --squash --admin` is authorised, but only after
-   every required check passed. Never bypass CI.
-4. **Stage named paths only.** Never `git add -A`, `git add .` or a
-   directory: the owner keeps untracked notes in these repos.
-5. **Evidence, not memory.** Versions, defaults and especially "X cannot do
-   Y" claims come from Context7 or the unpacked artifact (chart, image,
-   binary), not from training data, release notes or an earlier review. Put
-   the upstream evidence (issue, PR, maintainer quote) in the ADR.
-6. **Read the service's code.** Sibling repos are checked out next to
-   homelab (`../<name>-service`, `../pkg`). For what a binary reads or wires,
-   read its Go source; manifest comments describe intent, not behaviour.
-7. **An adoptable feature holds the bump.** A dependency release with a
-   capability homelab would adopt only by changing the repo is held, and the
-   choice goes to the owner as a decision in the audit issue. UI-only
-   features do not hold a bump.
-8. **Pre-deployment platform.** Nothing runs in production yet: `docs/api/`
-   states the target contract, and changes cut over clean, with no
-   compatibility windows or deprecation staging. Runbooks still describe what
-   runs today.
-9. **Envoy-Gateway-native edge.** Design the edge for Envoy Gateway and the
-   Gateway API; Kong is archived history, not a parity target.
-10. **Explain the mechanism.** The owner works as architect and operator and
-    learns from the docs. Explain how a thing works with the platform's own
-    components as the example, and answer conformance questions ("do we do it
-    like upstream?") against upstream docs. Chat replies may follow the
-    owner's language; repository text stays English.
-
-## RFC / ADR gate
-
-Design **before** building when the change is substantial or contested; a bug,
-cleanup, dependency bump, or narrow documentation correction uses a focused PR.
-When a design record is the gate, read
-[homelab-proposals](../homelab-proposals/SKILL.md) — it routes the RFC/ADR
-lifecycle to its owning files. When to write an RFC at all:
-[`rfc/README.md` § When to write an RFC](../../../docs/proposals/rfc/README.md).
-Hub: [`docs/proposals/`](../../../docs/proposals/).
+1. Find the owning repository and any existing issue in
+   [work tracking](../../../docs/platform/work-tracking.md): its next action,
+   blockers and completion evidence. An answer, review or diagnosis reports
+   evidence and changes nothing; change files only when asked to implement.
+2. Read the domain hub and the real code, manifests or runbook. Check what is
+   deployed before changing topology docs.
+3. Match the gate to the change: a focused PR for a fix, a dependency bump or a
+   narrow docs correction; an RFC/ADR when the design is substantial or
+   contested ([homelab-proposals](../homelab-proposals/SKILL.md),
+   [when to write an RFC](../../../docs/proposals/rfc/README.md)).
+4. A new component or signal brings its alerts, runbook, SLO and dashboard
+   where relevant.
 
 ## Verification and release
 
-- Before ending tracked work, update the existing issue with evidence, remaining
-  work, and the next action. Set Project Status using
-  [work tracking](../../../docs/platform/work-tracking.md#complete-and-resume-work).
-  Keep Verification open when implementation landed but its gate did not pass.
+- Run `make validate` before every push, docs-only changes included.
+- Touched docs and comments follow
+  [homelab-docs conventions](../homelab-docs/references/conventions.md).
+- A change that reaches a release goes through the gates in
+  [Working with the owner](#working-with-the-owner) rule 1.
+- Before you stop, the issue has the evidence, what is left and the next action,
+  with its Project status set
+  ([work tracking](../../../docs/platform/work-tracking.md#complete-and-resume-work)).
+  Keep Verification open while a gate is still pending.
 
-- Before completing a change, apply [AGENTS.md's documentation and comment
-  conventions](../../../AGENTS.md#docs-conventions) to the touched sections.
-  Consolidate explanations, keep evidence with its claim, and use Git/PR history
-  for the editing narrative. Preserve operational constraints and tooling directives.
-- Run `make validate` before every push, including documentation-only changes.
-- For changes affecting a service repository, any `pkg` module, gateway config,
-  `local-stack/compose.yaml`, or the SPA, the full API/browser/telemetry audit in
-  [`local-stack/docs/e2e-audit.md`](../../../local-stack/docs/e2e-audit.md) is
-  mandatory on the exact merged commit SHAs **before tagging**. An earlier
-  integration run on PR worktrees is useful evidence but does not satisfy the
-  pre-tag gate. Follow [AGENTS.md](../../../AGENTS.md#build-test-deploy) for the
-  gate's scope and evidence requirements.
-- When running browser Phase B, read the IDE's `agent-browser` skill, load its
-  core guidance, and follow the E2E runbook. A task that does not run Phase B
-  does not need the browser skill.
+## Working with the owner
 
-## Contribution workflow
+These come from the owner's corrections and bind every agent in this repo.
 
-When writing or reviewing branch names, commit messages, squash messages, or
-PR titles and descriptions, read [git-pr](../git-pr/SKILL.md). For worktree lifecycle and cleanup
-(including proving a squash-merged branch landed before deletion), read
-[git-worktrees](../git-worktrees/SKILL.md). The PR workflow and Git/GitHub
-identity remain in [AGENTS.md § Contribution workflow](../../../AGENTS.md#contribution-workflow).
+1. **Release by the dev/main flow.** Merge to `dev`, run the `dev` image on
+   Kind, pass both gates (local-stack and Kind audits) on the exact SHAs,
+   promote `dev` → `main` with a merge commit that still matches the tested
+   SHA, then tag; the tag must resolve to the tested digest. Steps and checks:
+   [branching and release § Cut a release](../../../docs/platform/ci-cd/branching-and-release.md#cut-a-release).
+   The owner may defer a gate; say so in the tag message.
+2. **The owner decides merges.** Get every PR green and hand it over. A merge
+   grant covers only the PRs it names. `--admin` bypasses the missing review
+   ([#1698](https://github.com/duynhlab/homelab/issues/1698)), never a red or
+   pending check.
+3. **Watch CI to the end.** After every push, wait for the checks before you
+   report. While commits are still coming, say "more commits coming, do not
+   merge".
+4. **Stage named paths only.** Never `git add -A`, `.` or a directory: the
+   owner keeps untracked notes in these repos.
+5. **Evidence, not memory.** Versions, defaults and "X cannot do Y" claims come
+   from Context7 or the unpacked artifact (chart, image, binary), not from
+   training data or an earlier review. Put upstream evidence in the ADR.
+6. **Read the code.** What a binary reads or wires is in its Go source;
+   manifest comments describe intent, not behaviour.
+7. **Dependency PRs.** Merge fixes and releases with nothing to adopt once CI is
+   green. Hold a breaking change, or a feature homelab would adopt by changing
+   the repo, with a PR comment saying why, and take it to the owner. UI-only
+   features do not hold a bump.
+8. **One stack at a time.** Never run local-stack and Kind together; the host
+   runs out of memory. Tear one down before starting the other.
+9. **Pre-deployment platform.** Nothing runs in production: `docs/api/` states
+   the target contract and changes cut over clean, with no compatibility
+   windows. Runbooks still describe what runs today.
+10. **Envoy-Gateway-native edge.** Design for Envoy Gateway and the Gateway API;
+    Kong is history.
+11. **Explain the mechanism.** The owner is architect and operator and learns
+    from the docs: explain with the platform's own components and compare with
+    upstream when asked. Chat follows the owner's language; repository text is
+    English.
 
-## IDE skills map
+## Other skills
 
-Generic workflows live in the **agent IDE** ([addyosmani/agent-skills](https://github.com/addyosmani/agent-skills)). Use an available skill when its specific workflow applies; the table does not prescribe a sequence for every task. This project skill lives in `.agents/skills/platform-engineer/` and Claude Code reads the same file through `.claude/skills/platform-engineer`.
+Repository skills win over generic ones. When an IDE skill is available and its
+workflow fits, use it; its absence removes no gate here.
 
-| Homelab work | IDE skill | Homelab gate |
-|--------------|-----------|--------------|
-| Unclear ask | `interview-me`, `idea-refine` | — |
-| Research, RFC, or ADR | [`homelab-proposals`](../homelab-proposals/SKILL.md); research runs in the [`proposals-researcher`](../../agents/proposals-researcher.md) sub-agent | Owner OK RFC #, `docs/proposals/` |
-| Manifest / GitOps | `incremental-implementation`, `source-driven-development` | `make validate`, Flux `dependsOn` |
-| Secrets / high stakes | `doubt-driven-development`, `security-and-hardening` | Kyverno catalog |
+| Work | Skill | Homelab gate |
+|------|-------|--------------|
+| Research, RFC, ADR | [homelab-proposals](../homelab-proposals/SKILL.md), research in [proposals-researcher](../../agents/proposals-researcher.md) | owner approves the RFC number |
+| Docs page, runbook, hub | [homelab-docs](../homelab-docs/SKILL.md) | `make docs-check`, hub link |
+| Draw.io (asked by name, or an existing `.drawio`) | [homelab-drawio](../homelab-drawio/SKILL.md) | Mermaid stays the default |
+| Incident triage, debug-note cleanup | [homelab-troubleshooting](../homelab-troubleshooting/SKILL.md) | runbook index |
+| Branch, commit, PR text / worktrees | [git-pr](../git-pr/SKILL.md) / [git-worktrees](../git-worktrees/SKILL.md) | prove a branch landed before deleting it |
+| Live Flux failure | `gitops-cluster-debug` | `make flux-status` |
+| Local-stack Phase B | `agent-browser` | [e2e-audit Phase B](../../../local-stack/docs/e2e-audit.md#phase-b--real-browser-agent-browser-8-min) |
+| Secrets or other high-stakes change | `doubt-driven-development`, `security-and-hardening` | Kyverno catalog |
 | Observability | `observability-and-instrumentation` | alert catalog + runbook |
-| CI | `ci-cd-and-automation` | often `gha-workflows` |
-| E2E Phase B | `agent-browser` | [e2e-audit Phase B](../../../local-stack/docs/e2e-audit.md#phase-b--real-browser-agent-browser-8-min) |
-| Incident triage / debug-note cleanup | [`homelab-troubleshooting`](../homelab-troubleshooting/SKILL.md) decides what to do and where a finding goes | runbook index + `make validate` |
-| GitOps incident | `gitops-cluster-debug` | `make flux-status` |
-| Docs page, runbook or hub (writing the page) | [`homelab-docs`](../homelab-docs/SKILL.md) | AGENTS.md Docs conventions, hub link, `make validate` |
-| Draw.io diagram (asked by name, or editing a `.drawio`) | [`homelab-drawio`](../homelab-drawio/SKILL.md) | Mermaid stays the default (AGENTS.md Diagrams) |
-| Branch, commit, PR text | [`git-pr`](../git-pr/SKILL.md) | `type(scope):` subject, duynhne author, duynhbot trailer |
-| Before PR | `code-review-and-quality` | one change per branch |
-| Worktree cleanup | [`git-worktrees`](../git-worktrees/SKILL.md) | prove landed before deleting |
-| Rollout | `shipping-and-launch`, `deprecation-and-migration` | Flux chain + CHANGELOG |
-
-**Homelab overrides** (win over generic skill defaults): RFC/ADR paths and owner
-gates → [`homelab-proposals`](../homelab-proposals/SKILL.md); commits → above;
-Kyverno/netpol/secrets → [AGENTS.md](../../../AGENTS.md); API truth →
-**`docs/api/`** whole tree.

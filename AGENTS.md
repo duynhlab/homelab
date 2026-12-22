@@ -10,10 +10,14 @@ The owner's working rules, the runbooks (release, gates, Kind, dependency
 review, ship) and the `git-pr` and `git-worktrees` skills come from the
 duynhlab Claude Code plugin, [duynhlab/skills](https://github.com/duynhlab/skills);
 its `platform-mode` router loads at session start. The repository's
-`.claude/settings.json` declares the marketplace and enables the plugin, so
-Claude Code offers to install it when you trust the folder; personal
-permissions belong in `.claude/settings.local.json`. This file holds what is
-true of homelab itself.
+`.claude/settings.json` declares the marketplace and enables the plugin;
+personal permissions belong in `.claude/settings.local.json`. Install it once
+per machine at user scope and switch it off there, so this repository and
+every worktree of it turn it on and other folders do not:
+`claude plugin install duynhlab@duynhlab --scope user` then
+`claude plugin disable duynhlab@duynhlab --scope user`. A `--scope project`
+install is tied to one folder path, so a new worktree would load without it.
+This file holds what is true of homelab itself.
 
 ## Project overview
 

@@ -3,7 +3,7 @@
 Single source of truth for: where the style preset and icon catalog live, how to
 resolve the Draw.io binary, and how the semantic palette maps a role to its
 fill/stroke/font. The palette itself lives in assets/homelab.json, which mirrors
-the Mermaid classDef in AGENTS.md -- edit them together.
+the Mermaid classDef in homelab-docs references/conventions.md -- edit them together.
 """
 from __future__ import annotations
 

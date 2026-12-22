@@ -2,8 +2,8 @@
 
 Cleanup mode consolidates stray debug/troubleshooting/known-issue scribbles into
 the one place that already owns them, **without erasing operational evidence**.
-Follow [AGENTS.md § Documentation history and evidence](../../../../AGENTS.md#documentation-history-and-evidence)
-and [§ Manifest comments](../../../../AGENTS.md#manifest-comments). The page
+Follow [homelab-docs conventions § Documentation history and evidence](../../homelab-docs/references/conventions.md#documentation-history-and-evidence)
+and [§ Manifest comments](../../homelab-docs/references/conventions.md#manifest-comments). The page
 edits themselves (runbook shape, verification, review pass) follow
 [homelab-docs](../../homelab-docs/SKILL.md); this file only decides where each
 note goes.

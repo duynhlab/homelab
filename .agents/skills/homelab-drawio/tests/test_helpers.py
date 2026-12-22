@@ -371,7 +371,7 @@ class TestValidateHouse(unittest.TestCase):
     def test_unlabelled_solid_edge_is_not_flagged(self):
         """A graph whose every arrow means one thing declares it in the legend.
 
-        Only AGENTS.md's dashed-edge rule is mechanical; labelling solid edges is
+        Only the diagram workflow's dashed-edge rule is mechanical; labelling solid edges is
         a judgement call on the review checklist.
         """
         _, warnings = self._errs(self._with_edge("edgeStyle=orthogonalEdgeStyle;"))

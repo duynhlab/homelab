@@ -10,7 +10,7 @@ ERRORS (exit 1):
   * image=data:image/svg...             -- headless export renders an empty box
   * a logo on a grouping frame          -- it labels the grouping, not a thing
   * a node styled planned (dashed + the planned stroke) whose label omits the
-                                           word 'planned' (AGENTS.md step 5)
+                                           word 'planned' (diagram workflow step 5)
 
 WARNINGS (exit 0, or 1 with --strict):
   * a label containing 'planned' on a node that is NOT dashed -- the other half
@@ -24,7 +24,7 @@ WARNINGS (exit 0, or 1 with --strict):
                                            what make a large diagram read heavy
   * no legend cell                       -- an architecture diagram needs one
   * no title cell                        -- a reader must see what they opened
-  * an unlabelled DASHED edge            -- AGENTS.md step 5: a dotted arrow
+  * an unlabelled DASHED edge            -- diagram workflow step 5: a dotted arrow
                                            means optional/indirect/planned/an
                                            exception, and must say which.
                                            Solid edges are left to the human
@@ -113,7 +113,7 @@ def check_file(path: str) -> tuple[list[str], list[str]]:
         if has_png and is_frame(style, cid, parents):
             errors.append(f"{path}#{cid}: logo on a grouping frame -- it labels the grouping, not a thing")
 
-        # Both halves of AGENTS.md step 5. A node drawn in the planned style must
+        # Both halves of diagram workflow step 5. A node drawn in the planned style must
         # say so (error -- the style is unambiguous). A node whose label says
         # 'planned' must be dashed (warning -- the word has innocent uses, so
         # legends and text annotations are exempt).

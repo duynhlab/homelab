@@ -1,6 +1,6 @@
 # Which diagram am I drawing?
 
-[AGENTS.md § Diagram workflow](../../../../AGENTS.md#diagram-workflow) step 1 says
+[homelab-docs conventions § Diagram workflow](../../homelab-docs/references/conventions.md#diagram-workflow) step 1 says
 to choose **one question**. This file makes that choosable: it names the five
 questions a homelab diagram may answer, and for each one says what goes in and —
 harder, and more often got wrong — what stays out.
@@ -58,7 +58,7 @@ process. When a question needs two levels, draw two diagrams and link them.
 
 A **historical** diagram says so in the surrounding text. A diagram of something
 not yet deployed follows the design record's status — the label table in
-[AGENTS.md § Diagram workflow](../../../../AGENTS.md#diagram-workflow) step 2 —
+[homelab-docs conventions § Diagram workflow](../../homelab-docs/references/conventions.md#diagram-workflow) step 2 —
 and `planned` nodes are dashed **and** carry the word.
 
 ## Sequence view
@@ -111,7 +111,7 @@ a reader has actually been unable to work out from a diagram:
    ways to satisfy this, and only one is mechanical: label the arrow, or, when
    *every* arrow in the diagram means the same thing, say so once in the legend
    and leave them bare. `validate_house.py` only enforces the dashed case
-   (AGENTS.md step 5), because a dotted arrow means optional, indirect, planned
+   (diagram workflow step 5), because a dotted arrow means optional, indirect, planned
    or an exception and the reader cannot guess which. Mixed meanings with no
    labels is the failure to avoid.
 7. **One level of abstraction.** No subsystem sitting beside a single process.

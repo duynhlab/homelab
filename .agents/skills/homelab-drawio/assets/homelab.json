@@ -1,7 +1,7 @@
 {
   "name": "homelab",
   "version": 2,
-  "_source": "Semantic colours mirror the Mermaid classDef palette in AGENTS.md (Docs conventions -> Diagram workflow, step 4). A Draw.io node and the Mermaid diagram beside it must read as one system, so fill/stroke/font are copied from the classDef verbatim, not re-invented. Change AGENTS.md and this file together. v2 (2026-09-28): soft tints — a light fill, the role hue on the stroke, dark text; every role clears 7:1 text contrast and 3:1 stroke contrast (checked with the WCAG formula). The saturated v1 fills with white text read as heavy on large diagrams.",
+  "_source": "Semantic colours mirror the Mermaid classDef palette in .agents/skills/homelab-docs/references/conventions.md (Diagram workflow, step 4). A Draw.io node and the Mermaid diagram beside it must read as one system, so fill/stroke/font are copied from the classDef verbatim, not re-invented. Change that file and this one together. v2 (2026-09-28): soft tints — a light fill, the role hue on the stroke, dark text; every role clears 7:1 text contrast and 3:1 stroke contrast (checked with the WCAG formula). The saturated v1 fills with white text read as heavy on large diagrams.",
   "font": {
     "fontFamily": "Helvetica",
     "fontSize": 11,

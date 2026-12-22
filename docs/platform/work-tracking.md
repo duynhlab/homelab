@@ -45,6 +45,32 @@ runtime gate. Historical audit reports remain evidence snapshots, not live queue
 Small self-contained PRs can stand alone. A follow-up that survives the current PR
 needs an issue. Do not create an issue solely to satisfy a PR template.
 
+### Name issues
+
+Use one bracketed prefix and an English title when creating or renaming issues:
+
+| Work | Title | GitHub issue type |
+|------|-------|-------------------|
+| Failure | `[Bug] <component and symptom>` | `Bug` |
+| Implementation, operations or audit | `[Task] <action and outcome>` | `Task` |
+| Documentation or research | `[Docs] <action and subject>` | `Task` |
+| Independent accepted ADR implementation tracker | `[ADR-NNN] <decision title>` | `adr` |
+| RFC implementation index | `[RFC-NNNN] <tracking purpose>` | `Task` |
+
+Use the matching [issue form](../../.github/ISSUE_TEMPLATE/); its title is a default,
+not an enforcement rule. Replace the ADR number placeholder. An RFC index uses
+`Task` and links its ADR trackers; it does not replace them or approve a design.
+ADR documentation obligations remain native `Task` sub-issues with the `[Docs]`
+prefix and the task form's acceptance and verification sections.
+
+The prefix helps readers scan titles; the native type supports filtering.
+Labels describe affected areas and other attributes. Preserve automation-owned
+labels. Native issue types classify work; `area/*` labels identify domains and one
+`priority/*` label ranks triaged work. Existing legacy labels remain compatible;
+new usage follows the [label policy](#labels).
+Track dependencies with native parent, sub-issue and blocked-by relationships
+rather than status flags in titles.
+
 ### Group work by outcome
 
 Use a parent issue labelled `epic` for a bounded initiative and native sub-issues

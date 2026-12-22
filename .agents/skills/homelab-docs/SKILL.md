@@ -7,7 +7,7 @@ description: >-
   page clearer, shorter, or less AI-sounding, while verifying every claim
   against the manifests, the running cluster, and the owning record.
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # Homelab docs
@@ -18,14 +18,14 @@ stand on its own when retrieved, and leave no unstated context.
 
 This skill owns how a page is written, edited and reviewed;
 [ADR-090](../../../docs/proposals/adr/ADR-090-homelab-docs-skill/README.md)
-records why it is a skill of its own. The repository
-conventions it builds on stay in their owners and are not restated here:
+records why it is a skill of its own. The rules it applies, and where
+they live:
 
-- [AGENTS.md § Docs conventions](../../../AGENTS.md#docs-conventions): English,
-  Mermaid by default, the house shape, **planned** vs deployed, synthesize
-  without third-party links, one hub per area, history and evidence rules.
-- [AGENTS.md § Diagram workflow](../../../AGENTS.md#diagram-workflow) and
-  [homelab-drawio](../homelab-drawio/SKILL.md) for diagrams.
+- [references/conventions.md](references/conventions.md): the repository-wide
+  rules (English, Mermaid by default, the house shape, **planned** vs deployed,
+  no third-party links, one hub per area, history and evidence, manifest
+  comments, the diagram workflow).
+- [homelab-drawio](../homelab-drawio/SKILL.md) for Draw.io diagrams.
 - [homelab-proposals](../homelab-proposals/SKILL.md) for research, RFC and
   ADR files; they have their own templates and gates.
 - [git-pr](../git-pr/SKILL.md) for the commit and PR text, and for the

@@ -1,0 +1,4 @@
+# Python dependencies of the scripts and tests, pinned to the versions the
+# committed diagrams were generated and checked with (CI installs these).
+jsonschema==4.26.0
+pyyaml==6.0.1

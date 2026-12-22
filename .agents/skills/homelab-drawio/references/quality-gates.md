@@ -15,7 +15,7 @@ python3 scripts/validate.py docs/architecture/platform/topology.drawio \
 | Severity | Means | Exit |
 |---|---|---|
 | **ERROR** | The diagram is broken or misleading. | 1 |
-| **WARN** | A readability or quality problem. | 0 (1 with `--strict`) |
+| **WARN** | A readability or quality problem. Existing diagrams are held to their baseline (`check_all.py`); new ones pass `--strict`. | 0 (1 with `--strict`) |
 | **INFO** | Something the gate could not check. | 0 |
 
 Every finding has the same shape, so a fix loop can act on it:

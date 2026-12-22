@@ -79,10 +79,36 @@ jobs:
       - name: Check changed docs pages
         run: ./scripts/docs-check.sh --no-mermaid
 
-  # 4. Final Status Notification
+  # 4. Draw.io diagrams: every IR still generates its committed .drawio byte for
+  # byte, no quality-gate ERROR, warnings within the baseline ratchet, and the
+  # skill's own tests. Layout comes from Graphviz, so the runner's apt dot must
+  # match the one the diagrams were generated with (2.43.0 on Ubuntu 24.04).
+  diagrams:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Graphviz and the Python dependencies
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq graphviz
+          dot -V
+          python3 -m venv /tmp/drawio
+          /tmp/drawio/bin/pip install -q -r .agents/skills/homelab-drawio/requirements.txt
+
+      - name: Skill tests
+        working-directory: .agents/skills/homelab-drawio
+        run: /tmp/drawio/bin/python -m unittest discover -s tests
+
+      - name: Committed diagrams
+        run: /tmp/drawio/bin/python .agents/skills/homelab-drawio/scripts/check_all.py
+
+  # 5. Final Status Notification
   notify:
     if: always()
-    needs: [pr-checks, validate, markdown-links]
+    needs: [pr-checks, validate, markdown-links, diagrams]
     uses: duynhlab/gha-workflows/.github/workflows/status.yml@main
     with:
       slack_channel_id: "C0AD82A9A74"

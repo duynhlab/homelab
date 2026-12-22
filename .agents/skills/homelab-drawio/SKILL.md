@@ -10,7 +10,7 @@ description: >-
   this skill only when Draw.io is asked for by name or a `.drawio` already
   exists. For a plain Mermaid diagram, do NOT use this skill.
 metadata:
-  version: "1.1.2"
+  version: "1.2.0"
 ---
 
 # homelab-drawio
@@ -35,7 +35,7 @@ Everything a step here *requires* is in this directory, plus the `drawio` CLI
 and Graphviz `dot`. Nothing in the workflow depends on another skill being
 installed.
 
-**Mermaid is the repo default** ([AGENTS.md](../../../AGENTS.md) Diagrams).
+**Mermaid is the repo default** ([diagram workflow](../homelab-docs/references/conventions.md#diagram-workflow)).
 Draw.io earns its extra weight only in two cases:
 - a large multi-domain overview;
 - an editable source someone will hand-tune.
@@ -94,7 +94,10 @@ scenario whose tiers, phases or product logos carry meaning. Branches (`alt`,
    python3 scripts/validate.py docs/architecture/<domain>/<name>.drawio --ir docs/architecture/<domain>/<name>.ir.yaml
    ```
    Fix every ERROR. Read each WARN and either fix it or be able to say why it
-   stays. A diagram embedded in a hub page passes `--strict`: no WARN left. Crossings are the WARN most worth reducing. The gates and the finding
+   stays; crossings are the WARN most worth reducing. A new diagram passes
+   `--strict`. An existing one may not carry more warnings than its entry in
+   `docs/architecture/validate-baseline.json`; after reducing them, lower the
+   entry with `scripts/check_all.py --update` in the same PR. The gates and the finding
    format are in [`references/quality-gates.md`](references/quality-gates.md).
 6. **Export and look.**
    ```bash
@@ -144,6 +147,7 @@ repo-root paths from the repo root.
 |---|---|
 | `scripts/doctor.py [--adding-icon]` | Preflight. Required: `drawio` (wrapped in `xvfb-run -a` without a display, `--no-sandbox` as root), Graphviz `dot`, PyYAML and jsonschema. Optional: Pillow for PNG quantizing, ImageMagick + `rsvg-convert` when adding icons. Also reports which font renders Helvetica. Install hints follow the OS |
 | `scripts/generate.py <ir> [-o <drawio>] [--check]` | IR → `.drawio`, deterministic: top-down, or a sequence view (`scripts/sequence.py`) for `question: sequence`. `--check` exits 1 when the file on disk is stale |
+| `scripts/check_all.py [--update]` | Every committed diagram: the `.drawio` matches its IR byte for byte, no ERROR, and warnings within the baseline ratchet (`--update` rewrites it). CI runs it |
 | `scripts/validate.py <drawio> [--ir <ir>] [--json] [--strict]` | The quality gates: house, structural, connectivity, geometry, typography, architecture. Findings as `{severity, rule_id, objects, message, fix}` |
 | `scripts/validate_house.py <file> [--strict]` | House rules alone. `validate.py` runs them as its first gate |
 | `scripts/icon_style.py style <name> --role <role>` | A paste-ready logo style for hand-drawn boxes (`dashed=1` added for `planned`) |
@@ -157,7 +161,10 @@ repo-root paths from the repo root.
 - the sequence view (order, step numbers, activation bars, phases, its gates).
 
 It also checks that **every committed `.ir.yaml` still generates its committed
-`.drawio` byte for byte**. It needs no network and no `drawio` binary. The
+`.drawio` byte for byte**. The `diagrams` job in `.github/workflows/ci.yml` runs
+the suite and `check_all.py` on every pull request, on Ubuntu 24.04 with apt's
+Graphviz (2.43.0, the version the layouts come from) and the Python versions
+pinned in [`requirements.txt`](requirements.txt). It needs no network and no `drawio` binary. The
 generator tests skip without `dot`; the sequence tests need none. Run the suite after touching `scripts/`,
 `assets/` or `schema/`. `evals/evals.json` holds end-to-end authoring evals in
 skill-creator format; they are a judgement aid, not a gate.
@@ -165,9 +172,10 @@ skill-creator format; they are a judgement aid, not a gate.
 ## Guardrails
 
 - **The palette is not invented here.** Node colours mirror the Mermaid
-  `classDef` in AGENTS.md, so a Draw.io diagram and the Mermaid beside it read as
-  one system. The single source is [`assets/homelab.json`](assets/homelab.json);
-  change it and AGENTS.md together.
+  `classDef` in the [diagram workflow](../homelab-docs/references/conventions.md#diagram-workflow),
+  so a Draw.io diagram and the Mermaid beside it read as one system. The single
+  source is [`assets/homelab.json`](assets/homelab.json); change it and the
+  conventions together.
 - **PNG logos, comma-joined.** Write `image=data:image/png,<base64>`. Never
   `;base64,`, which truncates the style, and never an SVG data URI, which exports
   blank. The generator and `icon_style.py` get this right; hand-rolling does not.

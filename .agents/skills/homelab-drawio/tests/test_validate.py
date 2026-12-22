@@ -85,7 +85,13 @@ class TestGates(unittest.TestCase):
         self.assertIn("connectivity.dangling_edge", rules(run(box("a", 0, 100), cell), "ERROR"))
 
     def test_orphan_node_warns(self):
-        self.assertIn("connectivity.orphan_node", rules(run(box("a", 0, 100)), "WARN"))
+        f = run(box("a", 0, 100), box("b", 0, 240), box("c", 300, 100), edge("e", "a", "b"))
+        self.assertIn("connectivity.orphan_node", rules(f, "WARN"))
+
+    def test_edgeless_layer_map_has_no_orphans(self):
+        """A stack or layer map places boxes without connecting them."""
+        f = run(box("a", 0, 100), box("b", 0, 240), box("c", 300, 100))
+        self.assertNotIn("connectivity.orphan_node", rules(f))
 
     def test_overlap(self):
         f = run(box("a", 0, 100), box("b", 60, 110), edge("e", "a", "b"))

@@ -11,6 +11,12 @@ task produced the change.
 - **Be accurate to the deployed reality.** Mark designed-but-not-yet-deployed things as **planned** (don't describe targets as current); cross-check claims against the manifests.
 - **Synthesize external material in-house** — learn from articles/newsletters, then write it in our own words + Mermaid; **don't embed third-party links** (official product docs already in a References section are fine).
 - One hub per area; link every new doc from [`docs/README.md`](../../../../docs/README.md) and the area index.
+- **No hub around a single page.** A subsystem with one doc gets one
+  `docs/api/<subsystem>.md` that opens with a Design record row (RFC and ADR
+  links), not a new area directory with a README wrapping it. Open a directory
+  only when the area has several docs. **Why:** the payment docs (#434, #435)
+  started as `docs/payments/{README,reconciliation}.md` and were folded into
+  `docs/api/payments.md`; a one-page hub is only indirection.
 - **New pages start from [`docs/_templates/`](../../../../docs/_templates/README.md)** (the ADR-083 reader contracts: tutorial, how-to, reference, explanation) or the area's own template. Run `make docs-check` before pushing a docs change; CI runs the same script on the changed pages.
 - **RFC domain spin-off:** when an owner promotes research to `docs/<area>/<topic>/README.md`, use the house shape above, English only, link `RFC-NNNN/research.md` + `RFC-NNNN/README.md`. Diagrams may repeat research — keep labels accurate to deployed vs **planned** reality.
 

@@ -175,6 +175,12 @@ Skeleton (copy what you need):
 
 #### Docs
 
+- **Install the duynhlab plugin at user scope, switched off there.** AGENTS.md
+  now gives the once-per-machine install: a `--scope project` install is
+  recorded per folder path, so new worktrees loaded without the plugin; a user
+  install disabled in user settings is turned on by this repository's
+  settings in every worktree and stays off elsewhere.
+
 - **The duynhlab plugin is enabled by the repository.** `.claude/settings.json`
   is now tracked and holds only the `duynhlab/skills` marketplace and
   `enabledPlugins`, so a Claude Code session in homelab or any of its worktrees

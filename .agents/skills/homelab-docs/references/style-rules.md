@@ -51,7 +51,7 @@ narrate how it changed: avoid `no longer`, `previously`, `has been removed`,
 `renamed`, `legacy`, and `now` used as a change marker. Release changes go in
 `CHANGELOG.md`; design rationale goes in the owning RFC or ADR.
 
-Keep, per [AGENTS.md § Documentation history and evidence](../../../../AGENTS.md#documentation-history-and-evidence):
+Keep, per [conventions § Documentation history and evidence](conventions.md#documentation-history-and-evidence):
 
 - Dates on decisions, incidents, releases and measurements.
 - Verification records beside the claim they support: scope, date, source or

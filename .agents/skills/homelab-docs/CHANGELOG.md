@@ -6,6 +6,13 @@ Newest first.
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-22
+
+- Add `references/conventions.md`: the repository-wide docs conventions,
+  documentation history and evidence, manifest comments and the diagram
+  workflow, moved out of AGENTS.md unchanged so the skill owns the rules it
+  writes to. SKILL.md and `style-rules.md` link there.
+
 ## [1.2.0] - 2026-11-01
 
 - Add `references/teaching.md`: layer a page basic → complex with the

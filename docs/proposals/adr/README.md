@@ -139,7 +139,7 @@ flowchart LR
    modes (observability, databases, or other area — not a single root path).
 
 For tracker and sub-issue titles, follow the repository
-[issue naming convention](../../../AGENTS.md#issue-naming).
+[issue naming convention](../../platform/work-tracking.md#name-issues).
 
 ### Working log
 

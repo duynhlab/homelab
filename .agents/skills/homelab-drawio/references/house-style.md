@@ -5,13 +5,13 @@ Draw.io diagram and the Mermaid diagram beside it use the **same semantic
 colours**, so a reader learns the palette once. The machine-readable source is
 [`../assets/homelab.json`](../assets/homelab.json); this file explains how to
 apply it. When they disagree, the JSON wins — and the JSON must track the Mermaid
-`classDef` block in [AGENTS.md § Diagram workflow](../../../../AGENTS.md#diagram-workflow)
+`classDef` block in [homelab-docs conventions § Diagram workflow](../../homelab-docs/references/conventions.md#diagram-workflow)
 (step 4).
 
 ## Semantic palette
 
 Each role carries a fill, a stroke, and the font colour that stays legible on
-that fill — all three copied from the AGENTS.md `classDef` verbatim.
+that fill — all three copied from the conventions `classDef` verbatim.
 
 **v2 soft tints (2026-09-28).** A light fill, the role hue on the stroke, dark
 text. v1 filled boxes with the saturated role colour and white text; on a
@@ -265,7 +265,7 @@ control edges (a delivery graph): there they are the flow.
   preset with the role's fill/stroke/font.
 - **`planned` boxes must carry `dashed=1;` in the style as well as the word
   "planned" in the label** — both halves, per
-  [AGENTS.md § Diagram workflow](../../../../AGENTS.md#diagram-workflow) step 5.
+  [homelab-docs conventions § Diagram workflow](../../homelab-docs/references/conventions.md#diagram-workflow) step 5.
   `icon_style.py style --role planned` adds `dashed=1` for you; `plain_style` is
   a raw template, so add it by hand there. `validate_house.py` errors on a
   planned-styled box whose label omits the word, and warns on a label that says

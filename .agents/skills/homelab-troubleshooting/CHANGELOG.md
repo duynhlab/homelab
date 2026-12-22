@@ -6,6 +6,11 @@ Newest first.
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-12-22
+
+- Point docs-hygiene at `homelab-docs` `references/conventions.md` for the
+  history, evidence and manifest-comment rules moved from AGENTS.md.
+
 ## [0.2.1] - 2026-12-04
 
 - PostgreSQL domain: pg_stat_ch decodes ZSTD responses since v0.4.1, so the

@@ -6,6 +6,12 @@ Newest first.
 
 ## [Unreleased]
 
+## [1.1.2] - 2026-12-22
+
+- Point the diagram-workflow links, script comments and the palette's
+  `_source` at `homelab-docs` `references/conventions.md`, where the rules
+  moved from AGENTS.md.
+
 ## [1.1.1] - 2026-12-16
 
 - `export.py` and `generate.py` give every `drawio`, `dot` and ImageMagick

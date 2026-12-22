@@ -175,6 +175,12 @@ Skeleton (copy what you need):
 
 #### Docs
 
+- **Agent instructions are shorter.** AGENTS.md keeps repository facts and
+  gates (153 lines, from 356); the docs, evidence, manifest-comment and
+  diagram rules moved unchanged to `homelab-docs` `references/conventions.md`,
+  issue naming to `docs/platform/work-tracking.md`, and the wave chain to a
+  pointer at `docs/platform/setup.md`. CLAUDE.md only imports AGENTS.md.
+
 - **CI/CD pages match the enforced gates.** `standard.md`, `rulesets.md`,
   `branching-and-release.md` and `pipeline.md` describe the required
   `pr-checks` and `gitleaks` checks, merge-commit-only `main` (hotfixes

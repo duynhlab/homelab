@@ -185,7 +185,7 @@ preventing drift, or executable examples cannot be isolated safely.
 - [RFC-0033](../../rfc/RFC-0033/)
 - [RFC-0033 research](../../rfc/RFC-0033/research.md)
 - [Documentation index](../../../README.md)
-- [Platform-engineer skill](../../../../.agents/skills/platform-engineer/SKILL.md)
+- [Platform-engineer skill](https://github.com/duynhlab/homelab/blob/4d080563dc2e3f84137f4a249d0795b7f077fafa/.agents/skills/platform-engineer/SKILL.md)
 
 ## Amendments
 

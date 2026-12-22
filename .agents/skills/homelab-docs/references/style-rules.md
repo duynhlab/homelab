@@ -11,7 +11,7 @@
 
 ## Voice
 
-Follow the sentence rules in [git-pr § Writing style](../../git-pr/SKILL.md#writing-style):
+Follow the sentence rules in the duynhlab plugin's `git-pr` skill (§ Writing style):
 active voice, one topic per sentence, 25 words for a description and 20 for a
 step, one meaning per term. In addition:
 

@@ -6,6 +6,12 @@ Newest first.
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-22
+
+- Point at the duynhlab plugin's `git-pr` skill and AGENTS.md § Working in
+  this repo: `git-pr`, `git-worktrees` and `platform-engineer` left
+  homelab.
+
 ## [1.3.0] - 2026-12-22
 
 - Add `references/conventions.md`: the repository-wide docs conventions,

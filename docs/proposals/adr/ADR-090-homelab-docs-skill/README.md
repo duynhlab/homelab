@@ -1,8 +1,9 @@
 # ADR-090: Keep the Documentation Procedure in a Dedicated homelab-docs Skill
 
 > **Decision summary:** We will keep the procedure for writing, editing and
-> reviewing documentation in the `homelab-docs` project skill, with
-> `platform-engineer` as the dispatcher that routes to it, because one skill
+> reviewing documentation in the `homelab-docs` project skill, with a
+> dispatcher that routes to it (now the duynhlab plugin's `platform-mode`
+> router and the AGENTS.md Reference table), because one skill
 > carrying both the operating procedure and the writing procedure stopped
 > fitting in an agent's working context. We accept a second project skill in
 > exchange for a docs procedure an agent loads only when it writes a page.
@@ -14,7 +15,7 @@
 | **Owners** | `duynhne` |
 | **Deciders** | `duynhne` |
 | **Scope** | Where the homelab documentation procedure lives among the project skills |
-| **Affected components** | `.agents/skills/homelab-docs/`, `.agents/skills/platform-engineer/`, ADR-083 |
+| **Affected components** | `.agents/skills/homelab-docs/`, the dispatcher (`platform-engineer` until 2026-12-22, then the duynhlab plugin's `platform-mode` router and `AGENTS.md`), ADR-083 |
 | **Related RFC** | [RFC-0033](../../rfc/RFC-0033/) |
 | **Related research** | [research.md](../../rfc/RFC-0033/research.md) |
 | **Supersedes** | [ADR-083](../ADR-083-documentation-steward/) in part: only the clause "Homelab will not create a second project documentation skill" |
@@ -63,19 +64,21 @@ departs from ADR-083. `docs/_templates/` does not exist yet.
 ## Decision
 
 We will keep the documentation procedure in `.agents/skills/homelab-docs/`.
-`platform-engineer` stays the dispatcher. Its IDE skills map routes every page,
-runbook and hub edit to `homelab-docs`, and it does not restate the docs rules.
+The dispatcher routes every page, runbook and hub edit to `homelab-docs` and
+does not restate the docs rules. Since 2026-12-22 the dispatcher is the
+duynhlab plugin's `platform-mode` router together with the `AGENTS.md`
+Reference table; `platform-engineer` held that role before.
 
 `homelab-docs` builds on `AGENTS.md § Docs conventions` and does not copy it.
 When the ADR-083 templates exist under `docs/_templates/`, `homelab-docs`
-points to them; `platform-engineer` does not.
+points to them; the dispatcher does not.
 
 ### Decision rules
 
 | Rule | Required behavior |
 |------|-------------------|
 | **Ownership** | `homelab-docs` owns how a page is written, verified, edited and reviewed |
-| **Dispatch** | `platform-engineer` routes docs work to `homelab-docs` and holds no docs procedure itself |
+| **Dispatch** | The dispatcher routes docs work to `homelab-docs` and holds no docs procedure itself |
 | **Conventions** | Repository-wide docs rules stay in `AGENTS.md`; the skill links them |
 | **Boundary** | `homelab-proposals` owns research, RFC and ADR files; `homelab-troubleshooting` decides where an incident finding goes, and `homelab-docs` writes the page |
 
@@ -126,7 +129,7 @@ does not split authority.
 
 | Requirement | Verification |
 |-------------|--------------|
-| One owner | `platform-engineer/SKILL.md` contains no docs procedure, only the routing row |
+| One owner | `AGENTS.md` and the `platform-mode` router contain no docs procedure, only the routing row |
 | No copied conventions | `homelab-docs` links `AGENTS.md § Docs conventions` instead of restating it |
 
 ## Revisit triggers
@@ -142,7 +145,8 @@ A changed decision requires a new ADR that supersedes this one.
 - [ADR-083](../ADR-083-documentation-steward/)
 - [RFC-0033](../../rfc/RFC-0033/)
 - [homelab-docs skill](../../../../.agents/skills/homelab-docs/SKILL.md)
-- [platform-engineer skill](../../../../.agents/skills/platform-engineer/SKILL.md)
+- [platform-engineer skill, last version before its removal](https://github.com/duynhlab/homelab/blob/4d080563dc2e3f84137f4a249d0795b7f077fafa/.agents/skills/platform-engineer/SKILL.md)
+- [duynhlab/skills](https://github.com/duynhlab/skills), the plugin whose `platform-mode` router dispatches now
 
 ## History
 
@@ -151,3 +155,4 @@ A changed decision requires a new ADR that supersedes this one.
 | 2026-11-01 | Proposed / Partial | Records the `homelab-docs` skill shipped in #1474 as a partial supersede of ADR-083 |
 | 2026-11-01 | Proposed / Complete | `docs/_templates/` exists and homelab-docs 1.2.0 routes every shape to its template |
 | 2026-11-01 | Accepted / Complete | Owner accepted the decision; ADR-083 records the partial supersede; tracking issue #1477 opened |
+| 2026-12-22 | Accepted / Complete | Amended in place: `platform-engineer` left homelab; its working rules became the duynhlab plugin's principles and runbooks, its repository facts moved to `AGENTS.md § Working in this repo`, and the plugin's `platform-mode` router plus the `AGENTS.md` Reference table took over the dispatch. `homelab-docs` stays in homelab |

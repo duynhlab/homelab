@@ -12,7 +12,7 @@ description: >-
   docs. Not for application code (owned by service repos) or new runbook alerts
   without a backing rule.
 metadata:
-  version: "0.2.2"
+  version: "0.2.3"
 ---
 
 # Homelab troubleshooting
@@ -22,8 +22,8 @@ evidence first, and keep what you learn in the one place that already owns it.
 This skill does not reproduce procedures — it points at them and guards the
 boundaries.
 
-Read [platform-engineer](../platform-engineer/SKILL.md) first for repo scope and
-the `make validate` gate. Application code lives in service repos; `docs/api/`
+Read [AGENTS.md § Working in this repo](../../../AGENTS.md#working-in-this-repo)
+first for repo scope and the gates. Application code lives in service repos; `docs/api/`
 is the API source of truth.
 
 ## Pick the entry mode
@@ -93,8 +93,8 @@ that owns it. Check them before forming a new hypothesis.
    Write or edit the page itself through [homelab-docs](../homelab-docs/SKILL.md),
    which owns every doc edit (runbook shape, verification, review).
 
-For a fix that edits manifests, follow [platform-engineer's gates](../platform-engineer/SKILL.md#verification-and-release)
-and [git-pr](../git-pr/SKILL.md). Diagrams stay Mermaid (AGENTS.md).
+For a fix that edits manifests, run `make validate` before every push and
+write the commit and PR text with the duynhlab plugin's `git-pr` skill. Diagrams stay Mermaid (AGENTS.md).
 
 ## References
 

@@ -7,7 +7,7 @@ description: >-
   page clearer, shorter, or less AI-sounding, while verifying every claim
   against the manifests, the running cluster, and the owning record.
 metadata:
-  version: "1.3.0"
+  version: "1.3.1"
 ---
 
 # Homelab docs
@@ -28,8 +28,8 @@ they live:
 - [homelab-drawio](../homelab-drawio/SKILL.md) for Draw.io diagrams.
 - [homelab-proposals](../homelab-proposals/SKILL.md) for research, RFC and
   ADR files; they have their own templates and gates.
-- [git-pr](../git-pr/SKILL.md) for the commit and PR text, and for the
-  sentence rules that commit bodies and pages share.
+- The duynhlab plugin's `git-pr` skill for the commit and PR text, and for
+  the sentence rules that commit bodies and pages share.
 
 ## Choose a workflow
 

@@ -6,9 +6,13 @@ live in the skills under `.agents/skills/` (Claude Code finds them through the
 per rule: link to it, don't restate it. Repository conventions win over generic
 IDE skills.
 
-Start non-trivial work with
-[platform-engineer](.agents/skills/platform-engineer/SKILL.md): operating
-procedure, the owner's working rules, API trust and domain routing.
+The owner's working rules, the runbooks (release, gates, Kind, dependency
+review, ship) and the `git-pr` and `git-worktrees` skills come from the
+duynhlab Claude Code plugin, [duynhlab/skills](https://github.com/duynhlab/skills);
+its `platform-mode` router loads at session start. Install it once:
+`claude plugin marketplace add duynhlab/skills` then
+`claude plugin install duynhlab@duynhlab`. This file holds what is true of
+homelab itself.
 
 ## Project overview
 
@@ -103,11 +107,34 @@ Never loosen the policy. Catalog:
   `kubernetes/apps/services/<name>.yaml` with its domain label
   ([guide](docs/platform/application-delivery.md)).
 
+## Working in this repo
+
+- **Which repository.** Handlers, logic and their tests live in the matching
+  `*-service` or `frontend` repo; shared Go libraries in `duynhlab/pkg`; the
+  `duynh` and `slo` charts in `duynhlab/helm-charts`; reusable CI in
+  `duynhlab/gha-workflows`. Cluster manifests, pins, ingress, NetworkPolicy and
+  a service's observability live here. Sibling repos sit next to homelab
+  (`../<name>-service`, `../pkg`).
+- **API truth is `docs/api/`**, not service READMEs: routes, payloads, the call
+  graph and ownership. Explain a contract in your own words and link its file;
+  change the owning `docs/api/` file in the PR that changes the contract. Before
+  an API-facing edit (routes, gateway, NetworkPolicy, service manifests), read
+  the service's file and [`api.md` edge exposure](docs/api/api.md#edge-exposure).
+- **One primary domain per task**; cross-domain work states ownership and the
+  Flux wave order. Start from the domain hub in [Reference](#reference).
+- **Match the gate to the change:** a focused PR for a fix, a bump or a narrow
+  docs correction; an RFC/ADR when the design is substantial or contested
+  ([homelab-proposals](.agents/skills/homelab-proposals/SKILL.md)). A new
+  component or signal brings its alerts, runbook, SLO and dashboard.
+- **The edge is Envoy Gateway and the Gateway API**; Kong is history.
+- **Before you stop**, the tracking issue has the evidence, what is left and the
+  next action ([work tracking](docs/platform/work-tracking.md#complete-and-resume-work)).
+
 ## Contribution workflow
 
 - Never push to `main`: branch, PR, squash-merge. Branch names, commit and PR
-  text follow [git-pr](.agents/skills/git-pr/SKILL.md); worktrees follow
-  [git-worktrees](.agents/skills/git-worktrees/SKILL.md).
+  text follow the plugin's `git-pr` skill; worktrees follow its
+  `git-worktrees` skill.
 - Commits are authored `duynhne <108656040+duynhne@users.noreply.github.com>`
   (pass `--author`; agent machines default to the bot) with one trailer,
   `Co-Authored-By: duynhbot <bot@duynh.me>`. Run `gh auth switch --user duynhne`
@@ -139,15 +166,17 @@ write and review docs with that skill.
 
 | Topic | Start here |
 |-------|-----------|
-| Agent operating procedure | [platform-engineer](.agents/skills/platform-engineer/SKILL.md) |
+| Working rules and runbooks | the duynhlab plugin's `platform-mode` router ([duynhlab/skills](https://github.com/duynhlab/skills)) |
 | Writing, editing and reviewing docs | [homelab-docs](.agents/skills/homelab-docs/SKILL.md) |
 | RFC / ADR lifecycle | [homelab-proposals](.agents/skills/homelab-proposals/SKILL.md), research via the [proposals-researcher](.agents/agents/proposals-researcher.md) sub-agent |
 | Incidents and debug-note cleanup | [homelab-troubleshooting](.agents/skills/homelab-troubleshooting/SKILL.md) |
 | Draw.io diagrams | [homelab-drawio](.agents/skills/homelab-drawio/SKILL.md) |
-| Branches, commits, PRs / worktrees | [git-pr](.agents/skills/git-pr/SKILL.md) / [git-worktrees](.agents/skills/git-worktrees/SKILL.md) |
+| Branches, commits, PRs / worktrees | the plugin's `git-pr` / `git-worktrees` skills |
 | Work intake, labels, issue names | [work tracking](docs/platform/work-tracking.md) |
 | Setup and the wave graph | [`docs/platform/setup.md`](docs/platform/setup.md) |
 | API | [`docs/api/api.md`](docs/api/api.md), [`docs/api/README.md`](docs/api/README.md#service-contracts) |
 | Observability / alerts | [`docs/observability/README.md`](docs/observability/README.md), [alert catalog](docs/observability/alerting/alert-catalog.md) |
 | Databases / secrets / edge | [databases](docs/databases/architecture.md), [secrets](docs/secrets/README.md), [envoy-gateway](docs/platform/envoy-gateway.md) |
+| Controllers / security / bootstrap | [`kubernetes/infra/README.md`](kubernetes/infra/README.md), [`docs/security/README.md`](docs/security/README.md), [`terraform/README.md`](terraform/README.md) |
+| Local e2e / CI/CD and releases | [`local-stack/README.md`](local-stack/README.md), [branching and release](docs/platform/ci-cd/branching-and-release.md) |
 | Docs index / proposals | [`docs/README.md`](docs/README.md), [`docs/proposals/`](docs/proposals/) |

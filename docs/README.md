@@ -494,7 +494,7 @@ most of what the rest of the platform does; all are `Accepted` and adopted.
 - [Kind E2E audit](./platform/kind-e2e-audit.md) - The **cluster gate**: K0–K6 runbook proving Flux delivered the pinned images, admission/secrets/isolation, the real edge, and cluster-only telemetry. Twin of the [Compose E2E audit](../local-stack/docs/e2e-audit.md)
 - [Application Delivery](./platform/application-delivery.md) - ResourceSet patterns & templates
 - [cert-manager + Flux](./secrets/cert-manager.md) - TLS with Let's Encrypt, HelmRelease, and trust-manager CA bundle distribution (§11)
-- [CI/CD](./platform/ci-cd/README.md) - Hub for the application repositories' pipelines: the [standard](./platform/ci-cd/standard.md) (MUST/SHOULD rules and gaps), the [pipeline](./platform/ci-cd/pipeline.md), [branching and release](./platform/ci-cd/branching-and-release.md) (`dev` + `main` per [ADR-091](./proposals/adr/ADR-091-dev-and-main-branch-promotion/README.md); a release tags the tested image per [ADR-092](./proposals/adr/ADR-092-promote-the-tested-image-on-release/README.md)), [testing and quality gates](./platform/ci-cd/testing-and-quality.md) and [rulesets](./platform/ci-cd/rulesets.md). Homelab's own branches and commits live in the [git-pr skill](../.agents/skills/git-pr/SKILL.md)
+- [CI/CD](./platform/ci-cd/README.md) - Hub for the application repositories' pipelines: the [standard](./platform/ci-cd/standard.md) (MUST/SHOULD rules and gaps), the [pipeline](./platform/ci-cd/pipeline.md), [branching and release](./platform/ci-cd/branching-and-release.md) (`dev` + `main` per [ADR-091](./proposals/adr/ADR-091-dev-and-main-branch-promotion/README.md); a release tags the tested image per [ADR-092](./proposals/adr/ADR-092-promote-the-tested-image-on-release/README.md)), [testing and quality gates](./platform/ci-cd/testing-and-quality.md) and [rulesets](./platform/ci-cd/rulesets.md). Homelab's own branches and commits live in the `git-pr` skill of the [duynhlab plugin](https://github.com/duynhlab/skills)
 - [Envoy Gateway](./platform/envoy-gateway.md) - The platform edge: Gateway API resource model, policy attachment, Kubernetes vs standalone providers, edge JWT, and the telemetry the proxy itself produces
 - [Worker Autoscaling](./platform/worker-autoscaling.md) - How a versioned Temporal worker gets its replica count (KEDA + Worker Controller), and five mechanics a Kind drill exposed: the two-writer replica trap, API-poll vs scrape latency, the 17-series backlog metric, why `up == 0` cannot see a vanished target, and sunset delays that add
 - [Kong API Gateway](./platform/kong-gateway.md) - **Archived.** The platform's previous API gateway, kept for reference
@@ -558,11 +558,9 @@ most of what the rest of the platform does; all are `Accepted` and adopted.
 ## Additional Resources
 
 - **[AGENTS.md](../AGENTS.md)** - AI agent guide for navigating the codebase
-- **[Platform engineer](../.agents/skills/platform-engineer/SKILL.md)** - The owner's operating procedure and working rules; routes each task to the skill below that owns it
-- **[Git commits and PRs](../.agents/skills/git-pr/SKILL.md)** - Homelab branch names, commit and squash messages, PR titles and descriptions
+- **[duynhlab plugin](https://github.com/duynhlab/skills)** - The owner's working rules, runbooks, and the `git-pr` (branches, commits, PRs) and `git-worktrees` skills; its `platform-mode` router routes each task
 - **[Homelab docs](../.agents/skills/homelab-docs/SKILL.md)** - How a page here is written, verified, edited and reviewed: page shapes, style rules, prose pass
 - **[Page templates](./_templates/README.md)** - Tutorial, how-to, reference and explanation templates (the ADR-083 reader contracts); copy one for a new page
 - **[Homelab proposals](../.agents/skills/homelab-proposals/SKILL.md)** - RFC and ADR lifecycle; research runs in the [proposals-researcher](../.agents/agents/proposals-researcher.md) sub-agent
 - **[Homelab troubleshooting](../.agents/skills/homelab-troubleshooting/SKILL.md)** - Route an alert or symptom to its runbook, diagnose read-only first, tidy debug notes
-- **[Git worktrees](../.agents/skills/git-worktrees/SKILL.md)** - Worktree lifecycle and proving a squash-merged branch landed before cleanup
 - **[README.md](../README.md)** - Project overview and quick start

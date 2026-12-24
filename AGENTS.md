@@ -24,8 +24,9 @@ This file holds what is true of homelab itself.
 - `homelab` is the platform's GitOps, observability and databases/secrets hub
   (Flux Operator + Kustomize + OCI). It holds no application source.
 - The documentation lives in `duynhlab/knowledge-base` and is read at
-  [the docs site](https://knowledge-base.duyne.workers.dev/docs/). This repository holds none of it;
-  `local-stack/docs/` is the one exception. See [Docs](#docs).
+  [the docs site](https://knowledge-base.duyne.workers.dev/docs/). This repository holds none of it:
+  `docs/` is a signpost ([`docs/README.md`](docs/README.md)) with the README's
+  topology image, and `local-stack/docs/` is the one exception. See [Docs](#docs).
 - The platform: 10 Go services, a React storefront and a back-office portal,
   with Keycloak as the identity provider. Service repos, `duynhlab/pkg`,
   `duynhlab/helm-charts`, `duynhlab/gha-workflows` and `duynhlab/images` are

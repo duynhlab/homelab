@@ -48,10 +48,10 @@ How a request travels once the platform is up, and what each hop talks to. The
 primary flow (requests) moves in the diagram.
 
 <p align="center">
-  <a href="https://knowledge-base.duyne.workers.dev/raw/docs/platform/diagrams/topology.svg"><img src="https://knowledge-base.duyne.workers.dev/raw/docs/platform/diagrams/topology.svg" alt="Request-path topology: browser, Envoy Gateway, applications, workflows, data, secrets and observability inside the Kind cluster" width="920"></a>
+  <a href="docs/img/topology.svg"><img src="docs/img/topology.svg" alt="Request-path topology: browser, Envoy Gateway, applications, workflows, data, secrets and observability inside the Kind cluster" width="100%"></a>
 </p>
 
-<p align="center"><sub>From the <a href="https://knowledge-base.duyne.workers.dev/docs/platform/diagrams/">platform architecture</a> page, where the Draw.io source lives</sub></p>
+<p align="center"><sub>From the <a href="https://knowledge-base.duyne.workers.dev/docs/platform/diagrams/">platform diagrams</a> page, where the Draw.io source lives</sub></p>
 
 ---
 
@@ -65,6 +65,22 @@ primary flow (requests) moves in the diagram.
 | `terraform/` | OpenTofu bootstrap of Flux Operator + `FluxInstance` |
 | `local-stack/` | Docker Compose e2e stack (no cluster required) |
 | `scripts/` | Kind, Flux, and validation helpers (Makefile targets) |
+| `docs/` | Signpost to the documentation site, and the topology image above |
+
+---
+
+## Documentation
+
+The guides, alert runbooks, API contracts and design records are on the
+**[docs site](https://knowledge-base.duyne.workers.dev/docs/)**.
+[`docs/README.md`](docs/README.md) says where each kind of page is.
+
+| Start with | |
+|------------|---|
+| [Setup](https://knowledge-base.duyne.workers.dev/docs/platform/setup/) | Bring the platform up on Kind, and the order Flux applies it in |
+| [Runbooks](https://knowledge-base.duyne.workers.dev/docs/runbooks/) | One page per alert name |
+| [Services](https://knowledge-base.duyne.workers.dev/docs/services/) | API contracts and how services talk |
+| [Decisions](https://knowledge-base.duyne.workers.dev/docs/decisions/) | ADRs and RFCs |
 
 ---
 

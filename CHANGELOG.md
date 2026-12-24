@@ -200,6 +200,11 @@ Skeleton (copy what you need):
 
 #### Docs
 
+- **`docs/` is back as a signpost.** [`docs/README.md`](docs/README.md) says
+  where each kind of page is on the docs site and what stays in this
+  repository. The root README gains a Documentation section and shows the
+  topology diagram from a copy in `docs/img/`, so the image no longer depends
+  on an address on the site.
 - **Page status is a closed set per type.** `status` holds one value
   (`inactive`, not `inactive on kind`) and the qualifier moves to
   `status_note` on 22 pages; a superseded or archived page links its

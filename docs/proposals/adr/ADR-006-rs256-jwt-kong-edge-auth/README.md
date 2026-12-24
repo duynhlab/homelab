@@ -1,7 +1,8 @@
 ---
 type: adr
 summary: "The Kong design added edge verification of RS256 tokens issued by auth-service."
-status: "accepted (implemented); kong vehicle superseded by [adr-044](../adr-044-envoy-gateway-platform-edge/)"
+status: accepted
+status_note: "(implemented); Kong vehicle superseded by [ADR-044](../ADR-044-envoy-gateway-platform-edge/)"
 decision_date: "2026-06-30"
 related_rfc: "[RFC-0009](../../rfc/RFC-0009/)"
 ---

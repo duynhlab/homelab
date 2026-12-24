@@ -40,6 +40,22 @@ def anchors(path: Path) -> set[str]:
     return _anchor_cache[path]
 
 
+_names: dict[Path, set[str]] = {}
+
+
+def exact_case(dest: Path) -> bool:
+    """True when every component is spelled as on disk; macOS would accept any case."""
+    for part in [dest, *dest.parents]:
+        parent = part.parent
+        if parent == part:
+            break
+        if parent not in _names:
+            _names[parent] = {p.name for p in parent.iterdir()}
+        if part.name not in _names[parent]:
+            return False
+    return True
+
+
 def check(file: str) -> int:
     path = Path(file)
     broken = 0
@@ -56,7 +72,7 @@ def check(file: str) -> int:
                 continue  # external, or a template placeholder such as {link}
             rel, _, anchor = target.partition("#")
             dest = (path.parent / rel).resolve() if rel else path.resolve()
-            if not dest.exists():
+            if not dest.exists() or not exact_case(dest):
                 print(f"{file}:{lineno} link target missing: {target}")
                 broken += 1
                 continue

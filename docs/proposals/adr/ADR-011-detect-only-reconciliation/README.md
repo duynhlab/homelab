@@ -1,7 +1,8 @@
 ---
 type: adr
 summary: "The first reconciler could detect discrepancies through read-only provider and repository interfaces."
-status: "accepted (partially superseded by [adr-012](../adr-012-reconciliation-auto-heal/) — one class auto-healed)"
+status: accepted
+status_note: "(partially superseded by [ADR-012](../ADR-012-reconciliation-auto-heal/) — one class auto-healed)"
 decision_date: "2026-07-04"
 related_rfc: "[RFC-0010](../../rfc/RFC-0010/)"
 ---

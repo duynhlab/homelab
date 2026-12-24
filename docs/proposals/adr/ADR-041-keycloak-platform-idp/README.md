@@ -1,3 +1,19 @@
+---
+type: adr
+status: accepted
+decision_date: "2026-08-11"
+owners: "`duynhne`"
+deciders: "`duynhne`"
+scope: "Which component issues human access tokens for the platform, and what happens to the custom issuer it replaces"
+affected_components: "New `identity` namespace (Keycloak + realm import), `keycloak` database on CNPG `platform-db`, `auth-service` (retired), `auth` database + `bootstrap.initdb` handover, frontend token layer, `pkg/authmw` consumers, local-stack"
+related_rfc: "[RFC-0022](../../rfc/RFC-0022/) — identity design record, **executed by [RFC-0024](../../rfc/RFC-0024/)**"
+related_research: "[RFC-0022 research.md](../../rfc/RFC-0022/research.md)"
+related_adr: "[ADR-042](../ADR-042-oidc-sub-as-user-id/) (`sub` as `user_id`), [ADR-043](../ADR-043-oidc-browser-workload-trust/) (browser OIDC / workload trust), [ADR-006](../ADR-006-rs256-jwt-kong-edge-auth/) + [RFC-0009](../../rfc/RFC-0009/) (the custom-issuer design this decision retires; its edge-coarse/service-authoritative verification split survives), [ADR-044](../ADR-044-envoy-gateway-platform-edge/) (the RFC-0024 edge that verifies this realm)"
+implementation_tracking: "RFC-0024 program — phases P1/P3/P5 (PR trains)"
+adoption: complete
+adoption_note: "the realm is the only issuer in both environments and the Kind gate passed 2026-08-25: both realms answer as themselves (K4.4), a customer token mints through the realm with no password grant (K4.5), and Keycloak emits its own signals (K5.9, 7/7). `auth-service`'s cluster surface was deleted 2026-08-13 and the required ops docs exist"
+---
+
 # ADR-041: Adopt Keycloak as the platform identity provider and retire auth-service
 
 > **Decision summary:** We will make Keycloak the platform's only token issuer —
@@ -9,22 +25,6 @@
 > identity provider: credentials, sessions, tokens, roles, login UI, and realm
 > keys become configuration on a mature OIDC server instead of security-critical
 > custom Go code.
-
-| Attribute | Value |
-|-----------|-------|
-| **Status** | Accepted |
-| **Decision date** | 2026-08-11 |
-| **Owners** | `duynhne` |
-| **Deciders** | `duynhne` |
-| **Scope** | Which component issues human access tokens for the platform, and what happens to the custom issuer it replaces |
-| **Affected components** | New `identity` namespace (Keycloak + realm import), `keycloak` database on CNPG `platform-db`, `auth-service` (retired), `auth` database + `bootstrap.initdb` handover, frontend token layer, `pkg/authmw` consumers, local-stack |
-| **Related RFC** | [RFC-0022](../../rfc/RFC-0022/) — identity design record, **executed by [RFC-0024](../../rfc/RFC-0024/)** |
-| **Related research** | [RFC-0022 research.md](../../rfc/RFC-0022/research.md) |
-| **Related ADR** | [ADR-042](../ADR-042-oidc-sub-as-user-id/) (`sub` as `user_id`), [ADR-043](../ADR-043-oidc-browser-workload-trust/) (browser OIDC / workload trust), [ADR-006](../ADR-006-rs256-jwt-kong-edge-auth/) + [RFC-0009](../../rfc/RFC-0009/) (the custom-issuer design this decision retires; its edge-coarse/service-authoritative verification split survives), [ADR-044](../ADR-044-envoy-gateway-platform-edge/) (the RFC-0024 edge that verifies this realm) |
-| **Supersedes** | — |
-| **Superseded by** | — |
-| **Implementation tracking** | RFC-0024 program — phases P1/P3/P5 (PR trains) |
-| **Adoption** | **Complete** — the realm is the only issuer in both environments and the Kind gate passed 2026-08-25: both realms answer as themselves (K4.4), a customer token mints through the realm with no password grant (K4.5), and Keycloak emits its own signals (K5.9, 7/7). `auth-service`'s cluster surface was deleted 2026-08-13 and the required ops docs exist |
 
 ## Context
 

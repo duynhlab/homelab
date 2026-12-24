@@ -1,4 +1,8 @@
-# Emergency Recovery — Start Here
+---
+summary: "Start here when a database is down."
+---
+
+# Emergency Recovery
 
 Child playbook of the [PostgreSQL Disaster Recovery Plan](../disaster-recovery.md). When a
 database is down or producing bad data, **start on this page.** It triages the

@@ -1,4 +1,4 @@
-# Notification Service API
+# Notification service API
 
 Notification turns machine events into a user-visible inbox: it records every
 outbound email and SMS attempt as an owned, readable notification row — and it

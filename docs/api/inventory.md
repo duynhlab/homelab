@@ -1,4 +1,4 @@
-# Inventory Service API
+# Inventory service API
 
 Inventory turns raw stock counts into a governed authority: it holds per-warehouse
 balances, hands out all-or-nothing reservations against a derived

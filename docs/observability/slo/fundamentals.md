@@ -1,4 +1,4 @@
-# SLO Fundamentals
+# SLO fundamentals
 
 > Plain-English primer on SLA / SLO / SLI / Error Budget / Burn Rate, written
 > against this platform's actual stack (Sloth v0.16.0 + VictoriaMetrics +

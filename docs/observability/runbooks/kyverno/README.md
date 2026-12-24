@@ -1,4 +1,4 @@
-# Kyverno Admission Alert Runbooks
+# Kyverno admission alert runbooks
 
 Per-alert investigation guides for the policy engine. Four files cover four
 alerts — the first signals Kyverno has ever had on this platform. Before

@@ -1,3 +1,17 @@
+---
+type: adr
+status: accepted
+decision_date: "2026-08-04"
+owners: "`duynhne`"
+deciders: "`duynhne`"
+scope: "payment-service background roles that must be single-writer; the reconciliation pass is the first"
+affected_components: "payment-service (reconciler, internal API, background jobs)"
+related_rfc: "[RFC-0021](../../rfc/RFC-0021/) (Phase 6)"
+related_research: "[research.md](../../rfc/RFC-0021/research.md)"
+implementation_tracking: "payment-service #53"
+adoption: complete
+---
+
 # ADR-036: Guard Single-Writer Background Roles with a Database Lease
 
 > **Decision summary:** We will guard background roles that must have exactly one
@@ -5,21 +19,6 @@
 > any work begins. We accept that a lease holds one pooled connection for its
 > whole life in exchange for a guard that spans processes and needs no expiry to
 > tune.
-
-| Attribute | Value |
-|-----------|-------|
-| **Status** | Accepted |
-| **Decision date** | 2026-08-04 |
-| **Owners** | `duynhne` |
-| **Deciders** | `duynhne` |
-| **Scope** | payment-service background roles that must be single-writer; the reconciliation pass is the first |
-| **Affected components** | payment-service (reconciler, internal API, background jobs) |
-| **Related RFC** | [RFC-0021](../../rfc/RFC-0021/) (Phase 6) |
-| **Related research** | [research.md](../../rfc/RFC-0021/research.md) |
-| **Supersedes** | — |
-| **Superseded by** | — |
-| **Implementation tracking** | payment-service #53 |
-| **Adoption** | Complete |
 
 ## Context
 

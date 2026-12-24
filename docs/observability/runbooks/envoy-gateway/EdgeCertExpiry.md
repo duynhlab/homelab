@@ -1,17 +1,19 @@
+---
+type: runbook
+severity: "warning at `< 7` days / critical at `< 1` day"
+category: availability
+source: "[`envoy-gateway/alerts.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/envoy-gateway/alerts.yaml)"
+metrics: "`min(envoy_server_days_until_first_cert_expiring{job=\"envoy-gateway\"})`"
+status: active
+status_note: "VERIFY-AT-KIND (added 2026-09-08; confirm the gauge tracks the SDS cert, expected 75–90 on a fresh Kind)"
+dashboard: "Gateway → Envoy Global (server row)"
+local_stack: "not present — the compose edge terminates TLS with a static file cert; `job=\"envoy\"` exposes the same gauge if needed"
+---
+
 # EdgeCertExpiry
 
 Covers `EdgeCertExpiringSoon` (warning, < 7 days) and `EdgeCertExpired`
 (critical, < 1 day). Same investigation, different urgency.
-
-| | |
-|---|---|
-| **Severity** | warning at `< 7` days / critical at `< 1` day |
-| **Category** | availability |
-| **Source** | [`envoy-gateway/alerts.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/envoy-gateway/alerts.yaml) |
-| **Metrics** | `min(envoy_server_days_until_first_cert_expiring{job="envoy-gateway"})` |
-| **Status** | active — VERIFY-AT-KIND (added 2026-09-08; confirm the gauge tracks the SDS cert, expected 75–90 on a fresh Kind) |
-| **Dashboard** | Gateway → Envoy Global (server row) |
-| **Local-stack** | not present — the compose edge terminates TLS with a static file cert; `job="envoy"` exposes the same gauge if needed |
 
 ## Meaning
 

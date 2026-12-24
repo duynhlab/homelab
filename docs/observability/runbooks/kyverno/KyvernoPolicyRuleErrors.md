@@ -1,14 +1,16 @@
-# KyvernoPolicyRuleErrors
+---
+type: runbook
+severity: warning
+category: errors
+source: "[`kyverno/alerts.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/kyverno/alerts.yaml)"
+metrics: "`kyverno_policy_results_total{rule_result=\"error\"}`"
+status: active
+status_note: "arms when emitted: the live label set on 2026-08-21 was `rule_result={pass,fail,skip}` only"
+dashboard: "GitOps → Kyverno"
+local_stack: "not present — no Kubernetes admission layer in the compose stack"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | errors |
-| **Source** | [`kyverno/alerts.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/kyverno/alerts.yaml) |
-| **Metrics** | `kyverno_policy_results_total{rule_result="error"}` |
-| **Status** | active — **arms when emitted**: the live label set on 2026-08-21 was `rule_result={pass,fail,skip}` only |
-| **Dashboard** | GitOps → Kyverno |
-| **Local-stack** | not present — no Kubernetes admission layer in the compose stack |
+# KyvernoPolicyRuleErrors
 
 ## Meaning
 

@@ -1,4 +1,4 @@
-# Application Metrics (RED)
+# Application metrics (RED)
 
 The **application layer** of the metrics pillar: the RED signals (Rate, Errors,
 Duration) for the 10 currently cluster-deployed Go microservices and their gRPC east-west calls, plus Go

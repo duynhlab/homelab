@@ -1,4 +1,4 @@
-# Dynamic Credentials Debug
+# Debug dynamic credentials
 
 Use this when a service runtime password stops syncing or rotating:
 `database/static-creds/<svc>-runtime` does not reach the pod,

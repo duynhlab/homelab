@@ -1,14 +1,15 @@
-# VMAgentRemoteWriteConnectionIsSaturated
+---
+type: runbook
+severity: warning
+category: observability
+source: "`.../prometheusrules/victoriametrics/vmagent-alerts.yaml`"
+metrics: "`vmagent_remotewrite_send_duration_seconds_total` vs wall time"
+status: active
+dashboard: "VictoriaMetrics → VMAgent"
+local_stack: present
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | observability |
-| **Source** | `.../prometheusrules/victoriametrics/vmagent-alerts.yaml` |
-| **Metrics** | `vmagent_remotewrite_send_duration_seconds_total` vs wall time |
-| **Status** | active |
-| **Dashboard** | VictoriaMetrics → VMAgent |
-| **Local-stack** | present |
+# VMAgentRemoteWriteConnectionIsSaturated
 
 ## Meaning
 

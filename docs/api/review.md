@@ -1,4 +1,4 @@
-# Review Service API
+# Review service API
 
 Review turns a shopper's opinion into exactly one durable rating per user per
 product, and serves that data to both the browser and product-service's

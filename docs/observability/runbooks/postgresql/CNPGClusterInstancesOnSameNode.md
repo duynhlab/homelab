@@ -1,10 +1,12 @@
-# CNPGClusterInstancesOnSameNode
+---
+type: runbook
+severity: warning
+source: chart
+status: gated
+status_note: "rule commented out in [`kustomization.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/postgres/kustomization.yaml) until production"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Source** | chart |
-| **Status** | **Gated** — rule commented out in [`kustomization.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/postgres/kustomization.yaml) until production |
+# CNPGClusterInstancesOnSameNode
 
 ## Meaning
 

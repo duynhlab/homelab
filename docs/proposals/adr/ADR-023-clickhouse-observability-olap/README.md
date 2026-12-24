@@ -1,11 +1,15 @@
+---
+type: adr
+status: accepted
+decision_date: "2026-07-19"
+related_rfc: "[RFC-0019](../../rfc/RFC-0019/)"
+related_research: "[RFC-0019 research.md](../../rfc/RFC-0019/research.md)"
+---
+
 # ADR-023: Adopt ClickHouse as supplementary OLAP for OTel logs+traces SQL
 
 Add ClickHouse as a long-retention SQL store for observability logs and traces,
 alongside the existing ops primaries.
-
-| Status | Date | Related RFC | Related research |
-|--------|------|-------------|------------------|
-| Accepted | 2026-07-19 | [RFC-0019](../../rfc/RFC-0019/) | [RFC-0019 research.md](../../rfc/RFC-0019/research.md) |
 
 > **Every decision is a tradeoff.** We accept a new stateful backend to operate in
 > exchange for long-retention, cross-signal SQL that the ops primaries cannot give.

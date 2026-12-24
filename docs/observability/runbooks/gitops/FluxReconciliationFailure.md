@@ -1,14 +1,15 @@
-# FluxReconciliationFailure
+---
+type: runbook
+severity: warning
+category: gitops
+source: "`kubernetes/infra/configs/observability/metrics/prometheusrules/gitops/flux-alerts.yaml`"
+metrics: "`gotk_resource_info{ready=\"False\"}` — via **kube-state-metrics**"
+status: active
+dashboard: "Flux web UI (`flux.duynh.me`) · Observability → GitOps"
+local_stack: "not present — no Flux in the compose stack"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | gitops |
-| **Source** | `kubernetes/infra/configs/observability/metrics/prometheusrules/gitops/flux-alerts.yaml` |
-| **Metrics** | `gotk_resource_info{ready="False"}` — via **kube-state-metrics** |
-| **Status** | active |
-| **Dashboard** | Flux web UI (`flux.duynh.me`) · Observability → GitOps |
-| **Local-stack** | not present — no Flux in the compose stack |
+# FluxReconciliationFailure
 
 ## Meaning
 

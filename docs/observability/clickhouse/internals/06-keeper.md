@@ -1,22 +1,24 @@
-# Keeper — why replication needs quorum coordination
+---
+type: chapter
+summary: "Why replication needs quorum coordination."
+audience: practitioner to operator
+audience_note: coordination and outage reasoning
+prerequisites: "[Replication](05-replication.md); the [shared glossary](README.md#shared-glossary) terms replica, part, Keeper"
+deployment_status: deployed
+deployment_status_note: "external 3-member ClickHouseKeeperInstallation `keeper` in `monitoring`"
+platform_scope: "Coordination for database `otel` and all ReplicatedMergeTree tables; Keeper cluster `keeper` (`chk-keeper-keeper-0-{0,1,2}`)"
+evidence_context: "Live Kind cluster `kind-homelab`, 2026-09-30 11:20–11:24 UTC, ClickHouse 26.7.17.7 — read-only lab below; other rows are labelled by evidence class"
+this_page_owns: "The quorum mental model, what state Keeper holds, session lifecycle, and outage behavior"
+not_this_page: "What the replication log entries *do* — [Replication](05-replication.md); per-alert recovery — [Keeper runbooks](../../runbooks/clickhouse/README.md)"
+---
+
+# Keeper
 
 Chapter 05 kept saying "Keeper allocates", "Keeper stores", "the log lives in
 Keeper" — this chapter opens that box. It explains why replication needs a
 separate quorum service at all, what actually lives in the three
 `chk-keeper-keeper` pods, and exactly which abilities the cluster loses (and
 keeps) when quorum goes away.
-
-| Quick facts | |
-|---|---|
-| **Page type** | Explanation-first learning chapter |
-| **Audience** | Practitioner to operator — coordination and outage reasoning |
-| **Prerequisites** | [Replication](05-replication.md); the [shared glossary](README.md#shared-glossary) terms replica, part, Keeper |
-| **Deployment status** | Deployed — external 3-member ClickHouseKeeperInstallation `keeper` in `monitoring` |
-| **Platform scope** | Coordination for database `otel` and all ReplicatedMergeTree tables; Keeper cluster `keeper` (`chk-keeper-keeper-0-{0,1,2}`) |
-| **Evidence context** | Live Kind cluster `kind-homelab`, 2026-09-30 11:20–11:24 UTC, ClickHouse 26.7.17.7 — read-only lab below; other rows are labelled by evidence class |
-| **This page owns** | The quorum mental model, what state Keeper holds, session lifecycle, and outage behavior |
-| **Not this page** | What the replication log entries *do* — [Replication](05-replication.md); per-alert recovery — [Keeper runbooks](../../runbooks/clickhouse/README.md) |
-| **Previous / next** | [Replication](05-replication.md) / [Sharding and Distributed tables](07-sharding.md) |
 
 ## Questions this chapter answers
 

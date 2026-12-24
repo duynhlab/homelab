@@ -1,12 +1,13 @@
-# OrderParticipantDisagreement
+---
+type: runbook
+severity: warning
+category: correctness / cutover
+manifest: "[`rfc0021-write-migration.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/rfc0021-write-migration.yaml)"
+metrics: "`order_reconciler_participant_disagreements_total{row_participant}`"
+applies_to: "order **1.13.0+** (RFC-0021 P4 removed the product stock branch). On 1.12.x and earlier the resolver fell back to the process's `ORDER_STOCK_PARTICIPANT` and started the saga anyway — the pre-P4 notes below still apply there"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | correctness / cutover |
-| **Manifest** | [`rfc0021-write-migration.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/rfc0021-write-migration.yaml) |
-| **Metrics** | `order_reconciler_participant_disagreements_total{row_participant}` |
-| **Applies to** | order **1.13.0+** (RFC-0021 P4 removed the product stock branch). On 1.12.x and earlier the resolver fell back to the process's `ORDER_STOCK_PARTICIPANT` and started the saga anyway — the pre-P4 notes below still apply there |
+# OrderParticipantDisagreement
 
 ## Meaning
 An order holds an inventory reservation while its own outbox row

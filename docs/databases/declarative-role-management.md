@@ -1,4 +1,4 @@
-# Declarative Role & Database Management (CNPG)
+# Declarative role and database management
 
 One file per service groups its `ExternalSecret`, `DatabaseRole`, and
 `Database` resources on both operational clusters; no credential appears in a

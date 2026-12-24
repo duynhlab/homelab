@@ -1,20 +1,22 @@
-# Processes and memory — what runs inside a CNPG instance
+---
+type: chapter
+summary: "What runs inside a CNPG instance."
+audience: foundation
+audience_note: the entry point of the learning path
+prerequisites: "Basic SQL and `kubectl`; the [shared glossary](README.md#shared-glossary) term *instance*"
+deployment_status: deployed
+deployment_status_note: "`platform-db`, `product-db`, `product-db-replica` on the Kind cluster"
+platform_scope: "Every CNPG instance pod; examples use `product-db`"
+evidence_context: "Live Kind cluster `kind-homelab`, 2026-10-01 02:43 UTC, PostgreSQL 18.1 — read-only lab below; other rows are labelled by evidence class"
+this_page_owns: The process inventory of one instance and the shared-versus-private memory split
+not_this_page: "Buffer eviction and I/O mechanics — [Buffer manager and I/O](03-buffer-manager-and-io.md); operator reconciliation — [CloudNativePG](../cloudnativepg.md)"
+---
+
+# Processes and memory
 
 Every `psql` prompt, every pooler connection, and every stuck query in this
 platform is one operating-system process inside one pod — and which process
 does what decides where you look when the database feels slow.
-
-| Quick facts | |
-|---|---|
-| **Page type** | Explanation-first learning chapter |
-| **Audience** | Foundation — the entry point of the learning path |
-| **Prerequisites** | Basic SQL and `kubectl`; the [shared glossary](README.md#shared-glossary) term *instance* |
-| **Deployment status** | Deployed — `platform-db`, `product-db`, `product-db-replica` on the Kind cluster |
-| **Platform scope** | Every CNPG instance pod; examples use `product-db` |
-| **Evidence context** | Live Kind cluster `kind-homelab`, 2026-10-01 02:43 UTC, PostgreSQL 18.1 — read-only lab below; other rows are labelled by evidence class |
-| **This page owns** | The process inventory of one instance and the shared-versus-private memory split |
-| **Not this page** | Buffer eviction and I/O mechanics — [Buffer manager and I/O](03-buffer-manager-and-io.md); operator reconciliation — [CloudNativePG](../cloudnativepg.md) |
-| **Previous / next** | [PostgreSQL internals learning path](README.md) / [Storage, pages, and tuples](02-storage-pages-and-tuples.md) |
 
 ## Questions this chapter answers
 

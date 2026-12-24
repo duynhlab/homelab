@@ -1,4 +1,8 @@
-# Streaming Aggregation — the at-scale metrics playbook
+---
+summary: "The at-scale metrics playbook."
+---
+
+# Streaming Aggregation
 
 How a metrics pipeline survives 1000+ microservices: aggregate series **in
 flight** — before they ever become storage cardinality — instead of paying to

@@ -1,3 +1,17 @@
+---
+type: adr
+status: accepted
+decision_date: "2026-08-04"
+owners: "`duynhne`"
+deciders: "`duynhne`"
+scope: "payment-service provider round-trips: authorize, capture, void, refund"
+affected_components: "payment-service (API + gRPC + reconciler), mockpay, order-service (saga + cancellation), homelab alerts"
+related_rfc: "[RFC-0021](../../rfc/RFC-0021/) (Phase 6)"
+related_research: "[research.md](../../rfc/RFC-0021/research.md)"
+implementation_tracking: "payment-service #47–#51, order-service #168–#169, homelab #646"
+adoption: complete
+---
+
 # ADR-034: Record an Unknown Provider Outcome Instead of Guessing It
 
 > **Decision summary:** We will represent "the provider was asked and did not
@@ -6,21 +20,6 @@
 > opposite operation. We accept a state a payment can sit in, and the machinery
 > that gets it out again, in exchange for never reversing money whose fate we do
 > not know.
-
-| Attribute | Value |
-|-----------|-------|
-| **Status** | Accepted |
-| **Decision date** | 2026-08-04 |
-| **Owners** | `duynhne` |
-| **Deciders** | `duynhne` |
-| **Scope** | payment-service provider round-trips: authorize, capture, void, refund |
-| **Affected components** | payment-service (API + gRPC + reconciler), mockpay, order-service (saga + cancellation), homelab alerts |
-| **Related RFC** | [RFC-0021](../../rfc/RFC-0021/) (Phase 6) |
-| **Related research** | [research.md](../../rfc/RFC-0021/research.md) |
-| **Supersedes** | — |
-| **Superseded by** | — |
-| **Implementation tracking** | payment-service #47–#51, order-service #168–#169, homelab #646 |
-| **Adoption** | Complete |
 
 ## Context
 

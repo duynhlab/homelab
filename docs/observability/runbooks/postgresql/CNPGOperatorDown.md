@@ -1,9 +1,10 @@
-# CNPGOperatorDown
+---
+type: runbook
+severity: critical
+source: "operator-health (global singleton, ns `cloudnative-pg`)"
+---
 
-| | |
-|---|---|
-| **Severity** | critical |
-| **Source** | operator-health (global singleton, ns `cloudnative-pg`) |
+# CNPGOperatorDown
 
 ## Meaning
 

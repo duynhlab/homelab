@@ -1,4 +1,4 @@
-# SLO System Documentation
+# SLOs
 
 ## Overview
 

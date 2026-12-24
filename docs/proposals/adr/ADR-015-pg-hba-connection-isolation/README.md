@@ -1,13 +1,16 @@
+---
+type: adr
+status: accepted
+decision_date: "2026-07-08"
+related_rfc: "[RFC-0012](../../rfc/RFC-0012/)"
+---
+
 # ADR-015: Database connection isolation via declarative pg_hba
 
 Close PostgreSQL's default any-role-connects-anywhere behavior on `cnpg-db`
 with declarative `pg_hba` rules in the Cluster spec: one allow line per
 (service role → own database) pair, then a trailing `reject` — and nothing
 else.
-
-| Status | Date | Related RFC |
-|--------|------|-------------|
-| Accepted | 2026-07-08 | [RFC-0012](../../rfc/RFC-0012/) |
 
 > **Don't forget: every decision is a tradeoff.** Record what you gave up, not just
 > what you gained.

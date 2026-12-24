@@ -1,3 +1,7 @@
+---
+type: audit
+---
+
 # Telemetry documentation review
 
 **Date:** 2026-10-23. **Scope:** application telemetry contracts, the observability

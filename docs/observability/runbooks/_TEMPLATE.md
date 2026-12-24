@@ -1,3 +1,15 @@
+---
+type: template
+severity: "warning / critical — and for a shared file, which threshold makes it which"
+category: "the alert's `category` label (availability / latency / saturation / errors / data / platform)"
+source: repo path of the rule manifest that defines the alert
+metrics: the metric families the expr reads
+status: "active / inactive on Kind / gated (`flag`) / not deployed — same vocabulary as the folder index"
+validation: "`static-valid` / `live-signal` / `predicate-exercised` / `alert-observed`, with date/evidence link"
+dashboard: "the Grafana board (folder → title) where verification starts"
+local_stack: "only when the compose twin differs: job name, port, or \"not present locally\""
+---
+
 # AlertName
 
 <!--
@@ -18,17 +30,6 @@ the two that existed drifted apart within a month). Rules of use:
   * Sections marked (required) must exist in every runbook. Optional sections
     are dropped, not left as placeholders.
 -->
-
-| | |
-|---|---|
-| **Severity** | warning / critical — and for a shared file, which threshold makes it which |
-| **Category** | the alert's `category` label (availability / latency / saturation / errors / data / platform) |
-| **Source** | repo path of the rule manifest that defines the alert |
-| **Metrics** | the metric families the expr reads |
-| **Status** | active / inactive on Kind / gated (`flag`) / not deployed — same vocabulary as the folder index |
-| **Validation** | `static-valid` / `live-signal` / `predicate-exercised` / `alert-observed`, with date/evidence link |
-| **Dashboard** | the Grafana board (folder → title) where verification starts |
-| **Local-stack** | only when the compose twin differs: job name, port, or "not present locally" |
 
 <!-- Optional domain rows (folder README defines which apply): Clusters,
      Custom queries, Applies to (version range). Drop rows that add nothing —

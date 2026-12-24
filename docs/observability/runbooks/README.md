@@ -1,4 +1,4 @@
-# Operational Runbooks
+# Operational runbooks
 
 For a planned Linux verification session, use the [telemetry Kind checklist](telemetry-kind-verification.md). Incident runbooks below serve a different task: diagnosing and recovering an alert.
 

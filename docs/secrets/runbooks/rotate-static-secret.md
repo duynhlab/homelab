@@ -1,4 +1,4 @@
-# Rotate Static OpenBAO KV Secret
+# Rotate a static OpenBAO KV secret
 
 Use this for KV v2 static secrets such as RustFS backup credentials, service API
 keys, or other values that are still not dynamic.

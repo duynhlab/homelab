@@ -1,8 +1,13 @@
-# RFC-0024 Replatform edge and identity: Envoy Gateway + Keycloak, one greenfield cutover
+---
+type: rfc
+status: implemented
+scope: platform-wide
+research: "[./research.md](./research.md) — gate passed, owner signed off 2026-08-11"
+created: "2026-08-10"
+last_updated: "2026-08-25"
+---
 
-| Status | Scope | Research | Created | Last updated |
-|--------|-------|----------|---------|--------------|
-| implemented | platform-wide | [./research.md](./research.md) — gate passed, owner signed off 2026-08-11 | 2026-08-10 | 2026-08-25 |
+# RFC-0024: Replatform edge and identity: Envoy Gateway + Keycloak, one greenfield cutover
 
 > **Every decision is a tradeoff.** This RFC replaces a mature, working edge (Kong OSS
 > 3.9) with Envoy Gateway **and, in the same greenfield program, executes the Keycloak

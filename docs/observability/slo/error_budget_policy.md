@@ -1,4 +1,4 @@
-# Error Budget Policy
+# Error budget policy
 
 ## Overview
 

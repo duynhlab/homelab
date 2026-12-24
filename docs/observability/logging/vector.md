@@ -1,4 +1,8 @@
-# Vector — the infra-log pipeline
+---
+summary: "The infra-log pipeline."
+---
+
+# Vector
 
 The **collection agent** of the logs pillar's infra path: one cluster-wide
 DaemonSet that tails the stdout of everything **not** OTel-instrumented —

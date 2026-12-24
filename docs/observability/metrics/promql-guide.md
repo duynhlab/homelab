@@ -1,4 +1,8 @@
-# PromQL Guide — Counters, rate(), increase(), and Time Intervals
+---
+summary: "Counters, rate(), increase(), and Time Intervals."
+---
+
+# PromQL Guide
 
 How to query counter metrics correctly in this platform: why raw counters
 mislead, when to use `rate()` vs `increase()`, and how Grafana's **Time Range**

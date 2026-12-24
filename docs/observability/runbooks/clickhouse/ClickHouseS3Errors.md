@@ -1,14 +1,16 @@
-# ClickHouseS3Errors
+---
+type: runbook
+severity: warning
+category: observability
+source: "`.../prometheusrules/observability/clickhouse-alerts.yaml`"
+metrics: "`max by (replica) (rate(ClickHouseErrorMetric_S3_ERROR{job=\"clickhouse-server\"}[5m])) > 0`"
+status: active
+status_note: "`live-signal` on Kind 2026-09-10 (3 exact `_S3_ERROR` series at 0)"
+dashboard: "ClickHouse → Server engine (`system.errors` top-N table)"
+local_stack: "not present — compose has no RustFS and no cold tier"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | observability |
-| **Source** | `.../prometheusrules/observability/clickhouse-alerts.yaml` |
-| **Metrics** | `max by (replica) (rate(ClickHouseErrorMetric_S3_ERROR{job="clickhouse-server"}[5m])) > 0` |
-| **Status** | active · `live-signal` on Kind 2026-09-10 (3 exact `_S3_ERROR` series at 0) |
-| **Dashboard** | ClickHouse → Server engine (`system.errors` top-N table) |
-| **Local-stack** | not present — compose has no RustFS and no cold tier |
+# ClickHouseS3Errors
 
 ## Meaning
 

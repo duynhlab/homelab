@@ -1,10 +1,11 @@
-# CNPGClusterLogicalReplicationErrorsCritical
+---
+type: runbook
+severity: critical
+source: chart
+status: inactive on homelab
+---
 
-| | |
-|---|---|
-| **Severity** | critical |
-| **Source** | chart |
-| **Status** | **Inactive on homelab** |
+# CNPGClusterLogicalReplicationErrorsCritical
 
 ## Meaning
 

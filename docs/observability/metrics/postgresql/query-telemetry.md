@@ -1,4 +1,8 @@
-# PostgreSQL query telemetry — pg_stat_ch into ClickHouse
+---
+summary: "Pg_stat_ch into ClickHouse."
+---
+
+# PostgreSQL query telemetry
 
 `pg_stat_statements` tells you which statement is expensive in total;
 `auto_explain` tells you why one slow execution was slow. Neither can say

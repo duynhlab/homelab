@@ -1,8 +1,12 @@
-# RFC-0009 Production-grade API gateway: signed JWT + Kong edge auth
+---
+type: rfc
+status: "implemented — superseded in part by [rfc-0022](../rfc-0022/readme.md)/[rfc-0024](../rfc-0024/readme.md)"
+scope: platform-wide
+created: "2026-06-30"
+last_updated: "2026-08-11"
+---
 
-| Status | Scope | Created | Last updated |
-|--------|-------|---------|--------------|
-| implemented — superseded in part by [RFC-0022](../RFC-0022/README.md)/[RFC-0024](../RFC-0024/README.md) | platform-wide | 2026-06-30 | 2026-08-11 |
+# RFC-0009: Production-grade API gateway: signed JWT + Kong edge auth
 
 > **Superseded in part (2026-08-11).** [RFC-0022](../RFC-0022/README.md) retires the
 > custom `auth-service` issuer this RFC built (Keycloak becomes the platform IdP),

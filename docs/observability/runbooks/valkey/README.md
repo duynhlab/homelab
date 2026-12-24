@@ -1,4 +1,4 @@
-# Valkey Alert Runbooks
+# Valkey alert runbooks
 
 Per-alert investigation guides for the platform's only cache — the single-node
 Valkey instance in `cache-system`. Product-service is the primary client

@@ -1,4 +1,4 @@
-# Kubernetes Alert Runbooks
+# Kubernetes alert runbooks
 
 Per-alert investigation guides for the Kubernetes infrastructure alerts — the
 USE Method (Utilization, Saturation, Errors) applied to pod resources,

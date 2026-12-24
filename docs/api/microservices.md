@@ -1,4 +1,4 @@
-# Microservices Catalog
+# Microservices catalog
 
 The platform-wide map of feature ownership, composition boundaries, and current
 cross-service gaps.

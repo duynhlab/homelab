@@ -1,3 +1,18 @@
+---
+type: adr
+status: accepted
+decision_date: "2026-08-28"
+owners: "`duynhne`"
+deciders: "`duynhne`"
+scope: "The topology and schema ownership of the ClickHouse OLAP store; not sharding, not the ClickHouse user model, not backups"
+affected_components: "`monitoring` namespace: ClickHouseInstallation `clickhouse`, the new ClickHouseKeeperInstallation `keeper`, the Altinity operator, the OTel Collector's clickhouse exporter, the ClickHouse alert group"
+related_rfc: "[RFC-0028](../../rfc/RFC-0028/)"
+related_research: "[research.md](../../rfc/RFC-0028/research.md)"
+implementation_tracking: "One homelab PR: CHK + CHI topology + a schema bootstrap Job + per-pod scrape + alerts + platform docs, gated by a full Kind run with the replica-kill and keeper-kill drills"
+adoption: complete
+adoption_note: "Kind gate 2026-08-28: 26/26 Kustomizations, the `clickhouse-schema` Job Complete, `engine = Replicated` and `total_replicas=3 active_replicas=3 is_readonly=0` on all three replicas, 0 entries in `system.distributed_ddl_queue`, cross-replica reads both directions, k6 144/144, replica-kill and keeper-kill drills passed with the collector at 0 restarts. Runtime evidence is the author's own; the external PR audit did not re-run it"
+---
+
 # ADR-065: Replicate ClickHouse across Three Replicas on a Keeper Quorum
 
 > **Decision summary:** We will run the ClickHouse observability store as one
@@ -8,21 +23,6 @@
 > exporter's INSERT contract across collector upgrades, in exchange for turning
 > the loss of a disk from unrecoverable data loss into a failover — without the
 > startup race that exporter-owned DDL cannot avoid at more than one replica.
-
-| Attribute | Value |
-|-----------|-------|
-| **Status** | Accepted |
-| **Decision date** | 2026-08-28 |
-| **Owners** | `duynhne` |
-| **Deciders** | `duynhne` |
-| **Scope** | The topology and schema ownership of the ClickHouse OLAP store; not sharding, not the ClickHouse user model, not backups |
-| **Affected components** | `monitoring` namespace: ClickHouseInstallation `clickhouse`, the new ClickHouseKeeperInstallation `keeper`, the Altinity operator, the OTel Collector's clickhouse exporter, the ClickHouse alert group |
-| **Related RFC** | [RFC-0028](../../rfc/RFC-0028/) |
-| **Related research** | [research.md](../../rfc/RFC-0028/research.md) |
-| **Supersedes** | — |
-| **Superseded by** | — |
-| **Implementation tracking** | One homelab PR: CHK + CHI topology + a schema bootstrap Job + per-pod scrape + alerts + platform docs, gated by a full Kind run with the replica-kill and keeper-kill drills |
-| **Adoption** | **Complete** — Kind gate 2026-08-28: 26/26 Kustomizations, the `clickhouse-schema` Job Complete, `engine = Replicated` and `total_replicas=3 active_replicas=3 is_readonly=0` on all three replicas, **0** entries in `system.distributed_ddl_queue`, cross-replica reads both directions, k6 144/144, replica-kill and keeper-kill drills passed with the collector at 0 restarts. Runtime evidence is the author's own; the external PR audit did not re-run it |
 
 ## Context
 

@@ -1,11 +1,12 @@
-# PaymentDoubtBacklogGrowing
+---
+type: runbook
+severity: warning
+category: "correctness / money — unresolved provider outcomes"
+manifest: "[`rfc0021-phase6.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/rfc0021-phase6.yaml)"
+metrics: "`payment_doubt_open`, `payment_provider_unknown_total`, `payment_attempt_resolution_total`"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | correctness / money — unresolved provider outcomes |
-| **Manifest** | [`rfc0021-phase6.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/rfc0021-phase6.yaml) |
-| **Metrics** | `payment_doubt_open`, `payment_provider_unknown_total`, `payment_attempt_resolution_total` |
+# PaymentDoubtBacklogGrowing
 
 ## Meaning
 More than ten provider round-trips have been unanswered for half an hour. No

@@ -1,4 +1,4 @@
-# Policy Exception Registry
+# Policy exception registry
 
 Every Kyverno `PolicyException` MUST appear in this registry with owner, expiry,
 and justification. Unlisted exceptions are subject to removal without notice.

@@ -1,4 +1,4 @@
-# Pooler Operations Runbook
+# Pooler operations
 
 Day-2 operations for the connection poolers — status checks, rotations, backend
 changes, and the failure modes we have actually hit.

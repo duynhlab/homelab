@@ -1,12 +1,13 @@
-# CNPGAutovacuumFallingBehind
+---
+type: runbook
+severity: warning
+source: deep-signal
+clusters: "`platform-db`, `product-db`"
+custom_queries: "`pg_stat_user_tables_autovacuum`, `pg_stat_progress_vacuum`"
+grafana: "pg-maintenance (Dead tuples / Autovacuum row)"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Source** | deep-signal |
-| **Clusters** | `platform-db`, `product-db` |
-| **Custom queries** | `pg_stat_user_tables_autovacuum`, `pg_stat_progress_vacuum` |
-| **Grafana** | pg-maintenance (Dead tuples / Autovacuum row) |
+# CNPGAutovacuumFallingBehind
 
 ## Meaning
 

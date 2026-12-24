@@ -1,4 +1,4 @@
-# Runbook: Zalando `preparedDatabases` CreateFailed
+# Zalando `preparedDatabases` CreateFailed
 
 > **Historical / reference.** The platform migrated all Postgres from the
 > Zalando operator to [CloudNativePG](../../cloudnativepg.md). Zalando is no longer deployed

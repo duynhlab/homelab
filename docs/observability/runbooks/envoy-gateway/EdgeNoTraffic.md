@@ -1,11 +1,12 @@
-# EdgeNoTraffic
+---
+type: runbook
+severity: warning
+category: traffic
+source: "[`envoy-gateway/alerts.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/envoy-gateway/alerts.yaml)"
+metrics: "`envoy_http_downstream_rq_total` rate, guarded by \"had traffic in the last hour\" and \"fleet is up\""
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | traffic |
-| **Source** | [`envoy-gateway/alerts.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/envoy-gateway/alerts.yaml) |
-| **Metrics** | `envoy_http_downstream_rq_total` rate, guarded by "had traffic in the last hour" and "fleet is up" |
+# EdgeNoTraffic
 
 ## Meaning
 

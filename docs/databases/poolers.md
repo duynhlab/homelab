@@ -1,4 +1,4 @@
-# PostgreSQL Poolers
+# PostgreSQL poolers
 
 Connection pooling protects PostgreSQL from unbounded backend concurrency, but
 pool mode determines which session behaviors remain safe.

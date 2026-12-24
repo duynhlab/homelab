@@ -1,11 +1,12 @@
-# CNPGClusterPhysicalReplicationLagCritical
+---
+type: runbook
+severity: critical
+source: "`prometheusrules/postgres/replication-health.yaml` (homelab-authored; replaced the chart rule 2026-09-06)"
+clusters: "`platform-db`, `product-db`"
+grafana: CloudNativePG Cluster Overview
+---
 
-| | |
-|---|---|
-| **Severity** | critical |
-| **Source** | `prometheusrules/postgres/replication-health.yaml` (homelab-authored; replaced the chart rule 2026-09-06) |
-| **Clusters** | `platform-db`, `product-db` |
-| **Grafana** | CloudNativePG Cluster Overview |
+# CNPGClusterPhysicalReplicationLagCritical
 
 ## Meaning
 

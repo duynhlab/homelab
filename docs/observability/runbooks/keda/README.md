@@ -1,4 +1,4 @@
-# KEDA Alert Runbooks
+# KEDA alert runbooks
 
 Per-alert investigation guides for KEDA, the autoscaler
 [ADR-055](../../../proposals/adr/ADR-055-keda-worker-autoscaling/) installed to

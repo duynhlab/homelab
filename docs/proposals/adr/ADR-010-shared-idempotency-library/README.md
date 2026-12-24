@@ -1,12 +1,15 @@
+---
+type: adr
+status: accepted
+decision_date: "2026-07-04"
+related_rfc: "[RFC-0010](../../rfc/RFC-0010/)"
+---
+
 # ADR-010: Extract idempotency into a shared pkg/idempotency library
 
 Move the payment service's brandur/Stripe-style idempotency machinery into a
 shared `pkg/idempotency` so every money path (payment endpoints, the order saga,
 future callers) reuses one implementation instead of re-deriving it.
-
-| Status | Date | Related RFC |
-|--------|------|-------------|
-| Accepted | 2026-07-04 | [RFC-0010](../../rfc/RFC-0010/) |
 
 > **Don't forget: every decision is a tradeoff.** Record what you gave up, not just
 > what you gained.

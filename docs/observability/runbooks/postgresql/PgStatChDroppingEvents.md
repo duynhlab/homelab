@@ -1,12 +1,13 @@
-# PgStatChDroppingEvents
+---
+type: runbook
+severity: warning
+source: "homelab-authored (`pg-stat-ch-alerts.yaml`)"
+clusters: "`platform-db`, `product-db`"
+custom_queries: "`pg_stat_ch` (`dropped_events`, `queue_usage_pct`, `dsa_oom_count`)"
+grafana: "postgresql-query-telemetry → *Exporter health*"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Source** | homelab-authored (`pg-stat-ch-alerts.yaml`) |
-| **Clusters** | `platform-db`, `product-db` |
-| **Custom queries** | `pg_stat_ch` (`dropped_events`, `queue_usage_pct`, `dsa_oom_count`) |
-| **Grafana** | postgresql-query-telemetry → *Exporter health* |
+# PgStatChDroppingEvents
 
 ## Meaning
 

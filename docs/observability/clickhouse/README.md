@@ -1,4 +1,8 @@
-# ClickHouse — OTel logs+traces OLAP
+---
+summary: "The OLAP store for OTel logs and traces."
+---
+
+# ClickHouse
 
 Open-source columnar OLAP giving the platform **long-retention SQL over
 OpenTelemetry logs and traces** — the cross-day analytics the 7-day,

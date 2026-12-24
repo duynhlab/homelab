@@ -1,12 +1,16 @@
+---
+type: adr
+status: accepted
+decision_date: "2026-07-19"
+related_rfc: "[RFC-0008](../../rfc/RFC-0008/)"
+related_research: "[RFC-0008 research.md](../../rfc/RFC-0008/research.md)"
+---
+
 # ADR-024: floci KMS-emulator auto-unseal for OpenBAO on Kind
 
 Replace OpenBAO's Shamir-key-in-a-Secret + unsealer CronJob with `seal "awskms"`
 auto-unseal backed by a local **floci** KMS emulator, and revoke the persisted root
 token — closing RFC-0008's top findings on Kind.
-
-| Status | Date | Related RFC | Related research |
-|--------|------|-------------|------------------|
-| Accepted | 2026-07-19 | [RFC-0008](../../rfc/RFC-0008/) | [RFC-0008 research.md](../../rfc/RFC-0008/research.md) |
 
 > **Every decision is a tradeoff.** We accept an extra emulator component (and a
 > loose, zero-auth KMS stand-in) to remove the master key from a readable K8s Secret

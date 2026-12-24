@@ -1,22 +1,24 @@
-# Schema and integrity — which constraint is enforced where
+---
+type: chapter
+summary: "Which constraint is enforced where."
+audience: practitioner
+audience_note: enforcement internals and migration safety
+prerequisites: "[Locking and wait events](06-locking-and-wait-events.md); [Indexes and access methods](09-indexes-and-access-methods.md)"
+deployment_status: deployed
+deployment_status_note: "service schemas on both operational clusters are constraint-enforced; migrations run against `-rw`"
+platform_scope: "All CNPG clusters; schema DDL is owned by service repositories"
+evidence_context: "Live Kind cluster `kind-homelab`, 2026-10-01 02:43 UTC, PostgreSQL 18.1 — read-only lab below; other rows are labelled by evidence class"
+this_page_owns: "Constraint enforcement internals, ALTER TABLE lock levels, the NOT VALID pattern, PG 18 generated columns and temporal constraints"
+not_this_page: "Partition DDL and retention — [Partitioning and retention](11-partitioning-and-retention.md); lock diagnosis — [Locking and wait events](06-locking-and-wait-events.md)"
+---
+
+# Schema and integrity
 
 A constraint is the only validator that covers every writer, every retry, and
 every admin session that reaches the database. This chapter explains what each
 constraint costs to enforce, which lock every `ALTER TABLE` takes, and why
 "add a constraint to a big table" is a locking problem before it is a data
 problem.
-
-| Quick facts | |
-|---|---|
-| **Page type** | Explanation-first learning chapter |
-| **Audience** | Practitioner — enforcement internals and migration safety |
-| **Prerequisites** | [Locking and wait events](06-locking-and-wait-events.md); [Indexes and access methods](09-indexes-and-access-methods.md) |
-| **Deployment status** | Deployed — service schemas on both operational clusters are constraint-enforced; migrations run against `-rw` |
-| **Platform scope** | All CNPG clusters; schema DDL is owned by service repositories |
-| **Evidence context** | Live Kind cluster `kind-homelab`, 2026-10-01 02:43 UTC, PostgreSQL 18.1 — read-only lab below; other rows are labelled by evidence class |
-| **This page owns** | Constraint enforcement internals, ALTER TABLE lock levels, the NOT VALID pattern, PG 18 generated columns and temporal constraints |
-| **Not this page** | Partition DDL and retention — [Partitioning and retention](11-partitioning-and-retention.md); lock diagnosis — [Locking and wait events](06-locking-and-wait-events.md) |
-| **Previous / next** | [Indexes and access methods](09-indexes-and-access-methods.md) / [Partitioning and retention](11-partitioning-and-retention.md) |
 
 ## Questions this chapter answers
 

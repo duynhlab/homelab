@@ -1,14 +1,16 @@
-# KubeletTooManyPods
+---
+type: runbook
+severity: warning
+category: capacity
+source: "`.../prometheusrules/kubernetes/controlplane-alerts.yaml`"
+metrics: "`kubelet_running_pods` / `kubelet_node_config_assigned_pod_cidr_max_pods`"
+status: inert on kind
+status_note: the denominator has 0 series
+dashboard: "Observability → Kubernetes cluster overview"
+local_stack: not present
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | capacity |
-| **Source** | `.../prometheusrules/kubernetes/controlplane-alerts.yaml` |
-| **Metrics** | `kubelet_running_pods` / `kubelet_node_config_assigned_pod_cidr_max_pods` |
-| **Status** | 💤 **inert on Kind** — the denominator has **0 series** |
-| **Dashboard** | Observability → Kubernetes cluster overview |
-| **Local-stack** | not present |
+# KubeletTooManyPods
 
 ## Meaning
 

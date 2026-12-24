@@ -1,4 +1,4 @@
-# ClickHouse Alert Runbooks
+# ClickHouse alert runbooks
 
 Per-alert investigation guides for the OTel OLAP store — the `otel` database on
 a 1 shard × 3 replica `ClickHouseInstallation` in `monitoring`, coordinated by a

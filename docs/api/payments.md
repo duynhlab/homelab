@@ -1,4 +1,4 @@
-# Payment Service API
+# Payment service API
 
 Payment turns an order's opaque `tok_` token into settled money — a
 Stripe-style auth/capture state machine, a double-entry ledger, and a

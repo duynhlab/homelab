@@ -1,8 +1,13 @@
-# RFC-0021 Platform overhaul: inventory extraction, order aggregate, payment hardening
+---
+type: rfc
+status: implemented
+scope: platform-wide
+research: "[./research.md](./research.md) — gate passed 2026-07-23"
+created: "2026-07-23"
+last_updated: "2026-08-25"
+---
 
-| Status | Scope | Research | Created | Last updated |
-|--------|-------|----------|---------|--------------|
-| implemented | platform-wide | [./research.md](./research.md) — gate passed 2026-07-23 | 2026-07-23 | 2026-08-25 |
+# RFC-0021: Platform overhaul: inventory extraction, order aggregate, payment hardening
 
 > **Supersedes [RFC-0003](../RFC-0003/README.md)** (*Inventory ownership and stock
 > semantics*), which ratified product-service as the inventory owner. RFC-0003's own

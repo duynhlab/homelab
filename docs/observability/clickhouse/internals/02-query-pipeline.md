@@ -1,22 +1,22 @@
-# Query pipeline — what happens between SQL and returned rows
+---
+type: chapter
+summary: "What happens between SQL and returned rows."
+audience: Foundation / practitioner
+prerequisites: "[ClickHouse in this platform](01-architecture.md); basic SQL"
+deployment_status: deployed
+platform_scope: "Any single replica of cluster `otel`; worked examples use `otel.otel_logs`"
+evidence_context: "Live Kind cluster `kind-homelab`, 2026-09-30 11:20–11:22 UTC, ClickHouse 26.7.17.7 — read-only lab below; other rows are labelled by evidence class"
+this_page_owns: What happens between SQL submission and returned rows
+not_this_page: "Schema tuning and pruning practice — [Schema and queries](../schema-and-queries.md); how data got into sorted parts — chapters [03](03-mergetree.md)–[04](04-parts-and-merges.md)"
+---
+
+# Query pipeline
 
 When a Grafana panel over `otel_logs` takes four seconds, the SQL text alone
 cannot tell you whether the time went to reading too many granules, to a full
 column scan the index could not help, or to aggregation — this chapter gives
 you the stages where each of those costs is paid, and the `EXPLAIN` commands
 that expose them.
-
-| Quick facts | |
-|---|---|
-| **Page type** | Explanation-first learning chapter |
-| **Audience** | Foundation / practitioner |
-| **Prerequisites** | [ClickHouse in this platform](01-architecture.md); basic SQL |
-| **Deployment status** | Deployed |
-| **Platform scope** | Any single replica of cluster `otel`; worked examples use `otel.otel_logs` |
-| **Evidence context** | Live Kind cluster `kind-homelab`, 2026-09-30 11:20–11:22 UTC, ClickHouse 26.7.17.7 — read-only lab below; other rows are labelled by evidence class |
-| **This page owns** | What happens between SQL submission and returned rows |
-| **Not this page** | Schema tuning and pruning practice — [Schema and queries](../schema-and-queries.md); how data got into sorted parts — chapters [03](03-mergetree.md)–[04](04-parts-and-merges.md) |
-| **Previous / next** | [ClickHouse in this platform](01-architecture.md) / [MergeTree layout](03-mergetree.md) |
 
 ## Questions this chapter answers
 

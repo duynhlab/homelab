@@ -1,13 +1,14 @@
-# KeycloakDown
+---
+type: runbook
+severity: critical
+category: availability
+source: "[`keycloak/alerts.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/keycloak/alerts.yaml)"
+metrics: "`up{job=\"keycloak\"}`"
+status: active
+local_stack: "vendored in [`vmalert/rules/keycloak.yaml`](../../../../local-stack/observability/vmalert/rules/keycloak.yaml) — same `job=\"keycloak\"`, no label rewrite"
+---
 
-| | |
-|---|---|
-| **Severity** | critical |
-| **Category** | availability |
-| **Source** | [`keycloak/alerts.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/keycloak/alerts.yaml) |
-| **Metrics** | `up{job="keycloak"}` |
-| **Status** | active |
-| **Local-stack** | vendored in [`vmalert/rules/keycloak.yaml`](../../../../local-stack/observability/vmalert/rules/keycloak.yaml) — same `job="keycloak"`, no label rewrite |
+# KeycloakDown
 
 ## Meaning
 

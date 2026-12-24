@@ -1,8 +1,11 @@
-# ADR-006: Adopt RS256 signed JWTs + Kong edge authentication
+---
+type: adr
+status: "accepted (implemented); kong vehicle superseded by [adr-044](../adr-044-envoy-gateway-platform-edge/)"
+decision_date: "2026-06-30"
+related_rfc: "[RFC-0009](../../rfc/RFC-0009/)"
+---
 
-| Status | Date | Related RFC |
-|--------|------|-------------|
-| Accepted (implemented); Kong vehicle superseded by [ADR-044](../ADR-044-envoy-gateway-platform-edge/) | 2026-06-30 | [RFC-0009](../../rfc/RFC-0009/) |
+# ADR-006: Adopt RS256 signed JWTs + Kong edge authentication
 
 > **Superseded in vehicle by [ADR-044](../ADR-044-envoy-gateway-platform-edge/)
 > (2026-08-11, [RFC-0024](../../rfc/RFC-0024/README.md)).** The principle this ADR

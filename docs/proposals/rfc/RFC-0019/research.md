@@ -1,12 +1,14 @@
-# RFC-0019 — Research: ClickHouse for OTel logs/traces SQL (+ optional commerce analytics)
+---
+type: research
+rfc: RFC-0019
+status: researching
+status_note: "→ gate passed with README"
+scope: platform-wide
+created: "2026-07-17"
+last_updated: "2026-07-17"
+---
 
-| | |
-|---|---|
-| **RFC** | RFC-0019 |
-| **Status** | researching → gate passed with README |
-| **Scope** | platform-wide |
-| **Created** | 2026-07-17 |
-| **Last updated** | 2026-07-17 |
+# RFC-0019 research: ClickHouse for OTel logs/traces SQL (+ optional commerce analytics)
 
 > **Plain-language research.** Blog-post style before the decision in [`README.md`](./README.md).
 > After jargon, use **"In plain terms"** blockquotes. Facts verified against platform docs +

@@ -1,4 +1,4 @@
-# Temporal Workflows
+# Temporal workflows
 
 Three Temporal workflows make the platform's cross-service transactions durable,
 retryable, observable and compensatable — and one of them exists purely to notice

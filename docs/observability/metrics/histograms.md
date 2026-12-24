@@ -1,4 +1,4 @@
-# Histograms & Temporality
+# Histograms and temporality
 
 > How an OpenTelemetry **histogram** actually works — bucket mechanics,
 > explicit vs **exponential** buckets, delta vs **cumulative** temporality —

@@ -1,4 +1,4 @@
-# PostgreSQL Backup Policy
+# PostgreSQL backup policy
 
 Backups are useful only when a compatible base backup, every required WAL
 segment, restoration procedure, and validation evidence remain available.

@@ -1,3 +1,19 @@
+---
+type: adr
+status: accepted
+decision_date: "2026-08-11"
+owners: "`duynhne`"
+deciders: "`duynhne`"
+scope: "The edge rate-limiting mechanism and its semantics (bucket scope, numbers, headers, escape hatch). Not the edge product itself."
+affected_components: "BackendTrafficPolicy CRs on API and admin routes, CORS `expose` header list, Valkey db 1 (loses its second consumer), `local-stack/docs/e2e-audit.md` request pacing"
+related_rfc: "[RFC-0024](../../rfc/RFC-0024/)"
+related_research: "[research.md](../../rfc/RFC-0024/research.md)"
+related_adr: "[ADR-044](../ADR-044-envoy-gateway-platform-edge/) (the edge this policy attaches to)"
+implementation_tracking: "RFC-0024 program — P2/P4/P5 trains"
+adoption: complete
+adoption_note: "measured on a cluster for the first time 2026-08-25: `make e2e-ratelimit GATE=kind` drove under and over the ceiling and returned 429 with draft-03 `X-RateLimit-*` headers"
+---
+
 # ADR-045: Rate-limit at the edge with local token buckets, not a global RLS
 
 > **Decision summary:** We will rate-limit at the Envoy Gateway edge with
@@ -10,22 +26,6 @@
 > components at the edge and a failure mode that cannot exist (in-process buckets
 > neither fail open nor closed). Global rate limiting stays as a recorded escape
 > hatch with a demonstrated-need trigger.
-
-| Attribute | Value |
-|-----------|-------|
-| **Status** | Accepted |
-| **Decision date** | 2026-08-11 |
-| **Owners** | `duynhne` |
-| **Deciders** | `duynhne` |
-| **Scope** | The edge rate-limiting mechanism and its semantics (bucket scope, numbers, headers, escape hatch). Not the edge product itself. |
-| **Affected components** | BackendTrafficPolicy CRs on API and admin routes, CORS `expose` header list, Valkey db 1 (loses its second consumer), `local-stack/docs/e2e-audit.md` request pacing |
-| **Related RFC** | [RFC-0024](../../rfc/RFC-0024/) |
-| **Related research** | [research.md](../../rfc/RFC-0024/research.md) |
-| **Related ADR** | [ADR-044](../ADR-044-envoy-gateway-platform-edge/) (the edge this policy attaches to) |
-| **Supersedes** | — |
-| **Superseded by** | — |
-| **Implementation tracking** | RFC-0024 program — P2/P4/P5 trains |
-| **Adoption** | **Complete** — measured on a cluster for the first time 2026-08-25: `make e2e-ratelimit GATE=kind` drove under and over the ceiling and returned **429 with draft-03 `X-RateLimit-*` headers** |
 
 ## Context
 

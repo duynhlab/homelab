@@ -1,4 +1,8 @@
-# Application Delivery Guide (Hybrid ResourceSet Architecture)
+---
+summary: "How services are delivered with the hybrid ResourceSet architecture."
+---
+
+# Application delivery
 
 This document describes the **Hybrid ResourceSet** application delivery architecture: domain-scoped ResourceSets for blast radius isolation combined with per-service ResourceSetInputProviders for team autonomy. Based on the official [Flux Operator Decoupled Pattern](https://fluxoperator.dev/docs/resourcesets/app-definition/).
 

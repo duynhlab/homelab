@@ -1,14 +1,16 @@
-# ClickHouseInsertsFailing
+---
+type: runbook
+severity: warning
+category: observability
+source: "`.../prometheusrules/observability/clickhouse-alerts.yaml`"
+metrics: "`rate(ClickHouseProfileEvents_FailedInsertQuery[5m]) > 0`, `max by (replica)`, from `:9363`"
+status: active
+status_note: "`predicate-exercised` on Kind 2026-09-10 with an isolated failed INSERT"
+dashboard: "ClickHouse → Server engine (inserts row, top-N errors table)"
+local_stack: "same name, same expr, `job=\"clickhouse\"`"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | observability |
-| **Source** | `.../prometheusrules/observability/clickhouse-alerts.yaml` |
-| **Metrics** | `rate(ClickHouseProfileEvents_FailedInsertQuery[5m]) > 0`, `max by (replica)`, from `:9363` |
-| **Status** | active · `predicate-exercised` on Kind 2026-09-10 with an isolated failed INSERT |
-| **Dashboard** | ClickHouse → Server engine (inserts row, top-N errors table) |
-| **Local-stack** | same name, same expr, `job="clickhouse"` |
+# ClickHouseInsertsFailing
 
 ## Meaning
 

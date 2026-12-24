@@ -1,8 +1,11 @@
-# ADR-021: Cart gains a read-only gRPC surface; writes stay on REST
+---
+type: adr
+status: accepted
+decision_date: "2026-07-12"
+related_rfc: "[RFC-0015](../../rfc/RFC-0015/)"
+---
 
-| Status | Date | Related RFC |
-|--------|------|-------------|
-| Accepted | 2026-07-12 | [RFC-0015](../../rfc/RFC-0015/) |
+# ADR-021: Cart gains a read-only gRPC surface; writes stay on REST
 
 > **Don't forget: every decision is a tradeoff.** Record what you gave up, not just
 > what you gained.

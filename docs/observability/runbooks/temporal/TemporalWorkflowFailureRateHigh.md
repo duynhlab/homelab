@@ -1,14 +1,15 @@
-# TemporalWorkflowFailureRateHigh
+---
+type: runbook
+severity: warning
+category: workflow
+source: "`kubernetes/infra/configs/temporal/prometheusrule.yaml`"
+metrics: "`temporal_workflow_failed_total`, `temporal_workflow_completed_total` — **Go SDK** metrics from the workers"
+status: active
+dashboard: "Temporal → Workers · Temporal Web (`temporal.duynh.me`)"
+local_stack: present
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | workflow |
-| **Source** | `kubernetes/infra/configs/temporal/prometheusrule.yaml` |
-| **Metrics** | `temporal_workflow_failed_total`, `temporal_workflow_completed_total` — **Go SDK** metrics from the workers |
-| **Status** | active |
-| **Dashboard** | Temporal → Workers · Temporal Web (`temporal.duynh.me`) |
-| **Local-stack** | present |
+# TemporalWorkflowFailureRateHigh
 
 ## Meaning
 

@@ -1,4 +1,4 @@
-# Distributed Tracing Guide
+# Distributed tracing
 
 ## Quick Summary
 

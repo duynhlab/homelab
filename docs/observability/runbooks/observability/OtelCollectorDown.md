@@ -1,15 +1,16 @@
-# OtelCollectorDown
+---
+type: runbook
+severity: critical
+category: observability
+source: "[Rule manifest](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/observability/otel-collector-alerts.yaml)"
+metrics: "`up{job=~\".*otel-collector.*\"} == 0`"
+status: active in repository configuration
+validation: "Static comparison to rule and Collector values, 2026-10-23; no new runtime test"
+dashboard: "Observability → OTel Collector"
+local_stack: "present — the compose stack runs the same collector"
+---
 
-| | |
-|---|---|
-| **Severity** | critical |
-| **Category** | observability |
-| **Source** | [Rule manifest](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/observability/otel-collector-alerts.yaml) |
-| **Metrics** | `up{job=~".*otel-collector.*"} == 0` |
-| **Status** | active in repository configuration |
-| **Validation** | Static comparison to rule and Collector values, 2026-10-23; no new runtime test |
-| **Dashboard** | Observability → OTel Collector |
-| **Local-stack** | present — the compose stack runs the same collector |
+# OtelCollectorDown
 
 ## Meaning
 

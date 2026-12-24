@@ -1,14 +1,15 @@
-# CoreDNSHighErrorRate
+---
+type: runbook
+severity: warning
+category: availability
+source: "`.../prometheusrules/kubernetes/controlplane-alerts.yaml`"
+metrics: "`coredns_dns_responses_total{rcode=\"SERVFAIL\"}` over all responses"
+status: active
+dashboard: "Observability → Kubernetes cluster overview"
+local_stack: not present
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | availability |
-| **Source** | `.../prometheusrules/kubernetes/controlplane-alerts.yaml` |
-| **Metrics** | `coredns_dns_responses_total{rcode="SERVFAIL"}` over all responses |
-| **Status** | active |
-| **Dashboard** | Observability → Kubernetes cluster overview |
-| **Local-stack** | not present |
+# CoreDNSHighErrorRate
 
 ## Meaning
 

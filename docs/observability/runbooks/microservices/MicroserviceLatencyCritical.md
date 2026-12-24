@@ -1,9 +1,11 @@
-# MicroserviceLatencyCritical
+---
+type: runbook
+severity: "warning, critical"
+severity_note: "(demoted from critical)"
+manifest: "[`alerts.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/alerts.yaml)"
+---
 
-| | |
-|---|---|
-| **Severity** | warning (demoted from critical) |
-| **Manifest** | [`alerts.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/alerts.yaml) |
+# MicroserviceLatencyCritical
 
 ## Meaning
 P95 latency exceeds 2 seconds for 5 minutes.

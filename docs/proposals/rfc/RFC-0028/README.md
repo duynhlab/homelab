@@ -1,8 +1,13 @@
-# RFC-0028 Replicate the ClickHouse observability store
+---
+type: rfc
+status: accepted
+scope: infra
+research: "[./research.md](./research.md) — gate passed 2026-08-28"
+created: "2026-08-28"
+last_updated: "2026-08-28"
+---
 
-| Status | Scope | Research | Created | Last updated |
-|--------|-------|----------|---------|--------------|
-| Accepted | infra | [./research.md](./research.md) — gate passed 2026-08-28 | 2026-08-28 | 2026-08-28 |
+# RFC-0028: Replicate the ClickHouse observability store
 
 > **Don't forget: every decision is a tradeoff.** The two costs of the chosen
 > schema path are named below as revisit triggers, not hidden.

@@ -1,4 +1,4 @@
-# Cross-Region / Cross-Zone DR
+# Cross-region and cross-zone DR
 
 Child playbook of the [PostgreSQL Disaster Recovery Plan](./disaster-recovery.md). It makes
 the DRP's "separate failure domain" production baseline concrete: where the DR

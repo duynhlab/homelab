@@ -1,14 +1,15 @@
-# VMProcessNearFDLimits
+---
+type: runbook
+severity: critical
+category: observability
+source: "`.../prometheusrules/victoriametrics/health-alerts.yaml`"
+metrics: "`process_open_fds` vs `process_max_fds`"
+status: active
+dashboard: "VictoriaMetrics → Health"
+local_stack: present
+---
 
-| | |
-|---|---|
-| **Severity** | critical |
-| **Category** | observability |
-| **Source** | `.../prometheusrules/victoriametrics/health-alerts.yaml` |
-| **Metrics** | `process_open_fds` vs `process_max_fds` |
-| **Status** | active |
-| **Dashboard** | VictoriaMetrics → Health |
-| **Local-stack** | present |
+# VMProcessNearFDLimits
 
 ## Meaning
 

@@ -1,4 +1,4 @@
-# Database Reference
+# Database reference
 
 Comparisons and retired operator material live here. Nothing in this directory
 is a current operating procedure.

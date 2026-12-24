@@ -1,4 +1,4 @@
-# Envoy Gateway Edge Alert Runbooks
+# Envoy Gateway edge alert runbooks
 
 Per-alert investigation guides for the platform edge (ADR-044). Thirteen files
 cover sixteen alerts: the paired High/Critical severities share one runbook,

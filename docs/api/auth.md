@@ -1,4 +1,9 @@
-# Auth Service API
+---
+status: archived
+replaced_by: api/identity.md
+---
+
+# Auth service API
 
 Auth turns credentials into short-lived RS256 access tokens and rotating refresh-token families.
 

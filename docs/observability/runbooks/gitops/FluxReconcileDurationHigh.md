@@ -1,14 +1,15 @@
-# FluxReconcileDurationHigh
+---
+type: runbook
+severity: warning
+category: gitops
+source: "`kubernetes/infra/configs/observability/metrics/prometheusrules/gitops/flux-alerts.yaml`"
+metrics: "`gotk_reconcile_duration_seconds_bucket` — exported by the Flux controllers themselves"
+status: active
+dashboard: "Flux web UI (`flux.duynh.me`) · Observability → GitOps"
+local_stack: "not present — no Flux in the compose stack"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | gitops |
-| **Source** | `kubernetes/infra/configs/observability/metrics/prometheusrules/gitops/flux-alerts.yaml` |
-| **Metrics** | `gotk_reconcile_duration_seconds_bucket` — exported by the Flux controllers themselves |
-| **Status** | active |
-| **Dashboard** | Flux web UI (`flux.duynh.me`) · Observability → GitOps |
-| **Local-stack** | not present — no Flux in the compose stack |
+# FluxReconcileDurationHigh
 
 ## Meaning
 

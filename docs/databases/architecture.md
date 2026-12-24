@@ -1,4 +1,4 @@
-# Database Architecture
+# Database architecture
 
 Two CloudNativePG clusters serve workloads and one continuously recovering
 cluster provides a co-located DR copy of product data.
@@ -74,11 +74,9 @@ leaves out:
 - OpenBao rotating the ten runtime passwords on both clusters;
 - the WAL and base backups in RustFS that the DR replica recovers from.
 
-<p align="center">
-  <a href="../architecture/databases/topology.svg"><img src="../architecture/databases/topology.svg" alt="Database connection and recovery paths: clients, poolers, CNPG clusters, RustFS backups and the DR replica" width="960"></a>
-</p>
+[![Database connection and recovery paths: clients, poolers, CNPG clusters, RustFS backups and the DR replica](../architecture/databases/topology.svg)](../architecture/databases/topology.svg)
 
-<p align="center"><sub>Source <a href="../architecture/databases/topology.drawio"><code>databases/topology.drawio</code></a> · <a href="../architecture/databases/img/topology.png">PNG</a></sub></p>
+Source: [`databases/topology.drawio`](../architecture/databases/topology.drawio) · [PNG](../architecture/databases/img/topology.png)
 
 ## Cluster behavior
 

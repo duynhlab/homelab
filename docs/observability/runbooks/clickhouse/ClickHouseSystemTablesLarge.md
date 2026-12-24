@@ -1,17 +1,18 @@
+---
+type: runbook
+severity: warning
+metric: "`chi_clickhouse_table_parts_bytes{database=\"system\",active=\"1\"}`, summed per replica"
+threshold: "more than 2 GiB (20 % of the 10Gi data PVC) for 1 hour"
+baseline: "about 0.15 GiB per replica on Kind, 2026-10-29"
+source: "`prometheusrules/observability/clickhouse-alerts.yaml`"
+local_stack: "not present — no Altinity table exporter"
+---
+
 # ClickHouseSystemTablesLarge
 
 ClickHouse's own log tables (`system.*`) share the replica's data volume with
 the `otel` data. One of them without a TTL grows until it competes for that
 disk; this alert catches the growth before it reaches the disk alerts.
-
-| Quick facts | |
-|---|---|
-| **Severity** | warning |
-| **Metric** | `chi_clickhouse_table_parts_bytes{database="system",active="1"}`, summed per replica |
-| **Threshold** | more than 2 GiB (20 % of the 10Gi data PVC) for 1 hour |
-| **Baseline** | about 0.15 GiB per replica on Kind, 2026-10-29 |
-| **Source** | `prometheusrules/observability/clickhouse-alerts.yaml` |
-| **Local-stack** | not present — no Altinity table exporter |
 
 ## Meaning and impact
 

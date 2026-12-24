@@ -1,4 +1,4 @@
-# OpenBAO Architecture
+# OpenBAO architecture
 
 > **Status**: Migration target — replacing HashiCorp Vault (Dev Mode) with OpenBAO HA
 >

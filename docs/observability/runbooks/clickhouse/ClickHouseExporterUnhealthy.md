@@ -1,14 +1,16 @@
-# ClickHouseExporterUnhealthy
+---
+type: runbook
+severity: warning
+category: observability
+source: "`.../prometheusrules/observability/clickhouse-alerts.yaml`"
+metrics: "`otelcol_exporter_send_failed_log_records{exporter=\"clickhouse\"}`, `…_send_failed_spans`"
+status: active
+status_note: "`static-valid` on Kind 2026-09-10; exact failure counters absent at rest"
+dashboard: "ClickHouse → Overview · OTel Collector"
+local_stack: "present — the compose stack runs the same collector"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | observability |
-| **Source** | `.../prometheusrules/observability/clickhouse-alerts.yaml` |
-| **Metrics** | `otelcol_exporter_send_failed_log_records{exporter="clickhouse"}`, `…_send_failed_spans` |
-| **Status** | active · `static-valid` on Kind 2026-09-10; exact failure counters absent at rest |
-| **Dashboard** | ClickHouse → Overview · OTel Collector |
-| **Local-stack** | present — the compose stack runs the same collector |
+# ClickHouseExporterUnhealthy
 
 ## Meaning
 

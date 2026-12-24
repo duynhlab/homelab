@@ -1,4 +1,4 @@
-# PostgreSQL Backup and Restore Runbook
+# Back up and restore PostgreSQL
 
 This runbook covers backup and restore procedures for the current PostgreSQL
 clusters using RustFS (S3-compatible) object storage.

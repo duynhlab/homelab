@@ -1,3 +1,18 @@
+---
+type: adr
+status: accepted
+decision_date: "2026-09-17"
+owners: "`duynhne`"
+deciders: "`duynhne`"
+scope: "The application logging API every Go service and worker uses, and which log records carry a stable name"
+affected_components: "`duynhlab/pkg` (`logger/slogx` new; `logger/zapx`, `logger/zerolog`, `logger/clog` retired; `obsx` log bridge); every service `cmd/main.go` and logging call site; `docs/api/logs.md`, `docs/api/pkg.md`"
+related_rfc: "[RFC-0031](../../rfc/RFC-0031/)"
+related_research: "[research.md](../../rfc/RFC-0031/research.md)"
+implementation_tracking: "RFC-0031 delivery plan Tasks 1.1, 1.1b, 1.1c, 2.1, 2.2, Phase 3"
+adoption: complete
+adoption_note: "`logger/slogx` v0.3.0 on all ten services, both workers and mockpay (trains of 2026-09-24/25); the 19-name catalog frozen, generated from the registry and held to `docs/api/logs.md` in CI"
+---
+
 # ADR-070: Log through One Shared slog Facade with a Reviewed Event Catalog
 
 > **Decision summary:** We will make `pkg/logger/slogx` the only application
@@ -7,21 +22,6 @@
 > We accept a one-time cutover of every logging call site in the fleet in exchange
 > for one redaction boundary, no third-party logging dependency in any service, and
 > a name space that stays queryable.
-
-| Attribute | Value |
-|-----------|-------|
-| **Status** | Accepted |
-| **Decision date** | 2026-09-17 |
-| **Owners** | `duynhne` |
-| **Deciders** | `duynhne` |
-| **Scope** | The application logging API every Go service and worker uses, and which log records carry a stable name |
-| **Affected components** | `duynhlab/pkg` (`logger/slogx` new; `logger/zapx`, `logger/zerolog`, `logger/clog` retired; `obsx` log bridge); every service `cmd/main.go` and logging call site; `docs/api/logs.md`, `docs/api/pkg.md` |
-| **Related RFC** | [RFC-0031](../../rfc/RFC-0031/) |
-| **Related research** | [research.md](../../rfc/RFC-0031/research.md) |
-| **Supersedes** | — |
-| **Superseded by** | — |
-| **Implementation tracking** | RFC-0031 delivery plan Tasks 1.1, 1.1b, 1.1c, 2.1, 2.2, Phase 3 |
-| **Adoption** | Complete — `logger/slogx` v0.3.0 on all ten services, both workers and mockpay (trains of 2026-09-24/25); the 19-name catalog frozen, generated from the registry and held to `docs/api/logs.md` in CI |
 
 ## Context
 

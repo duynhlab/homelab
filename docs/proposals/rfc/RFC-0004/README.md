@@ -1,8 +1,12 @@
-# RFC-0004 Cross-service caching and invalidation
+---
+type: rfc
+status: provisional
+scope: platform-wide
+created: "2026-06-26"
+last_updated: "2026-07-07"
+---
 
-| Status | Scope | Created | Last updated |
-|--------|-------|---------|--------------|
-| provisional | platform-wide | 2026-06-26 | 2026-07-07 |
+# RFC-0004: Cross-service caching and invalidation
 
 > **Provisional.** This RFC frames a platform-wide caching contract; it is **not yet
 > implementable**. It absorbs the [RFC-0001 *cache-bust on reserve*](../RFC-0001/README.md#future-work)

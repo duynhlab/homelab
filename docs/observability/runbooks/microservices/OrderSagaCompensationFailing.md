@@ -1,11 +1,12 @@
-# OrderSagaCompensationFailing
+---
+type: runbook
+severity: critical
+category: correctness
+manifest: "[`rfc0021-write-migration.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/rfc0021-write-migration.yaml)"
+metrics: "`order_saga_compensation_total{step,result}`"
+---
 
-| | |
-|---|---|
-| **Severity** | critical |
-| **Category** | correctness |
-| **Manifest** | [`rfc0021-write-migration.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/rfc0021-write-migration.yaml) |
-| **Metrics** | `order_saga_compensation_total{step,result}` |
+# OrderSagaCompensationFailing
 
 ## Meaning
 A compensation step has been returning errors for 15m. Compensations are the saga's

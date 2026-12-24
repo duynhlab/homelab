@@ -1,10 +1,12 @@
+---
+type: adr
+status: accepted
+decision_date: "2026-06-29"
+---
+
 # ADR-004: Enable OpenBAO audit logging
 
 Enable an OpenBAO audit device so every secret access is recorded and queryable.
-
-| Status | Date | Related RFC |
-|--------|------|-------------|
-| Accepted | 2026-06-29 | — |
 
 ## Context
 

@@ -1,10 +1,11 @@
-# InventoryReserveUnknownSKU
+---
+type: runbook
+severity: critical
+signal: "`increase(inventory_reservation_total{outcome=\"unknown_sku\"}[10m]) > 0`"
+meaning: "A saga tried to reserve a SKU that has **no balance row in any warehouse** — a data gap on the money path, never customer demand"
+---
 
-| | |
-|---|---|
-| **Severity** | critical |
-| **Signal** | `increase(inventory_reservation_total{outcome="unknown_sku"}[10m]) > 0` |
-| **Meaning** | A saga tried to reserve a SKU that has **no balance row in any warehouse** — a data gap on the money path, never customer demand |
+# InventoryReserveUnknownSKU
 
 ## Why this pages
 

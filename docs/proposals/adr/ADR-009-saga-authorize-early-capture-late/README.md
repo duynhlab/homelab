@@ -1,12 +1,15 @@
+---
+type: adr
+status: accepted
+decision_date: "2026-07-04"
+related_rfc: "[RFC-0010](../../rfc/RFC-0010/)"
+---
+
 # ADR-009: Authorize payment early, capture late in the order saga
 
 Integrate payment into the order-fulfillment saga as an **authorize-early /
 capture-late** flow behind a `PAYMENT_ENABLED` flag: place the hold before doing
 fulfillment work, move the money only immediately before the confirm pivot.
-
-| Status | Date | Related RFC |
-|--------|------|-------------|
-| Accepted | 2026-07-04 | [RFC-0010](../../rfc/RFC-0010/) |
 
 > **Don't forget: every decision is a tradeoff.** Record what you gave up, not just
 > what you gained.

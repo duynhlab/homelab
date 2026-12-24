@@ -1,4 +1,9 @@
-# Jaeger Distributed Tracing Guide
+---
+status: archived
+replaced_by: observability/tracing/victoriatraces.md
+---
+
+# Jaeger
 
 > **Archived (RFC-0027, 2026-08-24) — kept deliberately as learning material.**
 > This documents the retired Jaeger install: an all-in-one deployment whose store

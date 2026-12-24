@@ -1,14 +1,15 @@
-# KubeDeploymentReplicasMismatch
+---
+type: runbook
+severity: warning
+category: workloads
+source: "`kubernetes/infra/configs/observability/metrics/prometheusrules/kubernetes/workload-alerts.yaml`"
+metrics: "`kube_deployment_spec_replicas`, `kube_deployment_status_replicas_ready` (kube-state-metrics) — note the word order: `..._status_replicas_ready`. This rule used `..._status_ready_replicas` until 2026-09-06, a name KSM does not publish, so it matched nothing and could never fire"
+status: active
+dashboard: "Observability → Kubernetes cluster overview"
+local_stack: "not present — no Kubernetes in the compose stack"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | workloads |
-| **Source** | `kubernetes/infra/configs/observability/metrics/prometheusrules/kubernetes/workload-alerts.yaml` |
-| **Metrics** | `kube_deployment_spec_replicas`, `kube_deployment_status_replicas_ready` (kube-state-metrics) — note the word order: `..._status_replicas_ready`. This rule used `..._status_ready_replicas` until 2026-09-06, a name KSM does not publish, so it matched nothing and could never fire |
-| **Status** | active |
-| **Dashboard** | Observability → Kubernetes cluster overview |
-| **Local-stack** | not present — no Kubernetes in the compose stack |
+# KubeDeploymentReplicasMismatch
 
 ## Meaning
 

@@ -1,21 +1,23 @@
-# WAL and checkpoints — what makes a commit durable
+---
+type: chapter
+summary: "What makes a commit durable."
+audience: practitioner
+audience_note: the durability spine of the whole path
+prerequisites: "[Buffer manager and I/O](03-buffer-manager-and-io.md); glossary terms WAL, LSN, checkpoint"
+deployment_status: deployed
+deployment_status_note: both operational clusters archive WAL continuously
+platform_scope: "WAL production, flushing, checkpointing, and archiving on `product-db` (steps 1 and 3 of the representative-commit case study)"
+evidence_context: "Live Kind cluster `kind-homelab`, 2026-10-01 02:43–02:58 UTC, PostgreSQL 18.1 — read-only lab below; other rows are labelled by evidence class"
+this_page_owns: "WAL records and LSNs, the deployed 64 MB segment lifecycle, full-page writes, checkpoints and the REDO point, and the archive boundary"
+not_this_page: "Standby acknowledgement and DR replay (case-study steps 2 and 4) — [Replication and slots](12-replication-and-slots.md); restore mechanics — [Backup and PITR](13-backup-and-pitr.md)"
+---
+
+# WAL and checkpoints
 
 When `COMMIT` returns on `product-db`, no data file has necessarily changed —
 what exists is a flushed WAL record at a known byte position, and every
 durability promise this platform makes (crash recovery, replication, PITR)
 is built on that position.
-
-| Quick facts | |
-|---|---|
-| **Page type** | Explanation-first learning chapter |
-| **Audience** | Practitioner — the durability spine of the whole path |
-| **Prerequisites** | [Buffer manager and I/O](03-buffer-manager-and-io.md); glossary terms WAL, LSN, checkpoint |
-| **Deployment status** | Deployed — both operational clusters archive WAL continuously |
-| **Platform scope** | WAL production, flushing, checkpointing, and archiving on `product-db` (steps 1 and 3 of the representative-commit case study) |
-| **Evidence context** | Live Kind cluster `kind-homelab`, 2026-10-01 02:43–02:58 UTC, PostgreSQL 18.1 — read-only lab below; other rows are labelled by evidence class |
-| **This page owns** | WAL records and LSNs, the deployed 64 MB segment lifecycle, full-page writes, checkpoints and the REDO point, and the archive boundary |
-| **Not this page** | Standby acknowledgement and DR replay (case-study steps 2 and 4) — [Replication and slots](12-replication-and-slots.md); restore mechanics — [Backup and PITR](13-backup-and-pitr.md) |
-| **Previous / next** | [Buffer manager and I/O](03-buffer-manager-and-io.md) / [MVCC and snapshots](05-mvcc-and-snapshots.md) |
 
 ## Questions this chapter answers
 

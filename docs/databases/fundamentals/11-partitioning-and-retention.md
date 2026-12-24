@@ -1,22 +1,24 @@
-# Partitioning and retention — what partitioning buys and costs
+---
+type: chapter
+summary: "What partitioning buys and costs."
+audience: practitioner
+audience_note: partition mechanics and the retention trade
+prerequisites: "[Indexes and access methods](09-indexes-and-access-methods.md); [Schema and integrity](10-schema-and-integrity.md)"
+deployment_status: reference
+deployment_status_note: "not deployed: no service migration declares a partitioned table"
+platform_scope: "All CNPG clusters; retention on this platform lives in ClickHouse TTLs, not PostgreSQL partitions"
+evidence_context: "Live Kind cluster `kind-homelab`, 2026-10-01 02:43 UTC, PostgreSQL 18.1 — read-only lab below; other rows are labelled by evidence class"
+this_page_owns: "Declarative partitioning, plan-time vs execution-time pruning, attach/detach locking, the retention workflow"
+not_this_page: "Constraint rules in general — [Schema and integrity](10-schema-and-integrity.md); ClickHouse partition lifecycle — [Parts, merges, partitions, and TTL](../../observability/clickhouse/parts-merges-and-ttl.md)"
+---
+
+# Partitioning and retention
 
 Deleting a million expired rows writes a million tombstones; dropping a
 partition writes almost nothing. This chapter explains when PostgreSQL's
 declarative partitioning earns that shortcut, how pruning works at plan and
 execution time, and why this platform deliberately runs zero partitioned
 application tables today.
-
-| Quick facts | |
-|---|---|
-| **Page type** | Explanation-first learning chapter |
-| **Audience** | Practitioner — partition mechanics and the retention trade |
-| **Prerequisites** | [Indexes and access methods](09-indexes-and-access-methods.md); [Schema and integrity](10-schema-and-integrity.md) |
-| **Deployment status** | Reference — not deployed: no service migration declares a partitioned table |
-| **Platform scope** | All CNPG clusters; retention on this platform lives in ClickHouse TTLs, not PostgreSQL partitions |
-| **Evidence context** | Live Kind cluster `kind-homelab`, 2026-10-01 02:43 UTC, PostgreSQL 18.1 — read-only lab below; other rows are labelled by evidence class |
-| **This page owns** | Declarative partitioning, plan-time vs execution-time pruning, attach/detach locking, the retention workflow |
-| **Not this page** | Constraint rules in general — [Schema and integrity](10-schema-and-integrity.md); ClickHouse partition lifecycle — [Parts, merges, partitions, and TTL](../../observability/clickhouse/parts-merges-and-ttl.md) |
-| **Previous / next** | [Schema and integrity](10-schema-and-integrity.md) / [Replication and slots](12-replication-and-slots.md) |
 
 ## Questions this chapter answers
 

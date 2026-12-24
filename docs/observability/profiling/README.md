@@ -1,4 +1,4 @@
-# Continuous Profiling (Pyroscope)
+# Continuous profiling with Pyroscope
 
 Continuous, always-on profiling for the platform's Go services with **Grafana
 Pyroscope**, labelled to line up with traces (VictoriaTraces) and metrics

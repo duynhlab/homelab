@@ -1,11 +1,12 @@
-# OrderStuckCancelling
+---
+type: runbook
+severity: critical
+category: correctness / money
+manifest: "[`rfc0021-phase5.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/rfc0021-phase5.yaml)"
+metrics: "`order_cancelling_backlog`"
+---
 
-| | |
-|---|---|
-| **Severity** | critical |
-| **Category** | correctness / money |
-| **Manifest** | [`rfc0021-phase5.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/rfc0021-phase5.yaml) |
-| **Metrics** | `order_cancelling_backlog` |
+# OrderStuckCancelling
 
 ## Meaning
 An order has sat in `cancelling` for over ~25 minutes (the gauge counts

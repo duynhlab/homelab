@@ -1,4 +1,4 @@
-# API and Service Communication Guide
+# API and service communication
 
 One place to learn how HTTP and gRPC contracts work across the duynhlab platform.
 
@@ -194,11 +194,9 @@ The Draw.io view below puts the two together:
 Calls are drawn caller → callee and animated; stores and workflow starts are
 left to their own diagrams.
 
-<p align="center">
-  <a href="../architecture/api/platform-api.svg"><img src="../architecture/api/platform-api.svg" alt="Platform API topology: SPAs, gateway, Keycloak, the eleven services and the gRPC calls between them, the order worker and mockpay" width="960"></a>
-</p>
+[![Platform API topology: SPAs, gateway, Keycloak, the eleven services and the gRPC calls between them, the order worker and mockpay](../architecture/api/platform-api.svg)](../architecture/api/platform-api.svg)
 
-<p align="center"><sub>Source <a href="../architecture/api/platform-api.drawio"><code>api/platform-api.drawio</code></a> · <a href="../architecture/api/img/platform-api.png">PNG</a></sub></p>
+Source: [`api/platform-api.drawio`](../architecture/api/platform-api.drawio) · [PNG](../architecture/api/img/platform-api.png)
 
 ### Inside Each Service
 

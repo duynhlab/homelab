@@ -1,4 +1,4 @@
-# Distributed Tracing Architecture
+# Distributed tracing architecture
 
 ## Overview
 

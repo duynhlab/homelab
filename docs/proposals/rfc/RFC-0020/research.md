@@ -1,14 +1,16 @@
-# RFC-0020 — Research: Internal TLS everywhere on the `homelab-ca` root
+---
+type: research
+rfc: RFC-0020
+status: researching
+status_note: "→ gate passed with README"
+scope: platform-wide
+created: "2026-07-21"
+last_updated: "2026-10-01 (PgDog upstream row corrected)"
+---
+
+# RFC-0020 research: Internal TLS everywhere on the `homelab-ca` root
 
 <!-- Copy this file when reserving RFC-NNNN. Do NOT copy README.md until the research review gate passes. -->
-
-| | |
-|---|---|
-| **RFC** | RFC-0020 |
-| **Status** | researching → gate passed with README |
-| **Scope** | platform-wide |
-| **Created** | 2026-07-21 |
-| **Last updated** | 2026-10-01 (PgDog upstream row corrected) |
 
 > **Plain-language research.** Write like a careful blog post, not an RFC. After jargon,
 > add **"In plain terms"** blockquotes. Facts must still be verified (Context7 + manifests).

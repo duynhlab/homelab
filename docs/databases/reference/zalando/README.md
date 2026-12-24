@@ -1,4 +1,4 @@
-# Zalando Postgres Operator History
+# Zalando Postgres Operator history
 
 > **Historical / reference — not deployed.** CloudNativePG is the current
 > platform standard.

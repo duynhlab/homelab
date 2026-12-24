@@ -1,4 +1,4 @@
-# Add ESO-Managed Secret
+# Add an ESO-managed secret
 
 Use this when adding a new static secret that External Secrets Operator should
 sync from OpenBAO KV v2 into a Kubernetes Secret.

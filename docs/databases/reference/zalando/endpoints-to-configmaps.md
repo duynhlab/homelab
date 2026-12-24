@@ -1,4 +1,4 @@
-# Runbook: Zalando Postgres Operator -- Migrate Patroni DCS from Endpoints to ConfigMaps
+# Migrate Patroni DCS from Endpoints to ConfigMaps (Zalando)
 
 > **Historical / reference.** The platform migrated all Postgres from the
 > Zalando operator to [CloudNativePG](../../cloudnativepg.md). Zalando is no longer deployed

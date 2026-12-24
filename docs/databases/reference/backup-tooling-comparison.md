@@ -1,4 +1,4 @@
-# PostgreSQL Physical Backup Tooling
+# PostgreSQL physical backup tooling
 
 WAL-G, pgBackRest, and Barman all support physical PostgreSQL recovery, but they
 place automation, repository management, and operator integration in different

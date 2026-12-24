@@ -1,15 +1,16 @@
-# PyroscopeDown
+---
+type: runbook
+severity: warning
+category: observability
+source: "[Rule manifest](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/observability/pyroscope-alerts.yaml)"
+metrics: "`up{job=~\".*pyroscope.*\"} == 0`"
+status: active in repository configuration
+validation: "Static comparison to rule and HelmRelease, 2026-10-23; no new runtime test"
+dashboard: "None; use Grafana Explore → Profiles"
+local_stack: "Pyroscope is present; inspect Compose targets independently"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | observability |
-| **Source** | [Rule manifest](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/observability/pyroscope-alerts.yaml) |
-| **Metrics** | `up{job=~".*pyroscope.*"} == 0` |
-| **Status** | active in repository configuration |
-| **Validation** | Static comparison to rule and HelmRelease, 2026-10-23; no new runtime test |
-| **Dashboard** | None; use Grafana Explore → Profiles |
-| **Local-stack** | Pyroscope is present; inspect Compose targets independently |
+# PyroscopeDown
 
 ## Meaning
 

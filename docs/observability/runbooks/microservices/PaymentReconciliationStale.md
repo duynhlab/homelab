@@ -1,11 +1,12 @@
-# PaymentReconciliationStale
+---
+type: runbook
+severity: critical
+category: "observability / money — the detector has stopped"
+manifest: "[`rfc0021-phase6.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/rfc0021-phase6.yaml)"
+metrics: "`payment_reconciliation_watermark_age_seconds`, `payment_reconciliation_runs_total`"
+---
 
-| | |
-|---|---|
-| **Severity** | critical |
-| **Category** | observability / money — the detector has stopped |
-| **Manifest** | [`rfc0021-phase6.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/rfc0021-phase6.yaml) |
-| **Metrics** | `payment_reconciliation_watermark_age_seconds`, `payment_reconciliation_runs_total` |
+# PaymentReconciliationStale
 
 ## Meaning
 Reconciliation has not **completed** a pass in over 30 minutes.

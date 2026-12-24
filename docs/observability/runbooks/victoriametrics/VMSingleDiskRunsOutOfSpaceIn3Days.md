@@ -1,14 +1,15 @@
-# VMSingleDiskRunsOutOfSpaceIn3Days
+---
+type: runbook
+severity: critical
+category: observability
+source: "`.../prometheusrules/victoriametrics/vmsingle-alerts.yaml`"
+metrics: "`predict_linear` over `vm_free_disk_space_bytes`"
+status: active
+dashboard: "VictoriaMetrics → VMSingle"
+local_stack: present
+---
 
-| | |
-|---|---|
-| **Severity** | critical |
-| **Category** | observability |
-| **Source** | `.../prometheusrules/victoriametrics/vmsingle-alerts.yaml` |
-| **Metrics** | `predict_linear` over `vm_free_disk_space_bytes` |
-| **Status** | active |
-| **Dashboard** | VictoriaMetrics → VMSingle |
-| **Local-stack** | present |
+# VMSingleDiskRunsOutOfSpaceIn3Days
 
 ## Meaning
 

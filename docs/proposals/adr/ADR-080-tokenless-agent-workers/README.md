@@ -1,24 +1,23 @@
+---
+type: adr
+status: accepted
+decision_date: "2026-10-01"
+owners: "`duynhne`"
+deciders: "`duynhne`"
+scope: "Identity, credentials, repository scope, and the trusted publishing boundary for RFC-0033"
+affected_components: "Planned workers, verifier, trusted publisher, GitHub App, repository rules"
+related_rfc: "[RFC-0033](../../rfc/RFC-0033/)"
+related_research: "[research.md](../../rfc/RFC-0033/research.md)"
+implementation_tracking: "[#1501](https://github.com/duynhlab/homelab/issues/1501) — current obligations, blockers, and gate evidence"
+adoption: not started
+---
+
 # ADR-080: Keep Agent Workers Tokenless and Publish through a Trusted Boundary
 
 > **Decision summary:** We will keep implementation workers without GitHub
 > write credentials and separate patch generation from repository publishing.
 > We accept a human publishing step in the first phases in exchange for a real
 > least-privilege boundary outside the prompt.
-
-| Attribute | Value |
-|-----------|-------|
-| **Status** | Accepted |
-| **Decision date** | 2026-10-01 |
-| **Owners** | `duynhne` |
-| **Deciders** | `duynhne` |
-| **Scope** | Identity, credentials, repository scope, and the trusted publishing boundary for RFC-0033 |
-| **Affected components** | Planned workers, verifier, trusted publisher, GitHub App, repository rules |
-| **Related RFC** | [RFC-0033](../../rfc/RFC-0033/) |
-| **Related research** | [research.md](../../rfc/RFC-0033/research.md) |
-| **Supersedes** | — |
-| **Superseded by** | — |
-| **Implementation tracking** | [#1501](https://github.com/duynhlab/homelab/issues/1501) — current obligations, blockers, and gate evidence |
-| **Adoption** | Not started |
 
 ## Context
 

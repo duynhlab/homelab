@@ -1,9 +1,10 @@
-# GrpcServerHighErrorRate
+---
+type: runbook
+severity: warning
+manifest: "[`alerts.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/alerts.yaml)"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Manifest** | [`alerts.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/alerts.yaml) |
+# GrpcServerHighErrorRate
 
 ## Meaning
 

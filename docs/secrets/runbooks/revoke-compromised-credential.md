@@ -1,4 +1,4 @@
-# Revoke Compromised Credential
+# Revoke a compromised credential
 
 Use this during incident response when a token, static secret, or database credential is suspected compromised.
 

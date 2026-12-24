@@ -1,14 +1,15 @@
-# FluxHelmReleaseNotReady
+---
+type: runbook
+severity: critical
+category: gitops
+source: "`kubernetes/infra/configs/observability/metrics/prometheusrules/gitops/flux-alerts.yaml`"
+metrics: "`gotk_resource_info{customresource_kind=\"HelmRelease\", ready=\"False\"}` — via **kube-state-metrics**"
+status: active
+dashboard: "Flux web UI (`flux.duynh.me`) · Observability → GitOps"
+local_stack: "not present — the compose stack runs images directly, no Helm"
+---
 
-| | |
-|---|---|
-| **Severity** | critical |
-| **Category** | gitops |
-| **Source** | `kubernetes/infra/configs/observability/metrics/prometheusrules/gitops/flux-alerts.yaml` |
-| **Metrics** | `gotk_resource_info{customresource_kind="HelmRelease", ready="False"}` — via **kube-state-metrics** |
-| **Status** | active |
-| **Dashboard** | Flux web UI (`flux.duynh.me`) · Observability → GitOps |
-| **Local-stack** | not present — the compose stack runs images directly, no Helm |
+# FluxHelmReleaseNotReady
 
 ## Meaning
 

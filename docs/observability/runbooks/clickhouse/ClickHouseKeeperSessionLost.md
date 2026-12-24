@@ -1,14 +1,16 @@
-# ClickHouseKeeperSessionLost
+---
+type: runbook
+severity: warning
+category: observability
+source: "`.../prometheusrules/observability/clickhouse-alerts.yaml`"
+metrics: "`ClickHouseMetrics_ZooKeeperSession` < 1, `max by (replica)`, from `:9363` — the `job=` filter is load-bearing"
+status: active
+status_note: "`live-signal` on Kind 2026-09-10 (3 series at exactly 1)"
+dashboard: "ClickHouse → Server engine (Keeper row)"
+local_stack: "not present — no Keeper in the compose stack"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | observability |
-| **Source** | `.../prometheusrules/observability/clickhouse-alerts.yaml` |
-| **Metrics** | `ClickHouseMetrics_ZooKeeperSession` < 1, `max by (replica)`, from `:9363` — the `job=` filter is load-bearing |
-| **Status** | active · `live-signal` on Kind 2026-09-10 (3 series at exactly 1) |
-| **Dashboard** | ClickHouse → Server engine (Keeper row) |
-| **Local-stack** | not present — no Keeper in the compose stack |
+# ClickHouseKeeperSessionLost
 
 ## Meaning
 

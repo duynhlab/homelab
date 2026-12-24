@@ -1,10 +1,11 @@
-# CNPGClusterHACritical
+---
+type: runbook
+severity: critical
+source: chart
+clusters: "`platform-db`, `product-db` (3 instances each); not the 1-instance DR `product-db-replica`, see [`CNPGDRClusterOffline`](./CNPGDRClusterOffline.md)"
+---
 
-| | |
-|---|---|
-| **Severity** | critical |
-| **Source** | chart |
-| **Clusters** | `platform-db`, `product-db` (3 instances each); not the 1-instance DR `product-db-replica`, see [`CNPGDRClusterOffline`](./CNPGDRClusterOffline.md) |
+# CNPGClusterHACritical
 
 ## Meaning
 

@@ -1,12 +1,13 @@
-# CNPGWALArchiveFailing
+---
+type: runbook
+severity: critical
+source: deep-signal
+clusters: "`platform-db`, `product-db`"
+custom_queries: "— (built-in `cnpg_pg_stat_archiver_*`)"
+grafana: CloudNativePG Cluster Overview
+---
 
-| | |
-|---|---|
-| **Severity** | critical |
-| **Source** | deep-signal |
-| **Clusters** | `platform-db`, `product-db` |
-| **Custom queries** | — (built-in `cnpg_pg_stat_archiver_*`) |
-| **Grafana** | CloudNativePG Cluster Overview |
+# CNPGWALArchiveFailing
 
 > **The rule compares timestamps, not counts.** As of 2026-10-04 the expression
 > is `cnpg_pg_stat_archiver_last_failed_time > cnpg_pg_stat_archiver_last_archived_time`.

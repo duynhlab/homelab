@@ -1,4 +1,4 @@
-# API Documentation
+# API contracts
 
 Start here to learn the platform's shared API rules and then drill into one API
 service or the Backoffice application service at a time.

@@ -1,4 +1,4 @@
-# Zalando Postgres Operator Deep Dive
+# Zalando Postgres Operator deep dive
 
 > **Historical / reference.** The platform migrated all Postgres from the
 > Zalando operator to [CloudNativePG](../../cloudnativepg.md). Zalando is no longer deployed

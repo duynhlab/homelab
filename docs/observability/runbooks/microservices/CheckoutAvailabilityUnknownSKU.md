@@ -1,12 +1,14 @@
-# CheckoutAvailabilityUnknownSKU
+---
+type: runbook
+severity: critical
+category: correctness
+category_note: "(data)"
+manifest: "[`checkout-availability.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/checkout-availability.yaml)"
+metrics: "`checkout_availability_check_total{result=\"unknown_sku\"}`"
+applies_to: "checkout **0.9.0+** (0.6.0–0.8.0 answered a retryable 503 here) · inventory **0.4.0+** (pkg `v0.35.0` added `unknown_sku_ids`)"
+---
 
-| | |
-|---|---|
-| **Severity** | critical |
-| **Category** | correctness (data) |
-| **Manifest** | [`checkout-availability.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/checkout-availability.yaml) |
-| **Metrics** | `checkout_availability_check_total{result="unknown_sku"}` |
-| **Applies to** | checkout **0.9.0+** (0.6.0–0.8.0 answered a retryable 503 here) · inventory **0.4.0+** (pkg `v0.35.0` added `unknown_sku_ids`) |
+# CheckoutAvailabilityUnknownSKU
 
 ## Meaning
 Inventory answered, and said it does **not track** one or more of the basket's SKUs —

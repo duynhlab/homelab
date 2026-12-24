@@ -1,14 +1,16 @@
-# ClickHouseReplicationLag
+---
+type: runbook
+severity: warning
+category: observability
+source: "`.../prometheusrules/observability/clickhouse-alerts.yaml`"
+metrics: "`ClickHouseAsyncMetrics_ReplicasMaxAbsoluteDelay` > 300 s, `max by (replica)`, from `:9363`"
+status: active
+status_note: "`live-signal` on Kind 2026-09-10 (3 series at 0 seconds)"
+dashboard: "ClickHouse → Server engine (replication row)"
+local_stack: "not present — no replication in the compose stack"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | observability |
-| **Source** | `.../prometheusrules/observability/clickhouse-alerts.yaml` |
-| **Metrics** | `ClickHouseAsyncMetrics_ReplicasMaxAbsoluteDelay` > 300 s, `max by (replica)`, from `:9363` |
-| **Status** | active · `live-signal` on Kind 2026-09-10 (3 series at 0 seconds) |
-| **Dashboard** | ClickHouse → Server engine (replication row) |
-| **Local-stack** | not present — no replication in the compose stack |
+# ClickHouseReplicationLag
 
 ## Meaning
 

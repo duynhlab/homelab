@@ -1,18 +1,18 @@
-# Pipeline
+---
+type: explanation
+workflow_files: "`check.yml` (`pull_request` to `dev` and `main`), `build.yml` (`push` to `dev` and `main`, tags `v*`)"
+shared_library: "`duynhlab/gha-workflows`, called at a `main` commit SHA (`8862a21` in all 13 application repos) by the 13 application repos and `pkg`"
+registry: "GHCR, `ghcr.io/duynhlab/<repo>/<repo>`; one image per source tree"
+evidence_context: "`gha-workflows` `8862a21`; the 13 callers on `dev`; the build runs of the 2026-12-17 release (`dev` build, `main` reuse, tag promote in every repository)"
+not_this_page: "The rules ([CI/CD standard](standard.md)); moving a change to a release ([Branching and release](branching-and-release.md))"
+---
+
+# CI/CD pipeline
 
 What runs when you open a pull request, merge it, or push a release tag in an
 application repository, and what each shared workflow does. Read this when a
 check fails and you need to know which job owns it, or before you change a
 caller workflow.
-
-| Quick facts | |
-|---|---|
-| **Page type** | Explanation |
-| **Workflow files** | `check.yml` (`pull_request` to `dev` and `main`), `build.yml` (`push` to `dev` and `main`, tags `v*`) |
-| **Shared library** | `duynhlab/gha-workflows`, called at a `main` commit SHA (`8862a21` in all 13 application repos) by the 13 application repos and `pkg` |
-| **Registry** | GHCR, `ghcr.io/duynhlab/<repo>/<repo>`; one image per source tree |
-| **Evidence context** | `gha-workflows` `8862a21`; the 13 callers on `dev`; the build runs of the 2026-12-17 release (`dev` build, `main` reuse, tag promote in every repository) |
-| **Not this page** | The rules ([CI/CD standard](standard.md)); moving a change to a release ([Branching and release](branching-and-release.md)) |
 
 ## Mental model
 

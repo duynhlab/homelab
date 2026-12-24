@@ -1,3 +1,8 @@
+---
+status: archived
+replaced_by: platform/envoy-gateway.md
+---
+
 # Kong API Gateway
 
 > **Archived (RFC-0024, 2026-08-12) — kept deliberately as learning

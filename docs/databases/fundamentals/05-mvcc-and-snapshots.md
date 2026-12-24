@@ -1,21 +1,23 @@
-# MVCC and snapshots — how transactions see different data at once
+---
+type: chapter
+summary: "How transactions see different data at once."
+audience: practitioner
+audience_note: the visibility model everything else builds on
+prerequisites: "[Storage, pages, and tuples](02-storage-pages-and-tuples.md); glossary terms [tuple, XID, snapshot](README.md#shared-glossary)"
+deployment_status: deployed
+deployment_status_note: "every table on `platform-db`, `product-db`, and `product-db-replica`"
+platform_scope: "Engine-wide mechanism; observed on the `product` database"
+evidence_context: "Live Kind cluster `kind-homelab`, 2026-10-01 02:43 UTC, PostgreSQL 18.1 — read-only lab below; other rows are labelled by evidence class"
+this_page_owns: How a statement decides which row version it can see
+not_this_page: "Blocking between writers — [Locking and wait events](06-locking-and-wait-events.md); reclaiming dead versions — [Vacuum and freezing](07-vacuum-and-freezing.md)"
+---
+
+# MVCC and snapshots
 
 A dashboard query that started two minutes ago still shows an order in
 `pending` while the checkout worker already committed `paid` — and both answers
 are correct. This chapter explains the machinery behind that sentence: row
 versions, transaction IDs, and snapshots.
-
-| Quick facts | |
-|---|---|
-| **Page type** | Explanation-first learning chapter |
-| **Audience** | Practitioner — the visibility model everything else builds on |
-| **Prerequisites** | [Storage, pages, and tuples](02-storage-pages-and-tuples.md); glossary terms [tuple, XID, snapshot](README.md#shared-glossary) |
-| **Deployment status** | Deployed — every table on `platform-db`, `product-db`, and `product-db-replica` |
-| **Platform scope** | Engine-wide mechanism; observed on the `product` database |
-| **Evidence context** | Live Kind cluster `kind-homelab`, 2026-10-01 02:43 UTC, PostgreSQL 18.1 — read-only lab below; other rows are labelled by evidence class |
-| **This page owns** | How a statement decides which row version it can see |
-| **Not this page** | Blocking between writers — [Locking and wait events](06-locking-and-wait-events.md); reclaiming dead versions — [Vacuum and freezing](07-vacuum-and-freezing.md) |
-| **Previous / next** | [WAL and checkpoints](04-wal-and-checkpoints.md) / [Locking and wait events](06-locking-and-wait-events.md) |
 
 ## Questions this chapter answers
 

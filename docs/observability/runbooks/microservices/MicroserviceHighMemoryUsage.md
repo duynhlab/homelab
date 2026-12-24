@@ -1,9 +1,10 @@
-# MicroserviceHighMemoryUsage
+---
+type: runbook
+severity: warning
+manifest: "[`alerts.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/alerts.yaml)"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Manifest** | [`alerts.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/alerts.yaml) |
+# MicroserviceHighMemoryUsage
 
 ## Meaning
 Container working-set memory exceeds 90% of its memory limit for 15 minutes.

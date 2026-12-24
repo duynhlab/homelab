@@ -1,9 +1,10 @@
-# MicroserviceApdexCritical
+---
+type: runbook
+severity: critical
+manifest: "[`alerts.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/alerts.yaml)"
+---
 
-| | |
-|---|---|
-| **Severity** | critical |
-| **Manifest** | [`alerts.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/alerts.yaml) |
+# MicroserviceApdexCritical
 
 ## Meaning
 Apdex score drops below 0.5 for 10 minutes.

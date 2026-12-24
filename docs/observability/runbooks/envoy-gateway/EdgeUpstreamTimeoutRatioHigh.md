@@ -1,14 +1,16 @@
-# EdgeUpstreamTimeoutRatioHigh
+---
+type: runbook
+severity: warning
+category: latency
+source: "[`envoy-gateway/alerts.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/envoy-gateway/alerts.yaml)"
+metrics: "`envoy_cluster_upstream_rq_timeout` / `envoy_cluster_upstream_rq_completed`, per `envoy_cluster_name`, with a >0.05 req/s traffic guard"
+status: active
+status_note: "VERIFY-AT-KIND (added 2026-09-08; confirm the timeout counter exists per cluster at rest)"
+dashboard: "Gateway → Envoy Clusters (upstream latency P95 per cluster)"
+local_stack: "`job=\"envoy\"` instead of `job=\"envoy-gateway\"`"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | latency |
-| **Source** | [`envoy-gateway/alerts.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/envoy-gateway/alerts.yaml) |
-| **Metrics** | `envoy_cluster_upstream_rq_timeout` / `envoy_cluster_upstream_rq_completed`, per `envoy_cluster_name`, with a >0.05 req/s traffic guard |
-| **Status** | active — VERIFY-AT-KIND (added 2026-09-08; confirm the timeout counter exists per cluster at rest) |
-| **Dashboard** | Gateway → Envoy Clusters (upstream latency P95 per cluster) |
-| **Local-stack** | `job="envoy"` instead of `job="envoy-gateway"` |
+# EdgeUpstreamTimeoutRatioHigh
 
 ## Meaning
 

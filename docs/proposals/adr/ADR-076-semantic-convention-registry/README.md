@@ -1,3 +1,18 @@
+---
+type: adr
+status: accepted
+decision_date: "2026-09-17"
+owners: "`duynhne`"
+deciders: "`duynhne`"
+scope: "The source of truth for platform-owned telemetry names, how it is enforced, and the namespace rule for platform attributes"
+affected_components: "`duynhlab/pkg` (registry YAML, generated constants, CI check); `duynhlab/gha-workflows`; `docs/api/` catalog sections (generated); local-stack end-to-end gate (`live-check`)"
+related_rfc: "[RFC-0031](../../rfc/RFC-0031/)"
+related_research: "[research.md](../../rfc/RFC-0031/research.md)"
+implementation_tracking: RFC-0031 delivery plan Task 4.5
+adoption: complete
+adoption_note: "registry, Rego policies (attribute, metric and event namespaces), generation, diff and lockstep in pkg CI (2026-09-24/25); live-check is row C22 of the compose gate and its clean run on the train #2 candidates exited 0 (2026-09-25)"
+---
+
 # ADR-076: Declare Platform Telemetry Names in a Registry and Keep Bare Namespaces as Registered Exceptions
 
 > **Decision summary:** We will declare every platform-owned attribute, metric and
@@ -10,21 +25,6 @@
 > We accept that an upstream convention claiming one of those namespaces will force
 > a rename later, in exchange for changing nothing that exists today and making any
 > new bare namespace fail review.
-
-| Attribute | Value |
-|-----------|-------|
-| **Status** | Accepted |
-| **Decision date** | 2026-09-17 |
-| **Owners** | `duynhne` |
-| **Deciders** | `duynhne` |
-| **Scope** | The source of truth for platform-owned telemetry names, how it is enforced, and the namespace rule for platform attributes |
-| **Affected components** | `duynhlab/pkg` (registry YAML, generated constants, CI check); `duynhlab/gha-workflows`; `docs/api/` catalog sections (generated); local-stack end-to-end gate (`live-check`) |
-| **Related RFC** | [RFC-0031](../../rfc/RFC-0031/) |
-| **Related research** | [research.md](../../rfc/RFC-0031/research.md) |
-| **Supersedes** | — |
-| **Superseded by** | — |
-| **Implementation tracking** | RFC-0031 delivery plan Task 4.5 |
-| **Adoption** | Complete — registry, Rego policies (attribute, metric and event namespaces), generation, diff and lockstep in pkg CI (2026-09-24/25); live-check is row C22 of the compose gate and its clean run on the train #2 candidates exited 0 (2026-09-25) |
 
 ## Context
 

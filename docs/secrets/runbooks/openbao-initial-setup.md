@@ -1,4 +1,4 @@
-# OpenBAO Initial Setup
+# OpenBAO initial setup
 
 Use this after a fresh local Kind deployment or when verifying that OpenBAO, ESO, and seeded KV paths are ready.
 

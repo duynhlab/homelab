@@ -1,14 +1,15 @@
-# FluxSuspendedResource
+---
+type: runbook
+severity: warning
+category: gitops
+source: "`kubernetes/infra/configs/observability/metrics/prometheusrules/gitops/flux-alerts.yaml`"
+metrics: "`gotk_resource_info{suspended=\"true\"}` — via **kube-state-metrics**"
+status: active
+dashboard: "Flux web UI (`flux.duynh.me`)"
+local_stack: "not present — no Flux in the compose stack"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | gitops |
-| **Source** | `kubernetes/infra/configs/observability/metrics/prometheusrules/gitops/flux-alerts.yaml` |
-| **Metrics** | `gotk_resource_info{suspended="true"}` — via **kube-state-metrics** |
-| **Status** | active |
-| **Dashboard** | Flux web UI (`flux.duynh.me`) |
-| **Local-stack** | not present — no Flux in the compose stack |
+# FluxSuspendedResource
 
 ## Meaning
 

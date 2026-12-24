@@ -1,12 +1,13 @@
-# OrderStartParticipantUnrecognised
+---
+type: runbook
+severity: warning
+category: correctness / cutover
+manifest: "[`rfc0021-write-migration.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/rfc0021-write-migration.yaml)"
+metrics: "`order_fulfillment_start_participant_total{participant,source,result}`"
+applies_to: "order **1.13.0+** (RFC-0021 P4 removed the product stock branch). On 1.12.x and earlier the resolver fell back to the process's `ORDER_STOCK_PARTICIPANT` and started the saga anyway — the pre-P4 notes below still apply there"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | correctness / cutover |
-| **Manifest** | [`rfc0021-write-migration.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/rfc0021-write-migration.yaml) |
-| **Metrics** | `order_fulfillment_start_participant_total{participant,source,result}` |
-| **Applies to** | order **1.13.0+** (RFC-0021 P4 removed the product stock branch). On 1.12.x and earlier the resolver fell back to the process's `ORDER_STOCK_PARTICIPANT` and started the saga anyway — the pre-P4 notes below still apply there |
+# OrderStartParticipantUnrecognised
 
 ## Meaning
 A saga start read a `participant` value this build cannot serve, so **no saga was

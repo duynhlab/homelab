@@ -1,3 +1,10 @@
+---
+type: adr
+status: accepted
+decision_date: "2026-07-09"
+related_rfc: "[RFC-0014](../../rfc/RFC-0014/)"
+---
+
 # ADR-016: Metrics cutover to the OTLP push pipeline
 
 Retire the scrape pipeline for the nine platform services: the OTLP-path
@@ -5,10 +12,6 @@ rules, SLOs and dashboard become canonical, and the apps' ServiceMonitor and
 the order-worker PodMonitor are deleted. The RFC's `legacy-checkout` fence is
 dropped at landing time — checkout-service was never integrated into the
 platform, so there is nothing to fence.
-
-| Status | Date | Related RFC |
-|--------|------|-------------|
-| Accepted | 2026-07-09 | [RFC-0014](../../rfc/RFC-0014/) |
 
 > **Don't forget: every decision is a tradeoff.** Record what you gave up, not just
 > what you gained.

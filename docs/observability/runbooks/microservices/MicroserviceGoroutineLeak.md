@@ -1,9 +1,10 @@
-# MicroserviceGoroutineLeak
+---
+type: runbook
+severity: warning
+manifest: "[`alerts.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/alerts.yaml)"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Manifest** | [`alerts.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/alerts.yaml) |
+# MicroserviceGoroutineLeak
 
 ## Meaning
 Goroutine count exceeds 1,000 AND is steadily increasing for 15 minutes.

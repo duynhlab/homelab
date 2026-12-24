@@ -1,14 +1,15 @@
-# Watchdog
+---
+type: runbook
+category: observability
+source: "`.../prometheusrules/observability/watchdog.yaml`"
+metrics: "`vector(1)` — always true"
+status: active
+status_note: "always firing, by design"
+dashboard: "Karma · Alertmanager"
+local_stack: present
+---
 
-| | |
-|---|---|
-| **Severity** | none |
-| **Category** | observability |
-| **Source** | `.../prometheusrules/observability/watchdog.yaml` |
-| **Metrics** | `vector(1)` — always true |
-| **Status** | active · **always firing, by design** |
-| **Dashboard** | Karma · Alertmanager |
-| **Local-stack** | present |
+# Watchdog
 
 ## Meaning
 

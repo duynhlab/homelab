@@ -1,10 +1,12 @@
+---
+type: adr
+status: accepted
+decision_date: "2026-06-29"
+---
+
 # ADR-005: Run OpenBAO HA (Raft) instead of Vault dev mode
 
 Replace HashiCorp Vault dev mode with a 3-node OpenBAO HA cluster on Raft storage.
-
-| Status | Date | Related RFC |
-|--------|------|-------------|
-| Accepted | 2026-06-29 | — |
 
 ## Context
 

@@ -1,10 +1,11 @@
-# InventoryReservationInfraErrors
+---
+type: runbook
+severity: warning
+signal: "`sum(increase(inventory_reservation_total{outcome=\"error\"}[15m])) > 0` (count-once, no debounce)"
+meaning: "The reservation write path is failing for reasons that are **not** a business rejection — infra, storage, or an unhandled state"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Signal** | `sum(increase(inventory_reservation_total{outcome="error"}[15m])) > 0` (count-once, no debounce) |
-| **Meaning** | The reservation write path is failing for reasons that are **not** a business rejection — infra, storage, or an unhandled state |
+# InventoryReservationInfraErrors
 
 ## Why this fires
 

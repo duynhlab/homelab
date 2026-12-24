@@ -1,14 +1,16 @@
-# EdgeUpstreamNoHealthyEndpoints
+---
+type: runbook
+severity: critical
+category: availability
+source: "[`envoy-gateway/alerts.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/envoy-gateway/alerts.yaml)"
+metrics: "`envoy_cluster_membership_healthy` == 0 while `envoy_cluster_membership_total` > 0, per `envoy_cluster_name`"
+status: active
+status_note: "VERIFY-AT-KIND (added 2026-09-08, not yet run in both forms)"
+dashboard: "Gateway → Envoy Clusters (membership row)"
+local_stack: "`job=\"envoy\"` instead of `job=\"envoy-gateway\"`"
+---
 
-| | |
-|---|---|
-| **Severity** | critical |
-| **Category** | availability |
-| **Source** | [`envoy-gateway/alerts.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/envoy-gateway/alerts.yaml) |
-| **Metrics** | `envoy_cluster_membership_healthy` == 0 while `envoy_cluster_membership_total` > 0, per `envoy_cluster_name` |
-| **Status** | active — VERIFY-AT-KIND (added 2026-09-08, not yet run in both forms) |
-| **Dashboard** | Gateway → Envoy Clusters (membership row) |
-| **Local-stack** | `job="envoy"` instead of `job="envoy-gateway"` |
+# EdgeUpstreamNoHealthyEndpoints
 
 ## Meaning
 

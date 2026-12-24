@@ -1,3 +1,7 @@
+---
+type: diagrams
+---
+
 # Architecture diagrams
 
 Draw.io (`.drawio`) diagram sources for the platform, plus their committed

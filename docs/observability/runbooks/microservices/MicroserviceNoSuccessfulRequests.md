@@ -1,9 +1,10 @@
-# MicroserviceNoSuccessfulRequests
+---
+type: runbook
+severity: critical
+manifest: "[`alerts.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/alerts.yaml)"
+---
 
-| | |
-|---|---|
-| **Severity** | critical |
-| **Manifest** | [`alerts.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/alerts.yaml) |
+# MicroserviceNoSuccessfulRequests
 
 ## Meaning
 Zero 2xx responses for 10 minutes, but the service had traffic in the prior hour.

@@ -1,14 +1,15 @@
-# KubePodCrashLooping
+---
+type: runbook
+severity: critical
+category: resources
+source: "`kubernetes/infra/configs/observability/metrics/prometheusrules/kubernetes/pod-resources-alerts.yaml`"
+metrics: "`kube_pod_container_status_waiting_reason` (kube-state-metrics)"
+status: active
+dashboard: "Observability → Kubernetes cluster overview"
+local_stack: "not present — no Kubernetes in the compose stack"
+---
 
-| | |
-|---|---|
-| **Severity** | critical |
-| **Category** | resources |
-| **Source** | `kubernetes/infra/configs/observability/metrics/prometheusrules/kubernetes/pod-resources-alerts.yaml` |
-| **Metrics** | `kube_pod_container_status_waiting_reason` (kube-state-metrics) |
-| **Status** | active |
-| **Dashboard** | Observability → Kubernetes cluster overview |
-| **Local-stack** | not present — no Kubernetes in the compose stack |
+# KubePodCrashLooping
 
 ## Meaning
 

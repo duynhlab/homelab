@@ -1,3 +1,7 @@
+---
+type: template
+---
+
 # Page templates
 
 Every page in `docs/` serves one dominant reader contract

@@ -1,4 +1,4 @@
-# Runbook: Add a Service Database on product-db
+# Add a service database on product-db
 
 Give a new service its own database, roles, and credentials on the shared
 `product-db` cluster — a service triplet, client/pooler registrations, and an

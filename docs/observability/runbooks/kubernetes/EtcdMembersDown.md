@@ -1,14 +1,16 @@
-# EtcdMembersDown
+---
+type: runbook
+severity: critical
+category: availability
+source: "`.../prometheusrules/kubernetes/controlplane-alerts.yaml`"
+metrics: "`up{job=~\".*etcd.*\"}`"
+status: inert on kind
+status_note: no etcd scrape exists
+dashboard: "Observability → Kubernetes cluster overview"
+local_stack: not present
+---
 
-| | |
-|---|---|
-| **Severity** | critical |
-| **Category** | availability |
-| **Source** | `.../prometheusrules/kubernetes/controlplane-alerts.yaml` |
-| **Metrics** | `up{job=~".*etcd.*"}` |
-| **Status** | 💤 **inert on Kind** — no etcd scrape exists |
-| **Dashboard** | Observability → Kubernetes cluster overview |
-| **Local-stack** | not present |
+# EtcdMembersDown
 
 ## Meaning
 

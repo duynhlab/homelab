@@ -1,13 +1,14 @@
-# MicroserviceHighLatencyP99
+---
+type: runbook
+severity: warning
+category: latency
+source: "`kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/alerts.yaml`"
+metrics: "`http_server_request_duration_seconds_bucket`"
+status: active
+dashboard: "Microservices → the service RED board"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | latency |
-| **Source** | `kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/alerts.yaml` |
-| **Metrics** | `http_server_request_duration_seconds_bucket` |
-| **Status** | active |
-| **Dashboard** | Microservices → the service RED board |
+# MicroserviceHighLatencyP99
 
 ## Meaning
 

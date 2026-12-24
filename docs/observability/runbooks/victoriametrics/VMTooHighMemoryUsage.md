@@ -1,14 +1,15 @@
-# VMTooHighMemoryUsage
+---
+type: runbook
+severity: critical
+category: observability
+source: "`.../prometheusrules/victoriametrics/health-alerts.yaml`"
+metrics: "`process_resident_memory_bytes` vs the container limit"
+status: active
+dashboard: "VictoriaMetrics → Health"
+local_stack: present
+---
 
-| | |
-|---|---|
-| **Severity** | critical |
-| **Category** | observability |
-| **Source** | `.../prometheusrules/victoriametrics/health-alerts.yaml` |
-| **Metrics** | `process_resident_memory_bytes` vs the container limit |
-| **Status** | active |
-| **Dashboard** | VictoriaMetrics → Health |
-| **Local-stack** | present |
+# VMTooHighMemoryUsage
 
 ## Meaning
 

@@ -1,8 +1,11 @@
-# ADR-002: Deploy Temporal via the alexandrevilain operator
+---
+type: adr
+status: "superseded by [adr-030](../adr-030-temporal-workflow-versioning/)"
+decision_date: "2026-06-15"
+related_rfc: "[RFC-0001](../../rfc/RFC-0001/)"
+---
 
-| Status | Date | Related RFC |
-|--------|------|-------------|
-| Superseded by [ADR-030](../ADR-030-temporal-workflow-versioning/) | 2026-06-15 | [RFC-0001](../../rfc/RFC-0001/) |
+# ADR-002: Deploy Temporal via the alexandrevilain operator
 
 > **Superseded 2026-07-28** by [ADR-030](../ADR-030-temporal-workflow-versioning/):
 > the platform re-platformed onto the official `temporalio/helm-charts` release.

@@ -1,21 +1,22 @@
-# Tiered storage — where bytes live across hot, cold, cache, and retention
+---
+type: chapter
+summary: "Where bytes live across hot, cold, cache, and retention."
+audience: operator
+prerequisites: "[Parts and merges](04-parts-and-merges.md), [Keeper](06-keeper.md)"
+deployment_status: deployed
+deployment_status_note: "(`hot_cold` policy on `otel_logs` and `otel_traces`; the trace-ID lookup table stays local)"
+platform_scope: "`otel.otel_logs`, `otel.otel_traces`, `otel.otel_traces_trace_id_ts`; disks `default`, `s3`, `s3_cache`; RustFS bucket `clickhouse-otel`"
+evidence_context: "Live Kind cluster `kind-homelab`, 2026-09-30 11:20–11:22 UTC, ClickHouse 26.7.17.7 — read-only lab below; other rows are labelled by evidence class"
+this_page_owns: "Where bytes live across hot, cold, cache, and retention boundaries, and which layer owns each move and each delete"
+not_this_page: "Why TTL is merge work and how partitions bound it — [Parts, merges, partitions, and TTL](../parts-merges-and-ttl.md); day-2 disk and cold-tier procedures — [ClickHouse operations](../operations.md#disk-and-cold-tier)"
+---
+
+# Tiered storage
 
 A log row written today sits on a replica's local PVC; the same row read back in
 three weeks is fetched from RustFS through a local cache, and at ninety days the
 part that holds it is dropped whole. This chapter explains who moves those
 bytes, where each copy lives, and which layer owns deletion.
-
-| Quick facts | |
-|---|---|
-| **Page type** | Explanation-first learning chapter |
-| **Audience** | Operator |
-| **Prerequisites** | [Parts and merges](04-parts-and-merges.md), [Keeper](06-keeper.md) |
-| **Deployment status** | Deployed (`hot_cold` policy on `otel_logs` and `otel_traces`; the trace-ID lookup table stays local) |
-| **Platform scope** | `otel.otel_logs`, `otel.otel_traces`, `otel.otel_traces_trace_id_ts`; disks `default`, `s3`, `s3_cache`; RustFS bucket `clickhouse-otel` |
-| **Evidence context** | Live Kind cluster `kind-homelab`, 2026-09-30 11:20–11:22 UTC, ClickHouse 26.7.17.7 — read-only lab below; other rows are labelled by evidence class |
-| **This page owns** | Where bytes live across hot, cold, cache, and retention boundaries, and which layer owns each move and each delete |
-| **Not this page** | Why TTL is merge work and how partitions bound it — [Parts, merges, partitions, and TTL](../parts-merges-and-ttl.md); day-2 disk and cold-tier procedures — [ClickHouse operations](../operations.md#disk-and-cold-tier) |
-| **Previous / next** | [Materialized views](09-materialized-views.md) / [Failure reasoning](11-failure-recovery.md) |
 
 ## Questions this chapter answers
 

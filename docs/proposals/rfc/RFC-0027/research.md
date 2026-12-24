@@ -1,12 +1,14 @@
-# RFC-0027 — Research: consolidating the trace and log backends
+---
+type: research
+rfc: RFC-0027
+status: researching
+status_note: "→ gate passed with README"
+scope: platform-wide
+created: "2026-08-23"
+last_updated: "2026-08-24"
+---
 
-| | |
-|---|---|
-| **RFC** | RFC-0027 |
-| **Status** | researching → gate passed with README |
-| **Scope** | platform-wide |
-| **Created** | 2026-08-23 |
-| **Last updated** | 2026-08-24 |
+# RFC-0027 research: Consolidating the trace and log backends
 
 > **Plain-language research.** Written to explain the problem to ourselves before deciding
 > anything. No decision is taken in this file, and no manifest changes belong here.

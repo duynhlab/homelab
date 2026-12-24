@@ -1,11 +1,12 @@
-# OrderCancellationOutboxStalled
+---
+type: runbook
+severity: warning
+category: availability
+manifest: "[`rfc0021-phase5.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/rfc0021-phase5.yaml)"
+metrics: "`order_cancellation_outbox_oldest_pending_age_seconds`, `order_cancellation_outbox_failed`"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | availability |
-| **Manifest** | [`rfc0021-phase5.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/rfc0021-phase5.yaml) |
-| **Metrics** | `order_cancellation_outbox_oldest_pending_age_seconds`, `order_cancellation_outbox_failed` |
+# OrderCancellationOutboxStalled
 
 ## Meaning
 An accepted cancellation whose CancellationWorkflow has not started for over

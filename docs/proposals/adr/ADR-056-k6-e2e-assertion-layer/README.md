@@ -1,3 +1,16 @@
+---
+type: adr
+status: accepted
+decision_date: "2026-08-22"
+owners: platform
+deciders: repository owner
+scope: "How the two E2E release gates assert; not where they run"
+affected_components: "`scripts/k6/`, both audit runbooks, `Makefile`, edge rate-limit sizing"
+implementation_tracking: "PRs on `feat/k6-e2e-assertions`"
+adoption: complete
+adoption_note: "Kind rows converted and proven; compose rows verified on a live local-stack 2026-08-25 (`make e2e GATE=compose` green end to end)"
+---
+
 # ADR-056: Assert the E2E gates with k6 instead of reading curl by eye
 
 > **Decision summary:** We will express the HTTP-shaped rows of both release
@@ -5,21 +18,6 @@
 > code rather than a line of scrollback. We accept a new tool on the contributor's
 > path in exchange for gates that can fail, rows that can be proven runnable, and
 > the load and rate-limit dimensions neither gate had.
-
-| Attribute | Value |
-|-----------|-------|
-| **Status** | Accepted |
-| **Decision date** | 2026-08-22 |
-| **Owners** | platform |
-| **Deciders** | repository owner |
-| **Scope** | How the two E2E release gates assert; not where they run |
-| **Affected components** | `scripts/k6/`, both audit runbooks, `Makefile`, edge rate-limit sizing |
-| **Related RFC** | — |
-| **Related research** | — |
-| **Supersedes** | — |
-| **Superseded by** | — |
-| **Implementation tracking** | PRs on `feat/k6-e2e-assertions` |
-| **Adoption** | **Complete** — Kind rows converted and proven; compose rows verified on a live local-stack 2026-08-25 (`make e2e GATE=compose` green end to end) |
 
 ## Context
 

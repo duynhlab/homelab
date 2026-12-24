@@ -1,11 +1,12 @@
-# KubeStateMetricsAbsent
+---
+type: runbook
+severity: critical
+category: observability
+manifest: "[`alerts.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/alerts.yaml)"
+metrics: "`kube_pod_info` (absent)"
+---
 
-| | |
-|---|---|
-| **Severity** | critical |
-| **Category** | observability |
-| **Manifest** | [`alerts.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/alerts.yaml) |
-| **Metrics** | `kube_pod_info` (absent) |
+# KubeStateMetricsAbsent
 
 ## Meaning
 `kube_pod_info` has no series. kube-state-metrics stopped reporting — or its

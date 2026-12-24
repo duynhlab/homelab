@@ -1,22 +1,24 @@
-# Replication and slots — how standbys converge
+---
+type: chapter
+summary: "How standbys converge."
+audience: operator
+audience_note: "replication transport, acknowledgement, and lag evidence"
+prerequisites: "[WAL and checkpoints](04-wal-and-checkpoints.md); the [shared glossary](README.md#shared-glossary) terms WAL, LSN, replication slot, instance"
+deployment_status: deployed
+deployment_status_note: "`product-db` and `platform-db` (3 instances, quorum sync), `product-db-replica` (archive-fed replica cluster)"
+platform_scope: "Clusters `product-db`, `platform-db`, `product-db-replica`; WAL transport between their instances and the RustFS archive"
+evidence_context: "Live Kind cluster `kind-homelab`, 2026-10-01 02:43–02:58 UTC, PostgreSQL 18.1 — read-only lab below; other rows are labelled by evidence class"
+this_page_owns: "Steps 2 and 4 of the representative-commit case study: the `ANY 1` acknowledgement and the archive-fed DR replay ([chapter 04](04-wal-and-checkpoints.md) owns steps 1 and 3: WAL position and archiving)"
+not_this_page: "Backup, PITR, and timelines — [Backup and PITR](13-backup-and-pitr.md); promotion procedure — [DR replica bootstrap runbook](../runbooks/cnpg-dr-replica-bootstrap.md); DR policy — [Disaster recovery](../disaster-recovery.md)"
+---
+
+# Replication and slots
 
 When `COMMIT` returns on `product-db`, exactly one standby has flushed that
 commit record — not both, and not necessarily the one you will read from next.
 This chapter explains what the WAL stream transports, what the acknowledgement
 under `ANY 1` actually promises, and why a replication slot is a durability
 promise that can fill your disk.
-
-| Quick facts | |
-|---|---|
-| **Page type** | Explanation-first learning chapter |
-| **Audience** | Operator — replication transport, acknowledgement, and lag evidence |
-| **Prerequisites** | [WAL and checkpoints](04-wal-and-checkpoints.md); the [shared glossary](README.md#shared-glossary) terms WAL, LSN, replication slot, instance |
-| **Deployment status** | Deployed — `product-db` and `platform-db` (3 instances, quorum sync), `product-db-replica` (archive-fed replica cluster) |
-| **Platform scope** | Clusters `product-db`, `platform-db`, `product-db-replica`; WAL transport between their instances and the RustFS archive |
-| **Evidence context** | Live Kind cluster `kind-homelab`, 2026-10-01 02:43–02:58 UTC, PostgreSQL 18.1 — read-only lab below; other rows are labelled by evidence class |
-| **This page owns** | Steps 2 and 4 of the representative-commit case study: the `ANY 1` acknowledgement and the archive-fed DR replay ([chapter 04](04-wal-and-checkpoints.md) owns steps 1 and 3: WAL position and archiving) |
-| **Not this page** | Backup, PITR, and timelines — [Backup and PITR](13-backup-and-pitr.md); promotion procedure — [DR replica bootstrap runbook](../runbooks/cnpg-dr-replica-bootstrap.md); DR policy — [Disaster recovery](../disaster-recovery.md) |
-| **Previous / next** | [Partitioning and retention](11-partitioning-and-retention.md) / [Backup and PITR](13-backup-and-pitr.md) |
 
 ## Questions this chapter answers
 

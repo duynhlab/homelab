@@ -1,4 +1,8 @@
-# Profiling ClickHouse — reading `system.trace_log`
+---
+summary: "Reading `system.trace_log`."
+---
+
+# Profiling ClickHouse
 
 ClickHouse has been profiling itself since the first boot of this cluster. Every
 query thread is sampled once a second, every 4 MiB of allocation by any thread

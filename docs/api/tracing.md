@@ -1,4 +1,4 @@
-# Application Tracing
+# Application tracing
 
 Distributed tracing contract for every Go service and worker in the platform service catalog — sampling, span helpers, propagation, and best practices.
 

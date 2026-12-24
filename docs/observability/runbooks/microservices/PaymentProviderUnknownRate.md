@@ -1,11 +1,13 @@
-# PaymentProviderUnknownRate
+---
+type: runbook
+severity: warning
+category: availability
+category_note: provider answers going missing
+manifest: "[`rfc0021-phase6.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/rfc0021-phase6.yaml)"
+metrics: "`payment_provider_unknown_total{operation}`, `payment_provider_request_duration_seconds{op,outcome}`"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | availability — provider answers going missing |
-| **Manifest** | [`rfc0021-phase6.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/rfc0021-phase6.yaml) |
-| **Metrics** | `payment_provider_unknown_total{operation}`, `payment_provider_request_duration_seconds{op,outcome}` |
+# PaymentProviderUnknownRate
 
 ## Meaning
 Provider round-trips are returning **no verdict at all** — a timeout, a

@@ -1,3 +1,17 @@
+---
+type: adr
+status: accepted
+decision_date: "2026-08-14"
+owners: "`platform`"
+deciders: "`platform owner`"
+scope: "Privileged operator commands whose effect the platform cannot verify, starting with the order `manual_review` resolution"
+affected_components: "order-service, admin-service (Admin Portal), observability runbooks"
+related_rfc: "[RFC-0023](../../rfc/RFC-0023/)"
+related_research: "[research.md](../../rfc/RFC-0023/research.md)"
+implementation_tracking: "order-service#199, admin-service#10"
+adoption: complete
+---
+
 # ADR-051: Trust the Operator and Make the Audit Trail the Control
 
 > **Decision summary:** We will let a `backoffice_admin` operator move an order
@@ -6,21 +20,6 @@
 > that a wrong or dishonest decision is possible in exchange for an operator path
 > that is validated, attributed, audited, and — unlike a cross-service veto —
 > still available during the incidents that create the queue.
-
-| Attribute | Value |
-|-----------|-------|
-| **Status** | Accepted |
-| **Decision date** | 2026-08-14 |
-| **Owners** | `platform` |
-| **Deciders** | `platform owner` |
-| **Scope** | Privileged operator commands whose effect the platform cannot verify, starting with the order `manual_review` resolution |
-| **Affected components** | order-service, admin-service (Admin Portal), observability runbooks |
-| **Related RFC** | [RFC-0023](../../rfc/RFC-0023/) |
-| **Related research** | [research.md](../../rfc/RFC-0023/research.md) |
-| **Supersedes** | — |
-| **Superseded by** | — |
-| **Implementation tracking** | order-service#199, admin-service#10 |
-| **Adoption** | Complete |
 
 ## Context
 

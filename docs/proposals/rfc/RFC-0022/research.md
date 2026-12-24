@@ -1,12 +1,14 @@
-# RFC-0022 — Research: Keycloak as the platform identity provider
+---
+type: research
+rfc: RFC-0022
+status: researching
+status_note: "→ gate passed with README"
+scope: platform-wide
+created: "2026-08-09"
+last_updated: "2026-08-10"
+---
 
-| | |
-|---|---|
-| **RFC** | RFC-0022 |
-| **Status** | researching → gate passed with README |
-| **Scope** | platform-wide |
-| **Created** | 2026-08-09 |
-| **Last updated** | 2026-08-10 |
+# RFC-0022 research: Keycloak as the platform identity provider
 
 > **Plain-language research.** This file is the audit trail for replacing the custom
 > `auth-service` (built and hardened by [RFC-0009](../RFC-0009/README.md)) with

@@ -1,12 +1,13 @@
-# PgStatChExportFailing
+---
+type: runbook
+severity: warning
+source: "homelab-authored (`pg-stat-ch-alerts.yaml`)"
+clusters: "`platform-db`, `product-db`"
+custom_queries: "`pg_stat_ch` (`send_failures`, `last_error_age_seconds`)"
+grafana: "postgresql-query-telemetry → *Exporter health*"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Source** | homelab-authored (`pg-stat-ch-alerts.yaml`) |
-| **Clusters** | `platform-db`, `product-db` |
-| **Custom queries** | `pg_stat_ch` (`send_failures`, `last_error_age_seconds`) |
-| **Grafana** | postgresql-query-telemetry → *Exporter health* |
+# PgStatChExportFailing
 
 ## Meaning
 

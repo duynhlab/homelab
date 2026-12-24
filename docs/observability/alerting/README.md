@@ -1,4 +1,4 @@
-# Alerting Strategy
+# Alerting strategy
 
 Two-layer alerting approach combining immediate threshold detection with SLO-based burn-rate alerts.
 

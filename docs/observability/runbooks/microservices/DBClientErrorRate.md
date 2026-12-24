@@ -1,13 +1,14 @@
-# DBClientErrorRate
+---
+type: runbook
+severity: warning
+category: database
+source: "`kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/alerts.yaml`"
+metrics: "`db_client_operation_errors_total` (otelpgx)"
+status: active
+dashboard: "Microservices → the service RED board"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | database |
-| **Source** | `kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/alerts.yaml` |
-| **Metrics** | `db_client_operation_errors_total` (otelpgx) |
-| **Status** | active |
-| **Dashboard** | Microservices → the service RED board |
+# DBClientErrorRate
 
 ## Meaning
 

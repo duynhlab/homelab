@@ -1,4 +1,4 @@
-# Proposals — RFCs & ADRs
+# Proposals
 
 Design proposals and architectural decisions for the duynhlab platform live here,
 split by artifact type:

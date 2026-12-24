@@ -1,15 +1,16 @@
-# PgDogPoolBanned
+---
+type: runbook
+severity: warning
+category: database
+source: "`kubernetes/infra/configs/observability/metrics/prometheusrules/pooler/pgdog-alerts.yaml`"
+metrics: "`pgdog_banned`, `pgdog_errors`"
+status: active
+validation: "`live-signal` (Kind 2026-10-22: series present with the labels the expr uses; rule healthy, inactive through a PgDog roll)"
+dashboard: "Databases → PGDog"
+local_stack: "not present locally (no PgDog in local-stack)"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | database |
-| **Source** | `kubernetes/infra/configs/observability/metrics/prometheusrules/pooler/pgdog-alerts.yaml` |
-| **Metrics** | `pgdog_banned`, `pgdog_errors` |
-| **Status** | active |
-| **Validation** | `live-signal` (Kind 2026-10-22: series present with the labels the expr uses; rule healthy, inactive through a PgDog roll) |
-| **Dashboard** | Databases → PGDog |
-| **Local-stack** | not present locally (no PgDog in local-stack) |
+# PgDogPoolBanned
 
 ## Meaning
 

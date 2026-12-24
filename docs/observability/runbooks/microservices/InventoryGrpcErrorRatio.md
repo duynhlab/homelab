@@ -1,10 +1,11 @@
-# InventoryGrpcErrorRatio
+---
+type: runbook
+severity: warning
+signal: "non-`OK` share of `rpc_server_call_duration_seconds_count{app=\"inventory\"}` > 5% for 10m"
+meaning: "More than one in twenty inbound gRPC calls to inventory is answered with a non-`OK` status"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Signal** | non-`OK` share of `rpc_server_call_duration_seconds_count{app="inventory"}` > 5% for 10m |
-| **Meaning** | More than one in twenty inbound gRPC calls to inventory is answered with a non-`OK` status |
+# InventoryGrpcErrorRatio
 
 ## Read this before escalating
 

@@ -1,4 +1,4 @@
-# Getting Started with SLOs
+# Getting started with SLOs
 
 ## Overview
 

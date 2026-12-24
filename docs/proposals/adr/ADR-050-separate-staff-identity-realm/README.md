@@ -1,3 +1,20 @@
+---
+type: adr
+status: accepted
+decision_date: "2026-08-13"
+owners: "`duynhne`"
+deciders: "`duynhne`"
+scope: "Where operator (workforce) identities live and which issuer privileged surfaces trust. Role names, the protected-route conventions (ADR-047), and the portal stack (ADR-049) are unchanged."
+affected_components: "Keycloak realm twins (cluster ConfigMap + local import), Envoy Gateway SecurityPolicies on `/protected/` routes (both config sets), `pkg/authmw` config of services carrying protected groups (inventory first), Admin Portal (`admin-service`) realm config, e2e audit A17"
+related_rfc: "[RFC-0022](../../rfc/RFC-0022/) (amended), [RFC-0023](../../rfc/RFC-0023/) (amended)"
+related_research: "Keycloak server administration — realms as the isolation boundary for users, credentials, roles, and sessions; multiple realms per deployment for *\"separate realms for employees and customers\"* (verified via Context7, 2026-08-13)"
+related_adr: "[ADR-041](../ADR-041-keycloak-platform-idp/) (Keycloak stays the IdP — this record narrows its single-realm reading to *customer* identity), [ADR-047](../ADR-047-protected-apis-on-owning-services/) (the role gate these tokens pass), [ADR-049](../ADR-049-admin-portal-tanstack-spa/) (the portal that logs into this realm)"
+supersedes: "— (narrows ADR-041's scope; does not replace it)"
+implementation_tracking: "RFC-0023 program — identity-split train"
+adoption: complete
+adoption_note: "the cluster realm import carries both realms and the fence holds: `duynhlab-staff` issues the portal's token (K4.7) while a customer token is rejected at the edge on `/protected/` (K4.8), 2026-08-25"
+---
+
 # ADR-050: Separate workforce identity from customer identity in a staff realm
 
 > **Decision summary:** We will move operator identity out of the `duynhlab`
@@ -11,22 +28,6 @@
 > routes, and a config split in the Admin Portal, in exchange for customer
 > tokens being structurally unable to reach operator surfaces and operator
 > accounts never appearing in the customer login flow.
-
-| Attribute | Value |
-|-----------|-------|
-| **Status** | Accepted |
-| **Decision date** | 2026-08-13 |
-| **Owners** | `duynhne` |
-| **Deciders** | `duynhne` |
-| **Scope** | Where operator (workforce) identities live and which issuer privileged surfaces trust. Role names, the protected-route conventions (ADR-047), and the portal stack (ADR-049) are unchanged. |
-| **Affected components** | Keycloak realm twins (cluster ConfigMap + local import), Envoy Gateway SecurityPolicies on `/protected/` routes (both config sets), `pkg/authmw` config of services carrying protected groups (inventory first), Admin Portal (`admin-service`) realm config, e2e audit A17 |
-| **Related RFC** | [RFC-0022](../../rfc/RFC-0022/) (amended), [RFC-0023](../../rfc/RFC-0023/) (amended) |
-| **Related research** | Keycloak server administration — realms as the isolation boundary for users, credentials, roles, and sessions; multiple realms per deployment for *"separate realms for employees and customers"* (verified via Context7, 2026-08-13) |
-| **Related ADR** | [ADR-041](../ADR-041-keycloak-platform-idp/) (Keycloak stays the IdP — this record narrows its single-realm reading to *customer* identity), [ADR-047](../ADR-047-protected-apis-on-owning-services/) (the role gate these tokens pass), [ADR-049](../ADR-049-admin-portal-tanstack-spa/) (the portal that logs into this realm) |
-| **Supersedes** | — (narrows ADR-041's scope; does not replace it) |
-| **Superseded by** | — |
-| **Implementation tracking** | RFC-0023 program — identity-split train |
-| **Adoption** | **Complete** — the cluster realm import carries both realms and the fence holds: `duynhlab-staff` issues the portal's token (K4.7) while a customer token is rejected at the edge on `/protected/` (K4.8), 2026-08-25 |
 
 ## Context
 

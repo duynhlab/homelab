@@ -1,4 +1,4 @@
-# Graceful Shutdown
+# Graceful shutdown
 
 The cross-service shutdown contract: how every Go HTTP service drains,
 cleans up, and exits when Kubernetes (or compose) says stop. A sibling of

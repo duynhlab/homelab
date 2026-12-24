@@ -1,11 +1,12 @@
-# PaymentDoubtSweepFailing
+---
+type: runbook
+severity: warning
+category: "correctness / money — automatic resolution not running"
+manifest: "[`rfc0021-phase6.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/rfc0021-phase6.yaml)"
+metrics: "`payment_doubt_sweep_failures_total`"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | correctness / money — automatic resolution not running |
-| **Manifest** | [`rfc0021-phase6.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/rfc0021-phase6.yaml) |
-| **Metrics** | `payment_doubt_sweep_failures_total` |
+# PaymentDoubtSweepFailing
 
 ## Meaning
 The background sweep skipped a worklist entry **entirely** — it never reached

@@ -1,8 +1,12 @@
-# RFC-0002 East-west mTLS for internal gRPC
+---
+type: rfc
+status: superseded
+scope: platform-wide
+created: "2026-06-26"
+last_updated: "2026-07-21"
+---
 
-| Status | Scope | Created | Last updated |
-|--------|-------|---------|--------------|
-| superseded | platform-wide | 2026-06-26 | 2026-07-21 |
+# RFC-0002: East-west mTLS for internal gRPC
 
 > **Superseded (2026-07-21).** This RFC's substance has been split and re-homed to
 > remove the overlap between the east-west mTLS docs:

@@ -1,3 +1,17 @@
+---
+type: adr
+status: accepted
+decision_date: "2026-08-15"
+owners: "`platform`"
+deciders: "`platform owner`"
+scope: "The customer SPA's application architecture: language, routing, server state, forms, styling system, and test truth"
+affected_components: "`frontend` (customer SPA), `local-stack` E2E audit Phase B, platform docs that assert the SPA's stack"
+related_rfc: "[RFC-0025](../../rfc/RFC-0025/)"
+related_research: "[research.md](../../rfc/RFC-0025/research.md)"
+implementation_tracking: "RFC-0025 trains R1–R7"
+adoption: complete
+---
+
 # ADR-052: Converge the Customer SPA on the Admin Portal's Stack
 
 > **Decision summary:** We will rewrite the customer SPA onto the Admin Portal's
@@ -6,21 +20,6 @@
 > because the platform is paying to invent and verify every frontend convention
 > twice. We accept rewriting every screen at once, with no unit tests underneath,
 > in exchange for one set of answers to where state lives.
-
-| Attribute | Value |
-|-----------|-------|
-| **Status** | Accepted |
-| **Decision date** | 2026-08-15 |
-| **Owners** | `platform` |
-| **Deciders** | `platform owner` |
-| **Scope** | The customer SPA's application architecture: language, routing, server state, forms, styling system, and test truth |
-| **Affected components** | `frontend` (customer SPA), `local-stack` E2E audit Phase B, platform docs that assert the SPA's stack |
-| **Related RFC** | [RFC-0025](../../rfc/RFC-0025/) |
-| **Related research** | [research.md](../../rfc/RFC-0025/research.md) |
-| **Supersedes** | — |
-| **Superseded by** | — |
-| **Implementation tracking** | RFC-0025 trains R1–R7 |
-| **Adoption** | Complete |
 
 ## Context
 

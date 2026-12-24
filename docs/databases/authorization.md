@@ -1,4 +1,8 @@
-# Database Authorization (owner / migrator / runtime)
+---
+summary: "The owner, migrator and runtime roles of every service database."
+---
+
+# Database authorization
 
 Every service database has three roles: one owns the objects, one changes the
 schema, and one serves traffic. The platform creates them and decides what each

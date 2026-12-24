@@ -1,12 +1,14 @@
-# RFC-0031 — Research: cross-signal telemetry standard and ClickHouse operations
+---
+type: research
+rfc: RFC-0031
+status: researching
+status_note: "→ gate passed with provisional RFC"
+scope: platform-wide
+created: "2026-09-16"
+last_updated: "2026-09-17"
+---
 
-| | |
-|---|---|
-| **RFC** | RFC-0031 |
-| **Status** | researching → gate passed with provisional RFC |
-| **Scope** | platform-wide |
-| **Created** | 2026-09-16 |
-| **Last updated** | 2026-09-17 |
+# RFC-0031 research: Cross-signal telemetry standard and ClickHouse operations
 
 ## Problem statement
 

@@ -1,14 +1,16 @@
-# ClickHouseReplicatedDataLoss
+---
+type: runbook
+severity: critical
+category: observability
+source: "`.../prometheusrules/observability/clickhouse-alerts.yaml`"
+metrics: "`increase(ClickHouseProfileEvents_ReplicatedDataLoss[10m]) > 0`, `max by (replica)`, from `:9363`"
+status: active
+status_note: "`live-signal` on Kind 2026-09-10 (3 ProfileEvent series at 0)"
+dashboard: "ClickHouse → Server engine (replication row)"
+local_stack: "not present — no replication in the compose stack"
+---
 
-| | |
-|---|---|
-| **Severity** | critical |
-| **Category** | observability |
-| **Source** | `.../prometheusrules/observability/clickhouse-alerts.yaml` |
-| **Metrics** | `increase(ClickHouseProfileEvents_ReplicatedDataLoss[10m]) > 0`, `max by (replica)`, from `:9363` |
-| **Status** | active · `live-signal` on Kind 2026-09-10 (3 ProfileEvent series at 0) |
-| **Dashboard** | ClickHouse → Server engine (replication row) |
-| **Local-stack** | not present — no replication in the compose stack |
+# ClickHouseReplicatedDataLoss
 
 ## Meaning
 

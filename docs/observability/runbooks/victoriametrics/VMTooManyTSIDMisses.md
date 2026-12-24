@@ -1,14 +1,15 @@
-# VMTooManyTSIDMisses
+---
+type: runbook
+severity: critical
+category: observability
+source: "`.../prometheusrules/victoriametrics/health-alerts.yaml`"
+metrics: "`vm_missing_tsids_for_metric_id_total`"
+status: active
+dashboard: "VictoriaMetrics → Health"
+local_stack: present
+---
 
-| | |
-|---|---|
-| **Severity** | critical |
-| **Category** | observability |
-| **Source** | `.../prometheusrules/victoriametrics/health-alerts.yaml` |
-| **Metrics** | `vm_missing_tsids_for_metric_id_total` |
-| **Status** | active |
-| **Dashboard** | VictoriaMetrics → Health |
-| **Local-stack** | present |
+# VMTooManyTSIDMisses
 
 ## Meaning
 

@@ -1,4 +1,4 @@
-# Database Platform Documentation Review
+# Database platform documentation review
 
 Review findings connect documentation corrections to evidence and keep infrastructure follow-ups separate from implemented changes.
 

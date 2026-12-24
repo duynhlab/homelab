@@ -1,14 +1,15 @@
-# ClickHouseKeeperQuorumDegraded
+---
+type: runbook
+severity: warning
+category: observability
+source: "`.../prometheusrules/observability/clickhouse-alerts.yaml`"
+metrics: "`ClickHouseAsyncMetrics_KeeperSyncedFollowers` — CHK `:7000`"
+status: active
+dashboard: "ClickHouse → Server engine"
+local_stack: "not present — no Keeper in the compose stack"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | observability |
-| **Source** | `.../prometheusrules/observability/clickhouse-alerts.yaml` |
-| **Metrics** | `ClickHouseAsyncMetrics_KeeperSyncedFollowers` — CHK `:7000` |
-| **Status** | active |
-| **Dashboard** | ClickHouse → Server engine |
-| **Local-stack** | not present — no Keeper in the compose stack |
+# ClickHouseKeeperQuorumDegraded
 
 ## Meaning
 

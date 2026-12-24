@@ -1,8 +1,12 @@
-# RFC-0007 Disaster-recovery drills program
+---
+type: rfc
+status: implemented
+scope: infra
+created: "2026-06-26"
+last_updated: "2026-08-07"
+---
 
-| Status | Scope | Created | Last updated |
-|--------|-------|---------|--------------|
-| implemented | infra | 2026-06-26 | 2026-08-07 |
+# RFC-0007: Disaster-recovery drills program
 
 ## Summary
 

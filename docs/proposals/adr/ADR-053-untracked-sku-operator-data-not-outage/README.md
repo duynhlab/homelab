@@ -1,3 +1,18 @@
+---
+type: adr
+status: accepted
+decision_date: "2026-08-19"
+owners: "`platform`"
+deciders: "`platform owner`"
+scope: "Who creates the first `inventory_balances` row for a new catalog SKU, and what checkout answers while none exists. Not the reservation model, not the availability classification, not variants/SKU modelling."
+affected_components: "admin-service (Admin Portal), checkout-service, frontend (storefront SPA), `docs/api/` contracts, observability runbook"
+related_rfc: "— (standalone; grew out of [RFC-0023](../../rfc/RFC-0023/) slice B and [RFC-0021](../../rfc/RFC-0021/))"
+related_research: "[RFC-0023 research](../../rfc/RFC-0023/research.md) (\"fixing commands … with zero callers\"); the 2026-08-18 products/35 live investigation (evidence on [homelab#800](https://github.com/duynhlab/homelab/pull/800))"
+implementation_tracking: "the [microservices.md known-gaps row](../../../api/microservices.md#6-known-gaps--ongoing-work) (no repo issues by owner convention); work lands directly in admin-service / checkout-service / frontend"
+adoption: complete
+adoption_note: "compose B9/B10 both pass (2026-08-25): the advisory 'No balance row yet — this receipt creates it.' fires, the receipt creates the balance row (`on_hand: 4`, ledger `RECEIVE`), the publish warning fires and Publish stays enabled; the cluster deployment passed the Kind gate"
+---
+
 # ADR-053: Treat the Untracked SKU as Operator Data, Not an Outage
 
 > **Decision summary:** We will make the operator the owner of a new SKU's first
@@ -12,21 +27,6 @@
 > product remains *possible* (warned, not gated), in exchange for a bootstrap
 > path an operator can actually reach and a wire contract the storefront can
 > finally word.
-
-| Attribute | Value |
-|-----------|-------|
-| **Status** | Accepted |
-| **Decision date** | 2026-08-19 |
-| **Owners** | `platform` |
-| **Deciders** | `platform owner` |
-| **Scope** | Who creates the first `inventory_balances` row for a new catalog SKU, and what checkout answers while none exists. Not the reservation model, not the availability classification, not variants/SKU modelling. |
-| **Affected components** | admin-service (Admin Portal), checkout-service, frontend (storefront SPA), `docs/api/` contracts, observability runbook |
-| **Related RFC** | — (standalone; grew out of [RFC-0023](../../rfc/RFC-0023/) slice B and [RFC-0021](../../rfc/RFC-0021/)) |
-| **Related research** | [RFC-0023 research](../../rfc/RFC-0023/research.md) ("fixing commands … with zero callers"); the 2026-08-18 products/35 live investigation (evidence on [homelab#800](https://github.com/duynhlab/homelab/pull/800)) |
-| **Supersedes** | — |
-| **Superseded by** | — |
-| **Implementation tracking** | the [microservices.md known-gaps row](../../../api/microservices.md#6-known-gaps--ongoing-work) (no repo issues by owner convention); work lands directly in admin-service / checkout-service / frontend |
-| **Adoption** | **Complete** — compose B9/B10 both pass (2026-08-25): the advisory 'No balance row yet — this receipt creates it.' fires, the receipt creates the balance row (`on_hand: 4`, ledger `RECEIVE`), the publish warning fires and **Publish stays enabled**; the cluster deployment passed the Kind gate |
 
 ## Context
 

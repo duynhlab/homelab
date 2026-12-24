@@ -1,3 +1,19 @@
+---
+type: adr
+status: accepted
+decision_date: "2026-08-11"
+owners: "`duynhne`"
+deciders: "`duynhne`"
+scope: "The type and source of the application user identifier in every schema, proto, shared module, and seed"
+affected_components: "user, cart, order, review, notification, payment, checkout schemas; notification + payment protos; `pkg/idempotency`; order-saga Temporal inputs; all seeds"
+related_rfc: "[RFC-0022](../../rfc/RFC-0022/) — identity design record, **executed by [RFC-0024](../../rfc/RFC-0024/)**"
+related_research: "[RFC-0022 research.md](../../rfc/RFC-0022/research.md) — [Identity data blast radius](../../rfc/RFC-0022/research.md#identity-data--the-real-blast-radius)"
+related_adr: "[ADR-041](../ADR-041-keycloak-platform-idp/) (the issuer whose `sub` this adopts), [ADR-043](../ADR-043-oidc-browser-workload-trust/) (how the token carrying `sub` reaches the platform), [ADR-010](../ADR-010-shared-idempotency-library/) (the shared module whose `UserID` type changes)"
+implementation_tracking: "RFC-0024 program — phases P1/P3/P5 (PR trains)"
+adoption: complete
+adoption_note: "the string subject survives the whole cluster path: the fulfillment saga completed on Kind with a UUID `sub` (SG.1–SG.3, K4.10) and the operator ledger records `actor: d0e00000-0000-4000-8000-000000000001`"
+---
+
 # ADR-042: Use the OIDC subject as the application user_id, as a string, fleet-wide
 
 > **Decision summary:** We will make `user_id = token.sub`, persisted as a
@@ -8,22 +24,6 @@
 > give up ordered, compact numeric ids, in exchange for one canonical opaque
 > identifier that arrives verified in every token and deletes all nine
 > numeric-parse sites — including two that fail unsafely today.
-
-| Attribute | Value |
-|-----------|-------|
-| **Status** | Accepted |
-| **Decision date** | 2026-08-11 |
-| **Owners** | `duynhne` |
-| **Deciders** | `duynhne` |
-| **Scope** | The type and source of the application user identifier in every schema, proto, shared module, and seed |
-| **Affected components** | user, cart, order, review, notification, payment, checkout schemas; notification + payment protos; `pkg/idempotency`; order-saga Temporal inputs; all seeds |
-| **Related RFC** | [RFC-0022](../../rfc/RFC-0022/) — identity design record, **executed by [RFC-0024](../../rfc/RFC-0024/)** |
-| **Related research** | [RFC-0022 research.md](../../rfc/RFC-0022/research.md) — [Identity data blast radius](../../rfc/RFC-0022/research.md#identity-data--the-real-blast-radius) |
-| **Related ADR** | [ADR-041](../ADR-041-keycloak-platform-idp/) (the issuer whose `sub` this adopts), [ADR-043](../ADR-043-oidc-browser-workload-trust/) (how the token carrying `sub` reaches the platform), [ADR-010](../ADR-010-shared-idempotency-library/) (the shared module whose `UserID` type changes) |
-| **Supersedes** | — |
-| **Superseded by** | — |
-| **Implementation tracking** | RFC-0024 program — phases P1/P3/P5 (PR trains) |
-| **Adoption** | **Complete** — the string subject survives the whole cluster path: the fulfillment saga completed on Kind with a UUID `sub` (SG.1–SG.3, K4.10) and the operator ledger records `actor: d0e00000-0000-4000-8000-000000000001` |
 
 ## Context
 

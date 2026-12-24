@@ -1,8 +1,13 @@
-# RFC-0022 Adopt Keycloak as the platform identity provider and retire auth-service
+---
+type: rfc
+status: accepted
+scope: platform-wide
+research: "[./research.md](./research.md) — gate passed with the RFC-0024 review, 2026-08-11"
+created: "2026-08-09"
+last_updated: "2026-08-25"
+---
 
-| Status | Scope | Research | Created | Last updated |
-|--------|-------|----------|---------|--------------|
-| Accepted | platform-wide | [./research.md](./research.md) — gate passed with the RFC-0024 review, 2026-08-11 | 2026-08-09 | 2026-08-25 |
+# RFC-0022: Adopt Keycloak as the platform identity provider and retire auth-service
 
 > **⚠ Implementation absorbed into [RFC-0024](../RFC-0024/README.md)** (owner
 > decision 2026-08-10): this RFC remains the platform's **identity design record** —

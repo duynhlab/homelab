@@ -1,14 +1,15 @@
-# KubeContainerNetworkErrors
+---
+type: runbook
+severity: warning
+category: network
+source: "`kubernetes/infra/configs/observability/metrics/prometheusrules/kubernetes/network-rules.yaml`"
+metrics: "`container_network_receive_errors_total`, `container_network_transmit_errors_total` (cAdvisor)"
+status: active
+dashboard: "Observability → Kubernetes cluster overview"
+local_stack: "not present — no Kubernetes in the compose stack"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | network |
-| **Source** | `kubernetes/infra/configs/observability/metrics/prometheusrules/kubernetes/network-rules.yaml` |
-| **Metrics** | `container_network_receive_errors_total`, `container_network_transmit_errors_total` (cAdvisor) |
-| **Status** | active |
-| **Dashboard** | Observability → Kubernetes cluster overview |
-| **Local-stack** | not present — no Kubernetes in the compose stack |
+# KubeContainerNetworkErrors
 
 ## Meaning
 

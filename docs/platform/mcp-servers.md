@@ -1,4 +1,8 @@
-# MCP Servers for AI-Assisted Observability & GitOps
+---
+status: not deployed
+---
+
+# MCP servers for AI-assisted observability and GitOps
 
 ## Overview
 

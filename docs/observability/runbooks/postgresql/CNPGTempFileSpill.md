@@ -1,12 +1,13 @@
-# CNPGTempFileSpill
+---
+type: runbook
+severity: warning
+source: deep-signal
+clusters: "`platform-db`, `product-db`"
+custom_queries: "`pg_stat_statements` (`temp_blks_*`)"
+grafana: pg-query-performance
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Source** | deep-signal |
-| **Clusters** | `platform-db`, `product-db` |
-| **Custom queries** | `pg_stat_statements` (`temp_blks_*`) |
-| **Grafana** | pg-query-performance |
+# CNPGTempFileSpill
 
 ## Meaning
 

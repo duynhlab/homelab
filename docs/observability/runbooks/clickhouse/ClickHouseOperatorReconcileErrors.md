@@ -1,14 +1,15 @@
-# ClickHouseOperatorReconcileErrors
+---
+type: runbook
+severity: warning
+category: observability
+source: "`.../prometheusrules/observability/clickhouse-alerts.yaml`"
+metrics: "`clickhouse_operator_host_reconciles_errors` — operator control plane (`op-metrics`)"
+status: active
+dashboard: "ClickHouse → Server engine"
+local_stack: not present
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | observability |
-| **Source** | `.../prometheusrules/observability/clickhouse-alerts.yaml` |
-| **Metrics** | `clickhouse_operator_host_reconciles_errors` — operator control plane (`op-metrics`) |
-| **Status** | active |
-| **Dashboard** | ClickHouse → Server engine |
-| **Local-stack** | not present |
+# ClickHouseOperatorReconcileErrors
 
 ## Meaning
 

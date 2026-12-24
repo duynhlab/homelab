@@ -1,12 +1,17 @@
+---
+type: adr
+status: accepted
+decision_date: "2026-07-24"
+related_rfc: "[RFC-0021](../../rfc/RFC-0021/)"
+related_research: "[RFC-0021 research.md](../../rfc/RFC-0021/research.md)"
+adoption: "Complete (2026-08-05)"
+---
+
 # ADR-027: inventory-service is the platform's sole stock authority
 
 Extract stock (warehouse, balance, reservation, movement) out of product-service
 into a dedicated inventory-service, superseding RFC-0003's "product owns
 inventory" stance.
-
-| Status | Date | Related RFC | Related research | Adoption |
-|--------|------|-------------|------------------|----------|
-| Accepted | 2026-07-24 | [RFC-0021](../../rfc/RFC-0021/) | [RFC-0021 research.md](../../rfc/RFC-0021/research.md) | **Complete** (2026-08-05) |
 
 > **Every decision is a tradeoff.** A clean bounded context for stock costs a new
 > service, database, NetworkPolicy/Kyverno surface, and a new east-west hop on the

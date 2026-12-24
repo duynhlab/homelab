@@ -1,10 +1,11 @@
-# PostgresWALSizeHigh
+---
+type: runbook
+severity: warning
+source: homelab-extra
+clusters: "`platform-db`, `product-db`"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Source** | homelab-extra |
-| **Clusters** | `platform-db`, `product-db` |
+# PostgresWALSizeHigh
 
 ## Meaning
 

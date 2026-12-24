@@ -1,11 +1,12 @@
-# PaymentDoubtStale
+---
+type: runbook
+severity: critical
+category: "correctness / money — unresolved provider outcome"
+manifest: "[`rfc0021-phase6.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/rfc0021-phase6.yaml)"
+metrics: "`payment_doubt_oldest_age_seconds`, `payment_doubt_open`"
+---
 
-| | |
-|---|---|
-| **Severity** | critical |
-| **Category** | correctness / money — unresolved provider outcome |
-| **Manifest** | [`rfc0021-phase6.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/rfc0021-phase6.yaml) |
-| **Metrics** | `payment_doubt_oldest_age_seconds`, `payment_doubt_open` |
+# PaymentDoubtStale
 
 ## Meaning
 A provider round-trip has been unanswered for over an hour. RFC-0021 phase 6

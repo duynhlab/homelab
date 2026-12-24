@@ -1,21 +1,22 @@
-# Scaling decisions — which bottleneck to scale and what it costs
+---
+type: chapter
+summary: "Which bottleneck to scale and what it costs."
+audience: mastery entry point
+prerequisites: "All previous chapters; especially [parts and merges](04-parts-and-merges.md), [replication](05-replication.md), [sharding](07-sharding.md), [tiered storage](10-storage-s3.md)"
+deployment_status: deployed limits
+deployment_status_note: "(1 shard × 3 replicas, 2Gi memory limit, 10Gi PVC); scale-out options are Reference — not deployed"
+platform_scope: "Cluster `otel`; the `otel.*` tables; Keeper and RustFS as scaling dependencies"
+evidence_context: "Live Kind cluster `kind-homelab`, 2026-09-30 11:20 UTC, ClickHouse 26.7.17.7 — read-only lab below; other rows are labelled by evidence class"
+this_page_owns: "The bottleneck → scaling-action decision model and its cost accounting"
+not_this_page: "Merge-debt response procedure — [capacity and merge debt](../operations.md#capacity-and-merge-debt); the sharding trigger analysis — [RFC-0028 research](../../../proposals/rfc/RFC-0028/research.md)"
+---
+
+# Scaling decisions
 
 When ClickHouse feels slow, "add resources" is five different actions with five
 different price tags — and on this platform, one of them (sharding) is a
 deliberate non-decision. This chapter turns a measured bottleneck into the one
 scaling action that addresses it, and names what each action costs.
-
-| Quick facts | |
-|---|---|
-| **Page type** | Explanation-first learning chapter |
-| **Audience** | Mastery entry point |
-| **Prerequisites** | All previous chapters; especially [parts and merges](04-parts-and-merges.md), [replication](05-replication.md), [sharding](07-sharding.md), [tiered storage](10-storage-s3.md) |
-| **Deployment status** | Deployed limits (1 shard × 3 replicas, 2Gi memory limit, 10Gi PVC); scale-out options are Reference — not deployed |
-| **Platform scope** | Cluster `otel`; the `otel.*` tables; Keeper and RustFS as scaling dependencies |
-| **Evidence context** | Live Kind cluster `kind-homelab`, 2026-09-30 11:20 UTC, ClickHouse 26.7.17.7 — read-only lab below; other rows are labelled by evidence class |
-| **This page owns** | The bottleneck → scaling-action decision model and its cost accounting |
-| **Not this page** | Merge-debt response procedure — [capacity and merge debt](../operations.md#capacity-and-merge-debt); the sharding trigger analysis — [RFC-0028 research](../../../proposals/rfc/RFC-0028/research.md) |
-| **Previous / next** | [Failure reasoning](11-failure-recovery.md) / [Learning path hub](README.md) |
 
 ## Questions this chapter answers
 

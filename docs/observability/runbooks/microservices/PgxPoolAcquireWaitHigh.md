@@ -1,13 +1,14 @@
-# PgxPoolAcquireWaitHigh
+---
+type: runbook
+severity: warning
+category: database
+source: "`kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/alerts.yaml`"
+metrics: "`pgxpool_empty_acquire_total` (pgxpool stats via the otelpgx pipeline)"
+status: active
+dashboard: "Microservices → the service RED board"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | database |
-| **Source** | `kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/alerts.yaml` |
-| **Metrics** | `pgxpool_empty_acquire_total` (pgxpool stats via the otelpgx pipeline) |
-| **Status** | active |
-| **Dashboard** | Microservices → the service RED board |
+# PgxPoolAcquireWaitHigh
 
 ## Meaning
 

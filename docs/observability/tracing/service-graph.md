@@ -1,4 +1,4 @@
-# Service Graph
+# Service graph
 
 Who calls whom on this platform, and how each of those calls is doing — from two
 sources, because no single one carries both halves.

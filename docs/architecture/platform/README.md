@@ -1,3 +1,7 @@
+---
+type: diagrams
+---
+
 # Platform architecture diagrams
 
 Platform diagram sources and previews, with the RFC-0011 reference designs collected here for review.
@@ -10,8 +14,8 @@ How a request travels once the platform is up: edge → apps → data, with the
 observability and secrets planes. Explained in
 [`README.md` § Topology](../../../README.md#topology).
 
-<p align="center"><a href="topology.svg"><img src="topology.svg" alt="Request path from the edge through the apps to the data tier, with the observability and secrets planes" width="960"></a></p>
-<p align="center"><sub>Source <a href="topology.drawio"><code>topology.drawio</code></a> · <a href="img/topology.png">PNG</a></sub></p>
+[![Request path from the edge through the apps to the data tier, with the observability and secrets planes](topology.svg)](topology.svg)
+Source: [`topology.drawio`](topology.drawio) · [PNG](img/topology.png)
 
 ## RFC-0011 previews
 
@@ -31,23 +35,23 @@ foundation → platform services → applications. Node 1 is Phase 1; nodes 2–
 are later expansion. Software cards describe a logical stack, not host placement
 or installation order. The observability frame lists individual products.
 
-<p align="center"><a href="rfc0011-platform-stack.svg"><img src="rfc0011-platform-stack.svg" alt="Proposed mini-PC stack from hardware at the bottom to applications at the top" width="960"></a></p>
-<p align="center"><sub>Source <a href="rfc0011-platform-stack.drawio"><code>platform/rfc0011-platform-stack.drawio</code></a> · <a href="img/rfc0011-platform-stack.png">PNG</a></sub></p>
+[![Proposed mini-PC stack from hardware at the bottom to applications at the top](rfc0011-platform-stack.svg)](rfc0011-platform-stack.svg)
+Source: [`platform/rfc0011-platform-stack.drawio`](rfc0011-platform-stack.drawio) · [PNG](img/rfc0011-platform-stack.png)
 
 The access view separates private administration, selected private web routes
 and independent LAN recovery. It does not select an Access identity provider or
 imply that Tailscale's Kubernetes proxy provides host recovery.
 
-<p align="center"><a href="rfc0011-access.svg"><img src="rfc0011-access.svg" alt="Proposed Tailscale administration, Cloudflare private web access and independent LAN recovery" width="960"></a></p>
-<p align="center"><sub>Source <a href="rfc0011-access.drawio"><code>platform/rfc0011-access.drawio</code></a> · <a href="img/rfc0011-access.png">PNG</a></sub></p>
+[![Proposed Tailscale administration, Cloudflare private web access and independent LAN recovery](rfc0011-access.svg)](rfc0011-access.svg)
+Source: [`platform/rfc0011-access.drawio`](rfc0011-access.drawio) · [PNG](img/rfc0011-access.png)
 
 The network view maps the proposed components to **all seven OSI layers**.
 These are protocol functions, distinct from the stack preview's five hosting
 bands. A product can span layers: Tailscale's IP overlay is L3, its Kubernetes
 API proxy is L7, and its encrypted traffic needs an underlying transport.
 
-<p align="center"><a href="rfc0011-network-osi.svg"><img src="rfc0011-network-osi.svg" alt="Seven OSI layers mapping Ethernet, switching, routing, transports, TLS and application proxies in the proposed homelab" width="960"></a></p>
-<p align="center"><sub>Source <a href="rfc0011-network-osi.drawio"><code>platform/rfc0011-network-osi.drawio</code></a> · <a href="img/rfc0011-network-osi.png">PNG</a></sub></p>
+[![Seven OSI layers mapping Ethernet, switching, routing, transports, TLS and application proxies in the proposed homelab](rfc0011-network-osi.svg)](rfc0011-network-osi.svg)
+Source: [`platform/rfc0011-network-osi.drawio`](rfc0011-network-osi.drawio) · [PNG](img/rfc0011-network-osi.png)
 
 | OSI layer | Homelab interpretation |
 |-----------|------------------------|

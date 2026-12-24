@@ -1,14 +1,15 @@
-# KubePodMemoryNearLimit
+---
+type: runbook
+severity: warning
+category: resources
+source: "`kubernetes/infra/configs/observability/metrics/prometheusrules/kubernetes/pod-resources-alerts.yaml`"
+metrics: "`container_memory_working_set_bytes` (cAdvisor), `kube_pod_container_resource_limits` (kube-state-metrics)"
+status: active
+dashboard: "Observability → Kubernetes cluster overview"
+local_stack: "not present — no Kubernetes in the compose stack"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | resources |
-| **Source** | `kubernetes/infra/configs/observability/metrics/prometheusrules/kubernetes/pod-resources-alerts.yaml` |
-| **Metrics** | `container_memory_working_set_bytes` (cAdvisor), `kube_pod_container_resource_limits` (kube-state-metrics) |
-| **Status** | active |
-| **Dashboard** | Observability → Kubernetes cluster overview |
-| **Local-stack** | not present — no Kubernetes in the compose stack |
+# KubePodMemoryNearLimit
 
 ## Meaning
 

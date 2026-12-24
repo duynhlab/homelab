@@ -1,20 +1,20 @@
+---
+type: how-to
+audience: "Platform owner, contributors, and agents"
+prerequisites: "Repository access; Projects access for board updates"
+environment: "GitHub organization `duynhlab`; no cluster mutation"
+changes_state: "Issues, relationships, labels, and Project fields"
+evidence_context: "Project and issue inventory inspected 2026-11-01; see linked trackers for current work"
+this_page_owns: "Work intake, selection, progress, and completion"
+not_this_page: "[Design approval](../proposals/README.md), [release gates](../../AGENTS.md#build-test-deploy), or PR text (the duynhlab plugin's `git-pr` skill)"
+---
+
 # Track platform work
 
 <!-- Private Project requires organization access; verified through authenticated gh. -->
 <!-- markdown-link-check-disable-next-line -->
 Use [Platform work](https://github.com/orgs/duynhlab/projects/1) to find the next task,
 remaining verification, and deferred work across duynhlab.
-
-| Quick facts | |
-|---|---|
-| **Page type** | How-to |
-| **Audience** | Platform owner, contributors, and agents |
-| **Prerequisites** | Repository access; Projects access for board updates |
-| **Environment** | GitHub organization `duynhlab`; no cluster mutation |
-| **Changes state** | Issues, relationships, labels, and Project fields |
-| **Evidence context** | Project and issue inventory inspected 2026-11-01; see linked trackers for current work |
-| **This page owns** | Work intake, selection, progress, and completion |
-| **Not this page** | [Design approval](../proposals/README.md), [release gates](../../AGENTS.md#build-test-deploy), or PR text (the duynhlab plugin's `git-pr` skill) |
 
 ## Choose the source of truth
 

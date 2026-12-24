@@ -1,3 +1,19 @@
+---
+type: adr
+status: accepted
+decision_date: "2026-11-01"
+owners: "`duynhne`"
+deciders: "`duynhne`"
+scope: Where the homelab documentation procedure lives among the project skills
+affected_components: "`.agents/skills/homelab-docs/`, the dispatcher (`platform-engineer` until 2026-12-22, then the duynhlab plugin's `platform-mode` router and `AGENTS.md`), ADR-083"
+related_rfc: "[RFC-0033](../../rfc/RFC-0033/)"
+related_research: "[research.md](../../rfc/RFC-0033/research.md)"
+supersedes: "[ADR-083](../ADR-083-documentation-steward/) in part: only the clause \"Homelab will not create a second project documentation skill\""
+implementation_tracking: "[#1477](https://github.com/duynhlab/homelab/issues/1477) — every obligation had shipped before acceptance, so the issue records evidence and closes with the acceptance PR"
+adoption: complete
+adoption_note: "the skill shipped in #1474 and points to `docs/_templates/` since 2026-11-01"
+---
+
 # ADR-090: Keep the Documentation Procedure in a Dedicated homelab-docs Skill
 
 > **Decision summary:** We will keep the procedure for writing, editing and
@@ -7,21 +23,6 @@
 > carrying both the operating procedure and the writing procedure stopped
 > fitting in an agent's working context. We accept a second project skill in
 > exchange for a docs procedure an agent loads only when it writes a page.
-
-| Attribute | Value |
-|-----------|-------|
-| **Status** | Accepted |
-| **Decision date** | 2026-11-01 |
-| **Owners** | `duynhne` |
-| **Deciders** | `duynhne` |
-| **Scope** | Where the homelab documentation procedure lives among the project skills |
-| **Affected components** | `.agents/skills/homelab-docs/`, the dispatcher (`platform-engineer` until 2026-12-22, then the duynhlab plugin's `platform-mode` router and `AGENTS.md`), ADR-083 |
-| **Related RFC** | [RFC-0033](../../rfc/RFC-0033/) |
-| **Related research** | [research.md](../../rfc/RFC-0033/research.md) |
-| **Supersedes** | [ADR-083](../ADR-083-documentation-steward/) in part: only the clause "Homelab will not create a second project documentation skill" |
-| **Superseded by** | — |
-| **Implementation tracking** | [#1477](https://github.com/duynhlab/homelab/issues/1477) — every obligation had shipped before acceptance, so the issue records evidence and closes with the acceptance PR |
-| **Adoption** | Complete — the skill shipped in #1474 and points to `docs/_templates/` since 2026-11-01 |
 
 ## Context
 

@@ -1,12 +1,13 @@
-# CheckoutAvailabilityRefusingEverything
+---
+type: runbook
+severity: warning
+category: correctness
+manifest: "[`checkout-availability.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/checkout-availability.yaml)"
+metrics: "`checkout_availability_check_total{result}`"
+applies_to: "checkout **0.5.0+**"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | correctness |
-| **Manifest** | [`checkout-availability.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/checkout-availability.yaml) |
-| **Metrics** | `checkout_availability_check_total{result}` |
-| **Applies to** | checkout **0.5.0+** |
+# CheckoutAvailabilityRefusingEverything
 
 ## Meaning
 Inventory has refused **more than 95%** of baskets for 30 minutes. It is answering —

@@ -1,11 +1,12 @@
-# OrderSagaNotCompleting
+---
+type: runbook
+severity: critical
+category: availability / cutover
+manifest: "[`rfc0021-write-migration.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/rfc0021-write-migration.yaml)"
+metrics: "`order_fulfillment_start_participant_total`, `order_saga_outcome_total`"
+---
 
-| | |
-|---|---|
-| **Severity** | critical |
-| **Category** | availability / cutover |
-| **Manifest** | [`rfc0021-write-migration.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/rfc0021-write-migration.yaml) |
-| **Metrics** | `order_fulfillment_start_participant_total`, `order_saga_outcome_total` |
+# OrderSagaNotCompleting
 
 ## Meaning
 Order sagas have been **starting** for 15 minutes and **none has reached a

@@ -1,12 +1,14 @@
-# RFC-0025 — Research: converging the customer SPA on the Admin Portal's stack
+---
+type: research
+rfc: RFC-0025
+status: researching
+status_note: "→ gate passed with README"
+scope: "service:frontend"
+created: "2026-08-15"
+last_updated: "2026-08-15"
+---
 
-| | |
-|---|---|
-| **RFC** | RFC-0025 |
-| **Status** | researching → gate passed with README |
-| **Scope** | service:frontend |
-| **Created** | 2026-08-15 |
-| **Last updated** | 2026-08-15 |
+# RFC-0025 research: Converging the customer SPA on the Admin Portal's stack
 
 > **Plain-language research.** This file is the deep dive: what the two frontends
 > actually are today, what a convergence costs, and what the migration looks like

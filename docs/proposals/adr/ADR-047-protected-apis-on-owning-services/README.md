@@ -1,3 +1,19 @@
+---
+type: adr
+status: accepted
+decision_date: "2026-08-13"
+owners: "`duynhne`"
+deciders: "`duynhne`"
+scope: "Which audience, transport, and guard privileged browser-driven operations use. The portal's frontend stack (ADR-049) and the no-BFF topology (ADR-048) are separate records."
+affected_components: "`pkg/authmw` (role gate), product / inventory / order / payment / shipping / user services (protected route groups), Envoy Gateway HTTPRoutes + `jwt-edge` SecurityPolicy (both config sets), `docs/api/api.md` conventions"
+related_rfc: "[RFC-0023](../../rfc/RFC-0023/)"
+related_research: "[research.md](../../rfc/RFC-0023/research.md)"
+related_adr: "[ADR-041](../ADR-041-keycloak-platform-idp/) (the realm that mints `backoffice_admin`), [ADR-044](../ADR-044-envoy-gateway-platform-edge/) (the edge these routes ride), [ADR-003](../ADR-003-jwt-validation-in-services-not-kong/) (services stay the authoritative verifier), [ADR-048](../ADR-048-admin-portal-no-bff/), [ADR-049](../ADR-049-admin-portal-tanstack-spa/)"
+supersedes: "RFC-0010's older *signed-webhook* reading of the `protected` class (webhooks stay `public` + HMAC)"
+implementation_tracking: "RFC-0023 program — authmw train, per-service slice A/B trains"
+adoption: complete
+---
+
 # ADR-047: Expose administrative commands through role-gated protected APIs on owning services
 
 > **Decision summary:** We will serve every Backoffice operation through new
@@ -10,22 +26,6 @@
 > per-service route work in exchange for keeping domain ownership intact and
 > making privileged contracts explicit instead of letting `internal` routes
 > drift into accidental admin endpoints.
-
-| Attribute | Value |
-|-----------|-------|
-| **Status** | Accepted |
-| **Decision date** | 2026-08-13 |
-| **Owners** | `duynhne` |
-| **Deciders** | `duynhne` |
-| **Scope** | Which audience, transport, and guard privileged browser-driven operations use. The portal's frontend stack (ADR-049) and the no-BFF topology (ADR-048) are separate records. |
-| **Affected components** | `pkg/authmw` (role gate), product / inventory / order / payment / shipping / user services (protected route groups), Envoy Gateway HTTPRoutes + `jwt-edge` SecurityPolicy (both config sets), `docs/api/api.md` conventions |
-| **Related RFC** | [RFC-0023](../../rfc/RFC-0023/) |
-| **Related research** | [research.md](../../rfc/RFC-0023/research.md) |
-| **Related ADR** | [ADR-041](../ADR-041-keycloak-platform-idp/) (the realm that mints `backoffice_admin`), [ADR-044](../ADR-044-envoy-gateway-platform-edge/) (the edge these routes ride), [ADR-003](../ADR-003-jwt-validation-in-services-not-kong/) (services stay the authoritative verifier), [ADR-048](../ADR-048-admin-portal-no-bff/), [ADR-049](../ADR-049-admin-portal-tanstack-spa/) |
-| **Supersedes** | RFC-0010's older *signed-webhook* reading of the `protected` class (webhooks stay `public` + HMAC) |
-| **Superseded by** | — |
-| **Implementation tracking** | RFC-0023 program — authmw train, per-service slice A/B trains |
-| **Adoption** | **Complete** |
 
 **Adoption evidence (2026-08-14).** All **six** services in this ADR's scope now
 serve `/{service}/v1/protected/…`: inventory (balances, movements, reservations,

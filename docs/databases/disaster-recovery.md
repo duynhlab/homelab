@@ -1,4 +1,4 @@
-# PostgreSQL Disaster Recovery Plan
+# PostgreSQL disaster recovery plan
 
 This document defines the PostgreSQL disaster recovery plan (DRP) for this
 homelab. The homelab is the concrete implementation, but the structure is

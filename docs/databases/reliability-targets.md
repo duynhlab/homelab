@@ -1,4 +1,4 @@
-# PostgreSQL RPO/RTO Planning
+# PostgreSQL RPO and RTO planning
 
 Child playbook of the [PostgreSQL Disaster Recovery Plan](./disaster-recovery.md). The DRP
 is the system of record; this page is the **planning view**: it maps each data

@@ -1,14 +1,16 @@
-# VMSingleDiskRunsOutOfSpace
+---
+type: runbook
+severity: critical
+category: observability
+source: "`.../prometheusrules/victoriametrics/vmsingle-alerts.yaml`"
+metrics: "`vm_free_disk_space_bytes`, `vm_data_size_bytes`"
+status: active
+status_note: "currently ~321 GB free"
+dashboard: "VictoriaMetrics → VMSingle"
+local_stack: present
+---
 
-| | |
-|---|---|
-| **Severity** | critical |
-| **Category** | observability |
-| **Source** | `.../prometheusrules/victoriametrics/vmsingle-alerts.yaml` |
-| **Metrics** | `vm_free_disk_space_bytes`, `vm_data_size_bytes` |
-| **Status** | active · currently ~321 GB free |
-| **Dashboard** | VictoriaMetrics → VMSingle |
-| **Local-stack** | present |
+# VMSingleDiskRunsOutOfSpace
 
 ## Meaning
 

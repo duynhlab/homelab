@@ -1,12 +1,13 @@
-# CNPGCheckpointPressure
+---
+type: runbook
+severity: warning
+source: deep-signal
+clusters: "`platform-db`, `product-db`"
+custom_queries: "— (built-in `pg_stat_checkpointer` default query)"
+grafana: "pg-maintenance (Checkpointer row)"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Source** | deep-signal |
-| **Clusters** | `platform-db`, `product-db` |
-| **Custom queries** | — (built-in `pg_stat_checkpointer` default query) |
-| **Grafana** | pg-maintenance (Checkpointer row) |
+# CNPGCheckpointPressure
 
 ## Meaning
 

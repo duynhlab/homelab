@@ -1,4 +1,4 @@
-# Grafana Dashboard Variables & Regex Patterns
+# Grafana dashboard variables and regex patterns
 
 ## Quick Summary
 

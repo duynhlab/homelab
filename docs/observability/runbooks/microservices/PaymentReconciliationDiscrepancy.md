@@ -1,11 +1,12 @@
-# PaymentReconciliationDiscrepancy
+---
+type: runbook
+severity: critical
+category: "correctness / money — ledger vs provider drift"
+manifest: "[`rfc0021-phase6.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/rfc0021-phase6.yaml)"
+metrics: "`payment_reconciliation_discrepancies_total{class}`"
+---
 
-| | |
-|---|---|
-| **Severity** | critical |
-| **Category** | correctness / money — ledger vs provider drift |
-| **Manifest** | [`rfc0021-phase6.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/rfc0021-phase6.yaml) |
-| **Metrics** | `payment_reconciliation_discrepancies_total{class}` |
+# PaymentReconciliationDiscrepancy
 
 ## Meaning
 A reconciliation pass found at least one payment whose internal state

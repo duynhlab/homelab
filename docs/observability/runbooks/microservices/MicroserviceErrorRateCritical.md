@@ -1,13 +1,14 @@
-# MicroserviceErrorRateCritical
+---
+type: runbook
+severity: critical
+category: errors
+source: "`kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/alerts.yaml`"
+metrics: "`http_server_request_duration_seconds_count` (5xx share)"
+status: active
+dashboard: "Microservices → the service RED board"
+---
 
-| | |
-|---|---|
-| **Severity** | critical |
-| **Category** | errors |
-| **Source** | `kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/alerts.yaml` |
-| **Metrics** | `http_server_request_duration_seconds_count` (5xx share) |
-| **Status** | active |
-| **Dashboard** | Microservices → the service RED board |
+# MicroserviceErrorRateCritical
 
 ## Meaning
 

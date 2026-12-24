@@ -1,3 +1,18 @@
+---
+type: adr
+status: accepted
+decision_date: "2026-09-09"
+owners: "`duynhne`"
+deciders: "`duynhne`"
+scope: The serving boundary between ClickHouse commerce views and the Backoffice Admin Portal
+affected_components: "New `analytics-service` repository and deployment; ClickHouse read identity; Envoy Gateway protected route; Admin Portal analytics page; API contracts and observability"
+related_rfc: "[RFC-0030](../../rfc/RFC-0030/)"
+related_research: "[research.md](../../rfc/RFC-0030/research.md)"
+implementation_tracking: "[#1331](https://github.com/duynhlab/homelab/issues/1331) — native Task sub-issues and tradeoff log"
+adoption: complete
+adoption_note: "service, route and Admin page live on real CDC (2026-10-23); admin-service 0.5.2 released after the full E2E audit (2026-10-24); the 90-day funnel over the 500 ms bar is an owner-accepted known limit ([analytics-service#4](https://github.com/duynhlab/analytics-service/issues/4))"
+---
+
 # ADR-069: Serve Commerce Analytics through a Read-Only Service
 
 > **Decision summary:** We will expose Backoffice commerce analytics through a
@@ -5,21 +20,6 @@
 > cross-domain result without ClickHouse credentials or metric logic. We accept
 > one new service and protected route in exchange for keeping commands on their
 > owning services and analytical storage behind a stable trust boundary.
-
-| Attribute | Value |
-|-----------|-------|
-| **Status** | Accepted |
-| **Decision date** | 2026-09-09 |
-| **Owners** | `duynhne` |
-| **Deciders** | `duynhne` |
-| **Scope** | The serving boundary between ClickHouse commerce views and the Backoffice Admin Portal |
-| **Affected components** | New `analytics-service` repository and deployment; ClickHouse read identity; Envoy Gateway protected route; Admin Portal analytics page; API contracts and observability |
-| **Related RFC** | [RFC-0030](../../rfc/RFC-0030/) |
-| **Related research** | [research.md](../../rfc/RFC-0030/research.md) |
-| **Supersedes** | — |
-| **Superseded by** | — |
-| **Implementation tracking** | [#1331](https://github.com/duynhlab/homelab/issues/1331) — native Task sub-issues and tradeoff log |
-| **Adoption** | Complete — service, route and Admin page live on real CDC (2026-10-23); admin-service 0.5.2 released after the full E2E audit (2026-10-24); the 90-day funnel over the 500 ms bar is an owner-accepted known limit ([analytics-service#4](https://github.com/duynhlab/analytics-service/issues/4)) |
 
 ## Context
 

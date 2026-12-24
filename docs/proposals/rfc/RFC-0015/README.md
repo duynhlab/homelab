@@ -1,8 +1,12 @@
-# RFC-0015: Checkout service — session state machine, price re-validation, and the order handoff
+---
+type: rfc
+status: implemented
+scope: platform-wide
+created: "2026-07-11"
+last_updated: "2026-08-25"
+---
 
-| Status | Scope | Created | Last updated |
-|--------|-------|---------|--------------|
-| implemented | platform-wide | 2026-07-11 | 2026-08-25 |
+# RFC-0015: Checkout service — session state machine, price re-validation, and the order handoff
 
 > **Edge translation (2026-08-11).** This RFC's text predates
 > [RFC-0024](../RFC-0024/README.md)'s edge cutover. Where it says Kong — the

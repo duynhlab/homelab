@@ -1,11 +1,12 @@
-# PaymentAttemptEvidenceLost
+---
+type: runbook
+severity: critical
+category: "correctness / money — unverified state"
+manifest: "[`rfc0021-phase6.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/rfc0021-phase6.yaml)"
+metrics: "`payment_attempt_write_failures_total`"
+---
 
-| | |
-|---|---|
-| **Severity** | critical |
-| **Category** | correctness / money — unverified state |
-| **Manifest** | [`rfc0021-phase6.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/rfc0021-phase6.yaml) |
-| **Metrics** | `payment_attempt_write_failures_total` |
+# PaymentAttemptEvidenceLost
 
 ## Meaning
 A provider round-trip could not be written to `payment_attempts`.

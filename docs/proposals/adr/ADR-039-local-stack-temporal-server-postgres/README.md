@@ -1,3 +1,17 @@
+---
+type: adr
+status: accepted
+decision_date: "2026-08-11"
+owners: "`duynhne`"
+deciders: "`duynhne`"
+scope: "Temporal topology in `local-stack/` — how the dev compose stack runs the workflow engine. Cluster delivery is unaffected."
+affected_components: "`local-stack/compose.yaml`, `local-stack/postgres/init.sql`, new `local-stack/temporal/` directory (dynamic config), `local-stack/README.md`, `local-stack/docs/e2e-audit.md`, `docs/api/temporal.md`, `docs/api/microservices.md`"
+related_rfc: "[RFC-0021](../../rfc/RFC-0021/)"
+related_adr: "[ADR-030](../ADR-030-temporal-workflow-versioning/) (Worker Versioning + official chart on the cluster), [ADR-001](../ADR-001-adopt-temporal-for-order-fulfillment/) (Temporal adoption, background)"
+implementation_tracking: "homelab#746 (merged) — implements the topology, gates it with audit rows A14/A15, and corrects the docs"
+adoption: complete
+---
+
 # ADR-039: Run Temporal on Postgres in local-stack for versioning parity
 
 > **Decision summary:** We will replace the single `temporalio/temporal`
@@ -12,22 +26,6 @@
 > engine matches the cluster's. Versioning APIs themselves already worked on the
 > dev-server — see Context — so parity here is about durability and storage,
 > not capability.
-
-| Attribute | Value |
-|-----------|-------|
-| **Status** | Accepted |
-| **Decision date** | 2026-08-11 |
-| **Owners** | `duynhne` |
-| **Deciders** | `duynhne` |
-| **Scope** | Temporal topology in `local-stack/` — how the dev compose stack runs the workflow engine. Cluster delivery is unaffected. |
-| **Affected components** | `local-stack/compose.yaml`, `local-stack/postgres/init.sql`, new `local-stack/temporal/` directory (dynamic config), `local-stack/README.md`, `local-stack/docs/e2e-audit.md`, `docs/api/temporal.md`, `docs/api/microservices.md` |
-| **Related RFC** | [RFC-0021](../../rfc/RFC-0021/) |
-| **Related research** | — |
-| **Related ADR** | [ADR-030](../ADR-030-temporal-workflow-versioning/) (Worker Versioning + official chart on the cluster), [ADR-001](../ADR-001-adopt-temporal-for-order-fulfillment/) (Temporal adoption, background) |
-| **Supersedes** | — |
-| **Superseded by** | — |
-| **Implementation tracking** | homelab#746 (merged) — implements the topology, gates it with audit rows A14/A15, and corrects the docs |
-| **Adoption** | Complete |
 
 ## Context
 

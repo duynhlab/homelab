@@ -1,3 +1,18 @@
+---
+type: adr
+status: accepted
+decision_date: "2026-09-17"
+owners: "`duynhne`"
+deciders: "`duynhne`"
+scope: "The attribute schema of access records and named events, the severity model, and the privacy rules that bind logs, spans, metrics and profiles alike"
+affected_components: "`pkg/httpmw`, `pkg/grpcx`, `pkg/logger/slogx`, `pkg/temporalx`; every service's access log and named events; ClickHouse saved queries and dashboards; `docs/api/logs.md`, `docs/api/api.md`"
+related_rfc: "[RFC-0031](../../rfc/RFC-0031/)"
+related_research: "[research.md](../../rfc/RFC-0031/research.md)"
+implementation_tracking: "RFC-0031 delivery plan Tasks 0.2, 2.1, 2.2, 4.1"
+adoption: complete
+adoption_note: "deny list enforced at the source for logs (`slogx`) and spans (`obsx` v0.46.0+ exporter wrapper) with the collector as backstop; the typed fields the 2026-09-24 audit found (`to`, origin/destination, `user.id`) are gone at the source"
+---
+
 # ADR-071: Fix One Canonical Event, Access and Privacy Data Contract
 
 > **Decision summary:** We will define one attribute schema for the wide access
@@ -6,21 +21,6 @@
 > registered domain keys otherwise, and a deny list enforced before any sink. We
 > accept that some diagnostic convenience is lost in exchange for records that mean
 > the same thing on every service and never carry a secret.
-
-| Attribute | Value |
-|-----------|-------|
-| **Status** | Accepted |
-| **Decision date** | 2026-09-17 |
-| **Owners** | `duynhne` |
-| **Deciders** | `duynhne` |
-| **Scope** | The attribute schema of access records and named events, the severity model, and the privacy rules that bind logs, spans, metrics and profiles alike |
-| **Affected components** | `pkg/httpmw`, `pkg/grpcx`, `pkg/logger/slogx`, `pkg/temporalx`; every service's access log and named events; ClickHouse saved queries and dashboards; `docs/api/logs.md`, `docs/api/api.md` |
-| **Related RFC** | [RFC-0031](../../rfc/RFC-0031/) |
-| **Related research** | [research.md](../../rfc/RFC-0031/research.md) |
-| **Supersedes** | — |
-| **Superseded by** | — |
-| **Implementation tracking** | RFC-0031 delivery plan Tasks 0.2, 2.1, 2.2, 4.1 |
-| **Adoption** | Complete — deny list enforced at the source for logs (`slogx`) and spans (`obsx` v0.46.0+ exporter wrapper) with the collector as backstop; the typed fields the 2026-09-24 audit found (`to`, origin/destination, `user.id`) are gone at the source |
 
 ## Context
 

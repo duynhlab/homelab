@@ -1,14 +1,15 @@
-# KubeAPIServerErrorRate
+---
+type: runbook
+severity: warning
+category: errors
+source: "`kubernetes/infra/configs/observability/metrics/prometheusrules/kubernetes/apiserver-alerts.yaml`"
+metrics: "`apiserver_request_total` (kube-apiserver)"
+status: active
+dashboard: "Observability → Kubernetes cluster overview"
+local_stack: "not present — no Kubernetes in the compose stack"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | errors |
-| **Source** | `kubernetes/infra/configs/observability/metrics/prometheusrules/kubernetes/apiserver-alerts.yaml` |
-| **Metrics** | `apiserver_request_total` (kube-apiserver) |
-| **Status** | active |
-| **Dashboard** | Observability → Kubernetes cluster overview |
-| **Local-stack** | not present — no Kubernetes in the compose stack |
+# KubeAPIServerErrorRate
 
 ## Meaning
 

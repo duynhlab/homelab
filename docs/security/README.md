@@ -1,4 +1,8 @@
-# Security: Admission & Segmentation
+---
+summary: "Admission policies and network segmentation."
+---
+
+# Security
 
 The platform's two runtime fences: **Kyverno** decides what may be admitted
 (policy-as-code at the API server), **NetworkPolicy** decides who may talk to

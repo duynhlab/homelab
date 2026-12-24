@@ -1,4 +1,4 @@
-# Temporal Alert Runbooks
+# Temporal alert runbooks
 
 Per-alert investigation guides for the Temporal work layer — the server
 (frontend/history/matching/worker roles of the official chart), the two

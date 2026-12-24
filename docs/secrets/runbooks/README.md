@@ -1,4 +1,4 @@
-# Secrets Runbooks
+# Secrets runbooks
 
 Task-focused operations and troubleshooting procedures for OpenBAO, ESO, and
 secrets-related Flux dependencies.

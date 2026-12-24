@@ -1,14 +1,15 @@
-# KyvernoAdmissionLatencyHigh
+---
+type: runbook
+severity: warning
+category: latency
+source: "[`kyverno/alerts.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/kyverno/alerts.yaml)"
+metrics: "`kyverno_admission_review_duration_seconds_bucket`"
+status: active
+dashboard: "GitOps → Kyverno"
+local_stack: "not present — no Kubernetes admission layer in the compose stack"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | latency |
-| **Source** | [`kyverno/alerts.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/kyverno/alerts.yaml) |
-| **Metrics** | `kyverno_admission_review_duration_seconds_bucket` |
-| **Status** | active |
-| **Dashboard** | GitOps → Kyverno |
-| **Local-stack** | not present — no Kubernetes admission layer in the compose stack |
+# KyvernoAdmissionLatencyHigh
 
 ## Meaning
 

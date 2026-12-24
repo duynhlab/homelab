@@ -1,4 +1,4 @@
-# cert-manager + Let's Encrypt + Flux CD
+# cert-manager with Let's Encrypt and Flux
 
 This guide documents how cert-manager is wired into Flux in this repo: **two ClusterIssuer families** (internal `homelab-ca` + public `letsencrypt-{staging,prod}`), a **single `platform-edge-tls` wildcard cert** issued via **Cloudflare DNS-01** on prod — **planned**: no production cluster deploys cert-manager or the edge yet (the local Kind overlay patches it to the self-signed **`homelab-ca`** instead), and **trust-manager** distributing the homelab CA bundle.
 
@@ -650,14 +650,14 @@ to one edge per pair of tiers; §12.1 lists each hop with its evidence.
 **PKI, edge and east-west** answers who issues each certificate and which request,
 identity and service-to-service hops are encrypted:
 
-<p align="center"><a href="../architecture/security/tls-pki-edge.svg"><img src="../architecture/security/tls-pki-edge.svg" alt="TLS of the PKI, the edge and east-west hops on the Kind cluster: homelab-ca signs the ClusterIssuer, which issues the edge certificate and the two OIDC trust anchors; the browser reaches Envoy Gateway over verified TLS and the OpenBao and Flux OIDC hairpins verify against the live CA; every hop behind the edge (Envoy to services, JWKS, OAuth, gRPC, Temporal, OTLP, ESO to OpenBao, the KMS seal, the OCI pull) is plaintext; the remaining RFC-0020 slices are planned" width="960"></a></p>
-<p align="center"><sub>Source <a href="../architecture/security/tls-pki-edge.drawio"><code>security/tls-pki-edge.drawio</code></a> · <a href="../architecture/security/img/tls-pki-edge.png">PNG</a></sub></p>
+[![TLS of the PKI, the edge and east-west hops on the Kind cluster: homelab-ca signs the ClusterIssuer, which issues the edge certificate and the two OIDC trust anchors; the browser reaches Envoy Gateway over verified TLS and the OpenBao and Flux OIDC hairpins verify against the live CA; every hop behind the edge (Envoy to services, JWKS, OAuth, gRPC, Temporal, OTLP, ESO to OpenBao, the KMS seal, the OCI pull) is plaintext; the remaining RFC-0020 slices are planned](../architecture/security/tls-pki-edge.svg)](../architecture/security/tls-pki-edge.svg)
+Source: [`security/tls-pki-edge.drawio`](../architecture/security/tls-pki-edge.drawio) · [PNG](../architecture/security/img/tls-pki-edge.png)
 
 **Data tier** answers which database, pooler and store hops are encrypted and whether
 the client verifies the server:
 
-<p align="center"><a href="../architecture/security/tls-data-tier.svg"><img src="../architecture/security/tls-data-tier.svg" alt="TLS of the data tier on the Kind cluster: homelab-ca issues the pooler leaves and both clusters' server certificates; every service, worker, migration, seed and authz hop and both pooler upstreams are verified TLS; Keycloak, the OpenBao DB engine and pgroles are encrypted but unverified; Temporal SQL, Valkey, telemetry stores and RustFS S3 are plaintext; CNPG's own client CA signs replication and the PgBouncer auth_query certificate" width="960"></a></p>
-<p align="center"><sub>Source <a href="../architecture/security/tls-data-tier.drawio"><code>security/tls-data-tier.drawio</code></a> · <a href="../architecture/security/img/tls-data-tier.png">PNG</a></sub></p>
+[![TLS of the data tier on the Kind cluster: homelab-ca issues the pooler leaves and both clusters' server certificates; every service, worker, migration, seed and authz hop and both pooler upstreams are verified TLS; Keycloak, the OpenBao DB engine and pgroles are encrypted but unverified; Temporal SQL, Valkey, telemetry stores and RustFS S3 are plaintext; CNPG's own client CA signs replication and the PgBouncer auth_query certificate](../architecture/security/tls-data-tier.svg)](../architecture/security/tls-data-tier.svg)
+Source: [`security/tls-data-tier.drawio`](../architecture/security/tls-data-tier.drawio) · [PNG](../architecture/security/img/tls-data-tier.png)
 
 ### 12.1 Hop inventory
 

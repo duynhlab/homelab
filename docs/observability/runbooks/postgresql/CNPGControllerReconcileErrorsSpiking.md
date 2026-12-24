@@ -1,9 +1,10 @@
-# CNPGControllerReconcileErrorsSpiking
+---
+type: runbook
+severity: warning
+source: "operator-health (global singleton)"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Source** | operator-health (global singleton) |
+# CNPGControllerReconcileErrorsSpiking
 
 ## Meaning
 

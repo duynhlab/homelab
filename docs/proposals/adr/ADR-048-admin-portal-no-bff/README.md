@@ -1,3 +1,19 @@
+---
+type: adr
+status: accepted
+decision_date: "2026-08-13"
+owners: "`duynhne`"
+deciders: "`duynhne`"
+scope: "The call topology between the Admin Portal and the platform APIs — whether anything aggregates or proxies in between."
+affected_components: "Admin Portal SPA (`admin-service` repo), Envoy Gateway routes, the six services carrying protected routes"
+related_rfc: "[RFC-0023](../../rfc/RFC-0023/)"
+related_research: "[research.md](../../rfc/RFC-0023/research.md)"
+related_adr: "[ADR-047](../ADR-047-protected-apis-on-owning-services/) (the APIs being called), [ADR-049](../ADR-049-admin-portal-tanstack-spa/) (the SPA doing the calling)"
+implementation_tracking: "RFC-0023 program — SPA trains"
+adoption: complete
+adoption_note: "the portal calls each owning service directly through the cluster edge with no admin BFF, and the dashboard renders five live cards each from its own service (K4.7, 2026-08-25)"
+---
+
 # ADR-048: Call owning services directly from the Admin Portal; defer an admin BFF
 
 > **Decision summary:** We will have the Admin Portal call each owning
@@ -9,22 +25,6 @@
 > new backend components and an unambiguous ownership story; a **read-only**
 > `admin-api` aggregator remains the named escape hatch with an explicit
 > trigger.
-
-| Attribute | Value |
-|-----------|-------|
-| **Status** | Accepted |
-| **Decision date** | 2026-08-13 |
-| **Owners** | `duynhne` |
-| **Deciders** | `duynhne` |
-| **Scope** | The call topology between the Admin Portal and the platform APIs — whether anything aggregates or proxies in between. |
-| **Affected components** | Admin Portal SPA (`admin-service` repo), Envoy Gateway routes, the six services carrying protected routes |
-| **Related RFC** | [RFC-0023](../../rfc/RFC-0023/) |
-| **Related research** | [research.md](../../rfc/RFC-0023/research.md) |
-| **Related ADR** | [ADR-047](../ADR-047-protected-apis-on-owning-services/) (the APIs being called), [ADR-049](../ADR-049-admin-portal-tanstack-spa/) (the SPA doing the calling) |
-| **Supersedes** | — |
-| **Superseded by** | — |
-| **Implementation tracking** | RFC-0023 program — SPA trains |
-| **Adoption** | **Complete** — the portal calls each owning service directly through the cluster edge with no admin BFF, and the dashboard renders five live cards each from its own service (K4.7, 2026-08-25) |
 
 ## Context
 

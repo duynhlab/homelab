@@ -1,12 +1,13 @@
-# RFC-0028 — Research: ClickHouse replication (optional least-privilege hardening; scouted path to sharding)
+---
+type: research
+rfc: RFC-0028
+status: researching
+scope: infra
+created: "2026-08-28"
+last_updated: "2026-08-28"
+---
 
-| | |
-|---|---|
-| **RFC** | RFC-0028 |
-| **Status** | researching |
-| **Scope** | infra |
-| **Created** | 2026-08-28 |
-| **Last updated** | 2026-08-28 |
+# RFC-0028 research: ClickHouse replication (optional least-privilege hardening; scouted path to sharding)
 
 > **Plain-language research.** This is the learn-before-deciding half of RFC-0028.
 > A condensed Vietnamese reading companion (`research.vi.md`) exists locally

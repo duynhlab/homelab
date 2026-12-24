@@ -1,8 +1,13 @@
-# RFC-0027 Retire Tempo and Jaeger, keeping VictoriaTraces and ClickHouse
+---
+type: rfc
+status: implemented
+scope: platform-wide
+research: "[./research.md](./research.md) — gate passed 2026-08-23"
+created: "2026-08-24"
+last_updated: "2026-08-24"
+---
 
-| Status | Scope | Research | Created | Last updated |
-|--------|-------|----------|---------|--------------|
-| implemented | platform-wide | [./research.md](./research.md) — gate passed 2026-08-23 | 2026-08-24 | 2026-08-24 |
+# RFC-0027: Retire Tempo and Jaeger, keeping VictoriaTraces and ClickHouse
 
 > **Don't forget: every decision is a tradeoff.** This one buys back three of five trace
 > sinks, two RustFS writers and an undecided ADR lineage. It pays by making a **pre-GA**

@@ -1,8 +1,11 @@
-# ADR-018: Keep order the only orders-writer; checkout hands off via CreateOrder gRPC
+---
+type: adr
+status: accepted
+decision_date: "2026-07-13"
+related_rfc: "[RFC-0015](../../rfc/RFC-0015/)"
+---
 
-| Status | Date | Related RFC |
-|--------|------|-------------|
-| Accepted | 2026-07-13 | [RFC-0015](../../rfc/RFC-0015/) |
+# ADR-018: Keep order the only orders-writer; checkout hands off via CreateOrder gRPC
 
 ## Context
 

@@ -1,4 +1,8 @@
-# PostgreSQL Custom Metrics — query reference
+---
+summary: "Query reference."
+---
+
+# PostgreSQL Custom Metrics
 
 Every custom monitoring query the CNPG exporter runs, what it watches, why it
 matters operationally, and how to query and alert on it.

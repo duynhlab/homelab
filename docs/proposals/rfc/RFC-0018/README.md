@@ -1,8 +1,12 @@
-# RFC-0018: Consolidate platform PostgreSQL — merge auth, shared, and temporal into platform-db
+---
+type: rfc
+status: implemented
+scope: infra
+created: "2026-07-17"
+last_updated: "2026-08-07"
+---
 
-| Status | Scope | Created | Last updated |
-|--------|-------|---------|--------------|
-| implemented | infra | 2026-07-17 | 2026-08-07 |
+# RFC-0018: Consolidate platform PostgreSQL — merge auth, shared, and temporal into platform-db
 
 > **Superseded in part:** this RFC shipped `platform-db` behind a PgDog pooler
 > (`pgdog-platform`). [ADR-026](../../adr/ADR-026-platform-db-pgbouncer-pilot/)

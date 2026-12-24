@@ -1,3 +1,18 @@
+---
+type: adr
+status: withdrawn
+owners: "`duynhne`"
+deciders: "`duynhne`"
+scope: "Delivery mechanism of the primary trace backend (Tempo) in the cluster"
+affected_components: "Tempo, OTel Collector, Grafana datasource, Kong ingress, ESO secret, RustFS bucket, Flux `tracing-local` wave, ServiceMonitor + PrometheusRule for Tempo"
+related_rfc: "— when decided; withdrawn by [RFC-0027](../../rfc/RFC-0027/)"
+related_adr: "[ADR-032](../ADR-032-tempo-operator-monolithic/) (superseded — same problem, operator-based delivery), [ADR-023](../ADR-023-clickhouse-observability-olap/)"
+supersedes: "[ADR-032](../ADR-032-tempo-operator-monolithic/) (withdrawn before adoption)"
+superseded_by: "[ADR-059](../ADR-059-retire-tempo/)"
+implementation_tracking: "Follow-up controllers PR (`HelmRelease`) and configs PR (consumer cutover); this PR is docs-only"
+adoption: "Partial, then reverted — phase 1 shipped (HelmRepository + `HelmRelease` #744, chart 2.2.4 #802, image parity 2.10.8 #825); phase 2 never started, and RFC-0027 P4 removed both installs (#881). Nothing from this decision runs"
+---
+
 # ADR-040: Deliver Tempo through the `grafana-community/tempo` Helm chart
 
 > **Withdrawn 2026-08-24** in favour of
@@ -18,22 +33,6 @@
 > stateful component in this repository (cnpg, kyverno, cert-manager,
 > jaegertracing, sloth, openbao, altinity clickhouse-operator, temporal,
 > grafana, pgdog).
-
-| Attribute | Value |
-|-----------|-------|
-| **Status** | Withdrawn |
-| **Decision date** | — |
-| **Owners** | `duynhne` |
-| **Deciders** | `duynhne` |
-| **Scope** | Delivery mechanism of the primary trace backend (Tempo) in the cluster |
-| **Affected components** | Tempo, OTel Collector, Grafana datasource, Kong ingress, ESO secret, RustFS bucket, Flux `tracing-local` wave, ServiceMonitor + PrometheusRule for Tempo |
-| **Related RFC** | — when decided; withdrawn by [RFC-0027](../../rfc/RFC-0027/) |
-| **Related research** | — |
-| **Related ADR** | [ADR-032](../ADR-032-tempo-operator-monolithic/) (superseded — same problem, operator-based delivery), [ADR-023](../ADR-023-clickhouse-observability-olap/) |
-| **Supersedes** | [ADR-032](../ADR-032-tempo-operator-monolithic/) (withdrawn before adoption) |
-| **Superseded by** | [ADR-059](../ADR-059-retire-tempo/) |
-| **Implementation tracking** | Follow-up controllers PR (`HelmRelease`) and configs PR (consumer cutover); this PR is docs-only |
-| **Adoption** | Partial, then reverted — phase 1 shipped (HelmRepository + `HelmRelease` #744, chart 2.2.4 #802, image parity 2.10.8 #825); phase 2 never started, and RFC-0027 P4 removed both installs (#881). Nothing from this decision runs |
 
 ## Context
 

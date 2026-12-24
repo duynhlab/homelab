@@ -1,4 +1,8 @@
-# ClickHouse fundamentals — why this OLAP store exists
+---
+summary: "Why this OLAP store exists."
+---
+
+# ClickHouse fundamentals
 
 The engine behind the 90-day `otel_logs` / `otel_traces` SQL store: why
 **columnar OLAP** is a different job from LogsQL or Postgres, how **MergeTree**

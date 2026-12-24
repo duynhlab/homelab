@@ -1,10 +1,11 @@
-# CNPGClusterLogicalReplicationLagging
+---
+type: runbook
+severity: warning
+source: chart
+status: inactive on homelab
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Source** | chart |
-| **Status** | **Inactive on homelab** |
+# CNPGClusterLogicalReplicationLagging
 
 ## Meaning
 

@@ -1,20 +1,21 @@
+---
+type: adr
+status: accepted
+decision_date: "2026-07-20"
+owners: "`duynhne`"
+deciders: "`duynhne`"
+scope: "`platform-db` pooling only — `product-db` stays on PgDog"
+affected_components: "`platform-db` Pooler, the five platform service DSNs, platform NetworkPolicy, rotation runbook"
+related_rfc: "[RFC-0012](../../rfc/RFC-0012/), [RFC-0018](../../rfc/RFC-0018/) (whose `pgdog-platform` this replaces)"
+related_adr: "[ADR-014](../ADR-014-pooler-credentials-valuesfrom/), [ADR-015](../ADR-015-pg-hba-connection-isolation/), [ADR-025](../ADR-025-pgdog-passthrough-dynamic-db-creds/)"
+adoption: complete
+---
+
 # ADR-026: Pilot CNPG-native PgBouncer pooler on platform-db
 
 Replace the PgDog pooler on **platform-db only** with CloudNativePG's native
 **`Pooler` (PgBouncer)**, keeping product-db on PgDog. A one-cluster pilot to run the
 tool most real-world Postgres shops use and to compare it against PgDog in-place.
-
-| Attribute | Value |
-|-----------|-------|
-| **Status** | Accepted |
-| **Decision date** | 2026-07-20 |
-| **Owners** | `duynhne` |
-| **Deciders** | `duynhne` |
-| **Scope** | `platform-db` pooling only — `product-db` stays on PgDog |
-| **Affected components** | `platform-db` Pooler, the five platform service DSNs, platform NetworkPolicy, rotation runbook |
-| **Related RFC** | [RFC-0012](../../rfc/RFC-0012/), [RFC-0018](../../rfc/RFC-0018/) (whose `pgdog-platform` this replaces) |
-| **Related ADR** | [ADR-014](../ADR-014-pooler-credentials-valuesfrom/), [ADR-015](../ADR-015-pg-hba-connection-isolation/), [ADR-025](../ADR-025-pgdog-passthrough-dynamic-db-creds/) |
-| **Adoption** | Complete |
 
 **Adoption evidence (2026-08-07).** `Pooler/platform-db-pooler-rw` is the only
 pooler in namespace `platform`; no `pgdog-platform` HelmRelease exists anywhere in

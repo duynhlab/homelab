@@ -1,16 +1,17 @@
-# RFC-0021 — Cutover rollback story
+---
+status: as-executed
+status_note: "every cutover in this RFC has run. The flag-flip commands are kept as the historical record — the flags themselves were deleted in phase 4"
+worker_section_is_historical: "§ [Worker version activation](#worker-version-activation-phase-3-before-the-write-cutover) describes a model **deleted** by [ADR-054](../../adr/ADR-054-temporal-worker-controller/). Do not follow it. See the banner in that section"
+owning_rfc: "[README.md](./README.md) § Rollout & rollback"
+---
+
+# RFC-0021: Cutover rollback story
 
 Answers the phase-0 gate question: **"If inventory deploys broken, how does the
 platform get back to product?"** — per cutover, with the commands that flip it.
 Written as the phase-0 seed for RUNBOOK-007; it became the **as-executed record** of
 every cutover in this RFC, including the two gate decisions, three measured traps, and
 the evidence that closed the irreversible steps.
-
-| | |
-|---|---|
-| **Status** | as-executed; every cutover in this RFC has run. The flag-flip commands are kept as the historical record — the flags themselves were deleted in phase 4 |
-| **⚠️ Worker section is HISTORICAL** | § [Worker version activation](#worker-version-activation-phase-3-before-the-write-cutover) describes a model **deleted** by [ADR-054](../../adr/ADR-054-temporal-worker-controller/). Do not follow it. See the banner in that section |
-| **Owning RFC** | [README.md](./README.md) § Rollout & rollback |
 
 ## Phase 2 prep (backfill + structural shadow) — nothing to roll back
 

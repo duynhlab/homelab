@@ -1,14 +1,15 @@
-# VMSingleRequestErrorsToAPI
+---
+type: runbook
+severity: warning
+category: observability
+source: "`.../prometheusrules/victoriametrics/vmsingle-alerts.yaml`"
+metrics: "`vm_http_request_errors_total` by `path`"
+status: active
+dashboard: "VictoriaMetrics → VMSingle"
+local_stack: present
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | observability |
-| **Source** | `.../prometheusrules/victoriametrics/vmsingle-alerts.yaml` |
-| **Metrics** | `vm_http_request_errors_total` by `path` |
-| **Status** | active |
-| **Dashboard** | VictoriaMetrics → VMSingle |
-| **Local-stack** | present |
+# VMSingleRequestErrorsToAPI
 
 ## Meaning
 

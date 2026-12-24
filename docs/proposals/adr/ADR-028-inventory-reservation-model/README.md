@@ -1,12 +1,16 @@
+---
+type: adr
+status: accepted
+decision_date: "2026-07-24"
+related_rfc: "[RFC-0021](../../rfc/RFC-0021/)"
+related_research: "[RFC-0021 research.md](../../rfc/RFC-0021/research.md)"
+---
+
 # ADR-028: inventory reservation & balance model
 
 The as-built data and behaviour model inventory-service ships with: derived
 available-to-promise, a reservation FSM with claim-via-row idempotency, and an
 append-only movement ledger.
-
-| Status | Date | Related RFC | Related research |
-|--------|------|-------------|------------------|
-| Accepted | 2026-07-24 | [RFC-0021](../../rfc/RFC-0021/) | [RFC-0021 research.md](../../rfc/RFC-0021/research.md) |
 
 > **Every decision is a tradeoff.** Never storing available-to-promise removes a
 > whole class of drift bugs but recomputes it on every read; separate physical and

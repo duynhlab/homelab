@@ -1,4 +1,4 @@
-# Policy Catalog
+# Policy catalog
 
 Authoritative list of Kyverno policies enforced (or audited) on the duynhlab platform.
 Source manifests live in `kubernetes/infra/configs/kyverno/cluster-policies/`.

@@ -1,3 +1,7 @@
+---
+type: template
+---
+
 # {Service} Service API
 
 <!--

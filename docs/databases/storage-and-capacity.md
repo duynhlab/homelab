@@ -1,4 +1,4 @@
-# PostgreSQL Storage and Capacity
+# PostgreSQL storage and capacity
 
 Size the database for concurrent work and recovery headroom, not just the size of its tables.
 

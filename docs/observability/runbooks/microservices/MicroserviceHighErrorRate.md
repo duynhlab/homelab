@@ -1,9 +1,10 @@
-# MicroserviceHighErrorRate
+---
+type: runbook
+severity: warning
+manifest: "[`alerts.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/alerts.yaml)"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Manifest** | [`alerts.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/alerts.yaml) |
+# MicroserviceHighErrorRate
 
 ## Meaning
 5xx error rate exceeds 5% of total traffic for 5 minutes.

@@ -1,11 +1,12 @@
-# OrderManualReviewBacklog
+---
+type: runbook
+severity: warning
+category: "correctness / money — human worklist"
+manifest: "[`rfc0021-phase5.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/rfc0021-phase5.yaml)"
+metrics: "`order_manual_review_backlog`, `order_operator_resolve_total`"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | correctness / money — human worklist |
-| **Manifest** | [`rfc0021-phase5.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/rfc0021-phase5.yaml) |
-| **Metrics** | `order_manual_review_backlog`, `order_operator_resolve_total` |
+# OrderManualReviewBacklog
 
 ## Meaning
 Orders are parked in `manual_review`. The state exists for exactly one

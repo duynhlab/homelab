@@ -1,4 +1,8 @@
-# Setup Guide - GitOps with Flux Operator
+---
+summary: "Bring the platform up with GitOps on the Flux Operator."
+---
+
+# Platform setup
 
 Comprehensive guide to deploying the microservices platform using **GitOps**, **Flux Operator**, and **Kustomize** on Kind (Kubernetes in Docker).
 

@@ -1,14 +1,15 @@
-# TemporalWorkerRequestErrorRateHigh
+---
+type: runbook
+severity: warning
+category: workflow
+source: "`kubernetes/infra/configs/temporal/prometheusrule.yaml`"
+metrics: "`temporal_request_failure_total`, `temporal_request_total` — **Go SDK** client metrics"
+status: active
+dashboard: "Temporal → Workers"
+local_stack: present
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | workflow |
-| **Source** | `kubernetes/infra/configs/temporal/prometheusrule.yaml` |
-| **Metrics** | `temporal_request_failure_total`, `temporal_request_total` — **Go SDK** client metrics |
-| **Status** | active |
-| **Dashboard** | Temporal → Workers |
-| **Local-stack** | present |
+# TemporalWorkerRequestErrorRateHigh
 
 ## Meaning
 

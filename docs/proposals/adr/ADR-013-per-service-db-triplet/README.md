@@ -1,13 +1,16 @@
+---
+type: adr
+status: accepted
+decision_date: "2026-07-08"
+related_rfc: "[RFC-0012](../../rfc/RFC-0012/)"
+---
+
 # ADR-013: Per-service database triplet on CNPG DatabaseRole CRs
 
 Adopt one file per service under `clusters/cnpg-db/services/` — an
 `ExternalSecret` + a fully-specified `DatabaseRole` + a `Database` — as the
 single pattern for every service database on `cnpg-db`, replacing the inline
 `managed.roles` stanza (and, in later phases, `postInitSQL`).
-
-| Status | Date | Related RFC |
-|--------|------|-------------|
-| Accepted | 2026-07-08 | [RFC-0012](../../rfc/RFC-0012/) |
 
 > **Don't forget: every decision is a tradeoff.** Record what you gave up, not just
 > what you gained.

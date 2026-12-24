@@ -1,4 +1,4 @@
-# PostgreSQL Official References
+# PostgreSQL official references
 
 Use primary documentation to deepen a topic after following the local
 [PostgreSQL internals path](../fundamentals/README.md). Product-specific sources

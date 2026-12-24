@@ -1,14 +1,15 @@
-# VMAgentPersistentQueueRunsOutOfSpaceIn4Hours
+---
+type: runbook
+severity: critical
+category: observability
+source: "`.../prometheusrules/victoriametrics/vmagent-alerts.yaml`"
+metrics: "`predict_linear` over `vm_persistentqueue_bytes_pending`"
+status: active
+dashboard: "VictoriaMetrics → VMAgent"
+local_stack: present
+---
 
-| | |
-|---|---|
-| **Severity** | critical |
-| **Category** | observability |
-| **Source** | `.../prometheusrules/victoriametrics/vmagent-alerts.yaml` |
-| **Metrics** | `predict_linear` over `vm_persistentqueue_bytes_pending` |
-| **Status** | active |
-| **Dashboard** | VictoriaMetrics → VMAgent |
-| **Local-stack** | present |
+# VMAgentPersistentQueueRunsOutOfSpaceIn4Hours
 
 ## Meaning
 

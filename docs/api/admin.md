@@ -1,4 +1,4 @@
-# Backoffice Admin Service
+# Backoffice admin service API
 
 > **This is an application-service contract and consumer index, not a business
 > API contract.** `admin-service` is a deployed React/Nginx workload, but it

@@ -1,14 +1,15 @@
-# KubeStatefulSetReplicasMismatch
+---
+type: runbook
+severity: warning
+category: workloads
+source: "`kubernetes/infra/configs/observability/metrics/prometheusrules/kubernetes/workload-alerts.yaml`"
+metrics: "`kube_statefulset_status_replicas_ready`, `kube_statefulset_status_replicas` (kube-state-metrics)"
+status: active
+dashboard: "Observability → Kubernetes cluster overview"
+local_stack: "not present — no Kubernetes in the compose stack"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | workloads |
-| **Source** | `kubernetes/infra/configs/observability/metrics/prometheusrules/kubernetes/workload-alerts.yaml` |
-| **Metrics** | `kube_statefulset_status_replicas_ready`, `kube_statefulset_status_replicas` (kube-state-metrics) |
-| **Status** | active |
-| **Dashboard** | Observability → Kubernetes cluster overview |
-| **Local-stack** | not present — no Kubernetes in the compose stack |
+# KubeStatefulSetReplicasMismatch
 
 ## Meaning
 

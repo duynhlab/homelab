@@ -1,14 +1,15 @@
-# TemporalTaskQueueBacklogGrowing
+---
+type: runbook
+severity: warning
+category: platform
+source: "`kubernetes/infra/configs/temporal/prometheusrule.yaml`"
+metrics: "`approximate_backlog_count` — **Temporal server** gauge (matching service), scraped through the chart's ServiceMonitors"
+status: active
+dashboard: "Temporal → Server (panel \"Task-queue backlog (server view)\")"
+local_stack: "present — the compose twin scrapes the server too, but nothing scales there"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | platform |
-| **Source** | `kubernetes/infra/configs/temporal/prometheusrule.yaml` |
-| **Metrics** | `approximate_backlog_count` — **Temporal server** gauge (matching service), scraped through the chart's ServiceMonitors |
-| **Status** | active |
-| **Dashboard** | Temporal → Server (panel "Task-queue backlog (server view)") |
-| **Local-stack** | present — the compose twin scrapes the server too, but nothing scales there |
+# TemporalTaskQueueBacklogGrowing
 
 ## Meaning
 

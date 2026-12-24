@@ -1,3 +1,8 @@
+---
+status: archived
+replaced_by: observability/tracing/victoriatraces.md
+---
+
 # Grafana Tempo
 
 > **Archived (RFC-0027, 2026-08-24) — kept deliberately as learning material.**

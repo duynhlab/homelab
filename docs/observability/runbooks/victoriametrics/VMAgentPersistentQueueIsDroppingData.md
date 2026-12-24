@@ -1,14 +1,16 @@
-# VMAgentPersistentQueueIsDroppingData
+---
+type: runbook
+severity: critical
+category: observability
+source: "`.../prometheusrules/victoriametrics/vmagent-alerts.yaml`"
+metrics: "`vmagent_remotewrite_packets_dropped_total`"
+status: active
+status_note: query queue depth during the incident
+dashboard: "VictoriaMetrics → VMAgent"
+local_stack: present
+---
 
-| | |
-|---|---|
-| **Severity** | critical |
-| **Category** | observability |
-| **Source** | `.../prometheusrules/victoriametrics/vmagent-alerts.yaml` |
-| **Metrics** | `vmagent_remotewrite_packets_dropped_total` |
-| **Status** | active; query queue depth during the incident |
-| **Dashboard** | VictoriaMetrics → VMAgent |
-| **Local-stack** | present |
+# VMAgentPersistentQueueIsDroppingData
 
 ## Meaning
 

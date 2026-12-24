@@ -1,4 +1,4 @@
-# Application Metrics Catalog
+# Application metrics catalog
 
 Every metric series the 10 Go services emit, in lookup-table form — the
 **"what exists"** companion to [Application metrics](../../api/metrics.md) (authoring)

@@ -1,4 +1,4 @@
-# Runbook: Rotate a Service Database Password
+# Rotate a service database password
 
 Runtime passwords on both clusters rotate on their own: each `<svc>_runtime`
 login is an OpenBAO database-engine static role (`rotation_period=720h`,

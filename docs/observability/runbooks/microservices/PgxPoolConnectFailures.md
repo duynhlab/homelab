@@ -1,13 +1,14 @@
-# PgxPoolConnectFailures
+---
+type: runbook
+severity: warning
+category: database
+source: "`kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/alerts.yaml`"
+metrics: "`pgx_pool_connect_failures_total{error_type}` (pkg/dbx ≥ v0.39.0)"
+status: active
+dashboard: "Microservices → the service RED board"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | database |
-| **Source** | `kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/alerts.yaml` |
-| **Metrics** | `pgx_pool_connect_failures_total{error_type}` (pkg/dbx ≥ v0.39.0) |
-| **Status** | active |
-| **Dashboard** | Microservices → the service RED board |
+# PgxPoolConnectFailures
 
 ## Meaning
 

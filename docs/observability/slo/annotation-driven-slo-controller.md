@@ -1,4 +1,4 @@
-# Annotation-Driven SLO Controller (Future Reference)
+# Annotation-driven SLO controller
 
 > **Status**: Research/design document. Not implemented. Documented for future use when the platform scales beyond ~50 services or requires multi-team SLO ownership.
 

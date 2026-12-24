@@ -1,22 +1,24 @@
-# Monitoring and capacity — measuring to name the failing layer
+---
+type: chapter
+summary: "Measuring to name the failing layer."
+audience: mastery
+audience_note: investigation method over the whole engine
+prerequisites: "All previous chapters; especially [Locking](06-locking-and-wait-events.md), [Vacuum](07-vacuum-and-freezing.md), [Query processing](08-query-processing.md), [Replication](12-replication-and-slots.md)"
+deployment_status: deployed
+deployment_status_note: "CNPG metrics exporter with custom queries, `pg_stat_statements`, `track_io_timing`, `auto_explain` on all clusters"
+platform_scope: "Clusters `product-db`, `platform-db`, `product-db-replica`; the monitoring-queries ConfigMap and the PostgreSQL alert rules"
+evidence_context: "Live Kind cluster `kind-homelab`, 2026-10-01 02:43 UTC, PostgreSQL 18.1 — read-only lab below; other rows are labelled by evidence class"
+this_page_owns: "The statistics system's mechanics, `pg_stat_statements` internals, the investigation loop, the capacity model, and the safe mitigation hierarchy"
+not_this_page: "Per-alert diagnosis — [PostgreSQL alert runbooks](../../observability/runbooks/postgresql/README.md); symptom-first triage — [Observability and troubleshooting](../observability-and-troubleshooting.md)"
+---
+
+# Monitoring and capacity
 
 A slow request can be waiting in a pool, on a lock, on vacuum debt, on WAL
 flush, or on a saturated volume — and the query text looks identical in every
 case. This chapter explains how PostgreSQL's statistics machinery works, what
 its counters can and cannot prove, and the method that turns them into a named
 failing layer instead of a guess.
-
-| Quick facts | |
-|---|---|
-| **Page type** | Explanation-first learning chapter |
-| **Audience** | Mastery — investigation method over the whole engine |
-| **Prerequisites** | All previous chapters; especially [Locking](06-locking-and-wait-events.md), [Vacuum](07-vacuum-and-freezing.md), [Query processing](08-query-processing.md), [Replication](12-replication-and-slots.md) |
-| **Deployment status** | Deployed — CNPG metrics exporter with custom queries, `pg_stat_statements`, `track_io_timing`, `auto_explain` on all clusters |
-| **Platform scope** | Clusters `product-db`, `platform-db`, `product-db-replica`; the monitoring-queries ConfigMap and the PostgreSQL alert rules |
-| **Evidence context** | Live Kind cluster `kind-homelab`, 2026-10-01 02:43 UTC, PostgreSQL 18.1 — read-only lab below; other rows are labelled by evidence class |
-| **This page owns** | The statistics system's mechanics, `pg_stat_statements` internals, the investigation loop, the capacity model, and the safe mitigation hierarchy |
-| **Not this page** | Per-alert diagnosis — [PostgreSQL alert runbooks](../../observability/runbooks/postgresql/README.md); symptom-first triage — [Observability and troubleshooting](../observability-and-troubleshooting.md) |
-| **Previous / next** | [Backup and PITR](13-backup-and-pitr.md) / [PostgreSQL internals learning path](README.md) |
 
 ## Questions this chapter answers
 

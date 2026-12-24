@@ -1,3 +1,19 @@
+---
+type: adr
+status: accepted
+decision_date: "2026-10-06"
+owners: "`platform`"
+deciders: "`owner (duynhlab)`"
+scope: "Identity model of every application database on `platform-db` and `product-db`"
+affected_components: "CNPG `DatabaseRole`/`Database`/`pg_hba`, service ResourceSets (`duynh` chart values), local-stack Postgres, service migration Jobs"
+related_rfc: "[RFC-0029](../../rfc/RFC-0029/)"
+related_research: "[research.md](../../rfc/RFC-0029/research.md)"
+supersedes: "— (amends [ADR-013](../ADR-013-per-service-db-triplet/): the triplet keeps its shape, its single login/owner role becomes three roles)"
+implementation_tracking: "RFC-0029 Phase 2 (canary `review`) and Phase 3"
+adoption: complete
+adoption_note: "(2026-10-16)"
+---
+
 # ADR-084: Split Each Service Database Identity into Owner, Migrator and Runtime Roles
 
 > **Decision summary:** We will give every application database three roles — a
@@ -7,21 +23,6 @@
 > schema compromise. We accept two Secrets, two HBA pairs and a coordinated
 > cutover per service in exchange for separating data access from DDL and
 > ownership.
-
-| Attribute | Value |
-|-----------|-------|
-| **Status** | Accepted |
-| **Decision date** | 2026-10-06 |
-| **Owners** | `platform` |
-| **Deciders** | `owner (duynhlab)` |
-| **Scope** | Identity model of every application database on `platform-db` and `product-db` |
-| **Affected components** | CNPG `DatabaseRole`/`Database`/`pg_hba`, service ResourceSets (`duynh` chart values), local-stack Postgres, service migration Jobs |
-| **Related RFC** | [RFC-0029](../../rfc/RFC-0029/) |
-| **Related research** | [research.md](../../rfc/RFC-0029/research.md) |
-| **Supersedes** | — (amends [ADR-013](../ADR-013-per-service-db-triplet/): the triplet keeps its shape, its single login/owner role becomes three roles) |
-| **Superseded by** | — |
-| **Implementation tracking** | RFC-0029 Phase 2 (canary `review`) and Phase 3 |
-| **Adoption** | Complete (2026-10-16) |
 
 ## Context
 

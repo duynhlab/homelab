@@ -1,13 +1,14 @@
-# KeycloakDbPoolExhausted
+---
+type: runbook
+severity: critical
+category: saturation
+source: "[`keycloak/alerts.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/keycloak/alerts.yaml)"
+metrics: "`agroal_awaiting_count{datasource=\"default\"}` (plus `agroal_available_count`, `agroal_active_count`, `agroal_max_used_count`)"
+status: active
+local_stack: "vendored in [`vmalert/rules/keycloak.yaml`](../../../../local-stack/observability/vmalert/rules/keycloak.yaml) — same labels, no rewrite"
+---
 
-| | |
-|---|---|
-| **Severity** | critical |
-| **Category** | saturation |
-| **Source** | [`keycloak/alerts.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/keycloak/alerts.yaml) |
-| **Metrics** | `agroal_awaiting_count{datasource="default"}` (plus `agroal_available_count`, `agroal_active_count`, `agroal_max_used_count`) |
-| **Status** | active |
-| **Local-stack** | vendored in [`vmalert/rules/keycloak.yaml`](../../../../local-stack/observability/vmalert/rules/keycloak.yaml) — same labels, no rewrite |
+# KeycloakDbPoolExhausted
 
 ## Meaning
 

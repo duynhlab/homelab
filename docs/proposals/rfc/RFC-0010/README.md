@@ -1,8 +1,12 @@
-# RFC-0010: Payment service — PaymentIntent, ledger, and the charge/refund saga step
+---
+type: rfc
+status: implemented
+scope: platform-wide
+created: "2026-07-03"
+last_updated: "2026-08-25"
+---
 
-| Status | Scope | Created | Last updated |
-|--------|-------|---------|--------------|
-| implemented | platform-wide | 2026-07-03 | 2026-08-25 |
+# RFC-0010: Payment service — PaymentIntent, ledger, and the charge/refund saga step
 
 > **Edge translation (2026-08-11).** This RFC's text predates
 > [RFC-0024](../RFC-0024/README.md)'s edge cutover, so every Kong mechanism it

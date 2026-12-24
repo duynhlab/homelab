@@ -1,24 +1,23 @@
+---
+type: adr
+status: accepted
+decision_date: "2026-10-01"
+owners: "`duynhne`"
+deciders: "`duynhne`"
+scope: "Evaluation fixtures, metrics, promotion bars, reset rules, and telemetry privacy for RFC-0033"
+affected_components: "Planned eval harness, evidence records, promotion report, minimal run metrics"
+related_rfc: "[RFC-0033](../../rfc/RFC-0033/)"
+related_research: "[research.md](../../rfc/RFC-0033/research.md)"
+implementation_tracking: "[#1501](https://github.com/duynhlab/homelab/issues/1501) — current obligations, blockers, and gate evidence"
+adoption: not started
+---
+
 # ADR-082: Promote Agent Autonomy through Measured Evaluation Gates
 
 > **Decision summary:** We will increase agent authority only after versioned
 > evaluations meet explicit quality, safety, cost, and human-effort bars. We
 > accept a slower rollout and observation windows in exchange for autonomy based
 > on outcomes rather than PR volume or subjective confidence.
-
-| Attribute | Value |
-|-----------|-------|
-| **Status** | Accepted |
-| **Decision date** | 2026-10-01 |
-| **Owners** | `duynhne` |
-| **Deciders** | `duynhne` |
-| **Scope** | Evaluation fixtures, metrics, promotion bars, reset rules, and telemetry privacy for RFC-0033 |
-| **Affected components** | Planned eval harness, evidence records, promotion report, minimal run metrics |
-| **Related RFC** | [RFC-0033](../../rfc/RFC-0033/) |
-| **Related research** | [research.md](../../rfc/RFC-0033/research.md) |
-| **Supersedes** | — |
-| **Superseded by** | — |
-| **Implementation tracking** | [#1501](https://github.com/duynhlab/homelab/issues/1501) — current obligations, blockers, and gate evidence |
-| **Adoption** | Not started |
 
 ## Context
 

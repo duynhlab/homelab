@@ -1,4 +1,4 @@
-# Architecture Decision Records (ADRs)
+# Architecture decision records
 
 Short, structured records of **one durable architectural decision** — the context
 that forced it, the alternatives rejected, the trade-offs accepted, and the rules

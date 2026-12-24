@@ -1,14 +1,15 @@
-# KedaMetricsApiServerDown
+---
+type: runbook
+severity: critical
+category: platform
+source: "`kubernetes/infra/configs/observability/metrics/prometheusrules/keda/alerts.yaml`"
+metrics: "`up{job=~\".*keda.*metrics-apiserver.*\"}` **or `absent()` of it** (the chart's ServiceMonitor for `keda-operator-metrics-apiserver`)"
+status: active
+dashboard: "Workflows / Async → KEDA — Worker Autoscaling (row \"KEDA health\", stat \"Metrics adapter up\")"
+local_stack: "not present — compose runs no KEDA"
+---
 
-| | |
-|---|---|
-| **Severity** | critical |
-| **Category** | platform |
-| **Source** | `kubernetes/infra/configs/observability/metrics/prometheusrules/keda/alerts.yaml` |
-| **Metrics** | `up{job=~".*keda.*metrics-apiserver.*"}` **or `absent()` of it** (the chart's ServiceMonitor for `keda-operator-metrics-apiserver`) |
-| **Status** | active |
-| **Dashboard** | Workflows / Async → KEDA — Worker Autoscaling (row "KEDA health", stat "Metrics adapter up") |
-| **Local-stack** | not present — compose runs no KEDA |
+# KedaMetricsApiServerDown
 
 ## Meaning
 

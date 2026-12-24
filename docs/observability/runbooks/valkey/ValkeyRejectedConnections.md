@@ -1,14 +1,15 @@
-# ValkeyRejectedConnections
+---
+type: runbook
+severity: critical
+category: errors
+source: "`kubernetes/infra/configs/observability/metrics/prometheusrules/valkey/alerts.yaml`"
+metrics: "`redis_rejected_connections_total`"
+status: active
+dashboard: "Cache → Redis"
+local_stack: "not alerted locally — compose runs Valkey as `cache` with no redis_exporter and no valkey alert rules"
+---
 
-| | |
-|---|---|
-| **Severity** | critical |
-| **Category** | errors |
-| **Source** | `kubernetes/infra/configs/observability/metrics/prometheusrules/valkey/alerts.yaml` |
-| **Metrics** | `redis_rejected_connections_total` |
-| **Status** | active |
-| **Dashboard** | Cache → Redis |
-| **Local-stack** | not alerted locally — compose runs Valkey as `cache` with no redis_exporter and no valkey alert rules |
+# ValkeyRejectedConnections
 
 ## Meaning
 

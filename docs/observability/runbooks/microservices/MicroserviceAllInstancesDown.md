@@ -1,9 +1,11 @@
-# MicroserviceAllInstancesDown
+---
+type: runbook
+severity: critical
+severity_note: "(page)"
+manifest: "[`alerts.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/alerts.yaml)"
+---
 
-| | |
-|---|---|
-| **Severity** | critical (page) |
-| **Manifest** | [`alerts.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/alerts.yaml) |
+# MicroserviceAllInstancesDown
 
 ## Meaning
 Every instance of a service is down simultaneously. Complete outage.

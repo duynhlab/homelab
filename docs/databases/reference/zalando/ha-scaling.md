@@ -1,4 +1,4 @@
-# Runbook: Zalando Postgres Operator -- Scaling from 1 to 3 Nodes
+# Scale a Zalando cluster from 1 to 3 nodes
 
 > **Historical / reference.** The platform migrated all Postgres from the
 > Zalando operator to [CloudNativePG](../../cloudnativepg.md). Zalando is no longer deployed

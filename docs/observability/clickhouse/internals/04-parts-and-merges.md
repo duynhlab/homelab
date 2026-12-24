@@ -1,22 +1,24 @@
-# Parts and merges — how an insert becomes immutable parts that evolve
+---
+type: chapter
+summary: "How an insert becomes immutable parts that evolve."
+audience: practitioner
+audience_note: the write path and its evolution
+prerequisites: "[MergeTree layout](03-mergetree.md); the [shared glossary](README.md#shared-glossary) terms block, granule, part, partition, merge"
+deployment_status: deployed
+deployment_status_note: "`otel.otel_logs`, `otel.otel_traces`, `otel.otel_traces_trace_id_ts` on the Kind cluster"
+platform_scope: "Database `otel`, all three replicated tables; write path from the OpenTelemetry Collector"
+evidence_context: "Live Kind cluster `kind-homelab`, 2026-09-30 11:18:22 (snapshot A) and 11:48:30 UTC (snapshot B), ClickHouse 26.7.17.7 — read-only lab below; other rows are labelled by evidence class"
+this_page_owns: "How an insert becomes immutable parts, how those parts evolve, and the live two-part case study"
+not_this_page: "Merge pressure thresholds, partitions, and TTL mechanics — [Parts, merges, partitions, and TTL](../parts-merges-and-ttl.md); replica convergence — [Replication](05-replication.md)"
+---
+
+# Parts and merges
 
 Two parts observed in the same partition of `otel.otel_logs` on this cluster —
 `20260930_0_2977_18` with 1,374,649 rows and `20260930_7093_7093_0` with 528
 rows — look like arbitrary file names until you can read them. This chapter teaches the write lifecycle
 that produced them: how a batch of telemetry becomes an immutable part, and how
 background merges rewrite parts without ever modifying one.
-
-| Quick facts | |
-|---|---|
-| **Page type** | Explanation-first learning chapter |
-| **Audience** | Practitioner — the write path and its evolution |
-| **Prerequisites** | [MergeTree layout](03-mergetree.md); the [shared glossary](README.md#shared-glossary) terms block, granule, part, partition, merge |
-| **Deployment status** | Deployed — `otel.otel_logs`, `otel.otel_traces`, `otel.otel_traces_trace_id_ts` on the Kind cluster |
-| **Platform scope** | Database `otel`, all three replicated tables; write path from the OpenTelemetry Collector |
-| **Evidence context** | Live Kind cluster `kind-homelab`, 2026-09-30 11:18:22 (snapshot A) and 11:48:30 UTC (snapshot B), ClickHouse 26.7.17.7 — read-only lab below; other rows are labelled by evidence class |
-| **This page owns** | How an insert becomes immutable parts, how those parts evolve, and the live two-part case study |
-| **Not this page** | Merge pressure thresholds, partitions, and TTL mechanics — [Parts, merges, partitions, and TTL](../parts-merges-and-ttl.md); replica convergence — [Replication](05-replication.md) |
-| **Previous / next** | [MergeTree layout](03-mergetree.md) / [Replication](05-replication.md) |
 
 ## Questions this chapter answers
 

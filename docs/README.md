@@ -1,4 +1,4 @@
-# Documentation Index
+# Documentation
 
 Documentation for the **duynhlab microservices platform** — 11 Go services + a React storefront + a back-office portal (Keycloak as the identity provider), with GitOps (Flux Operator), observability, databases, secrets, and the RFC/ADR design record.
 

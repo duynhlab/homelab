@@ -1,4 +1,8 @@
-# Worker Autoscaling — and what a Kind drill taught us about it
+---
+summary: "And what a Kind drill taught us about it."
+---
+
+# Worker Autoscaling
 
 How a **versioned Temporal worker** gets its replica count, why a plain
 HorizontalPodAutoscaler cannot do the job, and the five non-obvious mechanics that

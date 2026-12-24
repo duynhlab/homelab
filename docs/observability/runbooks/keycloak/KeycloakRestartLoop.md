@@ -1,13 +1,14 @@
-# KeycloakRestartLoop
+---
+type: runbook
+severity: warning
+category: availability
+source: "[`keycloak/alerts.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/keycloak/alerts.yaml)"
+metrics: "`kube_pod_container_status_restarts_total{namespace=\"identity\", container=\"keycloak\"}`"
+status: active
+local_stack: "**not present locally** — reads kube-state-metrics, which the compose stack does not run"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | availability |
-| **Source** | [`keycloak/alerts.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/keycloak/alerts.yaml) |
-| **Metrics** | `kube_pod_container_status_restarts_total{namespace="identity", container="keycloak"}` |
-| **Status** | active |
-| **Local-stack** | **not present locally** — reads kube-state-metrics, which the compose stack does not run |
+# KeycloakRestartLoop
 
 ## Meaning
 

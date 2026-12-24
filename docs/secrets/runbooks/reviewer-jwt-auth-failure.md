@@ -1,4 +1,4 @@
-# Reviewer JWT Auth Failure
+# Reviewer JWT auth failure
 
 Use this when ESO works after bootstrap but starts failing about one hour later with `permission denied` from OpenBAO Kubernetes auth.
 

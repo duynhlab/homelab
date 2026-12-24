@@ -1,4 +1,4 @@
-# Admin Portal
+# Admin portal
 
 The operator surface. A separate browser application on a separate hostname,
 authenticated against a **separate Keycloak realm** — so a customer token is

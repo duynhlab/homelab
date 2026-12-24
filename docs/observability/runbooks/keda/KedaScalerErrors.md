@@ -1,14 +1,15 @@
-# KedaScalerErrors
+---
+type: runbook
+severity: warning
+category: platform
+source: "`kubernetes/infra/configs/observability/metrics/prometheusrules/keda/alerts.yaml`"
+metrics: "`keda_scaler_detail_errors_total` (KEDA 2.20 name — `keda_scaler_errors_total` does not exist)"
+status: active
+dashboard: "Workflows / Async → KEDA — Worker Autoscaling (panel \"Scaler errors\")"
+local_stack: "not present — compose runs no KEDA"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | platform |
-| **Source** | `kubernetes/infra/configs/observability/metrics/prometheusrules/keda/alerts.yaml` |
-| **Metrics** | `keda_scaler_detail_errors_total` (KEDA 2.20 name — `keda_scaler_errors_total` does not exist) |
-| **Status** | active |
-| **Dashboard** | Workflows / Async → KEDA — Worker Autoscaling (panel "Scaler errors") |
-| **Local-stack** | not present — compose runs no KEDA |
+# KedaScalerErrors
 
 ## Meaning
 

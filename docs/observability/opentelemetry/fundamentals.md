@@ -1,4 +1,4 @@
-# OpenTelemetry Fundamentals
+# OpenTelemetry fundamentals
 
 > Plain-English primer on **what OpenTelemetry actually is** — the API/SDK
 > split, signals and when to use each, the OTLP wire protocol, context

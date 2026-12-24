@@ -1,14 +1,15 @@
-# ClickHouseAllReplicasUnreachable
+---
+type: runbook
+severity: critical
+category: observability
+source: "`kubernetes/infra/configs/observability/metrics/prometheusrules/observability/clickhouse-alerts.yaml`"
+metrics: "`chi_clickhouse_metric_fetch_errors` — the **Altinity metrics-exporter's** view, 3 hostnames × 7 `fetch_type` = 21 series"
+status: active
+dashboard: "ClickHouse → Server engine · ClickHouse → Overview"
+local_stack: "present under the same name — compose has one node, so `up{job=\"clickhouse\"} == 0` is both \"all replicas\" and \"the server\"; no operator, no exporter"
+---
 
-| | |
-|---|---|
-| **Severity** | critical |
-| **Category** | observability |
-| **Source** | `kubernetes/infra/configs/observability/metrics/prometheusrules/observability/clickhouse-alerts.yaml` |
-| **Metrics** | `chi_clickhouse_metric_fetch_errors` — the **Altinity metrics-exporter's** view, 3 hostnames × 7 `fetch_type` = 21 series |
-| **Status** | active |
-| **Dashboard** | ClickHouse → Server engine · ClickHouse → Overview |
-| **Local-stack** | present under the same name — compose has one node, so `up{job="clickhouse"} == 0` is both "all replicas" and "the server"; no operator, no exporter |
+# ClickHouseAllReplicasUnreachable
 
 ## Meaning
 

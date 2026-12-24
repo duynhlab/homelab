@@ -1,4 +1,4 @@
-# Application Caching
+# Application caching
 
 Cache-Aside contract for services that adopt Valkey — layer placement, stampede locking, key conventions, env vars, fail-open semantics, and invalidation boundaries. **Reference implementation:** product-service (catalog reads only).
 
@@ -187,8 +187,8 @@ misses and wins the lock: every hop from the browser through the gateway to
 Valkey, PgDog and product-db, grouped by tier and by phase. The Mermaid above
 keeps the branches; this view adds where each participant runs.
 
-<p align="center"><a href="../architecture/api/product-cache-miss.svg"><img src="../architecture/api/product-cache-miss.svg" alt="Sequence of a product read that misses Valkey and wins the stampede lock: browser, Envoy Gateway, product-service, Valkey, PgDog and product-db, in five phases" width="960"></a></p>
-<p align="center"><sub>Source <a href="../architecture/api/product-cache-miss.drawio"><code>api/product-cache-miss.drawio</code></a> · <a href="../architecture/api/img/product-cache-miss.png">PNG</a></sub></p>
+[![Sequence of a product read that misses Valkey and wins the stampede lock: browser, Envoy Gateway, product-service, Valkey, PgDog and product-db, in five phases](../architecture/api/product-cache-miss.svg)](../architecture/api/product-cache-miss.svg)
+Source: [`api/product-cache-miss.drawio`](../architecture/api/product-cache-miss.drawio) · [PNG](../architecture/api/img/product-cache-miss.png)
 
 ### `GET /product/v1/public/products/:id/details` — aggregation
 

@@ -1,12 +1,13 @@
-# CNPGClusterHighConnectionsCritical
+---
+type: runbook
+severity: critical
+source: "chart ([`cluster-high_connection-critical.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/postgres/cnpg/cluster-high_connection-critical.yaml))"
+clusters: "`platform-db`, `product-db`"
+custom_queries: "— (built-in `cnpg_backends_total` + `cnpg_pg_settings_setting{name=\"max_connections\"}`)"
+grafana: "CloudNativePG Cluster Overview, pg-maintenance"
+---
 
-| | |
-|---|---|
-| **Severity** | critical |
-| **Source** | chart ([`cluster-high_connection-critical.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/postgres/cnpg/cluster-high_connection-critical.yaml)) |
-| **Clusters** | `platform-db`, `product-db` |
-| **Custom queries** | — (built-in `cnpg_backends_total` + `cnpg_pg_settings_setting{name="max_connections"}`) |
-| **Grafana** | CloudNativePG Cluster Overview, pg-maintenance |
+# CNPGClusterHighConnectionsCritical
 
 ## Meaning
 

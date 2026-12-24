@@ -1,4 +1,8 @@
-# RFC-0031 delivery plan — proposed after acceptance
+---
+summary: "Proposed after acceptance."
+---
+
+# RFC-0031 delivery plan
 
 This is a dependency-ordered implementation plan, not evidence of a shipped
 cutover. Each task becomes eligible only after RFC-0031 and its resulting ADRs

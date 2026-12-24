@@ -1,3 +1,18 @@
+---
+type: adr
+status: accepted
+decision_date: "2026-08-26"
+owners: "`duynhne`"
+deciders: "`duynhne`"
+scope: "Which identity source authorizes humans in platform infra tools (Grafana, OpenBAO), and the group taxonomy that source exposes; not customer-facing auth, not service-to-service auth"
+affected_components: "Keycloak (`duynhlab-staff` realm), Grafana (CR config), OpenBAO (auth mounts + policies, bootstrap Job), ESO (client-secret delivery)"
+related_adr: "[ADR-050](../ADR-050-separate-staff-identity-realm/) — this ADR gives the staff realm its second and third consumers; [ADR-024-adjacent OpenBAO bootstrap](../../../secrets/openbao.md) gains an OIDC phase"
+related_rfc: "[RFC-0008](../../rfc/RFC-0008/) — the broken `generate-root` ceremony this decision routes around"
+implementation_tracking: "this ADR's PR train (realm → OpenBAO ∥ Grafana → docs)"
+adoption: complete
+adoption_note: "verified live on Kind 2026-08-26: Grafana SSO login (302 → staff realm, PKCE), realm groups/clients imported with substituted secrets, OpenBAO OIDC via the hairpin (evidence in PRs #928–#933)"
+---
+
 # ADR-062: Authorize infra tools through staff-realm groups
 
 > **Decision summary:** We will make the `groups` claim of the `duynhlab-staff`
@@ -7,21 +22,6 @@
 > grants anonymous Admin to anyone on the LAN and OpenBAO has no working human
 > login at all. We accept that Keycloak (one replica) becomes the login path's
 > availability dependency, and that Grafana OSS caps the mapping at org roles.
-
-| Attribute | Value |
-|-----------|-------|
-| **Status** | Accepted |
-| **Decision date** | 2026-08-26 |
-| **Owners** | `duynhne` |
-| **Deciders** | `duynhne` |
-| **Scope** | Which identity source authorizes humans in platform infra tools (Grafana, OpenBAO), and the group taxonomy that source exposes; not customer-facing auth, not service-to-service auth |
-| **Affected components** | Keycloak (`duynhlab-staff` realm), Grafana (CR config), OpenBAO (auth mounts + policies, bootstrap Job), ESO (client-secret delivery) |
-| **Related ADR** | [ADR-050](../ADR-050-separate-staff-identity-realm/) — this ADR gives the staff realm its second and third consumers; [ADR-024-adjacent OpenBAO bootstrap](../../../secrets/openbao.md) gains an OIDC phase |
-| **Related RFC** | [RFC-0008](../../rfc/RFC-0008/) — the broken `generate-root` ceremony this decision routes around |
-| **Supersedes** | — |
-| **Superseded by** | — |
-| **Implementation tracking** | this ADR's PR train (realm → OpenBAO ∥ Grafana → docs) |
-| **Adoption** | **Complete** — verified live on Kind 2026-08-26: Grafana SSO login (302 → staff realm, PKCE), realm groups/clients imported with substituted secrets, OpenBAO OIDC via the hairpin (evidence in PRs #928–#933) |
 
 ## Context
 

@@ -1,4 +1,4 @@
-# CloudNativePG Maintenance and Upgrades
+# CloudNativePG maintenance and upgrades
 
 Change one database lifecycle layer at a time and verify application recovery before continuing.
 

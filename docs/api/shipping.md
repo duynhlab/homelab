@@ -1,4 +1,4 @@
-# Shipping Service API
+# Shipping service API
 
 Shipping turns "an order that must move" into a tracked shipment — and turns "where is my package / what will it cost" into two public reads. It is the platform's quote authority (checkout prices delivery through it) and the order-fulfillment saga's shipment step.
 

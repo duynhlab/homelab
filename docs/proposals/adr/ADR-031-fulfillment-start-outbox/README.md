@@ -1,12 +1,16 @@
+---
+type: adr
+status: accepted
+decision_date: "2026-07-28"
+related_rfc: "[RFC-0021](../../rfc/RFC-0021/)"
+related_research: "[RFC-0021 research.md](../../rfc/RFC-0021/research.md)"
+---
+
 # ADR-031: Start the fulfillment saga through a transactional outbox
 
 Write "this order needs a saga" into the order's own database transaction, keep
 the inline start for latency, and let a dispatcher in the order worker retry
 whatever the inline start could not complete.
-
-| Status | Date | Related RFC | Related research |
-|--------|------|-------------|------------------|
-| Accepted | 2026-07-28 | [RFC-0021](../../rfc/RFC-0021/) | [RFC-0021 research.md](../../rfc/RFC-0021/research.md) |
 
 ## Context
 

@@ -1,14 +1,15 @@
-# KedaOperatorDown
+---
+type: runbook
+severity: critical
+category: platform
+source: "`kubernetes/infra/configs/observability/metrics/prometheusrules/keda/alerts.yaml`"
+metrics: "`up{job=~\".*keda-operator.*\"}` (the chart's ServiceMonitor), `keda_build_info`"
+status: active
+dashboard: "Workflows / Async → KEDA — Worker Autoscaling (row \"KEDA health\")"
+local_stack: "not present — compose runs no KEDA"
+---
 
-| | |
-|---|---|
-| **Severity** | critical |
-| **Category** | platform |
-| **Source** | `kubernetes/infra/configs/observability/metrics/prometheusrules/keda/alerts.yaml` |
-| **Metrics** | `up{job=~".*keda-operator.*"}` (the chart's ServiceMonitor), `keda_build_info` |
-| **Status** | active |
-| **Dashboard** | Workflows / Async → KEDA — Worker Autoscaling (row "KEDA health") |
-| **Local-stack** | not present — compose runs no KEDA |
+# KedaOperatorDown
 
 ## Meaning
 

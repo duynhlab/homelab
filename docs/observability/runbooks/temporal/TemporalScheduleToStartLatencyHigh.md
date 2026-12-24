@@ -1,19 +1,20 @@
+---
+type: runbook
+severity: "warning at p99 > 200 ms for 10m; critical at p99 > 1 s for 5m — each for both task kinds"
+category: platform
+source: "`kubernetes/infra/configs/temporal/prometheusrule.yaml`"
+metrics: "`temporal_workflow_task_schedule_to_start_latency_seconds_bucket` and `temporal_activity_schedule_to_start_latency_seconds_bucket` — **Go SDK** histograms via OTLP, selected by the `task_kind` label on the alert"
+status: active
+dashboard: "Temporal → Workflows (panel \"Workflow task schedule-to-start latency\")"
+local_stack: "present (SDK metric arrives through the same OTLP path); the KEDA half is not — compose has no autoscaler"
+---
+
 # TemporalScheduleToStartLatencyHigh
 
 Shared by the four rules of the same name — the procedure is identical; only the
 threshold (`severity`) and the task kind (`task_kind`) differ. Read `task_kind`
 off the firing alert first: it says whether the wait is on **workflow** tasks or
 **activity** tasks, and those have different fixes.
-
-| | |
-|---|---|
-| **Severity** | warning at p99 > 200 ms for 10m; critical at p99 > 1 s for 5m — each for both task kinds |
-| **Category** | platform |
-| **Source** | `kubernetes/infra/configs/temporal/prometheusrule.yaml` |
-| **Metrics** | `temporal_workflow_task_schedule_to_start_latency_seconds_bucket` and `temporal_activity_schedule_to_start_latency_seconds_bucket` — **Go SDK** histograms via OTLP, selected by the `task_kind` label on the alert |
-| **Status** | active |
-| **Dashboard** | Temporal → Workflows (panel "Workflow task schedule-to-start latency") |
-| **Local-stack** | present (SDK metric arrives through the same OTLP path); the KEDA half is not — compose has no autoscaler |
 
 ## Meaning
 

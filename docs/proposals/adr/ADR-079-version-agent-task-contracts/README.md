@@ -1,24 +1,23 @@
+---
+type: adr
+status: accepted
+decision_date: "2026-10-01"
+owners: "`duynhne`"
+deciders: "`duynhne`"
+scope: "Durable task, authorization, lease, evidence, and outcome records for RFC-0033"
+affected_components: "Planned agent task schema, GitHub issues/PRs/checks, coordinator, dispatcher, workers, verifier"
+related_rfc: "[RFC-0033](../../rfc/RFC-0033/)"
+related_research: "[research.md](../../rfc/RFC-0033/research.md)"
+implementation_tracking: "[#1501](https://github.com/duynhlab/homelab/issues/1501) — current obligations, blockers, and gate evidence"
+adoption: not started
+---
+
 # ADR-079: Version Agent Task Contracts in the GitHub Ledger
 
 > **Decision summary:** We will make immutable, schema-versioned task revisions
 > and their proof records the authority for delegated agent work, with GitHub as
 > the durable ledger. We accept a normalization and authorization step in
 > exchange for work that can be reconstructed without chat history.
-
-| Attribute | Value |
-|-----------|-------|
-| **Status** | Accepted |
-| **Decision date** | 2026-10-01 |
-| **Owners** | `duynhne` |
-| **Deciders** | `duynhne` |
-| **Scope** | Durable task, authorization, lease, evidence, and outcome records for RFC-0033 |
-| **Affected components** | Planned agent task schema, GitHub issues/PRs/checks, coordinator, dispatcher, workers, verifier |
-| **Related RFC** | [RFC-0033](../../rfc/RFC-0033/) |
-| **Related research** | [research.md](../../rfc/RFC-0033/research.md) |
-| **Supersedes** | — |
-| **Superseded by** | — |
-| **Implementation tracking** | [#1501](https://github.com/duynhlab/homelab/issues/1501) — current obligations, blockers, and gate evidence |
-| **Adoption** | Not started |
 
 ## Context
 

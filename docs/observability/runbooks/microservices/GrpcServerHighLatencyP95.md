@@ -1,14 +1,15 @@
-# GrpcServerHighLatencyP95
+---
+type: runbook
+severity: warning
+category: latency
+source: "`kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/alerts.yaml`"
+metrics: "`rpc_server_call_duration_seconds_bucket`"
+status: active
+dashboard: "Microservices → the service RED board"
+applies_to: "services exposing gRPC servers (east-west callees, e.g. inventory)"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | latency |
-| **Source** | `kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/alerts.yaml` |
-| **Metrics** | `rpc_server_call_duration_seconds_bucket` |
-| **Status** | active |
-| **Dashboard** | Microservices → the service RED board |
-| **Applies to** | services exposing gRPC servers (east-west callees, e.g. inventory) |
+# GrpcServerHighLatencyP95
 
 ## Meaning
 

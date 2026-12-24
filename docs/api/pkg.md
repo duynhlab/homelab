@@ -1,4 +1,4 @@
-# Shared Go Library (`pkg`)
+# Shared Go library `pkg`
 
 Twelve independently tagged Go modules carrying the platform's logging facade,
 middleware, observability wiring, database helpers, and the versioned east-west

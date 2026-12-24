@@ -1,14 +1,15 @@
-# ClickHouseReplicaUnreachable
+---
+type: runbook
+severity: warning
+category: observability
+source: "`.../prometheusrules/observability/clickhouse-alerts.yaml`"
+metrics: "`chi_clickhouse_metric_fetch_errors` (Altinity metrics-exporter)"
+status: active
+dashboard: "ClickHouse → Server engine"
+local_stack: "not present — single-node, no operator, no exporter"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | observability |
-| **Source** | `.../prometheusrules/observability/clickhouse-alerts.yaml` |
-| **Metrics** | `chi_clickhouse_metric_fetch_errors` (Altinity metrics-exporter) |
-| **Status** | active |
-| **Dashboard** | ClickHouse → Server engine |
-| **Local-stack** | not present — single-node, no operator, no exporter |
+# ClickHouseReplicaUnreachable
 
 ## Meaning
 

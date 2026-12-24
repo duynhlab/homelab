@@ -1,4 +1,8 @@
-# Schema and queries — one junior skill on the live `otel_*` tables
+---
+summary: "One junior skill on the live `otel_*` tables."
+---
+
+# Schema and queries
 
 Design the **sort key**, prove the query **prunes granules**, then look at
 **codecs**. One loop, real DDL from git — not a new OTel schema. The Collector

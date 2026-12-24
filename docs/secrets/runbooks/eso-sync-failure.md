@@ -1,4 +1,4 @@
-# ESO Sync Failure
+# ESO sync failure
 
 Use this when an `ExternalSecret`, `ClusterExternalSecret`, or a
 `ClusterSecretStore` (`openbao` for KV, `openbao-db` for the runtime database

@@ -1,4 +1,4 @@
-# Application Logging
+# Application logging
 
 Structured logging contract for every Go service and worker in the platform service catalog — the `logger/slogx` facade, JSON shape, levels, and OTLP export of the same redacted record.
 

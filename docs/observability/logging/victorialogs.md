@@ -1,4 +1,8 @@
-# VictoriaLogs — the log store
+---
+summary: "The log store."
+---
+
+# VictoriaLogs
 
 The **backend** of the logs pillar: a single-binary log database that both log
 paths ([hub](README.md)) land in — Vector over jsonline, the OpenTelemetry

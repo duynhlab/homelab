@@ -1,8 +1,13 @@
-# RFC-0030 Backoffice commerce analytics on ClickHouse
+---
+type: rfc
+status: implemented
+scope: platform-wide
+research: "[./research.md](./research.md) — PeerDB + `pg_cron` direction audited 2026-09-08"
+created: "2026-09-07"
+last_updated: "2026-10-24"
+---
 
-| Status | Scope | Research | Created | Last updated |
-|--------|-------|----------|---------|--------------|
-| implemented | platform-wide | [./research.md](./research.md) — PeerDB + `pg_cron` direction audited 2026-09-08 | 2026-09-07 | 2026-10-24 |
+# RFC-0030: Backoffice commerce analytics on ClickHouse
 
 > **Deployed on Kind (2026-10-23).** The CDC half — the session-mode PgBouncer
 > CDC pooler, PeerDB, three mirrors and `pg_cron` heartbeats (phases 1–7) —

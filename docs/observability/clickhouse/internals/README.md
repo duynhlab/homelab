@@ -1,19 +1,19 @@
+---
+type: explanation
+status: "All 12 chapters authored for issue [#1127](https://github.com/duynhlab/homelab/issues/1127) and their live labs **verified** read-only on the Kind cluster on 2026-09-30 (ClickHouse 26.7.17.7); each chapter's observation-context table records timestamp, commit, table, and replica"
+primary_audience: "Platform engineers learning ClickHouse, from first principles through failure and scale reasoning"
+case_study: "`otel.otel_logs`, `otel.otel_traces`, and `otel.otel_traces_trace_id_ts` on the local Kind deployment"
+safety_boundary: "Observe only: `SHOW`, `SELECT`, `EXPLAIN`, Kubernetes reads, and existing telemetry"
+canonical_platform_guide: "[ClickHouse — OTel logs+traces OLAP](../README.md)"
+authoring_contract: "[Chapter template and review gate](_template.md)"
+---
+
 # ClickHouse internals learning path
 
 Learn ClickHouse from the deployment that already stores this platform's logs
 and traces: begin with a small mental model, follow the mechanism inside the
 engine, and then prove the model against read-only evidence from the Kind
 cluster.
-
-| Quick facts | |
-|---|---|
-| **Status** | All 12 chapters authored for issue [#1127](https://github.com/duynhlab/homelab/issues/1127) and their live labs **verified** read-only on the Kind cluster on 2026-09-30 (ClickHouse 26.7.17.7); each chapter's observation-context table records timestamp, commit, table, and replica |
-| **Primary audience** | Platform engineers learning ClickHouse, from first principles through failure and scale reasoning |
-| **Page type** | Explanation-first chapters with one embedded, read-only observation lab |
-| **Case study** | `otel.otel_logs`, `otel.otel_traces`, and `otel.otel_traces_trace_id_ts` on the local Kind deployment |
-| **Safety boundary** | Observe only: `SHOW`, `SELECT`, `EXPLAIN`, Kubernetes reads, and existing telemetry |
-| **Canonical platform guide** | [ClickHouse — OTel logs+traces OLAP](../README.md) |
-| **Authoring contract** | [Chapter template and review gate](_template.md) |
 
 ## Purpose
 

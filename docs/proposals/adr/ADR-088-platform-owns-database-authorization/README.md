@@ -1,3 +1,19 @@
+---
+type: adr
+status: accepted
+decision_date: "2026-10-12"
+owners: "`platform`"
+deciders: "`owner (duynhlab)`"
+scope: Role catalog and object privileges of every application database on CNPG
+affected_components: "`platform-db/authz/` (Job, CronJob, `db_authz`), CNPG bootstrap SQL, the guard queries, the domain ResourceSets, local-stack, service repositories (removal only)"
+related_rfc: "[RFC-0029](../../rfc/RFC-0029/)"
+related_research: "[research.md](../../rfc/RFC-0029/research.md)"
+supersedes: "[ADR-085](../ADR-085-service-migrations-own-authorization/)"
+implementation_tracking: "RFC-0029: D1 (`review`, Job) · D2 (`user`, `shipping`, `notification`, pgroles) · product-db after"
+adoption: complete
+adoption_note: "(2026-10-16): `platform-db` (D1 `review` on the Job, D2 `user`, `shipping`, `notification` on pgroles) and `product-db` (waves 1–2, all six databases on pgroles)"
+---
+
 # ADR-088: Apply Database Authorization from the Platform, Not from Service Code
 
 > **Decision summary:** We will have the platform create the owner and migrator
@@ -8,21 +24,6 @@
 > that Job or by pgroles. We accept a privileged platform executor and a
 > 10-minute drift window in exchange for service repositories that know
 > nothing about roles.
-
-| Attribute | Value |
-|-----------|-------|
-| **Status** | Accepted |
-| **Decision date** | 2026-10-12 |
-| **Owners** | `platform` |
-| **Deciders** | `owner (duynhlab)` |
-| **Scope** | Role catalog and object privileges of every application database on CNPG |
-| **Affected components** | `platform-db/authz/` (Job, CronJob, `db_authz`), CNPG bootstrap SQL, the guard queries, the domain ResourceSets, local-stack, service repositories (removal only) |
-| **Related RFC** | [RFC-0029](../../rfc/RFC-0029/) |
-| **Related research** | [research.md](../../rfc/RFC-0029/research.md) |
-| **Supersedes** | [ADR-085](../ADR-085-service-migrations-own-authorization/) |
-| **Superseded by** | — |
-| **Implementation tracking** | RFC-0029: D1 (`review`, Job) · D2 (`user`, `shipping`, `notification`, pgroles) · product-db after |
-| **Adoption** | Complete (2026-10-16): `platform-db` (D1 `review` on the Job, D2 `user`, `shipping`, `notification` on pgroles) and `product-db` (waves 1–2, all six databases on pgroles) |
 
 ## Context
 

@@ -1,4 +1,4 @@
-# Microservices Application Alert Runbooks
+# Microservices application alert runbooks
 
 Per-alert investigation guides for OTLP-based RED/Golden Signal alerts on the
 10 cluster-deployed Go microservices. One file per alert name.

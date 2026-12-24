@@ -1,10 +1,11 @@
-# PaymentReconciliationWindowViolation
+---
+type: runbook
+severity: warning
+signal: "`increase(payment_reconciliation_window_violations_total[1h]) > 0`"
+meaning: "The provider returned transactions **outside** the `[from, through)` window the reconciliation pass requested"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Signal** | `increase(payment_reconciliation_window_violations_total[1h]) > 0` |
-| **Meaning** | The provider returned transactions **outside** the `[from, through)` window the reconciliation pass requested |
+# PaymentReconciliationWindowViolation
 
 ## Why this exists
 

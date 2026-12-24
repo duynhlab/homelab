@@ -1,14 +1,15 @@
-# KubeAPIServerDown
+---
+type: runbook
+severity: critical
+category: availability
+source: "`kubernetes/infra/configs/observability/metrics/prometheusrules/kubernetes/apiserver-alerts.yaml`"
+metrics: "`up{job=\"apiserver\"}` (kube-apiserver ServiceMonitor scrape)"
+status: active
+dashboard: "Observability → Kubernetes cluster overview"
+local_stack: "not present — no Kubernetes in the compose stack"
+---
 
-| | |
-|---|---|
-| **Severity** | critical |
-| **Category** | availability |
-| **Source** | `kubernetes/infra/configs/observability/metrics/prometheusrules/kubernetes/apiserver-alerts.yaml` |
-| **Metrics** | `up{job="apiserver"}` (kube-apiserver ServiceMonitor scrape) |
-| **Status** | active |
-| **Dashboard** | Observability → Kubernetes cluster overview |
-| **Local-stack** | not present — no Kubernetes in the compose stack |
+# KubeAPIServerDown
 
 ## Meaning
 

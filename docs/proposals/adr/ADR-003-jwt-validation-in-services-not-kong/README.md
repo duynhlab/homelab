@@ -1,8 +1,10 @@
-# ADR-003: Keep JWT validation in services, not at the Kong gateway
+---
+type: adr
+status: "superseded by [adr-006](../adr-006-rs256-jwt-kong-edge-auth/)"
+decision_date: "2026-06-20"
+---
 
-| Status | Date | Related RFC |
-|--------|------|-------------|
-| Superseded by [ADR-006](../ADR-006-rs256-jwt-kong-edge-auth/) | 2026-06-20 | — |
+# ADR-003: Keep JWT validation in services, not at the Kong gateway
 
 > **Superseded by [ADR-006](../ADR-006-rs256-jwt-kong-edge-auth/) (2026-06-30).** The
 > revisit trigger below (move to RS256/ES256) was met: [RFC-0009](../../rfc/RFC-0009/)

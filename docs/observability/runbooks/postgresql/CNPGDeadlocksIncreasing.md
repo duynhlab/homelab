@@ -1,12 +1,13 @@
-# CNPGDeadlocksIncreasing
+---
+type: runbook
+severity: warning
+source: deep-signal
+clusters: "`platform-db`, `product-db`"
+custom_queries: "— (built-in `cnpg_pg_stat_database_deadlocks`)"
+grafana: pg-maintenance
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Source** | deep-signal |
-| **Clusters** | `platform-db`, `product-db` |
-| **Custom queries** | — (built-in `cnpg_pg_stat_database_deadlocks`) |
-| **Grafana** | pg-maintenance |
+# CNPGDeadlocksIncreasing
 
 ## Meaning
 

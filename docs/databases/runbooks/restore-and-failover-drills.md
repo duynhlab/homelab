@@ -1,4 +1,4 @@
-# Restore & Failover Drills
+# Restore and failover drills
 
 Child playbook of the [PostgreSQL Disaster Recovery Plan](../disaster-recovery.md). The DRP
 defines *what* recovery looks like and the

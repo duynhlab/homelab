@@ -1,8 +1,13 @@
-# RFC-0025 Converge the customer SPA on the Admin Portal's stack
+---
+type: rfc
+status: implemented
+scope: "service:frontend"
+research: "[./research.md](./research.md) — gate passed 2026-08-15"
+created: "2026-08-15"
+last_updated: "2026-08-15"
+---
 
-| Status | Scope | Research | Created | Last updated |
-|--------|-------|----------|---------|--------------|
-| implemented | service:frontend | [./research.md](./research.md) — gate passed 2026-08-15 | 2026-08-15 | 2026-08-15 |
+# RFC-0025: Converge the customer SPA on the Admin Portal's stack
 
 > **Every decision is a tradeoff.** This one buys a single frontend convention set
 > and pays for it by rewriting every screen of the storefront at once, with no unit

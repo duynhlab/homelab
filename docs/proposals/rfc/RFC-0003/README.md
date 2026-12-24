@@ -1,8 +1,12 @@
-# RFC-0003 Inventory ownership and stock semantics
+---
+type: rfc
+status: superseded
+scope: platform-wide
+created: "2026-06-26"
+last_updated: "2026-07-23"
+---
 
-| Status | Scope | Created | Last updated |
-|--------|-------|---------|--------------|
-| superseded | platform-wide | 2026-06-26 | 2026-07-23 |
+# RFC-0003: Inventory ownership and stock semantics
 
 > **Superseded (2026-07-23) by [RFC-0021 — Platform overhaul](../RFC-0021/README.md).**
 > This RFC ratified product-service as the inventory owner and deferred a dedicated

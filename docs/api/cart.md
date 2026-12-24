@@ -1,4 +1,4 @@
-# Cart Service API
+# Cart service API
 
 Cart turns browsing intent into a per-user, mutable basket — and hands checkout a read-only, minor-units snapshot of it.
 

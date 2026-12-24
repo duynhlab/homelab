@@ -1,14 +1,15 @@
-# KedaScaledObjectErrors
+---
+type: runbook
+severity: warning
+category: platform
+source: "`kubernetes/infra/configs/observability/metrics/prometheusrules/keda/alerts.yaml`"
+metrics: "`keda_scaled_object_errors_total`"
+status: active
+dashboard: "Workflows / Async → KEDA — Worker Autoscaling (panel \"ScaledObject errors\")"
+local_stack: "not present — compose runs no KEDA"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | platform |
-| **Source** | `kubernetes/infra/configs/observability/metrics/prometheusrules/keda/alerts.yaml` |
-| **Metrics** | `keda_scaled_object_errors_total` |
-| **Status** | active |
-| **Dashboard** | Workflows / Async → KEDA — Worker Autoscaling (panel "ScaledObject errors") |
-| **Local-stack** | not present — compose runs no KEDA |
+# KedaScaledObjectErrors
 
 ## Meaning
 

@@ -1,14 +1,16 @@
-# VMAlertRecordingRulesError
+---
+type: runbook
+severity: warning
+category: observability
+source: "`.../prometheusrules/victoriametrics/vmalert-alerts.yaml`"
+metrics: "`vmalert_recording_rules_errors_total`"
+status: active
+status_note: "525 recording rules"
+dashboard: "VictoriaMetrics → VMAlert"
+local_stack: present
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | observability |
-| **Source** | `.../prometheusrules/victoriametrics/vmalert-alerts.yaml` |
-| **Metrics** | `vmalert_recording_rules_errors_total` |
-| **Status** | active · 525 recording rules |
-| **Dashboard** | VictoriaMetrics → VMAlert |
-| **Local-stack** | present |
+# VMAlertRecordingRulesError
 
 ## Meaning
 

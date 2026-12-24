@@ -1,4 +1,4 @@
-# PostgreSQL Metrics & Monitoring
+# PostgreSQL metrics and monitoring
 
 CloudNativePG metrics, custom query signals, diagnostic workflows, and on-call
 runbooks for the platform database layer.

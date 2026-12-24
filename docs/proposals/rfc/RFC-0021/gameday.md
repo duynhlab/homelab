@@ -1,18 +1,19 @@
-# RFC-0021 — GameDay drill record
+---
+status: first recorded gameday run
+status_note: "4 claims held, 2 falsified, 1 partial"
+owning_rfc: "[README.md](./README.md) § Rollout & rollback — phase 7 exit gate"
+sibling: "[cutover-rollback.md](./cutover-rollback.md) — the phase-0 rollback story"
+cluster: "Kind `homelab`, 4 nodes, every app Deployment at 1 replica, zero HPAs"
+window: "2026-08-06 09:59:53Z → 10:42:02Z (UTC throughout)"
+---
+
+# RFC-0021: GameDay drill record
 
 Answers the phase-7 exit-gate question: **"do the GameDay scenarios converge?"**
 Five faults injected against the Kind cluster `homelab` on 2026-08-06, each one
 aimed at a claim quoted from a runbook or design doc. Recovery is not the
 criterion — **the data must be shown to converge**, so every drill records the
 data state, not an HTTP code.
-
-| | |
-|---|---|
-| **Status** | first recorded GameDay run; 4 claims held, 2 falsified, 1 partial |
-| **Owning RFC** | [README.md](./README.md) § Rollout & rollback — phase 7 exit gate |
-| **Sibling** | [cutover-rollback.md](./cutover-rollback.md) — the phase-0 rollback story |
-| **Cluster** | Kind `homelab`, 4 nodes, every app Deployment at 1 replica, zero HPAs |
-| **Window** | 2026-08-06 09:59:53Z → 10:42:02Z (UTC throughout) |
 
 Before this run, **no drill had ever been recorded anywhere in the repo** —
 [`010.2`](../../../databases/runbooks/restore-and-failover-drills.md#where-evidence-lives)

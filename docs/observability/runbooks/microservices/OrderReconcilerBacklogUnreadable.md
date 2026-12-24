@@ -1,11 +1,12 @@
-# OrderReconcilerBacklogUnreadable
+---
+type: runbook
+severity: warning
+category: database / observability
+manifest: "[`rfc0021-write-migration.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/rfc0021-write-migration.yaml)"
+metrics: "`order_reconciler_backlog` (by its **absence**)"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | database / observability |
-| **Manifest** | [`rfc0021-write-migration.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/rfc0021-write-migration.yaml) |
-| **Metrics** | `order_reconciler_backlog` (by its **absence**) |
+# OrderReconcilerBacklogUnreadable
 
 ## Meaning
 `absent(order_reconciler_backlog)` for 20m — **no** process is reporting the

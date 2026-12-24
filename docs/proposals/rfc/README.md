@@ -1,4 +1,4 @@
-# RFCs — Requests for Comments
+# Requests for comments
 
 This directory is the **single home for proposing and tracking substantial changes**
 to the duynhlab platform — infrastructure (this repo) *and* the microservice code.

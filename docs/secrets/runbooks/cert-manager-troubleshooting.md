@@ -1,4 +1,4 @@
-# cert-manager and trust-manager Troubleshooting
+# Troubleshoot cert-manager and trust-manager
 
 Use this when a `Certificate`, `ClusterIssuer`, DNS-01 `Order`, or the
 trust-manager `homelab-ca-bundle` is not reconciling. Architecture, HelmRelease

@@ -1,4 +1,4 @@
-# Checkout Service API
+# Checkout service API
 
 The service that turns "a cart" into "an order you can trust": checkout owns
 the multi-step purchase funnel as a short-lived, auditable **session**, makes

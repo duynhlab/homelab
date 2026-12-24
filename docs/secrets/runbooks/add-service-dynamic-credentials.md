@@ -1,4 +1,4 @@
-# Add Service Dynamic Credentials
+# Add service dynamic credentials
 
 Use this to put a service runtime login under OpenBAO-managed rotation
 (ADR-025 pattern A, ADR-089: one writer per password). Deployed today for all

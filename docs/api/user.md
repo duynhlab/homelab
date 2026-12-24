@@ -1,4 +1,4 @@
-# User Service API
+# User service API
 
 User turns an authenticated identity into a displayable profile: it stores names,
 phone, and address fields while the identity provider — the Keycloak realm

@@ -51,6 +51,39 @@ the body.
 - A diagram image is Markdown, `[![alt]({name}.svg)]({name}.svg)`. Raw HTML does not
   render on the site.
 
+## Pages read by section
+
+A reader arrives from search, and an agent reads one section by its heading
+without seeing the rest of the page.
+
+- A heading names what its section says. `Overview`, `Introduction`, `Notes`
+  and `Details` say nothing in a heading list; learning chapters keep their
+  fixed template headings.
+- No hand-written table of contents: GitHub and the docs site both build one.
+- A hub (`README.md`) navigates: one sentence on the area, then a table from
+  the reader's need to the page that answers it. A fact lives on the page
+  that owns the subject; the hub links to it.
+- Renaming a heading renames its anchor. Fix the links in the same change and
+  record the old anchor for the docs site in `knowledge/redirects.json` of
+  `duynhlab/knowledge-base`. A `runbook_url` points at a file, so a runbook
+  keeps its file name.
+
+## Alert runbooks
+
+- The quoted alert expression is the rule's, comparison included, under a
+  `# Alert expr` or `# The alert expr` comment in a `promql` block.
+  `scripts/docs-alertcheck.py` compares it with the rule of the same name
+  under `kubernetes/`; drill-down queries follow under their own comments.
+- **Meaning** states the condition the rule has: threshold, window and `for`.
+  An error rate above zero is not "every request failed".
+- Causes have names, not numbers: a table of Observation, Confirm and Next
+  step, each row pointing at a Mitigation step.
+- A shell variable the reader must set fails fast when unset:
+  `NS="${NS:?set NS to the alert's exported_namespace}"`. A bare
+  `NS=<namespace>` is a redirect when pasted.
+- `status` is the page's claim about the rule; leave it out when there is no
+  evidence. A rule in Git is not proof that it is loaded.
+
 ## Documentation history and evidence
 
 - Use Git history and PRs for editorial change history. Ordinary guides,

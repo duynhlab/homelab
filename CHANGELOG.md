@@ -175,6 +175,18 @@ Skeleton (copy what you need):
 
 #### Docs
 
+- **Docs read by task and by section.** The root index and the area hubs map
+  a reader's need to the page that answers it; 46 `Overview` headings name
+  their subject, 11 hand-written tables of contents are gone, and the
+  Temporal and Kind audit guides separate learning, as-built, procedure and
+  history. Anchors that changed are recorded for the docs site.
+- **Alert runbooks state the rule's condition.** 15 runbooks quoted an alert
+  expression or described a condition the rule does not have (the KEDA error
+  alerts fire on any error rate above zero for five minutes, not on every
+  poll failing). `scripts/docs-alertcheck.py` now compares each quoted
+  expression with its rule on every pull request, and
+  `scripts/docs-check-selftest.sh` runs the checkers against fixtures.
+
 - **Page metadata is frontmatter, titles are plain** — the attribute table at the
   top of runbooks, design records and learning chapters is now YAML
   frontmatter with a `summary` on every page, so the docs site and the MCP

@@ -6,6 +6,14 @@ Newest first.
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-24
+
+- Conventions: pages are read by section (descriptive headings, no
+  hand-written contents, hubs that navigate, anchors recorded when renamed).
+- Conventions: alert runbooks quote the rule's expression, name their causes
+  and use fail-fast shell variables; `scripts/docs-alertcheck.py` and
+  `scripts/docs-check-selftest.sh` check both.
+
 ## [1.4.0] - 2026-12-24
 
 - A new page is linked from its area hub only; `docs/README.md` no longer

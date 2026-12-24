@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Compare the alert expression a runbook quotes with the rule that defines it.
 
-    scripts/docs-alertcheck.py [--list] [runbook.md ...]
+    scripts/docs-alertcheck.py [--list] [--root DIR] [runbook.md ...]
 
 A runbook marks the quoted expression with a `# Alert expr` or
 `# The alert expr` comment in a promql block; the query runs to the next blank
@@ -13,19 +13,27 @@ Prints `<file>:<line> alertexpr <message>` and exits 1 on a finding that is
 not in scripts/docs-alertcheck-baseline.txt (known debt, one path per line).
 With no files, checks every runbook under docs/observability/runbooks.
 `--list` prints every runbook that quotes an expression and its verdict.
+`--root DIR` reads rules and runbooks from another tree: the fixtures under
+scripts/testdata/, which scripts/docs-check-selftest.sh runs.
 """
 import re
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+if "--root" in sys.argv:
+    at = sys.argv.index("--root")
+    ROOT = Path(sys.argv[at + 1]).resolve()
+    del sys.argv[at:at + 2]
 RULES = ROOT / "kubernetes"
 BASELINE = ROOT / "scripts" / "docs-alertcheck-baseline.txt"
 MARK = re.compile(r"^#\s*(?:The\s+)?[Aa]lert expr\b")
 
 
 def squash(text: str) -> str:
-    return re.sub(r"\s+", " ", text).strip()
+    """Drop whitespace outside string literals: layout is not part of a query."""
+    parts = re.split(r'("(?:[^"\\]|\\.)*")', text)
+    return "".join(p if p.startswith('"') else re.sub(r"\s+", "", p) for p in parts)
 
 
 def rules() -> dict[str, list[tuple[str, str, str]]]:
@@ -60,7 +68,7 @@ def rules() -> dict[str, list[tuple[str, str, str]]]:
                         ):
                             block.append(lines[i])
                             i += 1
-                        expr = squash(" ".join(block))
+                        expr = squash("\n".join(block))
                         continue
                     expr = squash(value.strip("\"'"))
                 i += 1
@@ -84,7 +92,7 @@ def quotes(path: Path):
                 break
             query.append(nxt)
         if query:
-            yield i + 1, squash(" ".join(query))
+            yield i + 1, squash("\n".join(query))
 
 
 def main(argv: list[str]) -> int:
@@ -97,8 +105,8 @@ def main(argv: list[str]) -> int:
     debt = set(BASELINE.read_text().split()) if BASELINE.exists() else set()
     failed = 0
     for page in pages:
-        if not page.is_file() or page.suffix != ".md":
-            continue
+        if not page.is_file() or page.suffix != ".md" or page.name.startswith("_"):
+            continue  # _TEMPLATE.md quotes a placeholder
         rel = str(page.resolve().relative_to(ROOT))
         text = page.read_text(encoding="utf-8")
         h1 = re.search(r"^# (.+)$", text, re.M)

@@ -26,6 +26,7 @@ def slug(heading: str) -> str:
 def anchors(path: Path) -> set[str]:
     if path not in _anchor_cache:
         found: set[str] = set()
+        seen: dict[str, int] = {}
         in_fence = False
         for line in path.read_text(encoding="utf-8").splitlines():
             if line.startswith("```"):
@@ -35,7 +36,10 @@ def anchors(path: Path) -> set[str]:
                 continue
             m = HEADING.match(line)
             if m:
-                found.add(slug(m.group(1)))
+                # A repeated heading gets -1, -2, ... as GitHub numbers them.
+                base = slug(m.group(1))
+                seen[base] = seen.get(base, -1) + 1
+                found.add(base if not seen[base] else f"{base}-{seen[base]}")
         _anchor_cache[path] = found
     return _anchor_cache[path]
 

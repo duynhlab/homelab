@@ -16,10 +16,13 @@
 #   frontmatter  a page under docs/ has frontmatter that is not one `key: value`
 #            per line, or has no summary (runbooks, templates and generated
 #            pages need none)
+#   alertexpr  a runbook quotes an alert expression that differs from the rule
+#            of that name under kubernetes/ (scripts/docs-alertcheck.py)
 # CHANGELOG.md is skipped: released sections are append-only history whose
 # links pointed at files that existed at release time. Template files
 # (docs/_templates/, *_template*.md) are checked, but their {placeholder}
-# links are ignored and they need no inbound link.
+# links are ignored and they need no inbound link. The fixtures under
+# scripts/testdata/ are skipped: scripts/docs-check-selftest.sh runs them.
 # Exits 1 when any rule finds something. BSD and GNU tools both work here.
 set -euo pipefail
 
@@ -42,6 +45,10 @@ if [ ${#files[@]} -eq 0 ]; then
   )
 fi
 
+kept=()
+for f in "${files[@]}"; do case "$f" in scripts/testdata/*) ;; *) kept+=("$f") ;; esac; done
+files=("${kept[@]+"${kept[@]}"}")
+
 if [ ${#files[@]} -eq 0 ]; then
   echo "docs-check: no Markdown files to check"
   exit 0
@@ -58,6 +65,13 @@ if command -v mmdc >/dev/null 2>&1; then have_mmdc=1; else have_mmdc=0; fi
 link_files=()
 for f in "${files[@]}"; do [ "$f" != "CHANGELOG.md" ] && link_files+=("$f"); done
 [ ${#link_files[@]} -gt 0 ] && { python3 -I scripts/docs-linkcheck.py "${link_files[@]}" >> "$findings" || true; }
+
+# 1b. alert expressions quoted in runbooks
+book_files=()
+for f in "${files[@]}"; do
+  case "$f" in docs/observability/runbooks/*.md) [ -f "$f" ] && book_files+=("$f") ;; esac
+done
+[ ${#book_files[@]} -gt 0 ] && { python3 -I scripts/docs-alertcheck.py "${book_files[@]}" >> "$findings" || true; }
 
 checked=()
 for f in "${files[@]}"; do

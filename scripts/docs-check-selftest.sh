@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# Run the docs checkers against fixtures: each `pass-*` page must be clean and
+# each `fail-*` page must be reported. A checker that stops finding a known
+# fault fails here instead of passing every pull request.
+#
+#   scripts/docs-check-selftest.sh
+set -euo pipefail
+cd "$(dirname "$0")/.."
+root=scripts/testdata/docs-check
+bad=0
+
+expect() { # <label> <expected findings> <actual output>
+  local got
+  got=$(printf '%s' "$3" | grep -c . || true)
+  if [ "$got" -ne "$2" ]; then
+    echo "selftest: $1: expected $2 finding(s), got $got"
+    printf '%s\n' "$3"
+    bad=1
+  fi
+}
+
+books="$root/docs/observability/runbooks"
+expect "alertexpr pass" 0 "$(python3 -I scripts/docs-alertcheck.py --root "$root" "$books"/pass-*.md || true)"
+expect "alertexpr fail" 3 "$(python3 -I scripts/docs-alertcheck.py --root "$root" "$books"/fail-*.md || true)"
+expect "link pass" 0 "$(python3 -I scripts/docs-linkcheck.py "$root/links/pass.md" || true)"
+expect "link fail" 3 "$(python3 -I scripts/docs-linkcheck.py "$root/links/fail.md" || true)"
+
+[ "$bad" -eq 0 ] && echo "docs-check-selftest: 4 group(s) passed"
+exit "$bad"

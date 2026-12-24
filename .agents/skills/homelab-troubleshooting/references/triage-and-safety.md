@@ -37,13 +37,13 @@ Pause and get explicit approval before:
   → `flux reconcile`. If you must edit live mid-incident, `flux suspend` the
   owning Kustomization first and reconcile the commit afterwards.
 - **Secret material** — rotation, revocation, or writing KV. Follow
-  [secrets/runbooks](https://knowledge-base.duyne.workers.dev/docs/runbooks/secrets/); do not copy
+  [runbooks/secrets](https://knowledge-base.duyne.workers.dev/docs/runbooks/secrets/); do not copy
   local floci/recovery-key practices to prod.
 
 ## PostgreSQL interactive-session header
 
 Start any read-only diagnosis session with the bounded header from
-[databases/observability-and-troubleshooting.md](https://knowledge-base.duyne.workers.dev/docs/postgresql/observability-and-troubleshooting/#safe-session-header):
+[databases/postgresql/observability-and-troubleshooting.md](https://knowledge-base.duyne.workers.dev/docs/databases/postgresql/observability-and-troubleshooting/#safe-session-header):
 
 ```sql
 SET application_name = 'sre-readonly-diagnosis';

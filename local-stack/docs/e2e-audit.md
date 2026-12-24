@@ -184,7 +184,7 @@ already mint their own for this reason.
 > expresses each HTTP-shaped row as a check with a per-row threshold, so a failed
 > row exits non-zero and prints the evidence table this document asks you to fill
 > in by hand ([ADR-056](https://knowledge-base.duyne.workers.dev/docs/decisions/adr/ADR-056-k6-e2e-assertion-layer/),
-> [testing/k6](https://knowledge-base.duyne.workers.dev/docs/reliability/k6/)).
+> [reliability/k6](https://knowledge-base.duyne.workers.dev/docs/reliability/k6/)).
 >
 > | Rows | Command |
 > |---|---|
@@ -1159,7 +1159,7 @@ audit_curl -s -o /dev/null -w '%{http_code}\n' \
   -H "Authorization: Bearer $KCT_STAFF"   # 400
 
 # A23. THE SPLIT SERVICES' THREE DATABASE ROLES (RFC-0029, ADR-088,
-#      https://knowledge-base.duyne.workers.dev/docs/postgresql/authorization/): all ten services — review, user,
+#      https://knowledge-base.duyne.workers.dev/docs/databases/postgresql/authorization/): all ten services — review, user,
 #      shipping, notification, product, inventory, cart, order, checkout,
 #      payment.
 #      Run as the real logins over TCP (password auth), not as postgres: the

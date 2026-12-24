@@ -87,4 +87,4 @@ find cnpg cnpg-platform-db -name '*.yaml' -print0 \
 
 Homelab-only rules (`cluster-fenced`, `cluster-wal-size-high`, `operator-health`) and
 [`deep-signals-alerts.yaml`](../deep-signals-alerts.yaml) are maintained manually.
-Runbook index: [observability/runbooks/postgresql](https://knowledge-base.duyne.workers.dev/docs/runbooks/postgresql/).
+Runbook index: [runbooks/postgresql](https://knowledge-base.duyne.workers.dev/docs/runbooks/postgresql/).

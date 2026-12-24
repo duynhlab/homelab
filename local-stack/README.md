@@ -261,7 +261,7 @@ flowchart LR
 ```
 
 For canonical routes, payloads, and service ownership, use
-[api](https://knowledge-base.duyne.workers.dev/docs/services/). `local-stack` documentation owns only the
+[services](https://knowledge-base.duyne.workers.dev/docs/services/). `local-stack` documentation owns only the
 local execution and verification procedure.
 
 ## Release gate

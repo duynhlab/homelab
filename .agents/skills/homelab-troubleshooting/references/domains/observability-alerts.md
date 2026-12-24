@@ -5,13 +5,13 @@ per-alert runbook.
 
 ## Authoritative docs
 
-- Runbook index (one folder per domain, one file per alert):
+- Runbook index (one folder per component, one file per alert):
   [runbooks/README.md](https://knowledge-base.duyne.workers.dev/docs/runbooks/).
 - Full rule inventory, severity, links:
   [alert-catalog.md](https://knowledge-base.duyne.workers.dev/docs/observability/alerting/alert-catalog/).
 - The signal/runbook contract and validation levels:
   [alert-lifecycle-and-runbooks.md](https://knowledge-base.duyne.workers.dev/docs/observability/alerting/alert-lifecycle-and-runbooks/).
-- Per-alert template: [`_TEMPLATE.md`](https://knowledge-base.duyne.workers.dev/docs/_templates/runbook/).
+- Per-alert template: [`_templates/runbook.md`](https://knowledge-base.duyne.workers.dev/docs/_templates/runbook/).
 
 ## Manifests
 
@@ -22,8 +22,8 @@ per-alert runbook.
 
 ## Flow
 
-1. Grep the tree for the exact `alertname`; open its file.
-2. Follow `_TEMPLATE.md` section order: Meaning → Impact → Safety → Diagnosis →
+1. Open the runbook with `read_doc` and the exact `alertname`.
+2. Follow `_templates/runbook.md` section order: Meaning → Impact → Safety → Diagnosis →
    Mitigation → Recovery validation → Escalation.
 3. Re-derive any count from the rules — the catalog Summary is **derived**, not
    a cached constant:

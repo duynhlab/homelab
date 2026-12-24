@@ -9,7 +9,7 @@
 | **Scope** | `local-stack/` (Docker Compose) — telemetry plane only |
 | **Reference stack** | `kubernetes/` (source of truth for signal shape) |
 | **Design records** | [RFC-0014](https://knowledge-base.duyne.workers.dev/docs/decisions/rfc/RFC-0014/), [RFC-0019](https://knowledge-base.duyne.workers.dev/docs/decisions/rfc/RFC-0019/), [ADR-023](https://knowledge-base.duyne.workers.dev/docs/decisions/adr/ADR-023-clickhouse-observability-olap/) |
-| **In-repo docs** | [observability](https://knowledge-base.duyne.workers.dev/docs/observability/), [observability/clickhouse](https://knowledge-base.duyne.workers.dev/docs/clickhouse/), [`local-stack/README.md`](../README.md), [`e2e-audit.md`](e2e-audit.md) |
+| **Related docs** | [observability](https://knowledge-base.duyne.workers.dev/docs/observability/), [databases/clickhouse](https://knowledge-base.duyne.workers.dev/docs/databases/clickhouse/), [`local-stack/README.md`](../README.md), [`e2e-audit.md`](e2e-audit.md) |
 | **Status** | Data-plane telemetry ✅ · Engine scrape + alert loop ✅ · Alert routing ❌ (deliberate — see Non-goals) |
 | **Owner** | Platform |
 
@@ -187,7 +187,7 @@ per-pod series are what say *which* replica is sick, and
 `ClickHouseMetrics_ReadonlyReplica` has no equivalent in the exporter's view at
 all, so the cluster now scrapes the same endpoint through
 `podmonitors/clickhouse-server.yaml`
-([clickhouse hub § Metrics & alerting](https://knowledge-base.duyne.workers.dev/docs/clickhouse/#metrics--alerting)).
+([clickhouse hub § Metrics & alerting](https://knowledge-base.duyne.workers.dev/docs/databases/clickhouse/#metrics--alerting)).
 Locally there is still no operator, so this endpoint **is** the engine view —
 and local-stack stays single-node with no keeper, a deliberate divergence.
 
@@ -354,7 +354,7 @@ The pinned tag is in
 ## 9. References
 
 - [observability](https://knowledge-base.duyne.workers.dev/docs/observability/) ·
-  [observability/clickhouse](https://knowledge-base.duyne.workers.dev/docs/clickhouse/) ·
+  [databases/clickhouse](https://knowledge-base.duyne.workers.dev/docs/databases/clickhouse/) ·
   [observability/alerting/alert-catalog](https://knowledge-base.duyne.workers.dev/docs/observability/alerting/alert-catalog/) ·
   [observability/opentelemetry/collector](https://knowledge-base.duyne.workers.dev/docs/observability/opentelemetry/collector/)
 - [`RFC-0019`](https://knowledge-base.duyne.workers.dev/docs/decisions/rfc/RFC-0019/) ·

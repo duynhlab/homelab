@@ -5,12 +5,12 @@ health, JWT/JWKS, and the identity provider behind them.
 
 ## Authoritative docs
 
-- Edge model + symptom tables: [platform/envoy-gateway.md](https://knowledge-base.duyne.workers.dev/docs/platform/envoy-gateway/).
+- Edge model + symptom tables: [networking/envoy-gateway.md](https://knowledge-base.duyne.workers.dev/docs/networking/envoy-gateway/).
 - Edge alerts: `docs/runbooks/envoy-gateway/`
   ([index](https://knowledge-base.duyne.workers.dev/docs/runbooks/envoy-gateway/)).
-- Identity provider: [platform/keycloak.md](https://knowledge-base.duyne.workers.dev/docs/platform/keycloak/);
+- Identity provider: [security/keycloak.md](https://knowledge-base.duyne.workers.dev/docs/security/keycloak/);
   Keycloak alerts: `docs/runbooks/keycloak/` (per-alert; no README yet).
-- Verification contract (realms, edge vs in-service): [api/identity.md](https://knowledge-base.duyne.workers.dev/docs/services/identity/).
+- Verification contract (realms, edge vs in-service): [services/identity.md](https://knowledge-base.duyne.workers.dev/docs/services/identity/).
 
 ## Manifests
 
@@ -37,7 +37,7 @@ edge Service, keeping the `*.duynh.me` Host header — see
 
 ## Boundary
 
-- Current edge is **Envoy Gateway**. Kong docs are historical — ignore unless
+- Current edge is **Envoy Gateway**. Kong is retired and survives only in decision records — ignore unless
   the request is about the migration.
 - A firing `Edge*`/`EnvoyGateway*` alert goes to its runbook file; the symptom
   tables are for exploratory, alert-less investigation.

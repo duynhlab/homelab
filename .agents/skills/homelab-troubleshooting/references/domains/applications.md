@@ -7,10 +7,10 @@ deployed behavior and route the fix.
 ## Authoritative docs
 
 - Per-alert + cross-signal workflows:
-  [microservices runbooks](https://knowledge-base.duyne.workers.dev/docs/runbooks/services/).
-- Service contracts and call graph: [api/api.md](https://knowledge-base.duyne.workers.dev/docs/services/communication/),
-  [api/README.md § Service contracts](https://knowledge-base.duyne.workers.dev/docs/services/#service-contracts).
-- Shutdown contract: [api/graceful-shutdown.md](https://knowledge-base.duyne.workers.dev/docs/services/graceful-shutdown/).
+  [services runbooks](https://knowledge-base.duyne.workers.dev/docs/runbooks/services/).
+- Service contracts and call graph: [services/communication.md](https://knowledge-base.duyne.workers.dev/docs/services/communication/),
+  [services/README.md § Service contracts](https://knowledge-base.duyne.workers.dev/docs/services/#service-contracts).
+- Shutdown contract: [services/graceful-shutdown.md](https://knowledge-base.duyne.workers.dev/docs/services/graceful-shutdown/).
 
 ## Diagnose (cross-signal)
 
@@ -32,10 +32,10 @@ link them, don't restate them.
   [temporal runbooks](https://knowledge-base.duyne.workers.dev/docs/runbooks/temporal/).
 - Autoscaler own-health: [keda runbooks](https://knowledge-base.duyne.workers.dev/docs/runbooks/keda/).
 - Who owns replicas (KEDA + Worker Controller), the backlog signal, and the
-  drill traps: [platform/worker-autoscaling.md](https://knowledge-base.duyne.workers.dev/docs/workflows/worker-autoscaling/).
+  drill traps: [workflows/worker-autoscaling.md](https://knowledge-base.duyne.workers.dev/docs/workflows/worker-autoscaling/).
 - Workflows as built, saga vs 2PC, task queues:
-  [api/temporal.md](https://knowledge-base.duyne.workers.dev/docs/workflows/temporal/),
-  [api/workflows.md](https://knowledge-base.duyne.workers.dev/docs/workflows/registry/).
+  [workflows/temporal.md](https://knowledge-base.duyne.workers.dev/docs/workflows/temporal/),
+  [workflows/registry.md](https://knowledge-base.duyne.workers.dev/docs/workflows/registry/).
 
 A stuck order is usually a saga/worker/scaler question, not an HTTP one: check
 worker versions, task-slot/backlog, and the scaler before the service's RED
@@ -45,7 +45,7 @@ panel.
 
 Handler/business-logic fixes are service-repo changes, not homelab mitigations.
 From homelab you can scale, roll, or route; code and unit tests belong to the
-owning `*-service` repo. `docs/api/` is the contract truth.
+owning `*-service` repo. `docs/services/` is the contract truth.
 
 ## Known traps
 

@@ -1,6 +1,6 @@
 # analytics-service freshness and telemetry alerts (ADR-069). Names are the
 # ones VictoriaMetrics stores after OTLP unit suffixing; the sampler, its
-# thresholds and the recovery steps are in https://knowledge-base.duyne.workers.dev/docs/clickhouse/analytics/.
+# thresholds and the recovery steps are in https://knowledge-base.duyne.workers.dev/docs/databases/clickhouse/analytics/.
 apiVersion: monitoring.coreos.com/v1
 kind: PrometheusRule
 metadata:
@@ -20,7 +20,7 @@ spec:
         severity: warning
       annotations:
         summary: Analytics source heartbeat is stale
-        runbook_url: https://knowledge-base.duyne.workers.dev/docs/clickhouse/analytics/#investigation-and-recovery
+        runbook_url: https://knowledge-base.duyne.workers.dev/docs/databases/clickhouse/analytics/#investigation-and-recovery
     - alert: AnalyticsSourceUnavailable
       expr: analytics_source_state_ratio{service_name="analytics",analytics_source_state="unavailable"} == 1
       for: 1m
@@ -28,7 +28,7 @@ spec:
         severity: critical
       annotations:
         summary: Analytics source heartbeat is older than 300 seconds
-        runbook_url: https://knowledge-base.duyne.workers.dev/docs/clickhouse/analytics/#investigation-and-recovery
+        runbook_url: https://knowledge-base.duyne.workers.dev/docs/databases/clickhouse/analytics/#investigation-and-recovery
     - alert: AnalyticsFreshnessUnknown
       expr: analytics_source_state_ratio{service_name="analytics",analytics_source_state="unknown"} == 1
       for: 1m
@@ -36,7 +36,7 @@ spec:
         severity: warning
       annotations:
         summary: Analytics cannot certify source freshness
-        runbook_url: https://knowledge-base.duyne.workers.dev/docs/clickhouse/analytics/#investigation-and-recovery
+        runbook_url: https://knowledge-base.duyne.workers.dev/docs/databases/clickhouse/analytics/#investigation-and-recovery
     - alert: AnalyticsSamplerMissing
       expr: 'count by (service_name, k8s_pod_name) (last_over_time(go_goroutine_count{service_name="analytics"}[2m]))
 
@@ -50,7 +50,7 @@ spec:
         severity: warning
       annotations:
         summary: Analytics runtime exists without sampler telemetry
-        runbook_url: https://knowledge-base.duyne.workers.dev/docs/clickhouse/analytics/#investigation-and-recovery
+        runbook_url: https://knowledge-base.duyne.workers.dev/docs/databases/clickhouse/analytics/#investigation-and-recovery
     - alert: AnalyticsServiceMissing
       expr: absent_over_time(go_goroutine_count{service_name="analytics"}[2m])
       for: 1m
@@ -58,4 +58,4 @@ spec:
         severity: critical
       annotations:
         summary: Analytics service or its telemetry export is missing
-        runbook_url: https://knowledge-base.duyne.workers.dev/docs/clickhouse/analytics/#investigation-and-recovery
+        runbook_url: https://knowledge-base.duyne.workers.dev/docs/databases/clickhouse/analytics/#investigation-and-recovery

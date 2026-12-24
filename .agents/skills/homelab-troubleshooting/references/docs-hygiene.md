@@ -31,7 +31,7 @@ option.
   operational constraint or a dated verification. Consolidate; do not relocate an
   editing diary verbatim.
 - **One owner per fact.** Do not create a parallel note that competes with the
-  authoritative runbook/hub — link it instead. `docs/api/` stays the API truth.
+  authoritative runbook/hub — link it instead. `docs/services/` stays the API truth.
 - **Preserve tooling directives.** Flux image-policy markers, license notices,
   and comments with their own semantics stay intact.
 

@@ -5,16 +5,16 @@ symptoms are "ExternalSecret NotReady" or "cert won't issue".
 
 ## Authoritative docs
 
-- Pipeline hub + secret catalog: [secrets/README.md](https://knowledge-base.duyne.workers.dev/docs/security/secrets/).
-- Task + troubleshooting runbooks: [secrets/runbooks/README.md](https://knowledge-base.duyne.workers.dev/docs/runbooks/secrets/)
+- Pipeline hub + secret catalog: [security/secrets.md](https://knowledge-base.duyne.workers.dev/docs/security/secrets/).
+- Task + troubleshooting runbooks: [runbooks/secrets/README.md](https://knowledge-base.duyne.workers.dev/docs/runbooks/secrets/)
   (ESO sync failure, reviewer JWT ~1h post-bootstrap, dynamic-credentials debug,
   unseal, rotation, compromise revoke).
-- cert-manager + trust-manager CA bundle: [secrets/cert-manager.md](https://knowledge-base.duyne.workers.dev/docs/security/cert-manager/).
+- cert-manager + trust-manager CA bundle: [networking/cert-manager.md](https://knowledge-base.duyne.workers.dev/docs/networking/cert-manager/).
 - `CertManager*` alerts (their runbooks live under `runbooks/gitops/`):
   [CertManagerCertNotReady](https://knowledge-base.duyne.workers.dev/docs/runbooks/gitops/CertManagerCertNotReady/),
   [CertManagerCertExpiringSoon](https://knowledge-base.duyne.workers.dev/docs/runbooks/gitops/CertManagerCertExpiringSoon/),
   [CertManagerCertExpiryCritical](https://knowledge-base.duyne.workers.dev/docs/runbooks/gitops/CertManagerCertExpiryCritical/).
-- OpenBAO internals: [secrets/openbao.md](https://knowledge-base.duyne.workers.dev/docs/security/openbao/).
+- OpenBAO internals: [security/openbao.md](https://knowledge-base.duyne.workers.dev/docs/security/openbao/).
 
 ## Manifests
 

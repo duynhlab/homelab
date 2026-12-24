@@ -25,7 +25,7 @@
         {"id": "routes_microservices", "text": "Routes to docs/runbooks/services investigation workflows"},
         {"id": "trace_id_pivot", "text": "Uses the trace_id pivot from VictoriaLogs to VictoriaTraces and notes exemplars are not available (RFC-0014 D-14)"},
         {"id": "signal_freshness", "text": "Verifies the signal is live and labels are current before concluding"},
-        {"id": "repo_boundary", "text": "Keeps handler/business-logic fixes in the owning *-service repo, treating docs/api as the contract truth"}
+        {"id": "repo_boundary", "text": "Keeps handler/business-logic fixes in the owning *-service repo, treating docs/services as the contract truth"}
       ]
     },
     {

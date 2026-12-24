@@ -11,7 +11,7 @@ You have a firing alert with an `alertname` label.
    (the file is `docs/runbooks/<component>/<AlertName>.md`). No page by that
    name: `search_docs` with `shelf: runbooks`.
 2. Follow the per-alert runbook in the order of
-   [`_TEMPLATE.md`](https://knowledge-base.duyne.workers.dev/docs/_templates/runbook/):
+   [`_templates/runbook.md`](https://knowledge-base.duyne.workers.dev/docs/_templates/runbook/):
    Meaning → Impact → Safety → Diagnosis (cheapest first) → Mitigation
    (most reversible first) → Recovery validation → Escalation.
 3. No file for a real alert = a recorded gap. Use the
@@ -37,10 +37,10 @@ A user-visible symptom with no alert (or the alert is not trustworthy yet).
 
 A known operational task (rotate a password, unseal OpenBAO, add a service DB,
 promote DR). These are **procedural** runbooks, not alert runbooks — they do not
-use `_TEMPLATE.md`.
+use `_templates/runbook.md`.
 
-- Databases: [databases/runbooks/README.md](https://knowledge-base.duyne.workers.dev/docs/runbooks/postgresql/procedures/).
-- Secrets: [secrets/runbooks/README.md](https://knowledge-base.duyne.workers.dev/docs/runbooks/secrets/).
+- Databases: [runbooks/postgresql/procedures.md](https://knowledge-base.duyne.workers.dev/docs/runbooks/postgresql/procedures/).
+- Secrets: [runbooks/secrets/README.md](https://knowledge-base.duyne.workers.dev/docs/runbooks/secrets/).
 
 Confirm the current deployed state first — some documented features are planned,
 not enabled locally.

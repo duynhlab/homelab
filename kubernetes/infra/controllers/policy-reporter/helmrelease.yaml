@@ -1,7 +1,7 @@
 # Policy Reporter — reads Kyverno's PolicyReports and gives them a UI.
 # Chart: https://github.com/kyverno/policy-reporter/tree/main/charts/policy-reporter
 #
-# Closes the gap https://knowledge-base.duyne.workers.dev/docs/platform/kyverno/ recorded: "a policy-reporter UI at
+# Closes the gap https://knowledge-base.duyne.workers.dev/docs/security/kyverno/ recorded: "a policy-reporter UI at
 # kyverno.duynh.me is planned but not deployed". Before this, reading violations
 # meant `kubectl get policyreport -A`.
 #

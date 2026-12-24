@@ -15,7 +15,7 @@ is a telemetry incident.
 - VictoriaMetrics self-health: `docs/runbooks/victoriametrics/`
   (per-alert files; **no folder README** — a recorded gap).
 - App instrumentation policy (service repos, via `pkg/obsx`):
-  [api/observability.md](https://knowledge-base.duyne.workers.dev/docs/observability/instrumentation/).
+  [observability/instrumentation/README.md](https://knowledge-base.duyne.workers.dev/docs/observability/instrumentation/).
 
 ## Manifests
 
@@ -30,7 +30,7 @@ is a telemetry incident.
 - RFC-0014 relabeling moved `job`/label shapes — a "missing" series is often a
   stale selector.
 - App logs come from `pkg/logger/slogx`: one JSON record on stdout, plus OTLP
-  when `OTEL_LOGS_ENABLED=true` ([api/logs.md](https://knowledge-base.duyne.workers.dev/docs/observability/instrumentation/logs/)). Vector ships only non-instrumented pods (DBs,
+  when `OTEL_LOGS_ENABLED=true` ([observability/instrumentation/logs.md](https://knowledge-base.duyne.workers.dev/docs/observability/instrumentation/logs/)). Vector ships only non-instrumented pods (DBs,
   PG plans, frontend) and the edge runtime lines. Blank Grafana logs → start in
   the Vector troubleshooting section.
 

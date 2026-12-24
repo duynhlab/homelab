@@ -58,7 +58,7 @@ folder.
    recorded gap. Report it ([docs-hygiene](references/docs-hygiene.md)); do not
    fabricate steps.
 6. **Current vs historical.** Envoy Gateway and VictoriaTraces/ClickHouse are
-   current; Kong, Loki, Tempo, and Jaeger docs are historical — ignore them unless the
+   current; Kong, Loki, Tempo and Jaeger are retired and appear only in decision records — ignore them unless the
    request is explicitly about migration history.
 
 ## Domain routing
@@ -101,7 +101,7 @@ that owns it. Check them before forming a new hypothesis.
    verification, review).
 
 For a fix that edits manifests, run `make validate` before every push and
-write the commit and PR text with the duynhlab plugin's `git-pr` skill. Diagrams stay Mermaid (AGENTS.md).
+write the commit and PR text with the duynhlab plugin's `git-pr` skill.
 
 ## References
 

@@ -2,7 +2,7 @@
 
 How the four signals connect on this platform, and the pivots that actually
 exist here. Source: [observability/README.md § Correlation](https://knowledge-base.duyne.workers.dev/docs/observability/)
-and [microservices runbook workflows](https://knowledge-base.duyne.workers.dev/docs/runbooks/services/).
+and [services runbook workflows](https://knowledge-base.duyne.workers.dev/docs/runbooks/services/).
 
 ## The chain is the failure domain
 
@@ -63,5 +63,5 @@ Key mechanics specific to this platform:
   (`kubectl get endpoints`) selector vs labels; then upstream health.
 
 The full decision trees live in the
-[microservices runbook workflows](https://knowledge-base.duyne.workers.dev/docs/runbooks/services/#investigation-workflows) —
+[services runbook workflows](https://knowledge-base.duyne.workers.dev/docs/runbooks/services/#investigation-workflows) —
 link them, do not restate them in a finding.

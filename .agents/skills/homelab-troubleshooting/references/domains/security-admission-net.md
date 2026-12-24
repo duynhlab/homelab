@@ -8,9 +8,9 @@ other failures.
 
 - Security hub (the two fences): [security/README.md](https://knowledge-base.duyne.workers.dev/docs/security/).
 - Kyverno policy catalog + modes: [security/policy-catalog.md](https://knowledge-base.duyne.workers.dev/docs/security/policy-catalog/),
-  platform view [platform/kyverno.md](https://knowledge-base.duyne.workers.dev/docs/platform/kyverno/).
+  platform view [security/kyverno.md](https://knowledge-base.duyne.workers.dev/docs/security/kyverno/).
 - Exceptions register (owner + TTL): [security/policy-exceptions.md](https://knowledge-base.duyne.workers.dev/docs/security/policy-exceptions/).
-- East-west allow matrix: [security/network-policies.md](https://knowledge-base.duyne.workers.dev/docs/security/network-policies/).
+- East-west allow matrix: [networking/network-policies.md](https://knowledge-base.duyne.workers.dev/docs/networking/network-policies/).
 - Kyverno alerts: [kyverno runbooks](https://knowledge-base.duyne.workers.dev/docs/runbooks/kyverno/).
 
 ## Manifests

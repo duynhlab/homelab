@@ -9,9 +9,10 @@ Newest first.
 ## [0.4.0] - 2026-12-24
 
 - The docs were refiled: runbooks are `docs/runbooks/<component>/`, decisions
-  `docs/decisions/`, guides one folder per topic, and a page's address is
-  `/docs/<path>/`. Every path and link in the skill follows. Alert-led routing
-  opens a runbook with `read_doc` by the alert's name.
+  `docs/decisions/`, guides one folder per domain (`databases/postgresql/`,
+  `networking/`), and a page's address is `/docs/<path>/`. Every path, link
+  and link label in the skill follows. Alert-led routing opens a runbook with
+  `read_doc` by the alert's name.
 
 ## [0.3.0] - 2026-12-24
 

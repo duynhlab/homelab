@@ -1,7 +1,8 @@
 # Hand-authored deep-signal Postgres alerts (NOT chart-generated).
 # Label-driven by `cnpg_io_cluster`, so each rule fires per-cluster and covers
 # platform-db + product-db from one file. Consumes custom-query + default CNPG
-# metrics that the chart rules don't alert on. See docs custom-metrics.md.
+# metrics that the chart rules don't alert on. See
+# https://knowledge-base.duyne.workers.dev/docs/databases/postgresql/monitoring/custom-metrics/.
 ---
 apiVersion: monitoring.coreos.com/v1
 kind: PrometheusRule

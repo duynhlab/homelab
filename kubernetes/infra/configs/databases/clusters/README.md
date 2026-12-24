@@ -25,9 +25,9 @@ For detailed architecture, configuration, and components of each cluster, please
 
 ### DR replica troubleshooting
 
-See **[PostgreSQL DRP](https://knowledge-base.duyne.workers.dev/docs/postgresql/disaster-recovery/)** for the
+See **[PostgreSQL DRP](https://knowledge-base.duyne.workers.dev/docs/databases/postgresql/disaster-recovery/)** for the
 recovery decision flow and DR promotion controls, and
-**[HA and DR Architecture Deep-Dive](https://knowledge-base.duyne.workers.dev/docs/postgresql/disaster-recovery/)**
+**[HA and DR Architecture Deep-Dive](https://knowledge-base.duyne.workers.dev/docs/databases/postgresql/disaster-recovery/)**
 for CNPG recovery internals.
 
 ---
@@ -124,7 +124,7 @@ When a Product Service calls `INSERT INTO products (name, price) VALUES ('Widget
 ### Deep Dive Documentation
 
 For vendor-neutral explanations of the PostgreSQL engine, see the
-**[PostgreSQL internals learning path](https://knowledge-base.duyne.workers.dev/docs/postgresql/internals/)**.
+**[PostgreSQL internals learning path](https://knowledge-base.duyne.workers.dev/docs/databases/postgresql/internals/)**.
 
 Topics covered:
 - Backend processes, shared memory, and connection lifecycle
@@ -134,14 +134,14 @@ Topics covered:
 - Physical and logical replication
 
 CloudNativePG behavior and this repository's deployed topology remain in the
-[database platform docs](https://knowledge-base.duyne.workers.dev/docs/postgresql/), not in the
-fundamentals path.
+[database platform docs](https://knowledge-base.duyne.workers.dev/docs/databases/postgresql/), not in the
+internals path.
 
 ---
 
 ## Related Documentation
 
-- **Database Architecture Overview**: [databases/architecture](https://knowledge-base.duyne.workers.dev/docs/postgresql/architecture/)
-- **Pooler inventory**: [databases/poolers](https://knowledge-base.duyne.workers.dev/docs/postgresql/poolers/)
+- **Database Architecture Overview**: [databases/postgresql/architecture](https://knowledge-base.duyne.workers.dev/docs/databases/postgresql/architecture/)
+- **Pooler inventory**: [databases/postgresql/poolers](https://knowledge-base.duyne.workers.dev/docs/databases/postgresql/poolers/)
 - **Monitoring Setup**: [observability/metrics](https://knowledge-base.duyne.workers.dev/docs/observability/metrics/)
-- **Replication and slots**: [databases/fundamentals/12-replication-and-slots](https://knowledge-base.duyne.workers.dev/docs/postgresql/internals/12-replication-and-slots/)
+- **Replication and slots**: [databases/postgresql/internals/12-replication-and-slots](https://knowledge-base.duyne.workers.dev/docs/databases/postgresql/internals/12-replication-and-slots/)

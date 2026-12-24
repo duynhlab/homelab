@@ -94,12 +94,14 @@ Skeleton (copy what you need):
 
 - **The docs site files pages by reader.** A page's address is its file path
   under `/docs/`: runbooks are `/docs/runbooks/<component>/<AlertName>/`,
-  ADRs and RFCs `/docs/decisions/`, guides one folder per topic. All 560
-  links to the site (296 `runbook_url`, manifests, dashboards, AGENTS.md,
-  README.md, `local-stack/`, the troubleshooting skill) carry the new
-  address; the old `/guides/` addresses still redirect. The Zalando operator
-  reference and the stale relative link in `kubernetes/clusters/local/README.md`
-  are gone, and the CNPG rule README repoints re-rendered rules at the site.
+  ADRs and RFCs `/docs/decisions/`, and guides one folder per domain
+  (`/docs/databases/postgresql/`, `/docs/networking/`). Every link to the
+  site (296 `runbook_url`, manifests, dashboards, AGENTS.md, README.md,
+  `local-stack/`, the troubleshooting skill) carries the new address, and a
+  link's label names the page's new path. The old `/guides/` addresses still
+  redirect. The Zalando operator reference and the stale relative link in
+  `kubernetes/clusters/local/README.md` are gone, and the CNPG rule README
+  repoints re-rendered rules at the site.
 - **The documentation left this repository.** `docs/` is deleted; the pages
   live in `duynhlab/knowledge-base` and are read at
   https://knowledge-base.duyne.workers.dev/docs/. Every link into `docs/`
@@ -159,7 +161,6 @@ Skeleton (copy what you need):
   risk turn red at 1, Running Pods stops rendering red, and the CPU/memory
   request gauges finally change colour (yellow 70 %, red 90 %). The dashboards
   wave health-checks `temporal-worker-controller` instead of the retired board.
-  The Zalando-era reference pages that describe `pg_exporter` stay as history.
 
 - **Kind smoke K5.5 checks the Envoy Gateway control plane's scrape.** A sixth
   leg asserts `up{job="envoy-gateway-controller"}`. The data-plane leg

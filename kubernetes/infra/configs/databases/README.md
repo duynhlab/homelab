@@ -77,7 +77,7 @@ preload-only; `sync_replication_slots` is a PostgreSQL setting, not an extension
 
 ## Related Documentation
 
-- **Database Guide:** [databases/architecture](https://knowledge-base.duyne.workers.dev/docs/postgresql/architecture/)
-- **PostgreSQL DRP:** [databases/disaster-recovery](https://knowledge-base.duyne.workers.dev/docs/postgresql/disaster-recovery/)
-- **Poolers Documentation:** [databases/poolers](https://knowledge-base.duyne.workers.dev/docs/postgresql/poolers/)
-- **CNPG HA/DR Deep Dive:** [databases/disaster-recovery](https://knowledge-base.duyne.workers.dev/docs/postgresql/disaster-recovery/)
+- **Database Guide:** [databases/postgresql/architecture](https://knowledge-base.duyne.workers.dev/docs/databases/postgresql/architecture/)
+- **PostgreSQL DRP:** [databases/postgresql/disaster-recovery](https://knowledge-base.duyne.workers.dev/docs/databases/postgresql/disaster-recovery/)
+- **Poolers Documentation:** [databases/postgresql/poolers](https://knowledge-base.duyne.workers.dev/docs/databases/postgresql/poolers/)
+- **CNPG HA/DR Deep Dive:** [databases/postgresql/disaster-recovery](https://knowledge-base.duyne.workers.dev/docs/databases/postgresql/disaster-recovery/)

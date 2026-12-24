@@ -2,7 +2,7 @@
 # checkout_owner and checkout_migrator are created by the role catalog Job
 # (../authz), which also reads the migrator Secret below; its pgroles policy
 # (../authz/policies/checkout.yaml) owns the grants; CNPG keeps the runtime
-# login and the Database. Conventions: https://knowledge-base.duyne.workers.dev/docs/postgresql/authorization/.
+# login and the Database. Conventions: https://knowledge-base.duyne.workers.dev/docs/databases/postgresql/authorization/.
 # The runtime password belongs to OpenBAO's static role checkout-runtime
 # (ADR-025, ADR-089): vault_rotator rotates it, ESO reads it every 15s,
 # and the DatabaseRole has no passwordSecret.

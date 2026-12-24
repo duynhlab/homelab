@@ -11,7 +11,8 @@
 #            or when mmdc is absent; CI passes --no-mermaid)
 #   secret   a literal token or key pattern is in the page (the documented demo
 #            login in AGENTS.md is a fixture, not a secret, and is not matched)
-#   inbound  a new page under docs/ has no link from docs/README.md or its area README
+#   inbound  a new page under docs/ has no link from its area README (a top-level
+#            hub: from docs/README.md)
 #   frontmatter  a page under docs/ has frontmatter that is not one `key: value`
 #            per line, or has no summary (runbooks, templates and generated
 #            pages need none)
@@ -119,16 +120,20 @@ for f in "${files[@]}"; do
     docs/_templates/*|*_template*.md|*_TEMPLATE.md) ;;
     docs/*.md)
       git cat-file -e "origin/main:$f" 2>/dev/null && continue
-      grep -qF "${f#docs/}" docs/README.md || echo "$f:1 inbound no link from docs/README.md" >> "$findings"
-      area=$(dirname "$f")
+      area=$(dirname "$f"); hub=""
       while [ "$area" != "docs" ] && [ "$area" != "." ]; do
         if [ -f "$area/README.md" ] && [ "$area/README.md" != "$f" ]; then
-          grep -qF "$(basename "$f")" "$area/README.md" \
-            || echo "$f:1 inbound no link from $area/README.md" >> "$findings"
+          hub="$area/README.md"
+          grep -qF "$(basename "$f")" "$hub" \
+            || echo "$f:1 inbound no link from $hub" >> "$findings"
           break
         fi
         area=$(dirname "$area")
       done
+      # A top-level hub has no area above it: the docs index links it.
+      if [ -z "$hub" ]; then
+        grep -qF "${f#docs/}" docs/README.md || echo "$f:1 inbound no link from docs/README.md" >> "$findings"
+      fi
       ;;
   esac
 done

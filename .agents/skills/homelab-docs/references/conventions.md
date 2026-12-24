@@ -10,7 +10,7 @@ task produced the change.
 - Architecture guides use the house shape (model: [`docs/observability/profiling/README.md`](../../../../docs/observability/profiling/README.md)): hook → quick facts → concept → architecture → platform behavior → operations → references. Adapt to the reader's task: hubs prioritize navigation, runbooks prerequisites/actions/expected results/recovery, and references lookup. Include diagrams where they answer a useful question.
 - **Be accurate to the deployed reality.** Mark designed-but-not-yet-deployed things as **planned** (don't describe targets as current); cross-check claims against the manifests.
 - **Synthesize external material in-house** — learn from articles/newsletters, then write it in our own words + Mermaid; **don't embed third-party links** (official product docs already in a References section are fine).
-- One hub per area; link every new doc from [`docs/README.md`](../../../../docs/README.md) and the area index.
+- One hub per area; link every new doc from its area hub. [`docs/README.md`](../../../../docs/README.md) links the hubs, not every page.
 - **No hub around a single page.** A subsystem with one doc gets one
   `docs/api/<subsystem>.md` that opens with a Design record row (RFC and ADR
   links), not a new area directory with a README wrapping it. Open a directory

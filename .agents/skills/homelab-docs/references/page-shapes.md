@@ -106,5 +106,5 @@ Create a page only when all four hold:
 - The page has enough substance to stand alone.
 
 Otherwise add a section, a table row, a limitation, or a link to the owning
-page. When you add a page, add its inbound links from the area hub and
-`docs/README.md` in the same change.
+page. When you add a page, add its inbound link from the area hub in
+the same change.

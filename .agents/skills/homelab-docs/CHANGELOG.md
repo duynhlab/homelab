@@ -8,6 +8,8 @@ Newest first.
 
 ## [1.4.0] - 2026-12-24
 
+- A new page is linked from its area hub only; `docs/README.md` no longer
+  lists every page.
 - Conventions: page metadata is YAML frontmatter with a required `summary`;
   titles name the subject in sentence case; diagram images are Markdown.
 

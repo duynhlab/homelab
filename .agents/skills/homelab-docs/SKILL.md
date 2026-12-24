@@ -107,8 +107,9 @@ Never leave a `[VERIFY]` marker in a finished page.
 1. Re-read every changed page in full.
 2. Verify each new technical claim against its source from the order above.
 3. Search for contradictory statements and links to changed headings.
-4. Confirm a new page has an inbound body link from its area hub and from
-   [`docs/README.md`](../../../docs/README.md), in the same change.
+4. Confirm a new page has an inbound body link from its area hub, in the
+   same change. [`docs/README.md`](../../../docs/README.md) links the area
+   hubs only.
 5. Run `scripts/docs-check.sh <changed files>` (`make docs-check` for every
    Markdown file changed against `origin/main`): links and anchors, fence
    language tags, Mermaid render with `mmdc`, token patterns, and the inbound

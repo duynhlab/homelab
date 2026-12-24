@@ -61,7 +61,7 @@ Search for:
 - Pages that describe the same workflow.
 - Links to a heading you changed.
 - Reference rows that need the same limitation.
-- The hub row and `docs/README.md` entry for a page you added or renamed.
+- The hub row for a page you added or renamed.
 
 ## Write a new page
 
@@ -78,4 +78,4 @@ Search for:
    in [style-rules.md § Homelab terms](style-rules.md#homelab-terms).
 5. **Self-edit.** Remove repetition, filler, unsupported qualifiers and
    internals the reader cannot act on. Confirm each section reads on its own.
-6. **Link it in.** Add the row in the area hub and in `docs/README.md`.
+6. **Link it in.** Add the row in the area hub.

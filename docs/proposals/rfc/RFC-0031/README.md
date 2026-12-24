@@ -1,5 +1,6 @@
 ---
 type: rfc
+summary: "The proposal unifies application logs, metrics, traces and profiles under one contract with shared log redaction."
 status: implemented
 scope: platform-wide
 research: "[./research.md](./research.md) — gate passed 2026-09-16, Context7 rerun 2026-09-17"

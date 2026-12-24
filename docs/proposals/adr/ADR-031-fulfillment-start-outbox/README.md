@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "Order writes a fulfillment request in the order transaction and still tries to start the workflow immediately."
 status: accepted
 decision_date: "2026-07-28"
 related_rfc: "[RFC-0021](../../rfc/RFC-0021/)"
@@ -16,7 +17,7 @@ whatever the inline start could not complete.
 
 `CreateOrder` committed the order row and **then** called Temporal:
 
-```
+```text
 BEGIN; INSERT orders; COMMIT;        ← durable
 ExecuteWorkflow(...)                  ← not durable, not in the transaction
 ```

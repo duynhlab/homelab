@@ -1,3 +1,7 @@
+---
+summary: "The database index connects PostgreSQL lessons with deployed cluster design and recovery procedures."
+---
+
 # Databases
 
 Learn PostgreSQL, understand the database platform deployed by this repository,

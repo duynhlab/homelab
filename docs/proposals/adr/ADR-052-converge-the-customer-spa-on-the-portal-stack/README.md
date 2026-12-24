@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "The storefront will adopt the Admin Portal's frontend stack in one cutover and drop its mock layers."
 status: accepted
 decision_date: "2026-08-15"
 owners: "`platform`"

@@ -1,3 +1,7 @@
+---
+summary: "The catalog lists the metric series emitted by Go services for lookup when building queries."
+---
+
 # Application metrics catalog
 
 Every metric series the 10 Go services emit, in lookup-table form — the

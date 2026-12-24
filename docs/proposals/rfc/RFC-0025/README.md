@@ -1,5 +1,6 @@
 ---
 type: rfc
+summary: "The proposal moves the storefront to the staff portal's TypeScript and TanStack stack."
 status: implemented
 scope: "service:frontend"
 research: "[./research.md](./research.md) — gate passed 2026-08-15"

@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "The withdrawn design would have deployed Tempo through a Flux HelmRelease using the Grafana community chart."
 status: withdrawn
 owners: "`duynhne`"
 deciders: "`duynhne`"

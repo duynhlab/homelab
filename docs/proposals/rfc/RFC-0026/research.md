@@ -1,5 +1,6 @@
 ---
 type: research
+summary: "The research asks how to automate Temporal worker version changes and scale from task queue demand."
 rfc: RFC-0026
 status: frozen
 status_note: "research gate passed 2026-08-21; kept as the audit trail (see [`./README.md`](./README.md) for the decision)"

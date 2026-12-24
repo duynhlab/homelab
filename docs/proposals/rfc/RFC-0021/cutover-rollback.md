@@ -1,4 +1,5 @@
 ---
+summary: "Rollback steps return stock operations to Product if the Inventory cutover fails."
 status: as-executed
 status_note: "every cutover in this RFC has run. The flag-flip commands are kept as the historical record — the flags themselves were deleted in phase 4"
 worker_section_is_historical: "§ [Worker version activation](#worker-version-activation-phase-3-before-the-write-cutover) describes a model **deleted** by [ADR-054](../../adr/ADR-054-temporal-worker-controller/). Do not follow it. See the banner in that section"
@@ -111,7 +112,7 @@ deliberate operator step, in this order:
    has polled the task queue and registered its version, and `set-current-version`
    run before that fails with a message that points nowhere near the cause:
 
-   ```
+   ```text
    Error: unable to get deployment conflict token: context deadline exceeded
    ```
 
@@ -144,7 +145,7 @@ deliberate operator step, in this order:
    Measured on the local cluster with one workflow known (via `describe`) to be
    pinned to `1.13.0`:
 
-   ```
+   ```text
    --query "TemporalWorkerDeploymentVersion='order-fulfillment:1.13.0'"  -> Total: 1   # correct
    --query "TemporalWorkerDeploymentVersion='order-fulfillment.1.13.0'"  -> Total: 0   # WRONG, and silent
    ```

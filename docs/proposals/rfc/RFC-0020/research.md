@@ -1,5 +1,6 @@
 ---
 type: research
+summary: "The research examines how internal clients and servers could share a trusted certificate root."
 rfc: RFC-0020
 status: researching
 status_note: "→ gate passed with README"
@@ -173,7 +174,7 @@ spec:
 
 **pg_hba client-cert auth (T3 target):**
 
-```
+```text
 hostssl notification notification all cert   # TLS required + client cert = identity; no password
 ```
 

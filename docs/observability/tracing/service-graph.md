@@ -1,3 +1,7 @@
+---
+summary: "Two telemetry sources reveal which services call each other and how those calls perform."
+---
+
 # Service graph
 
 Who calls whom on this platform, and how each of those calls is doing — from two
@@ -114,7 +118,7 @@ To see whether this self-join prunes granules (`EXPLAIN indexes = 1`), use
 
 Result on the Kind cluster, 2026-08-25, immediately after the K0–K6 gate:
 
-```
+```text
 ┌─client─────────────────┬─server──────────┬─callCount─┬─failed─┬─p95_ms─┐
 │ platform.envoy-gateway │ product         │       513 │      0 │   1.74 │
 │ platform.envoy-gateway │ keycloak        │       134 │      0 │ 134.64 │

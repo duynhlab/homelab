@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "The platform switched application metrics to OpenTelemetry in one coordinated pipeline change."
 status: accepted
 decision_date: "2026-07-09"
 related_rfc: "[RFC-0014](../../rfc/RFC-0014/)"

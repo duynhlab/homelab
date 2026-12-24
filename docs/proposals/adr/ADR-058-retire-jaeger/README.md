@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "Retiring Jaeger removes its deployment, trace exporter, data source and gateway exposure."
 status: accepted
 decision_date: "2026-08-24"
 owners: "`duynhne`"

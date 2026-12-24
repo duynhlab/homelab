@@ -44,7 +44,7 @@ kubectl logs -n checkout -l app.kubernetes.io/name=checkout-worker  --tail=100 |
 Workers logging, at `warn` level and with **zero** `error` lines and zero
 restarts:
 
-```
+```text
 Failed to poll for task.
   Error: task queue is not ready to process polls from this deployment
          version, try again shortly

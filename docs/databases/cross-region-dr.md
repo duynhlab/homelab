@@ -1,3 +1,7 @@
+---
+summary: "The recovery playbook examines how to separate PostgreSQL recovery infrastructure across zones or regions."
+---
+
 # Cross-region and cross-zone DR
 
 Child playbook of the [PostgreSQL Disaster Recovery Plan](./disaster-recovery.md). It makes

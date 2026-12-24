@@ -1,3 +1,7 @@
+---
+summary: "The pkg modules provide reusable logging, middleware, telemetry and database support for Go services."
+---
+
 # Shared Go library `pkg`
 
 Twelve independently tagged Go modules carrying the platform's logging facade,

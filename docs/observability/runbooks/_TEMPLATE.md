@@ -24,7 +24,7 @@ the two that existed drifted apart within a month). Rules of use:
     at it (absolute GitHub URL, the house convention). An alert without a
     runbook is a recorded gap, not a default.
   * Validation levels are defined by `alerting/alert-lifecycle-and-runbooks.md`. A live zero-valued series proves signal compatibility, not firing semantics.
-  * DOMAIN SPECIFICS — extra quick-facts rows, the preferred diagnosis dialect,
+  * DOMAIN SPECIFICS — extra frontmatter keys, the preferred diagnosis dialect,
     domain dashboards — live in the folder README's "Domain specifics" section,
     never in a forked template.
   * Sections marked (required) must exist in every runbook. Optional sections

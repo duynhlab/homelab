@@ -1,3 +1,7 @@
+---
+summary: "The Microservices (OTel) dashboard connects service symptoms to panel queries and related signals."
+---
+
 # Microservices dashboard reference
 
 Use **Microservices → Microservices (OTel)** to locate a service symptom, then

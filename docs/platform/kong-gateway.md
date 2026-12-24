@@ -1,4 +1,5 @@
 ---
+summary: "The archive explains how the former Kong OSS gateway handled edge traffic."
 status: archived
 replaced_by: platform/envoy-gateway.md
 ---
@@ -209,7 +210,7 @@ flowchart TD
 
 Every request flows through Kong's plugin pipeline. Plugins execute in a defined order based on priority:
 
-```
+```text
 Request → CORS → correlation-id → Prometheus → Rate Limiting (per-route) → Upstream
        → (response) security-headers → Client
 ```
@@ -392,7 +393,7 @@ config:
 
 When rate limiting is active, Kong returns standard headers:
 
-```
+```text
 RateLimit-Limit: 5
 RateLimit-Remaining: 3
 RateLimit-Reset: 3
@@ -451,7 +452,7 @@ Our limits are designed for a homelab/learning platform:
 
 For production, calibrate based on actual traffic patterns:
 
-```
+```text
 Expected Peak QPS × Safety Multiplier (2-3x) = second limit
 second limit × 60 × 0.6 = minute limit (assume 60% sustained)
 minute limit × 60 × 0.5 = hour limit (assume 50% sustained)
@@ -777,7 +778,7 @@ Adding any `internal` audience to a gateway Ingress is a safety/privacy regressi
 
 Kong reconciles in the **infra wave**, independent of app rollout:
 
-```
+```text
 controllers-local (namespaces + operators — cert-manager, OpenBAO/ESO, CNPG, …)
   → secrets-local (./configs/secrets — bootstrap Job + ClusterSecretStore)
   → cert-manager-local (ClusterIssuers + kong-proxy-tls Certificate → Secret)
@@ -956,7 +957,7 @@ curl -s -X OPTIONS https://gateway.duynh.me/product/v1/public/products \
 
 **Expected**:
 
-```
+```text
 access-control-allow-origin: https://local.duynh.me
 access-control-allow-credentials: true
 access-control-allow-headers: Content-Type,Authorization,X-Request-ID

@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "Callers supply a refund request identifier to distinguish separate refunds from retries."
 status: accepted
 decision_date: "2026-08-04"
 owners: "`duynhne`"

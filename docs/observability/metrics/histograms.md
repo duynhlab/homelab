@@ -1,3 +1,7 @@
+---
+summary: "OpenTelemetry histograms group observations into explicit or exponential buckets and report changes over time."
+---
+
 # Histograms and temporality
 
 > How an OpenTelemetry **histogram** actually works — bucket mechanics,

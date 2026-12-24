@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "OpenBao writes audit records to standard output through a file audit device."
 status: accepted
 decision_date: "2026-06-29"
 ---

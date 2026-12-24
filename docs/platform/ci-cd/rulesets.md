@@ -1,5 +1,6 @@
 ---
 type: reference
+summary: "GitHub rulesets protect application branches and tags."
 applied_by: "`gh-patcher`, workflow `apply-rulesets.yml`, daily at 02:00 UTC and on `workflow_dispatch`. The scheduled run applies (`DRY_RUN=false`); a manual run defaults to `dry_run: true`"
 repositories_matched: "`REPO_PATTERN: \".*-service frontend pkg\"`, `REPO_EXCLUDE_PATTERN: \"^$\"`; archived repositories are always skipped"
 rulesets: "`gh-standard-branch-ruleset` (every repository), `gh-release-tag-ruleset` (every repository), `gh-main-branch-ruleset` (only a repository that has a `dev` branch)"

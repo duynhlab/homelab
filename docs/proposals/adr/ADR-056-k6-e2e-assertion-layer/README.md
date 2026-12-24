@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "The k6 suite checks HTTP behavior for both environments against criteria defined in their audit runbooks."
 status: accepted
 decision_date: "2026-08-22"
 owners: platform

@@ -1,3 +1,7 @@
+---
+summary: "The logging index covers how to use platform logs to investigate service failures."
+---
+
 # Logging
 
 The **logs pillar** of the platform — the "**why is it broken?**" signal

@@ -1,3 +1,7 @@
+---
+summary: "Services using Valkey follow shared rules for cache keys, cache misses, stampede prevention and fallback on failure."
+---
+
 # Application caching
 
 Cache-Aside contract for services that adopt Valkey — layer placement, stampede locking, key conventions, env vars, fail-open semantics, and invalidation boundaries. **Reference implementation:** product-service (catalog reads only).

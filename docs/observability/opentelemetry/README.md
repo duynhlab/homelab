@@ -1,3 +1,7 @@
+---
+summary: "The OpenTelemetry index covers how services, workers and the gateway describe requests using shared signals."
+---
+
 # OpenTelemetry
 
 OpenTelemetry is the common language every service, worker, and the edge use to describe

@@ -1,5 +1,6 @@
 ---
 type: research
+summary: "The research investigates compatibility risks in moving the Kind baseline to Kubernetes 1.36."
 rfc: RFC-0032
 status: researching
 status_note: "→ gate passed with provisional RFC"

@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "The observability store uses one ClickHouse shard with three replicas coordinated by three Keeper nodes."
 status: accepted
 decision_date: "2026-08-28"
 owners: "`duynhne`"

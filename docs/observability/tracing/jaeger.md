@@ -1,4 +1,5 @@
 ---
+summary: "The archive describes the retired all-in-one Jaeger installation."
 status: archived
 replaced_by: observability/tracing/victoriatraces.md
 ---
@@ -96,7 +97,7 @@ make sync
 3. Click "Find Traces"
 
 **By Tags:**
-```
+```text
 http.status_code=500
 http.method=POST
 user.id=123

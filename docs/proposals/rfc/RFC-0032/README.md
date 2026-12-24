@@ -1,5 +1,6 @@
 ---
 type: rfc
+summary: "The proposal recreates the local Kind cluster on a digest-pinned Kubernetes 1.36.4 image."
 status: "implemented (closed at 1.35.8, [amendment 2026-09-30](#amendment-2026-09-30--close-at-1358))"
 scope: infra
 research: "[./research.md](./research.md) — gate passed 2026-09-22"

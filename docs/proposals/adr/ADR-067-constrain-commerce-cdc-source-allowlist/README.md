@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "Each source database declares an explicit list of tables and columns in a retained CloudNativePG publication."
 status: accepted
 decision_date: "2026-09-09"
 owners: "`duynhne`"

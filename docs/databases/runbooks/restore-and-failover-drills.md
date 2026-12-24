@@ -1,3 +1,7 @@
+---
+summary: "Recovery drills test PostgreSQL restores and failovers against the disaster recovery plan."
+---
+
 # Restore and failover drills
 
 Child playbook of the [PostgreSQL Disaster Recovery Plan](../disaster-recovery.md). The DRP

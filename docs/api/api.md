@@ -1,3 +1,7 @@
+---
+summary: "Shared HTTP and gRPC rules define how clients reach services and how services call one another."
+---
+
 # API and service communication
 
 One place to learn how HTTP and gRPC contracts work across the duynhlab platform.

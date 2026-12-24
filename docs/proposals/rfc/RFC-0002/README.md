@@ -1,5 +1,6 @@
 ---
 type: rfc
+summary: "The superseded proposal explored mutual TLS for gRPC calls between services."
 status: superseded
 scope: platform-wide
 created: "2026-06-26"

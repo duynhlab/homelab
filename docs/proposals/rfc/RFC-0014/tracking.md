@@ -1,3 +1,7 @@
+---
+summary: "The checklist tracks telemetry consumers through metric renaming, retirement of old names and documentation updates."
+---
+
 # RFC-0014 consumer-migration tracking
 
 Living checklist for the P2 (write new-name copies) → P3 (retire old) →

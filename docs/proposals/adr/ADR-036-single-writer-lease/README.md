@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "A nonblocking PostgreSQL session advisory lock limits selected work to one active writer."
 status: accepted
 decision_date: "2026-08-04"
 owners: "`duynhne`"

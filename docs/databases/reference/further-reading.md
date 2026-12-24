@@ -1,3 +1,7 @@
+---
+summary: "Official PostgreSQL resources extend the topics covered in the local internals lessons."
+---
+
 # PostgreSQL official references
 
 Use primary documentation to deepen a topic after following the local

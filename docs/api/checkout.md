@@ -1,3 +1,7 @@
+---
+summary: "Checkout manages a short-lived purchase session and validates the cart before handing it to Order."
+---
+
 # Checkout service API
 
 The service that turns "a cart" into "an order you can trust": checkout owns
@@ -14,7 +18,7 @@ order-service — which remains the only writer of orders.
 | **gRPC server** | None; client only | None | — |
 | **gRPC clients** | cart, product, inventory, shipping, and order | Implemented | [gRPC API](#grpc-api) |
 | **Worker** | `checkout-worker` · queue `checkout` | Implemented | [Temporal participation](#temporal-participation) |
-| **Temporal** | Orchestrates `AbandonedCheckoutWorkflow` | Implemented | [Temporal participation](#temporal-participation) · [registry](./workflows.md#abandoned-checkout) |
+| **Temporal** | Orchestrates `AbandonedCheckoutWorkflow` | Implemented | [Temporal participation](#temporal-participation) · [registry](./workflows.md#registry) |
 | **Events** | None | None | — |
 
 Known gaps: [contention and planned mTLS](#known-gaps).
@@ -37,7 +41,7 @@ Known gaps: [contention and planned mTLS](#known-gaps).
 | **Worker** | `checkout-worker` · task queue `checkout` · namespace `mop` (local-stack + cluster) |
 | **Activities** | `ExpireIfDue` — in-process, touches only the checkout DB (no external participants) |
 | **Idempotency** | The DB `expires_at` deadline is the only authority (ADR-019); the activity expires a row iff `expires_at <= now()`, otherwise re-arms to the DB clock |
-| **Deep dive** | [workflows.md](./workflows.md#abandoned-checkout) · [Abandonment section below](#abandonment-p2-implemented--the-timer-is-a-wake-up-never-a-verdict) |
+| **Deep dive** | [workflows.md](./workflows.md#registry) · [Abandonment section below](#abandonment-p2-implemented--the-timer-is-a-wake-up-never-a-verdict) |
 
 ## Why it exists
 

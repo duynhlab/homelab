@@ -1,3 +1,7 @@
+---
+summary: "The frontend index covers how the platform builds, exposes and configures the storefront and staff portal."
+---
+
 # Browser applications
 
 The platform serves **two browser applications**, and homelab owns neither's UI —

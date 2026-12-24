@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "Each service exposes its administrative operations under its own protected HTTP routes."
 status: accepted
 decision_date: "2026-08-13"
 owners: "`duynhne`"

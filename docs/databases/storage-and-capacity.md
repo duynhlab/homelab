@@ -1,3 +1,7 @@
+---
+summary: "PostgreSQL sizing accounts for concurrent activity and recovery space alongside table storage."
+---
+
 # PostgreSQL storage and capacity
 
 Size the database for concurrent work and recovery headroom, not just the size of its tables.

@@ -1,3 +1,7 @@
+---
+summary: "Troubleshooting starts with a missing or degraded telemetry signal and isolates the failing ClickHouse component."
+---
+
 # Operating ClickHouse for OpenTelemetry data
 
 Start with the failing user-visible signal, prove which layer is unhealthy, and

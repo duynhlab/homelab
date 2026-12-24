@@ -1,3 +1,7 @@
+---
+summary: "PeerDB streams order, checkout and payment ledger changes from product-db into ClickHouse."
+---
+
 # Commerce CDC with PeerDB
 
 Orders, checkout sessions and the payment ledger leave product-db as a

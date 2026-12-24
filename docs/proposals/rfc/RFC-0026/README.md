@@ -1,5 +1,6 @@
 ---
 type: rfc
+summary: "The proposal automates Temporal worker releases with a Kubernetes controller and scales workers with KEDA."
 status: implemented
 scope: platform-wide
 research: "[./research.md](./research.md) — gate passed 2026-08-21"

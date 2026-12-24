@@ -1,3 +1,7 @@
+---
+summary: "Keycloak issues platform tokens from two realms in the identity namespace."
+---
+
 # Keycloak
 
 Keycloak is the platform's only token issuer. It runs as a single hand-written

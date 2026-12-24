@@ -1,5 +1,6 @@
 ---
 type: rfc
+summary: "The proposal adds idempotent payment intents, a ledger and mock provider operations to order fulfillment."
 status: implemented
 scope: platform-wide
 created: "2026-07-03"

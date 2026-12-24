@@ -1,3 +1,7 @@
+---
+summary: "The ClickHouse index maps alerts to investigations for the replicated OpenTelemetry database."
+---
+
 # ClickHouse alert runbooks
 
 Per-alert investigation guides for the OTel OLAP store — the `otel` database on

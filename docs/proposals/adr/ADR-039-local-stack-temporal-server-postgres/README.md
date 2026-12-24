@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "The local stack replaces Temporal's development server with five containers sharing PostgreSQL."
 status: accepted
 decision_date: "2026-08-11"
 owners: "`duynhne`"

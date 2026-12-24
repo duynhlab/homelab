@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "The proposed access model uses Tailscale for administration and Cloudflare Tunnel for selected web applications."
 status: proposed
 owners: "`duynhne`"
 deciders: "`duynhne`"

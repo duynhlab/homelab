@@ -1,3 +1,7 @@
+---
+summary: "Flux configures cert-manager issuers for the internal CA and public Let's Encrypt certificates."
+---
+
 # cert-manager with Let's Encrypt and Flux
 
 This guide documents how cert-manager is wired into Flux in this repo: **two ClusterIssuer families** (internal `homelab-ca` + public `letsencrypt-{staging,prod}`), a **single `platform-edge-tls` wildcard cert** issued via **Cloudflare DNS-01** on prod — **planned**: no production cluster deploys cert-manager or the edge yet (the local Kind overlay patches it to the self-signed **`homelab-ca`** instead), and **trust-manager** distributing the homelab CA bundle.

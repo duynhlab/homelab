@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "KEDA scales each running worker version through a separate ScaledObject using the Temporal scaler."
 status: accepted
 decision_date: "2026-09-05"
 owners: "`platform`"

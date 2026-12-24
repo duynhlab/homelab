@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "The shared pkg/httpmw module provides HTTP tracing, request logging and a common skip list."
 status: accepted
 decision_date: "2026-08-16"
 owners: "`duynhne`"

@@ -72,7 +72,7 @@ watch it drain.
 **A standby that has diverged** — no walreceiver at all, and its timeline is
 *behind* the primary's. The log says it outright:
 
-```
+```text
 FATAL: could not start WAL streaming: requested starting point 0/84000000
        on timeline 1 is not in this server's history
 LOG:   new timeline 2 forked off current database system timeline 1

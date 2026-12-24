@@ -979,7 +979,7 @@ SELECT table, count() AS parts, sum(rows) AS rows,
        round(sum(data_uncompressed_bytes)/sum(data_compressed_bytes),1) AS ratio
 FROM system.parts WHERE database='otel' AND active GROUP BY table ORDER BY table;
 ```
-```
+```text
 ┌─table───────────────────┬─parts─┬───rows─┬─comp───────┬─uncomp─────┬─ratio─┐
 │ otel_logs               │     6 │ 201201 │ 6.57 MiB   │ 115.66 MiB │  17.6 │
 │ otel_traces             │     5 │   8010 │ 395.24 KiB │ 4.94 MiB   │  12.8 │
@@ -998,7 +998,7 @@ SELECT event_type, count() FROM system.part_log
 WHERE database='otel' AND event_time > now() - 3600
 GROUP BY event_type ORDER BY 2 DESC;
 ```
-```
+```text
 ┌─event_type──────┬─count()─┐
 │ RemovePart      │     832 │
 │ DownloadPart    │     755 │
@@ -1026,7 +1026,7 @@ OPTIMIZE TABLE otel.otel_logs FINAL;
 SELECT partition, name, rows, level FROM system.parts
 WHERE database='otel' AND table='otel_logs' AND active ORDER BY name;
 ```
-```
+```text
 ┌─partition──┬─name───────────────┬───rows─┬─level─┐
 │ 2026-09-29 │ 20260929_0_456_17  │ 202237 │    17 │
 │ 2026-09-29 │ 20260929_457_457_0 │    555 │     0 │
@@ -1047,7 +1047,7 @@ stops.
 EXPLAIN indexes = 1
 SELECT count() FROM otel.otel_traces WHERE ServiceName = 'platform.envoy-gateway';
 ```
-```
+```text
 PrimaryKey
   Keys: ServiceName
   Condition: (ServiceName in ['platform.envoy-gateway', 'platform.envoy-gateway'])
@@ -1092,7 +1092,7 @@ SELECT table, partition, count() AS parts, sum(rows) AS rows,
 FROM system.parts WHERE database='otel' AND active
 GROUP BY table, partition ORDER BY table;
 ```
-```
+```text
 ┌─table───────────────────┬─partition──┬─parts─┬───rows─┬──────────────oldest─┬──────────────newest─┬─disk────┐
 │ otel_logs               │ 2026-09-29 │     6 │ 206872 │ 2026-09-29 01:48:51 │ 2026-09-29 02:46:58 │ default │
 │ otel_traces             │ 2026-09-29 │     5 │   8011 │ 2026-09-29 01:48:11 │ 2026-09-29 02:46:34 │ default │
@@ -1109,7 +1109,7 @@ is cheap because nothing is rewritten.
 ```sql
 SELECT name, engine FROM system.tables WHERE database='otel' ORDER BY name;
 ```
-```
+```text
 ┌─name───────────────────────┬─engine──────────────┐
 │ otel_logs                  │ ReplicatedMergeTree │
 │ otel_traces                │ ReplicatedMergeTree │

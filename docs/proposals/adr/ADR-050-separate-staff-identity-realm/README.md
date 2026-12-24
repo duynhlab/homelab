@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "Backoffice operators authenticate through a dedicated duynhlab-staff realm on the shared Keycloak deployment."
 status: accepted
 decision_date: "2026-08-13"
 owners: "`duynhne`"

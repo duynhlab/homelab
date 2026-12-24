@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "PostgreSQL schedules CDC heartbeat updates with pg_cron packaged in a custom image."
 status: accepted
 decision_date: "2026-09-09"
 owners: "`duynhne`"

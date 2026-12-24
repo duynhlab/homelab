@@ -1,3 +1,7 @@
+---
+summary: "Writing a live KV secret requires authenticated access after bootstrap revokes the initial root token."
+---
+
 # Add or write a KV secret on a live cluster
 
 The bootstrap Job **revokes the root token** at the end of its first run

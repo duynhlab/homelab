@@ -1,3 +1,7 @@
+---
+summary: "WAL-G, pgBackRest and Barman differ in how they manage physical backups, storage and recovery automation."
+---
+
 # PostgreSQL physical backup tooling
 
 WAL-G, pgBackRest, and Barman all support physical PostgreSQL recovery, but they

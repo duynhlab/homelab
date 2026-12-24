@@ -1,3 +1,7 @@
+---
+summary: "VictoriaTraces stores spans from the OpenTelemetry Collector for looking up individual requests."
+---
+
 # VictoriaTraces
 
 **VictoriaTraces** is the platform's **fast trace path**: the store you open when

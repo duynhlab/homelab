@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "The Temporal Worker Controller manages worker deployment lifecycles."
 status: accepted
 decision_date: "2026-08-21"
 owners: "`platform`"

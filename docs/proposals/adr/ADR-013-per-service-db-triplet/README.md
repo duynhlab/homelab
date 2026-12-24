@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "Each service database definition groups its secret, role and database resources in one file."
 status: accepted
 decision_date: "2026-07-08"
 related_rfc: "[RFC-0012](../../rfc/RFC-0012/)"

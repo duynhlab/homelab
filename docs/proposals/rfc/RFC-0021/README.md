@@ -1,5 +1,6 @@
 ---
 type: rfc
+summary: "The proposal moves stock ownership out of Product and revises order processing and payment handling."
 status: implemented
 scope: platform-wide
 research: "[./research.md](./research.md) — gate passed 2026-07-23"

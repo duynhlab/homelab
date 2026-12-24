@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "A read-only analytics service queries commerce views without owning business data."
 status: accepted
 decision_date: "2026-09-09"
 owners: "`duynhne`"

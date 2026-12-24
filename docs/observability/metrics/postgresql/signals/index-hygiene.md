@@ -1,3 +1,7 @@
+---
+summary: "Index size and scan counts from pg_stat_user_indexes help identify candidates for tuning."
+---
+
 # Index hygiene signals
 
 Custom query `pg_stat_user_indexes` — per-index scan counts and size. **No

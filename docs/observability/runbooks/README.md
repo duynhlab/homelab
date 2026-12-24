@@ -1,3 +1,7 @@
+---
+summary: "The operations index links alert investigations by component and includes a Linux Kind telemetry checklist."
+---
+
 # Operational runbooks
 
 For a planned Linux verification session, use the [telemetry Kind checklist](telemetry-kind-verification.md). Incident runbooks below serve a different task: diagnosing and recovering an alert.
@@ -37,7 +41,7 @@ Runbooks live **next to their domain hub** (`databases/runbooks/`, `secrets/runb
 Every per-alert runbook follows [`_TEMPLATE.md`](_TEMPLATE.md) — the one
 canonical template for all domain folders:
 
-1. **Quick facts** — severity, category, source manifest, metrics, status, dashboard
+1. **Frontmatter** — severity, category, source manifest, metrics, status, dashboard
 2. **Meaning** — what fires and when
 3. **Impact** — operational consequence
 4. **Diagnosis** — PromQL, Grafana, kubectl/logs, VictoriaLogs/traces

@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "The Collector generates request rate, error and duration metrics from spans and sends them to vmagent."
 status: accepted
 decision_date: "2026-08-24 · **amended 2026-09-24** (method dimension, below)"
 owners: "`duynhne`"

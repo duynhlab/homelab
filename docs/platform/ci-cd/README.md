@@ -1,3 +1,7 @@
+---
+summary: "Application workflows check code, build and sign images, release them and pin versions in the cluster."
+---
+
 # CI/CD
 
 How code in the application repositories is checked, built, signed, released

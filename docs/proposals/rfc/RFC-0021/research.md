@@ -1,5 +1,6 @@
 ---
 type: research
+summary: "The research examines how separating inventory affects order consistency and payment failure handling."
 rfc: RFC-0021
 status: researching
 status_note: "→ gate passed with README"

@@ -54,7 +54,7 @@ kubectl logs -n temporal <pod> --previous --tail=50
 
 Every component crashlooping at once with:
 
-```
+```text
 sql schema version compatibility check failed:
   pq: relation "schema_version" does not exist
 ```

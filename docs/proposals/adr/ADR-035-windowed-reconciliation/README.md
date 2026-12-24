@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "Reconciliation compares provider and internal charges over the same bounded creation interval."
 status: accepted
 decision_date: "2026-08-04"
 owners: "`duynhne`"

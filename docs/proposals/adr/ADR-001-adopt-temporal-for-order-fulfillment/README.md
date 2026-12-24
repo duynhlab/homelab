@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "The platform chose Temporal's Go SDK to run order fulfillment as a durable saga."
 status: accepted
 decision_date: "2026-06-15"
 related_rfc: "[RFC-0001](../../rfc/RFC-0001/)"

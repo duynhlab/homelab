@@ -1,3 +1,7 @@
+---
+summary: "The archive covers the former Zalando operator, Patroni configuration, scaling and database creation failures."
+---
+
 # Zalando Postgres Operator history
 
 > **Historical / reference — not deployed.** CloudNativePG is the current

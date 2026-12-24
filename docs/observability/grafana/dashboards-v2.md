@@ -1,3 +1,7 @@
+---
+summary: "Grafana dashboard resources and their embedded schemas use separate version identifiers."
+---
+
 # Dashboard V2: which resource carries which schema
 
 Two different things here are called a version, both spell some of their values

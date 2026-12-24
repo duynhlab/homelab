@@ -1,5 +1,6 @@
 ---
 type: rfc
+summary: "The proposal moves post-checkout steps into a durable Temporal saga with order confirmation as the pivot."
 status: implemented
 scope: platform-wide
 created: "2026-06-26"

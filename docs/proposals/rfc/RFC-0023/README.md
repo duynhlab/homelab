@@ -1,5 +1,6 @@
 ---
 type: rfc
+summary: "The proposal adds a separate staff application and protected service routes for business operations."
 status: implemented
 scope: platform-wide
 research: "[./research.md](./research.md)"

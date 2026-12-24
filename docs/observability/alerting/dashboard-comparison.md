@@ -1,3 +1,7 @@
+---
+summary: "The evaluation compares dashboard and notification tools for viewing and receiving alerts."
+---
+
 # Alert dashboard tools compared
 
 Deep-dive comparison of alert dashboard and receiver tools evaluated for this project. This document serves as a reference for future re-evaluation when requirements change.

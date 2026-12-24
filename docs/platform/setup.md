@@ -450,7 +450,7 @@ context guard is what keeps that override off a real cluster.
 
 Schema and seed live apart in each service:
 
-```
+```text
 {service}-service/db/
 ├── migrations/sql/000001_init_schema.up.sql   # schema, applied by `migrate`
 └── seed/sql/000001_seed_*.up.sql              # demo data, applied by `seed`
@@ -486,7 +486,7 @@ wildcard; drop it once `homelab-ca` is trusted, and on prod.
 
 ## Project Architecture
 
-```
+```text
 homelab/
 ├── kubernetes/
 │   ├── infra/                          # Core infrastructure definitions

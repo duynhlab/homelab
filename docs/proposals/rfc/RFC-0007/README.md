@@ -1,5 +1,6 @@
 ---
 type: rfc
+summary: "The proposal schedules recovery rehearsals to measure data loss and downtime against targets."
 status: implemented
 scope: infra
 created: "2026-06-26"
@@ -109,7 +110,7 @@ standing evidence home:
 |---------|-------|
 | **Cadence** | Monthly: Drills A + B. Quarterly: Drills C + D + E. A quarter's C/D/E runs may share one cluster session with that month's A/B |
 | **Owner** | One operator may wear all four hats on this platform — but each evidence record names who held each role for that run (IC, DB recovery, service, security) |
-| **Evidence home** | One [`010.2`](../../../databases/runbooks/restore-and-failover-drills.md#drill-evidence-record-template) record per run, ID `DR-YYYY-MM-<type>`, appended before any teardown — *a run with no recorded evidence did not happen* |
+| **Evidence home** | One [`010.2`](../../../databases/runbooks/restore-and-failover-drills.md#evidence-log-template) record per run, ID `DR-YYYY-MM-<type>`, appended before any teardown — *a run with no recorded evidence did not happen* |
 | **Liveness rule** | The program is **in use** iff the newest record of each drill type is inside its cadence window. A stale row means the program lapsed — that is the signal, not a failure to hide |
 | **Annotations** | Each drill's start/end marked as a Grafana annotation so the RTO window is visible against RED/latency panels |
 
@@ -213,7 +214,7 @@ flowchart TB
 
 Minimal, and mostly confirmatory. Each drill **verifies** the restore used the
 read-only / restore identity (security-owner step in the
-[`010.2` roles](../../../databases/runbooks/restore-and-failover-drills.md#roles-per-010-drpmd-ownership)),
+[`010.2` roles](../../../databases/runbooks/restore-and-failover-drills.md#roles-per-disaster-recoverymd-ownership)),
 which surfaces the current shared-RustFS-credential gap
 ([`disaster-recovery.md` control baseline](../../../databases/disaster-recovery.md#control-baseline)).
 No new secret, trust boundary, or NetworkPolicy. Throwaway restore clusters live

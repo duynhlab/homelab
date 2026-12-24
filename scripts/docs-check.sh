@@ -12,6 +12,9 @@
 #   secret   a literal token or key pattern is in the page (the documented demo
 #            login in AGENTS.md is a fixture, not a secret, and is not matched)
 #   inbound  a new page under docs/ has no link from docs/README.md or its area README
+#   frontmatter  a page under docs/ has frontmatter that is not one `key: value`
+#            per line, or has no summary (runbooks, templates and generated
+#            pages need none)
 # CHANGELOG.md is skipped: released sections are append-only history whose
 # links pointed at files that existed at release time. Template files
 # (docs/_templates/, *_template*.md) are checked, but their {placeholder}
@@ -94,6 +97,22 @@ for f in "${files[@]}"; do
   # 4. secret patterns
   grep -nE 'Bearer ey[A-Za-z0-9]|-----BEGIN [A-Z ]*PRIVATE KEY|AKIA[0-9A-Z]{16}' "$f" 2>/dev/null \
     | while IFS= read -r hit; do echo "$f:${hit%%:*} secret literal token or key pattern" >> "$findings"; done || true
+
+  # 6. frontmatter shape and summary for pages under docs/
+  case "$f" in
+    docs/*.generated.md) ;;
+    docs/*.md)
+      awk -v file="$f" '
+        NR == 1 { if ($0 != "---") { print file ":1 frontmatter page has no frontmatter"; exit } next }
+        $0 == "---" { closed = 1; exit }
+        /^type: (runbook|template)$/ { exempt = 1 }
+        /^summary: ./ { summary = 1 }
+        !/^[a-z][a-z0-9_]*: (".*"|[^"].*)$/ { print file ":" NR " frontmatter not a `key: value` line" }
+        END { if (NR > 1 && !closed) print file ":1 frontmatter block is not closed"
+              else if (NR > 1 && !summary && !exempt) print file ":1 frontmatter no summary" }
+      ' "$f" >> "$findings"
+      ;;
+  esac
 
   # 5. inbound links for a new page under docs/
   case "$f" in

@@ -1,3 +1,7 @@
+---
+summary: "Two CloudNativePG clusters serve workloads while a third continuously recovers a local copy of product-db."
+---
+
 # Database architecture
 
 Two CloudNativePG clusters serve workloads and one continuously recovering

@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "Checkout calls Order over gRPC and only Order writes orders and starts fulfillment."
 status: accepted
 decision_date: "2026-07-13"
 related_rfc: "[RFC-0015](../../rfc/RFC-0015/)"

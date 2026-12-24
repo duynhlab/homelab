@@ -1,5 +1,6 @@
 ---
 type: rfc
+summary: "The proposal retains VictoriaTraces for fast lookups and ClickHouse for SQL analysis while retiring Tempo and Jaeger."
 status: implemented
 scope: platform-wide
 research: "[./research.md](./research.md) — gate passed 2026-08-23"

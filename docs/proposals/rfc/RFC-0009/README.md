@@ -1,5 +1,6 @@
 ---
 type: rfc
+summary: "The proposal combines signed RS256 access tokens, rotating refresh tokens and JWT checks at Kong."
 status: "implemented — superseded in part by [rfc-0022](../rfc-0022/readme.md)/[rfc-0024](../rfc-0024/readme.md)"
 scope: platform-wide
 created: "2026-06-30"

@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "The original Kong design left JWT validation to services using pkg/authmw."
 status: "superseded by [adr-006](../adr-006-rs256-jwt-kong-edge-auth/)"
 decision_date: "2026-06-20"
 ---

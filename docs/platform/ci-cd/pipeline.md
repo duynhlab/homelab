@@ -1,5 +1,6 @@
 ---
 type: explanation
+summary: "Shared workflows run distinct checks and builds for pull requests, merges and release tags."
 workflow_files: "`check.yml` (`pull_request` to `dev` and `main`), `build.yml` (`push` to `dev` and `main`, tags `v*`)"
 shared_library: "`duynhlab/gha-workflows`, called at a `main` commit SHA (`8862a21` in all 13 application repos) by the 13 application repos and `pkg`"
 registry: "GHCR, `ghcr.io/duynhlab/<repo>/<repo>`; one image per source tree"

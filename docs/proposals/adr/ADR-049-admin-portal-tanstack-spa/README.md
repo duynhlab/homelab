@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "The Admin Portal is a static React and TypeScript application built with Vite in the admin-service repository."
 status: accepted
 decision_date: "2026-08-13"
 owners: "`duynhne`"

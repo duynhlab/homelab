@@ -1,3 +1,7 @@
+---
+summary: "The decision index collects architectural choices with their context, alternatives and consequences."
+---
+
 # Architecture decision records
 
 Short, structured records of **one durable architectural decision** — the context

@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "Release tags promote the image already built and tested for the same source tree."
 status: accepted
 decision_date: "2026-12-17"
 owners: "`duynhne`"

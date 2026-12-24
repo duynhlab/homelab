@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "Each application database separates ownership, migration and runtime privileges across three roles."
 status: accepted
 decision_date: "2026-10-06"
 owners: "`platform`"

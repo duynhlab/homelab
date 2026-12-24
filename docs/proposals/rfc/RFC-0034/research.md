@@ -1,5 +1,6 @@
 ---
 type: research
+summary: "The research inventories Kubernetes metadata to assess which labels and annotations the platform should standardize."
 rfc: RFC-0034
 status: researching
 scope: platform-wide

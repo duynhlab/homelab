@@ -1,3 +1,7 @@
+---
+summary: "The Grafana index covers data sources and dashboards for metrics, logs, traces and profiles."
+---
+
 # Grafana
 
 Grafana is the unified visualization layer for all 4 observability pillars. It connects to VMSingle (metrics), VictoriaTraces (traces, via its Jaeger-compatible query API — ADR-058), VictoriaLogs (logs, LogsQL via plugin), ClickHouse (long-retention SQL), and Pyroscope (profiles) through configured datasources.

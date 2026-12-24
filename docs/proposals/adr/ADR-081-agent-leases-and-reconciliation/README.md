@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "One trusted dispatcher serializes state changes for each task revision during early agent rollout."
 status: accepted
 decision_date: "2026-10-01"
 owners: "`duynhne`"

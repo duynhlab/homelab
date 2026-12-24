@@ -1,3 +1,7 @@
+---
+summary: "Order owns durable order records and coordinates fulfillment after basket validation."
+---
+
 # Order service API
 
 Order turns a validated basket into a durable, money-safe fulfillment: it is the

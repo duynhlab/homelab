@@ -1,3 +1,7 @@
+---
+summary: "The secrets index traces delivery from OpenBao through External Secrets Operator and covers certificates and trust."
+---
+
 # Secrets, TLS and trust
 
 Entry point for the homelab secrets, certificate, and trust chain.
@@ -210,7 +214,7 @@ scalability:
 
 All secret paths follow a standardized 4-level hierarchy:
 
-```
+```text
 secret/{environment}/{category}/{service-or-component}/{resource}
 ```
 

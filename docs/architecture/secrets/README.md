@@ -1,5 +1,6 @@
 ---
 type: diagrams
+summary: "Diagrams trace how workloads receive secrets, certificates and trust material."
 ---
 
 # Secrets architecture diagrams

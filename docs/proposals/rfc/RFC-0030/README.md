@@ -1,5 +1,6 @@
 ---
 type: rfc
+summary: "The proposal uses PeerDB to replicate selected commerce tables and columns into an isolated ClickHouse database."
 status: implemented
 scope: platform-wide
 research: "[./research.md](./research.md) — PeerDB + `pg_cron` direction audited 2026-09-08"

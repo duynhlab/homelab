@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "Agent workers and verifiers use read-only checkouts without GitHub write tokens and return patches with evidence."
 status: accepted
 decision_date: "2026-10-01"
 owners: "`duynhne`"

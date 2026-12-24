@@ -1,3 +1,7 @@
+---
+summary: "Authenticated Raft snapshots support OpenBao recovery tests and backups before risky changes."
+---
+
 # OpenBAO Raft snapshot and restore
 
 Use this before risky OpenBAO changes or when testing disaster recovery for the Raft data store.

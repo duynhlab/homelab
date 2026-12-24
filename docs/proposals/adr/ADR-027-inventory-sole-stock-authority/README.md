@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "Inventory alone writes warehouse stock balances for each SKU."
 status: accepted
 decision_date: "2026-07-24"
 related_rfc: "[RFC-0021](../../rfc/RFC-0021/)"

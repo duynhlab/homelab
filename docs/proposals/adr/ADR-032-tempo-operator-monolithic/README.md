@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "The withdrawn design would have managed Tempo through the Grafana operator and a TempoMonolithic resource."
 status: withdrawn
 owners: "`duynh`"
 deciders: "`duynh`"

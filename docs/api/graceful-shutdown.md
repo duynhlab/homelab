@@ -1,3 +1,7 @@
+---
+summary: "Go HTTP services drain requests and release resources when Kubernetes or Compose asks them to stop."
+---
+
 # Graceful shutdown
 
 The cross-service shutdown contract: how every Go HTTP service drains,

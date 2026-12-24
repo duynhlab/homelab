@@ -1,3 +1,7 @@
+---
+summary: "Pool mode determines which session features clients can use while limiting concurrent PostgreSQL connections."
+---
+
 # PostgreSQL poolers
 
 Connection pooling protects PostgreSQL from unbounded backend concurrency, but

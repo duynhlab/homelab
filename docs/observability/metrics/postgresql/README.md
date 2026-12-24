@@ -1,3 +1,7 @@
+---
+summary: "The PostgreSQL monitoring index links CloudNativePG metrics and custom queries to diagnostics and on-call procedures."
+---
+
 # PostgreSQL metrics and monitoring
 
 CloudNativePG metrics, custom query signals, diagnostic workflows, and on-call

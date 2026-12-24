@@ -101,7 +101,7 @@ flowchart LR
 
 ## Repository layout
 
-```
+```text
 kubernetes/
   infra/
     controllers/kyverno/          # HelmRelease (Kyverno chart 3.9.1)

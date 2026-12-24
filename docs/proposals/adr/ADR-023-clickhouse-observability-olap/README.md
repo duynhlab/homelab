@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "The platform chose operator-managed ClickHouse for supplementary analysis of logs and traces."
 status: accepted
 decision_date: "2026-07-19"
 related_rfc: "[RFC-0019](../../rfc/RFC-0019/)"

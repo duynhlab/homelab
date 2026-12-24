@@ -1,3 +1,7 @@
+---
+summary: "ClickHouse writes telemetry batches as immutable parts and merges them in the background as retention rules take effect."
+---
+
 # ClickHouse parts, merges, partitions, and TTL
 
 One OpenTelemetry batch becomes an immutable part; background merges make that

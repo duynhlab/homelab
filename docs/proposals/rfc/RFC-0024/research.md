@@ -1,5 +1,6 @@
 ---
 type: research
+summary: "The research investigates whether Envoy Gateway can take over Kong's routing and security responsibilities."
 rfc: RFC-0024
 status: accepted
 status_note: "the review gate below is 9/9 with owner sign-off 2026-08-11; the field had been left at `researching`"

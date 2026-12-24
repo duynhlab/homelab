@@ -1,3 +1,7 @@
+---
+summary: "Threshold alerts detect immediate problems while SLO alerts track how quickly services consume error budgets."
+---
+
 # Alerting strategy
 
 Two-layer alerting approach combining immediate threshold detection with SLO-based burn-rate alerts.
@@ -237,7 +241,7 @@ See [Grafana Alerting and datasource types](../grafana/datasources.md#grafana-al
 
 ## Manifest Locations
 
-```
+```text
 kubernetes/infra/configs/observability/
 ├── prometheusrules/
 │   ├── microservices/
@@ -280,7 +284,7 @@ from the same chart's `<service>-slo-burn` `PrometheusRule`. See [SLO System](..
 
 **Configuration:** Single environment variable pointing to VMAlertmanager:
 
-```
+```text
 ALERTMANAGER_URI=http://vmalertmanager-victoria-metrics.monitoring.svc:9093
 ```
 

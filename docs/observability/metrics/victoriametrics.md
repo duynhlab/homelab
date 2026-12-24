@@ -1,3 +1,7 @@
+---
+summary: "The VictoriaMetrics Operator manages the platform's metrics stack through Kubernetes custom resources."
+---
+
 # VictoriaMetrics operator stack
 
 This platform uses the **VictoriaMetrics Operator** to manage the metrics stack (and related VM CRs such as VLSingle) via Kubernetes CRDs. It replaces the previous `kube-prometheus-stack` (Prometheus server + Prometheus Operator) with a fully operator-managed setup that provides lower resource usage, Prometheus API compatibility, and consistent configuration across environments.
@@ -750,7 +754,7 @@ Key points:
 
 ## File Locations
 
-```
+```text
 kubernetes/
 ├── clusters/local/
 │   ├── sources/
@@ -886,7 +890,7 @@ For production, `VMCluster` replaces `VMSingle` for horizontal scaling with sepa
 ### "no matches for kind ServiceMonitor"
 
 **Symptom**: A HelmRelease (e.g., Valkey) fails with:
-```
+```text
 no matches for kind "ServiceMonitor" in version "monitoring.coreos.com/v1"
 ensure CRDs are installed first
 ```

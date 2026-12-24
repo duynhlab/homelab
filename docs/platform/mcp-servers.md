@@ -1,4 +1,5 @@
 ---
+summary: "MCP servers expose observability data and GitOps operations to AI clients."
 status: not deployed
 ---
 

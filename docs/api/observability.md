@@ -1,3 +1,7 @@
+---
+summary: "Go services and workers share instrumentation through pkg/obsx and follow signal-specific contracts."
+---
+
 # Application observability
 
 Cross-cutting instrumentation contract for every Go service and worker in the platform service catalog — `pkg/obsx`, middleware order, environment variables, layer observability responsibilities, and correlation fields. Pillar deep-dives: [logs](./logs.md) · [metrics](./metrics.md) · [tracing](./tracing.md) · [profiling](./profiling.md).

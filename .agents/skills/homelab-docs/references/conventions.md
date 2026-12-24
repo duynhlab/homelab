@@ -20,6 +20,37 @@ task produced the change.
 - **New pages start from [`docs/_templates/`](../../../../docs/_templates/README.md)** (the ADR-083 reader contracts: tutorial, how-to, reference, explanation) or the area's own template. Run `make docs-check` before pushing a docs change; CI runs the same script on the changed pages.
 - **RFC domain spin-off:** when an owner promotes research to `docs/<area>/<topic>/README.md`, use the house shape above, English only, link `RFC-NNNN/research.md` + `RFC-NNNN/README.md`. Diagrams may repeat research — keep labels accurate to deployed vs **planned** reality.
 
+## Frontmatter and titles
+
+The docs site and the MCP index (`duynhlab/knowledge-base`) read every page
+under `docs/` as data, so page metadata is YAML frontmatter, not a table in
+the body.
+
+- One `key: value` per line, snake_case keys; a value is plain text or a
+  double-quoted string (quote anything with `:`, backticks, links or quotes).
+  No lists, no nesting. `scripts/docs-check.sh` checks the shape.
+- `summary` is required on every page except runbooks, where the first
+  sentence of **Meaning** is used: one sentence under 160 characters that says
+  what the page covers or decides. It is the line search and agents see.
+- `type` names the shape when it is one of `runbook`, `adr`, `rfc`,
+  `research`, `chapter`, `how-to`, `tutorial`, `reference`, `explanation`,
+  `audit`, `diagrams`, `template`. A copy of a template changes it.
+- `status` starts with one lower-case word or short phrase (`active`,
+  `accepted`, `proposed`, `archived`, `not deployed`); the detail goes in
+  `status_note`. `severity`, `category`, `audience`, `adoption` and
+  `deployment_status` follow the same rule. An archived page names its
+  successor in `replaced_by`, relative to `docs/`.
+- The other rows of a template (source, metrics, dashboard, owners, scope and
+  so on) are frontmatter keys too. Leave a key out instead of writing `—`.
+- Facts about the subsystem (versions, backends, manifests) are content: they
+  stay in a quick-facts table in the body.
+- The H1 names the subject in sentence case: no "Guide", "Documentation" or
+  "Runbook:", no parenthetical, no clause after a dash (that clause is the
+  `summary`). Records are `ADR-NNN: Title` and `RFC-NNNN: Title`; research is
+  `RFC-NNNN research: Title`. An alert runbook's H1 is the alert name.
+- A diagram image is Markdown, `[![alt]({name}.svg)]({name}.svg)`. Raw HTML does not
+  render on the site.
+
 ## Documentation history and evidence
 
 - Use Git history and PRs for editorial change history. Ordinary guides,

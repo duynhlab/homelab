@@ -1,3 +1,7 @@
+---
+summary: "The investigation covers a critical availability alert for failed exports from the OpenTelemetry metrics pipeline."
+---
+
 # OtelMetricsPipelineExportFailures
 
 | Item | Value |

@@ -1,5 +1,6 @@
 ---
 type: research
+summary: "The research examines which protected APIs and browser architecture a staff portal needs."
 rfc: RFC-0023
 status: researching
 status_note: "→ gate passed with README"

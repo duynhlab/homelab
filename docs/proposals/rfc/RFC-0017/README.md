@@ -1,5 +1,6 @@
 ---
 type: rfc
+summary: "The proposal assigns instrumentation by service layer to close gaps in business metrics and database tracing."
 status: implemented
 scope: platform-wide
 created: "2026-07-14"

@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "The telemetry changes ship in one coordinated release starting with shared instrumentation and resource identity."
 status: accepted
 decision_date: "2026-09-17"
 owners: "`duynhne`"

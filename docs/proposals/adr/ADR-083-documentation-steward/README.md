@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "Each documentation page follows one primary reader need that determines its structure."
 status: accepted
 decision_date: "2026-10-01"
 owners: "`duynhne`"

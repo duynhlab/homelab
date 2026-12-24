@@ -1,5 +1,6 @@
 ---
 type: research
+summary: "The research compares ways to manage PostgreSQL grants, role membership and service access."
 rfc: RFC-0029
 status: provisional
 status_note: "[README.md](./README.md) authored 2026-10-06"

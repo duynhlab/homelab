@@ -1,5 +1,6 @@
 ---
 type: rfc
+summary: "The proposal compares Istio Ambient and Linkerd to decide whether the platform needs a service mesh."
 status: provisional
 scope: infra
 created: "2026-06-26"

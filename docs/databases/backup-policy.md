@@ -1,3 +1,7 @@
+---
+summary: "PostgreSQL recovery depends on a compatible base backup, an unbroken WAL sequence and a tested restore procedure."
+---
+
 # PostgreSQL backup policy
 
 Backups are useful only when a compatible base backup, every required WAL

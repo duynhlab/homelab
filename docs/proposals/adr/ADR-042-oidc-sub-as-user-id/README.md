@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "Services store the OIDC subject claim as a string and use it as the application user ID."
 status: accepted
 decision_date: "2026-08-11"
 owners: "`duynhne`"

@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "Kyverno policies migrate individually to CEL types in Audit mode after their test fixtures move."
 status: accepted
 decision_date: "2026-09-30"
 owners: "`duynhne`"

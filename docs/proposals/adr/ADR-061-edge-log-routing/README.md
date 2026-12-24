@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "Envoy access records go to ClickHouse while proxy runtime and controller logs go to VictoriaLogs."
 status: accepted
 decision_date: "2026-08-25"
 owners: "`duynhne`"

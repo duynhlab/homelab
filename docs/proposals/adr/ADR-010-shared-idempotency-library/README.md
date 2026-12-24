@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "Services share one generic implementation of request idempotency in pkg/idempotency."
 status: accepted
 decision_date: "2026-07-04"
 related_rfc: "[RFC-0010](../../rfc/RFC-0010/)"

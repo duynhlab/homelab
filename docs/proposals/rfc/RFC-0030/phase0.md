@@ -1,3 +1,7 @@
+---
+summary: "The historical Compose prototype tested the commerce replication path before its cluster rollout."
+---
+
 # Commerce CDC qualification
 
 > **Historical — the Compose qualification prototype.** The cluster

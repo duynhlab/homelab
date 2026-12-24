@@ -1,5 +1,6 @@
 ---
 type: diagrams
+summary: "The diagram index groups editable Draw.io sources and exported previews by platform area."
 ---
 
 # Architecture diagrams

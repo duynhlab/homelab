@@ -1,5 +1,6 @@
 ---
 type: rfc
+summary: "The proposal addresses stale product cache entries when fulfillment reserves or releases stock."
 status: provisional
 scope: platform-wide
 created: "2026-06-26"

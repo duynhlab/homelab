@@ -1,3 +1,7 @@
+---
+summary: "The observability index connects service and infrastructure telemetry to dashboards, alerts and investigation procedures."
+---
+
 # Observability
 
 Comprehensive observability for the `duynhlab` microservices platform -- 10 Go
@@ -288,7 +292,7 @@ handler examples.
 
 ## Documentation Map
 
-```
+```text
 docs/observability/
 ├── README.md                     # This file: index + 3-layer architecture + APM integration
 ├── opentelemetry/                 # OTel collector topology, sampling, operations

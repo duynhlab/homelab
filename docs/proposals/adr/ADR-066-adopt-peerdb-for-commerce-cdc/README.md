@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "Self-hosted PeerDB mirrors order, checkout and payment data independently from PostgreSQL into ClickHouse."
 status: accepted
 decision_date: "2026-09-09"
 owners: "`duynhne`"

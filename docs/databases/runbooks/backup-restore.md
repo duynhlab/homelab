@@ -1,3 +1,7 @@
+---
+summary: "PostgreSQL backup and restore procedures use RustFS for S3-compatible storage."
+---
+
 # Back up and restore PostgreSQL
 
 This runbook covers backup and restore procedures for the current PostgreSQL

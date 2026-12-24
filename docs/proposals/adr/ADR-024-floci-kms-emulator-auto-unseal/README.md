@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "OpenBao on Kind uses the in-cluster floci KMS emulator to unseal automatically."
 status: accepted
 decision_date: "2026-07-19"
 related_rfc: "[RFC-0008](../../rfc/RFC-0008/)"

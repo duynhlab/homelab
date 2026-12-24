@@ -1,3 +1,7 @@
+---
+summary: "The edge index links Envoy Gateway alerts to their investigation procedures."
+---
+
 # Envoy Gateway edge alert runbooks
 
 Per-alert investigation guides for the platform edge (ADR-044). Thirteen files

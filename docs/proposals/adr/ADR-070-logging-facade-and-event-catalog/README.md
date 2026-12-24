@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "The platform standardized application logging on pkg/logger/slogx and retired the other logging facades."
 status: accepted
 decision_date: "2026-09-17"
 owners: "`duynhne`"

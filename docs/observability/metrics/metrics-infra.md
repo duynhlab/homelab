@@ -1,3 +1,7 @@
+---
+summary: "Cluster metrics expose resource utilization, saturation and errors across Kubernetes infrastructure."
+---
+
 # Infrastructure metrics (USE)
 
 The **infrastructure layer** of the metrics pillar: the health and resource

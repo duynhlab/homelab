@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "The Admin Portal calls service-owned protected APIs directly through the gateway."
 status: accepted
 decision_date: "2026-08-13"
 owners: "`duynhne`"

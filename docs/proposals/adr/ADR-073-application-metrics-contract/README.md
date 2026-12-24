@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "Automatic instrumentation owns protocol, runtime, database and cache metrics while services add business signals."
 status: accepted
 decision_date: "2026-09-17"
 owners: "`duynhne`"

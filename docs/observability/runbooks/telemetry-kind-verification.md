@@ -1,3 +1,7 @@
+---
+summary: "The Linux Kind checklist tests application telemetry findings from the October static audit on a running cluster."
+---
+
 # Verify telemetry on Linux Kind
 
 Hand this checklist to the Linux operator to turn the

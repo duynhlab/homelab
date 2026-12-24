@@ -1,3 +1,7 @@
+---
+summary: "CloudNativePG upgrades proceed one layer at a time with application recovery checks between changes."
+---
+
 # CloudNativePG maintenance and upgrades
 
 Change one database lifecycle layer at a time and verify application recovery before continuing.

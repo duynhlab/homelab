@@ -1,5 +1,6 @@
 ---
 type: research
+summary: "The research examines how Claude agents could perform engineering work under human supervision."
 rfc: RFC-0033
 status: researching
 status_note: "→ gate passed with provisional RFC"

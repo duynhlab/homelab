@@ -1,3 +1,7 @@
+---
+summary: "The workflow index lists each Temporal workflow, its purpose, owner and detailed specification."
+---
+
 # Temporal workflow registry
 
 The index of every Temporal workflow on the platform: what each one is for, who

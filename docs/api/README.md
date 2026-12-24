@@ -1,3 +1,7 @@
+---
+summary: "The contract index connects shared communication rules to each service API and the Backoffice application."
+---
+
 # API contracts
 
 Start here to learn the platform's shared API rules and then drill into one API

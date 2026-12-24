@@ -1,3 +1,7 @@
+---
+summary: "The delivery index covers GitOps setup, ResourceSets, edge routing, CI/CD and ongoing operations."
+---
+
 # Platform delivery
 
 GitOps bring-up, application delivery (ResourceSets), the Envoy Gateway edge, CI/CD policy, and

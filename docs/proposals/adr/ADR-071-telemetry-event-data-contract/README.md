@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "Each served call emits one unnamed access record with standard request and response fields."
 status: accepted
 decision_date: "2026-09-17"
 owners: "`duynhne`"

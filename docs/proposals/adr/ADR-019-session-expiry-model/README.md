@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "Checkout checks expiry on access so session validity remains correct independently of cleanup."
 status: accepted
 decision_date: "2026-07-13"
 related_rfc: "[RFC-0015](../../rfc/RFC-0015/)"

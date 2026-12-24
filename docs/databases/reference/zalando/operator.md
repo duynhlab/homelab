@@ -1,3 +1,7 @@
+---
+summary: "The archived operator reference explains how Zalando managed PostgreSQL clusters on Kubernetes."
+---
+
 # Zalando Postgres Operator deep dive
 
 > **Historical / reference.** The platform migrated all Postgres from the

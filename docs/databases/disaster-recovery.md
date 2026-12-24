@@ -1,3 +1,7 @@
+---
+summary: "The PostgreSQL recovery plan defines how to respond to data loss and restore database service."
+---
+
 # PostgreSQL disaster recovery plan
 
 This document defines the PostgreSQL disaster recovery plan (DRP) for this

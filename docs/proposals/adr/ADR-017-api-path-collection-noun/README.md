@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "The first API path segment after the audience must name a collection owned by the service."
 status: accepted
 decision_date: "2026-07-12"
 ---
@@ -35,7 +36,7 @@ We will require the segment **immediately after `{audience}` to be a
 collection noun owned by the service** — by default the plural of the
 service's domain noun:
 
-```
+```text
 /{service}/v1/{audience}/{collection}/{resource…}
 ```
 

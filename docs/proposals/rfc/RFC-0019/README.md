@@ -1,5 +1,6 @@
 ---
 type: rfc
+summary: "The proposal pilots ClickHouse for SQL analysis of OpenTelemetry logs and traces."
 status: "implemented (phase b)"
 scope: platform-wide
 research: "[./research.md](./research.md) — gate passed 2026-07-17"

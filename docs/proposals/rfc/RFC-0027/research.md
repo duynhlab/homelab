@@ -1,5 +1,6 @@
 ---
 type: research
+summary: "The research examines which trace and log stores provide distinct capabilities worth keeping."
 rfc: RFC-0027
 status: researching
 status_note: "→ gate passed with README"
@@ -259,7 +260,7 @@ of LogsQL and once for ninety days of SQL.
 a separate prefix, so it can be added *beside* the existing Jaeger-type datasource rather than
 replacing it:
 
-```
+```text
 # existing, keeps working
 http://vtsingle-victoria-traces.monitoring.svc.cluster.local:10428/select/jaeger
 

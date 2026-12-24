@@ -1,3 +1,7 @@
+---
+summary: "Inventory tracks warehouse balances and reserves all requested stock together or rejects the reservation."
+---
+
 # Inventory service API
 
 Inventory turns raw stock counts into a governed authority: it holds per-warehouse

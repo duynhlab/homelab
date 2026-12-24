@@ -28,7 +28,7 @@ A Prometheus-model TSDB does not price metrics — it prices **time series**: on
 per unique `metric name + label set`. Every scaling problem in a metrics
 pipeline is ultimately this multiplication getting out of hand:
 
-```
+```text
 series ≈ Σ over services ( replicas × label-combinations × series-per-combination )
 ```
 
@@ -73,7 +73,7 @@ worst-case bound as more route×status combinations are hit):
 Worst-case bound per replica for the fleet-standard middleware
 (~12 non-infra routes × ~4 status codes = ~48 combos):
 
-```
+```text
 http_server_request_duration_seconds       : 48 combos × (14 bucket lines + _sum + _count) ≈ 768
 http_server_(request|response)_body_size_bytes : 48 combos × (9 bucket lines + _sum + _count) × 2 ≈ 1,056
 (http_server_active_requests)               : not emitted — otelgin v0.69 has no in-flight gauge
@@ -301,7 +301,7 @@ spec:
 
 What this yields in VMSingle, next to the raw series:
 
-```
+```text
 http_server_request_duration_seconds_bucket:1m_without_k8s_pod_name_total{app="cart", http_route="...", le="0.5"}
 http_server_request_duration_seconds_count:1m_without_k8s_pod_name_total{app="cart", http_route="..."}
 ```

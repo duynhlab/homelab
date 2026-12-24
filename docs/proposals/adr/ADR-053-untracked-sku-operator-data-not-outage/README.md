@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "An untracked SKU returns a conflict until an operator creates the first stock balance."
 status: accepted
 decision_date: "2026-08-19"
 owners: "`platform`"
@@ -8,7 +9,7 @@ scope: "Who creates the first `inventory_balances` row for a new catalog SKU, an
 affected_components: "admin-service (Admin Portal), checkout-service, frontend (storefront SPA), `docs/api/` contracts, observability runbook"
 related_rfc: "— (standalone; grew out of [RFC-0023](../../rfc/RFC-0023/) slice B and [RFC-0021](../../rfc/RFC-0021/))"
 related_research: "[RFC-0023 research](../../rfc/RFC-0023/research.md) (\"fixing commands … with zero callers\"); the 2026-08-18 products/35 live investigation (evidence on [homelab#800](https://github.com/duynhlab/homelab/pull/800))"
-implementation_tracking: "the [microservices.md known-gaps row](../../../api/microservices.md#6-known-gaps--ongoing-work) (no repo issues by owner convention); work lands directly in admin-service / checkout-service / frontend"
+implementation_tracking: "the [microservices.md known-gaps row](../../../api/microservices.md#known-gaps-and-ongoing-work) (no repo issues by owner convention); work lands directly in admin-service / checkout-service / frontend"
 adoption: complete
 adoption_note: "compose B9/B10 both pass (2026-08-25): the advisory 'No balance row yet — this receipt creates it.' fires, the receipt creates the balance row (`on_hand: 4`, ledger `RECEIVE`), the publish warning fires and Publish stays enabled; the cluster deployment passed the Kind gate"
 ---

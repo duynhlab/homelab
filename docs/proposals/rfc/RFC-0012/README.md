@@ -1,5 +1,6 @@
 ---
 type: rfc
+summary: "The proposal upgrades CloudNativePG and groups each service's secret, role and database in declarative resources."
 status: implemented
 scope: infra
 created: "2026-07-05"

@@ -1,5 +1,6 @@
 ---
 type: research
+summary: "The research asks whether ClickHouse can serve both telemetry analysis and commerce reporting."
 rfc: RFC-0019
 status: researching
 status_note: "→ gate passed with README"

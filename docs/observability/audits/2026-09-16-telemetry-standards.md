@@ -1,5 +1,6 @@
 ---
 type: audit
+summary: "The September audit checks service code and configuration against telemetry standards."
 ---
 
 # Telemetry standards audit

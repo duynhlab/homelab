@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "The platform packages five SQL schema files in an OCI image for delivery through an image volume."
 status: accepted
 decision_date: "2026-09-29"
 owners: "`duynhne`"

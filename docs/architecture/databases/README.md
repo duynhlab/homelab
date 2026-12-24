@@ -1,5 +1,6 @@
 ---
 type: diagrams
+summary: "Diagrams show PostgreSQL client connections, backup and recovery paths and data flow into analytics."
 ---
 
 # Database architecture diagrams

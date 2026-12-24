@@ -1,3 +1,7 @@
+---
+summary: "The Backoffice contract maps admin-service to the business APIs it consumes."
+---
+
 # Backoffice admin service API
 
 > **This is an application-service contract and consumer index, not a business

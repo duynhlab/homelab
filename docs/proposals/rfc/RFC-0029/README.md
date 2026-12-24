@@ -1,5 +1,6 @@
 ---
 type: rfc
+summary: "The proposal centralizes PostgreSQL permissions and defines how workloads connect to databases."
 status: implemented
 scope: platform-wide
 research: "[./research.md](./research.md) — gate passed 2026-10-06"

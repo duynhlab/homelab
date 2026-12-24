@@ -1,5 +1,6 @@
 ---
 type: how-to
+summary: "Application changes move through branches, merges and release steps before reaching the cluster."
 applies_to: "The 13 application repositories. Library and infrastructure repos (`pkg`, `helm-charts`, `gha-workflows`, `images`, `homelab`) stay trunk-based on `main`"
 branches: "`dev` (default branch, integration, runs on Kind) and `main` (releases); `uat` optional and off. All 13 repositories, checked 2026-12-17"
 release: "Promotion PR `dev` → `main` (merge commit), then an annotated tag `vX.Y.Z` on `main`. The tag adds `X.Y.Z` and `X.Y` to the digest `dev` built and the gates tested; nothing is rebuilt"

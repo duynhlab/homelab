@@ -1,3 +1,7 @@
+---
+summary: "The KEDA index links worker autoscaling alerts to diagnostic procedures."
+---
+
 # KEDA alert runbooks
 
 Per-alert investigation guides for KEDA, the autoscaler

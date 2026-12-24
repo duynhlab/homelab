@@ -1,5 +1,6 @@
 ---
 type: diagrams
+summary: "Platform diagrams include previews and source files for the RFC-0011 reference designs."
 ---
 
 # Platform architecture diagrams

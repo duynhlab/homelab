@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "The platform replaced its development Vault instance with a three-node OpenBao cluster using Raft."
 status: accepted
 decision_date: "2026-06-29"
 ---

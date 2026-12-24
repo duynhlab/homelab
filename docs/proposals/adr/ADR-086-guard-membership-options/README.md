@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "CloudNativePG monitoring queries pg_auth_members to detect unexpected role membership options."
 status: accepted
 decision_date: "2026-10-06"
 owners: "`platform`"

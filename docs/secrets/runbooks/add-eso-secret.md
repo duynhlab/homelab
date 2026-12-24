@@ -1,3 +1,7 @@
+---
+summary: "External Secrets Operator syncs a static value from OpenBao KV v2 into a Kubernetes Secret."
+---
+
 # Add an ESO-managed secret
 
 Use this when adding a new static secret that External Secrets Operator should
@@ -76,7 +80,7 @@ spec:
 ```
 
 For backup credentials, use label `platform.duynhlab/backup: "cnpg"` — see
-[Backup secrets](../README.md#backup-secrets-clusterexternalsecret).
+[Backup secrets](../README.md#shared-secrets-clusterexternalsecret).
 
 ## 4. Deploy
 

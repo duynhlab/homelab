@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "All Temporal workers use controller-managed WorkerDeployments with pinned versioning."
 status: accepted
 decision_date: "2026-08-27"
 owners: "`duynhne`"

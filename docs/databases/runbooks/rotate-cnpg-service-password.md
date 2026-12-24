@@ -1,3 +1,7 @@
+---
+summary: "OpenBao rotates service runtime passwords on both PostgreSQL clusters."
+---
+
 # Rotate a service database password
 
 Runtime passwords on both clusters rotate on their own: each `<svc>_runtime`

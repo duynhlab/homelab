@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "The target PostgreSQL contract routes applications through poolers and migrations directly to the primary with full TLS verification."
 status: accepted
 decision_date: "2026-10-15"
 owners: "`platform`"

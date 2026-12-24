@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "The platform chose Envoy Gateway to replace Kong as its sole edge gateway."
 status: accepted
 decision_date: "2026-08-11"
 owners: "`duynhne`"

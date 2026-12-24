@@ -1,3 +1,7 @@
+---
+summary: "Organization roles, team membership and anonymous access determine what Grafana users can see and do."
+---
+
 # Grafana RBAC and multi-team access
 
 This document explains **Grafana organization roles**, **Teams**, and how they combine with **anonymous access** in this homelab. It complements [VMAuth / vmauth](../metrics/victoriametrics.md#vmauth--vmauth-planned), which protects VictoriaMetrics HTTP APIs—not the Grafana UI.

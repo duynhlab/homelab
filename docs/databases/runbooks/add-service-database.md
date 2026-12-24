@@ -1,3 +1,7 @@
+---
+summary: "Onboarding a service to product-db requires a dedicated database, roles and credentials."
+---
+
 # Add a service database on product-db
 
 Give a new service its own database, roles, and credentials on the shared

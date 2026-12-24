@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "Envoy Gateway sends a second copy of access logs to the OpenTelemetry Collector over OTLP."
 status: accepted
 decision_date: "2026-08-24"
 owners: "`duynhne`"

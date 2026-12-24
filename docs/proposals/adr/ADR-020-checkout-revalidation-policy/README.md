@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "Checkout obtains authoritative prices directly from Product through a read that bypasses the cache."
 status: accepted
 decision_date: "2026-07-12"
 related_rfc: "[RFC-0015](../../rfc/RFC-0015/)"

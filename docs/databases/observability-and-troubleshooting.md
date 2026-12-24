@@ -1,3 +1,7 @@
+---
+summary: "A symptom index connects PostgreSQL metrics to database evidence and troubleshooting procedures."
+---
+
 # PostgreSQL observability and troubleshooting
 
 Use this map to move from a symptom to the right metric, database evidence, and

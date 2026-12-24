@@ -6,6 +6,11 @@ Newest first.
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-24
+
+- Conventions: page metadata is YAML frontmatter with a required `summary`;
+  titles name the subject in sentence case; diagram images are Markdown.
+
 ## [1.3.2] - 2026-12-22
 
 - Conventions: no hub directory around a single page; a one-doc subsystem

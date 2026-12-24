@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "Retiring both Tempo installations leaves VictoriaTraces and ClickHouse as the trace stores."
 status: accepted
 decision_date: "2026-08-24"
 owners: "`duynhne`"

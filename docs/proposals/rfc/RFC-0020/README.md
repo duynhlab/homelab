@@ -1,5 +1,6 @@
 ---
 type: rfc
+summary: "The proposal extends certificates issued by homelab-ca to every internal endpoint."
 status: provisional
 scope: platform-wide
 research: "[./research.md](./research.md) — gate passed 2026-07-22"

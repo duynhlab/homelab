@@ -1,3 +1,7 @@
+---
+summary: "The backend comparison records the tradeoffs behind the platform's trace storage choice."
+---
+
 # Tracing backends compared
 
 The "which trace backend" question is **closed**. This page is the comparison that

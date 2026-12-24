@@ -1,3 +1,7 @@
+---
+summary: "Go instrumentation rules cover request rates, errors, duration, gRPC, runtime, database clients and business metrics."
+---
+
 # Application metrics
 
 RED, gRPC, runtime, database client, and business metric authoring contract for every Go service and worker in the platform service catalog — instrument names, labels, cardinality rules, and OTel Meter API conventions.

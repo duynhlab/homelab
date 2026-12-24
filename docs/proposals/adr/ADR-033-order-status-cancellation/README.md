@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "Order status follows seven defined states including cancellation in progress and manual review."
 status: accepted
 decision_date: "2026-07-31"
 owners: "`duynhne`"

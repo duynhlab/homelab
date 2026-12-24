@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "Browser applications use OIDC authorization code flow with PKCE while internal calls rely on workload trust."
 status: accepted
 decision_date: "2026-08-11"
 owners: "`duynhne`"

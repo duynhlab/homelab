@@ -1,5 +1,6 @@
 ---
 type: rfc
+summary: "The proposal moves workloads from Kind to a persistent mini PC cluster that could grow to three nodes."
 status: provisional
 scope: infra
 created: "2026-07-04"

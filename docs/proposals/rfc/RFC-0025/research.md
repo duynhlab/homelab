@@ -1,5 +1,6 @@
 ---
 type: research
+summary: "The research compares the two browser applications to assess the work involved in sharing a frontend stack."
 rfc: RFC-0025
 status: researching
 status_note: "→ gate passed with README"

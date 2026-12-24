@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "The reconciler may repair only Window 2 discrepancies when RECON_HEAL_ENABLED is set."
 status: accepted
 decision_date: "2026-07-06"
 related_rfc: "[RFC-0010](../../rfc/RFC-0010/)"

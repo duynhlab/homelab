@@ -1,3 +1,7 @@
+---
+summary: "A single Valkey node in cache-system backs the product service's cache for catalog reads."
+---
+
 # Caching with Valkey
 
 Platform cache tier — a **single-node Valkey** instance (`cache-system` namespace) backing product-service Cache-Aside on db `0`. App-side patterns (Cache-Aside, stampede lock, keys, env) are normative in [`../api/caching.md`](../api/caching.md).

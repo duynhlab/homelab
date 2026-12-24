@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "Each route enforces local rate limits through Envoy Gateway BackendTrafficPolicy rules."
 status: accepted
 decision_date: "2026-08-11"
 owners: "`duynhne`"

@@ -1,5 +1,6 @@
 ---
 type: rfc
+summary: "The proposal pairs an audit of application metric labels with capacity planning for streaming aggregation."
 status: "superseded (metric naming)"
 scope: platform-wide
 created: "2026-07-07"

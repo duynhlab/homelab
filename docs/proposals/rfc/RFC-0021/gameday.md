@@ -1,4 +1,5 @@
 ---
+summary: "The drill record checks whether the system recovered after five faults injected on Kind."
 status: first recorded gameday run
 status_note: "4 claims held, 2 falsified, 1 partial"
 owning_rfc: "[README.md](./README.md) § Rollout & rollback — phase 7 exit gate"

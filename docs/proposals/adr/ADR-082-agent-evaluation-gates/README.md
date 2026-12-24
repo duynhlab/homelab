@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "Agent evaluation fixtures version expected decisions, allowed tools, cost limits and automated pass criteria."
 status: accepted
 decision_date: "2026-10-01"
 owners: "`duynhne`"

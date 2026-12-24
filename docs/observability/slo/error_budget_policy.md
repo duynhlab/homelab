@@ -1,3 +1,7 @@
+---
+summary: "A service's reliability target determines how much failure its error budget allows."
+---
+
 # Error budget policy
 
 ## Overview
@@ -8,7 +12,7 @@ Error budget is the acceptable amount of failure for a service. It's the differe
 
 ### Formula
 
-```
+```text
 Error Budget = 1 - SLO Target
 ```
 
@@ -33,7 +37,7 @@ For 99.5% availability target:
 
 Burn rate measures how fast error budget is consumed:
 
-```
+```text
 burn_rate = actual_error_rate / target_error_rate
 ```
 
@@ -47,7 +51,7 @@ burn_rate = actual_error_rate / target_error_rate
 
 Time until error budget is fully consumed:
 
-```
+```text
 time_to_exhaustion = remaining_budget / (burn_rate * target_error_rate)
 ```
 

@@ -1,3 +1,7 @@
+---
+summary: "Each Kyverno exception requires a recorded owner, expiration date and justification."
+---
+
 # Policy exception registry
 
 Every Kyverno `PolicyException` MUST appear in this registry with owner, expiry,

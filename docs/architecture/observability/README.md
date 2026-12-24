@@ -1,5 +1,6 @@
 ---
 type: diagrams
+summary: "Diagrams map telemetry storage, stack delivery and the internals of a ClickHouse replica."
 ---
 
 # Observability architecture diagrams

@@ -1,3 +1,7 @@
+---
+summary: "Readiness checks isolate synchronization failures in external secrets and cluster secret stores."
+---
+
 # ESO sync failure
 
 Use this when an `ExternalSecret`, `ClusterExternalSecret`, or a

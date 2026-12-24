@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "GitHub tracks agent work and a versioned JSON Schema defines normalized task inputs."
 status: accepted
 decision_date: "2026-10-01"
 owners: "`duynhne`"

@@ -1,3 +1,7 @@
+---
+summary: "The reference explores internal name resolution with GKE and Cloud DNS outside the Kind deployment."
+---
+
 # GKE internal DNS on GCP
 
 > **Reference only:** GKE + Cloud DNS patterns — **not** the homelab Kind topology.

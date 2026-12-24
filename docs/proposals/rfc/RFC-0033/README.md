@@ -1,5 +1,6 @@
 ---
 type: rfc
+summary: "The proposal coordinates isolated engineering agents through GitHub tasks and human approval gates."
 status: accepted
 scope: platform-wide
 research: "[./research.md](./research.md) — gate passed 2026-09-28"

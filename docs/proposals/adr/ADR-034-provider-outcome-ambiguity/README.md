@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "A payment enters processing when an attempted provider operation has an unknown outcome."
 status: accepted
 decision_date: "2026-08-04"
 owners: "`duynhne`"

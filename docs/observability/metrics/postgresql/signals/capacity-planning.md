@@ -1,3 +1,7 @@
+---
+summary: "Dashboard trends help forecast PostgreSQL disk exhaustion without triggering alerts."
+---
+
 # Capacity planning signals
 
 Dashboard-only metrics — **no alert** fires on these series. Use for trends,

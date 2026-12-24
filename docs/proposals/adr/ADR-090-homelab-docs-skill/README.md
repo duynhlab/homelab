@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "The homelab-docs skill owns editing procedures for documentation pages, runbooks and hubs."
 status: accepted
 decision_date: "2026-11-01"
 owners: "`duynhne`"

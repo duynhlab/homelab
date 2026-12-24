@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "Services use pkg/flagx to validate environment-based feature flags against allowed values."
 status: accepted
 decision_date: "2026-07-24"
 related_rfc: "[RFC-0021](../../rfc/RFC-0021/)"

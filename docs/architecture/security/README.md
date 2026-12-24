@@ -1,5 +1,6 @@
 ---
 type: diagrams
+summary: "Diagrams identify traffic allowed by NetworkPolicy and show which connections use encryption and peer verification."
 ---
 
 # Security architecture diagrams

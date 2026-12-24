@@ -1,3 +1,7 @@
+---
+summary: "Alert authors can check signal reliability, describe user impact and connect alerts to on-call procedures."
+---
+
 # Alert lifecycle and runbook engineering
 
 An alert is useful only when its signal is trustworthy, its impact is clear,

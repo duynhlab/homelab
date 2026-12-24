@@ -1,3 +1,7 @@
+---
+summary: "The primer distinguishes the OpenTelemetry API from the SDK and explains when to use each signal."
+---
+
 # OpenTelemetry fundamentals
 
 > Plain-English primer on **what OpenTelemetry actually is** — the API/SDK

@@ -1,3 +1,7 @@
+---
+summary: "Operations procedures cover OpenBao, External Secrets Operator and their Flux dependencies."
+---
+
 # Secrets runbooks
 
 Task-focused operations and troubleshooting procedures for OpenBAO, ESO, and

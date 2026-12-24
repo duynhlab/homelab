@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "The platform selected Keycloak as its sole token issuer in the identity namespace."
 status: accepted
 decision_date: "2026-08-11"
 owners: "`duynhne`"

@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "Payment records money movements in an append-only ledger with balanced entries across accounts."
 status: accepted
 decision_date: "2026-07-04"
 related_rfc: "[RFC-0010](../../rfc/RFC-0010/)"

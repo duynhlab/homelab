@@ -1,3 +1,7 @@
+---
+summary: "The metrics index connects application and infrastructure time series to monitoring and diagnosis."
+---
+
 # Metrics
 
 The **metrics pillar** of the platform — what each service and piece of

@@ -1,3 +1,7 @@
+---
+summary: "The RFC index tracks substantial design proposals across infrastructure and application repositories."
+---
+
 # Requests for comments
 
 This directory is the **single home for proposing and tracking substantial changes**

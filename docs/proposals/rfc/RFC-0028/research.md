@@ -1,5 +1,6 @@
 ---
 type: research
+summary: "The research explores how replication protects ClickHouse data and when sharding might be needed."
 rfc: RFC-0028
 status: researching
 scope: infra

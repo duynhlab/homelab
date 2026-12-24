@@ -1,5 +1,6 @@
 ---
 type: rfc
+summary: "The proposal replaces the custom auth service with Keycloak and OIDC browser clients."
 status: accepted
 scope: platform-wide
 research: "[./research.md](./research.md) — gate passed with the RFC-0024 review, 2026-08-11"

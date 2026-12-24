@@ -53,7 +53,7 @@ platform behaviour → operations → references.
 
 The reader is on call and has the alert name. Copy
 [`runbooks/_TEMPLATE.md`](../../../../docs/observability/runbooks/_TEMPLATE.md);
-it owns the section order (header table, Meaning, Impact, Safety, Diagnosis,
+it owns the section order (frontmatter, Meaning, Impact, Safety, Diagnosis,
 Mitigation, Recovery validation, Escalation, Related). What each section must
 do:
 
@@ -93,7 +93,7 @@ hand. When the thing has an owning record, link it in the row.
 Copy the area's `_template.md` and keep its order: hook → quick facts →
 questions the chapter answers → mental model → mechanism → homelab evidence →
 bounded observation → review gate. Name the mechanism in the title. State the
-deployment status in the quick facts and keep **reference — not deployed**
+deployment status in the frontmatter and keep **reference — not deployed**
 content clearly labelled.
 
 ## Decide whether to create a page

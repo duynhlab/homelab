@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "The proposed database model rotates fixed service logins and issues short-lived credentials to people and jobs."
 status: proposed
 decision_date: "2026-07-20"
 related_rfc: "[RFC-0008](../../rfc/RFC-0008/) · [RFC-0012](../../rfc/RFC-0012/)"

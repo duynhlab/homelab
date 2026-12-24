@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "The payment flag enables authorization early in fulfillment and capture later in the saga."
 status: accepted
 decision_date: "2026-07-04"
 related_rfc: "[RFC-0010](../../rfc/RFC-0010/)"

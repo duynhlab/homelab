@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "A Weaver registry in the shared package repository defines platform attributes, metrics and events."
 status: accepted
 decision_date: "2026-09-17"
 owners: "`duynhne`"

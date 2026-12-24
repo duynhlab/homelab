@@ -1,5 +1,6 @@
 ---
 type: rfc
+summary: "The proposal adds short-lived checkout sessions that recheck prices before handing purchases to Order."
 status: implemented
 scope: platform-wide
 created: "2026-07-11"

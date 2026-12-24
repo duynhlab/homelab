@@ -1,3 +1,7 @@
+---
+summary: "Trace data follows requests across service boundaries to help locate failures and delays."
+---
+
 # Distributed tracing
 
 ## Quick Summary

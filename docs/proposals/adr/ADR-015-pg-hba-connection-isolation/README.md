@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "PostgreSQL connection rules restrict service logins to their assigned databases through pg_hba."
 status: accepted
 decision_date: "2026-07-08"
 related_rfc: "[RFC-0012](../../rfc/RFC-0012/)"
@@ -44,7 +45,7 @@ Two mechanics matter for the design:
 
 We will add to `Cluster.spec.postgresql.pg_hba` on `cnpg-db`:
 
-```
+```text
 hostssl payment payment all scram-sha-256
 host    product product all scram-sha-256
 host    cart    cart    all scram-sha-256

@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "The superseded model assigned object grants to service migrations running under the database owner role."
 status: superseded
 decision_date: "2026-10-06"
 owners: "`platform`"

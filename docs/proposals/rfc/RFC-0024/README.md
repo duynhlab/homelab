@@ -1,5 +1,6 @@
 ---
 type: rfc
+summary: "The proposal replaces Kong with Envoy Gateway for routing and edge security through Gateway API resources."
 status: implemented
 scope: platform-wide
 research: "[./research.md](./research.md) — gate passed, owner signed off 2026-08-11"

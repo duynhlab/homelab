@@ -1,5 +1,6 @@
 ---
 type: research
+summary: "The research examines how closely local secret delivery and unsealing can match production safeguards."
 rfc: "[RFC-0008](./README.md)"
 status: provisional
 status_note: "(research backfilled)"

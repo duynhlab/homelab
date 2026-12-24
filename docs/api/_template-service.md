@@ -120,7 +120,7 @@ versioning rows.
 | **Idempotency** | {business key and replay behavior} |
 | **Retry / timeout ownership** | {Temporal policy owner and service-side limits} |
 | **Versioning** | {workflow patch/version strategy or None} |
-| **Deep dive** | [workflows.md](./workflows.md#workflow-anchor) · `{deep-dive}.md` <!-- link it once named --> |
+| **Deep dive** | [workflows.md](./workflows.md#{workflow-anchor}) · `{deep-dive}.md` <!-- link it once named --> |
 
 ## Why it exists
 

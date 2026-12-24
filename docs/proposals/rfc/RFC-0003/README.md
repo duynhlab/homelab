@@ -1,5 +1,6 @@
 ---
 type: rfc
+summary: "The proposal defines who controls stock and how fulfillment should interpret inventory quantities."
 status: superseded
 scope: platform-wide
 created: "2026-06-26"

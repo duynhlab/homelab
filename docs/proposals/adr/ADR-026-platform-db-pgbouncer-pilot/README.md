@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "The platform selected a two-instance CloudNativePG PgBouncer pool for transaction pooling on platform-db."
 status: accepted
 decision_date: "2026-07-20"
 owners: "`duynhne`"

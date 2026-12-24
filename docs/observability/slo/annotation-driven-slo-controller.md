@@ -1,3 +1,7 @@
+---
+summary: "The design explores whether a controller could generate service objectives from Kubernetes annotations."
+---
+
 # Annotation-driven SLO controller
 
 > **Status**: Research/design document. Not implemented. Documented for future use when the platform scales beyond ~50 services or requires multi-team SLO ownership.

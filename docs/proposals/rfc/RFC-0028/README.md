@@ -1,5 +1,6 @@
 ---
 type: rfc
+summary: "The proposal adds three ClickHouse replicas and a Keeper quorum to protect telemetry against volume loss."
 status: accepted
 scope: infra
 research: "[./research.md](./research.md) — gate passed 2026-08-28"

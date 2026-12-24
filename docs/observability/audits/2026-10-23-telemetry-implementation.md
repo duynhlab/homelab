@@ -1,5 +1,6 @@
 ---
 type: audit
+summary: "The October implementation audit examines telemetry code, configuration, unit tests and isolated test results."
 ---
 
 # Telemetry implementation audit

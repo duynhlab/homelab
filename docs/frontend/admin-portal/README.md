@@ -1,3 +1,7 @@
+---
+summary: "Operators access the staff application on its own hostname through a dedicated Keycloak realm."
+---
+
 # Admin portal
 
 The operator surface. A separate browser application on a separate hostname,

@@ -18,8 +18,8 @@ _anchor_cache: dict[Path, set[str]] = {}
 
 def slug(heading: str) -> str:
     text = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", heading.strip())
-    text = re.sub(r"[`*_]", "", text).lower()
-    kept = [c for c in text if c.isalnum() or c in " -" or unicodedata.category(c).startswith("L")]
+    text = re.sub(r"[`*]", "", text).lower()  # GitHub keeps underscores
+    kept = [c for c in text if c.isalnum() or c in " -_" or unicodedata.category(c).startswith("L")]
     return "".join(kept).replace(" ", "-")
 
 

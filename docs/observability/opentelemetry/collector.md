@@ -1,3 +1,7 @@
+---
+summary: "The Collector accepts application telemetry at one OTLP endpoint and routes signals through processing pipelines."
+---
+
 # OpenTelemetry Collector
 
 > The **otel-collector** is the single door all application telemetry walks

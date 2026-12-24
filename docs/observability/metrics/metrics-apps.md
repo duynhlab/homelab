@@ -1,3 +1,7 @@
+---
+summary: "Request rate, error and duration metrics describe the behavior of deployed Go services."
+---
+
 # Application metrics (RED)
 
 The **application layer** of the metrics pillar: the RED signals (Rate, Errors,

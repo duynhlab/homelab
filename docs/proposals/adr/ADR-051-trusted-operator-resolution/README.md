@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "Operators make resolution decisions and the owning service records an audit trail."
 status: accepted
 decision_date: "2026-08-14"
 owners: "`platform`"

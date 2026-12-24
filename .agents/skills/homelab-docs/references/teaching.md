@@ -51,7 +51,7 @@ same shape, in this order:
    `<!-- example-policy: ephemeral -->` or `review-only` marker on the line
    before the fence.
 3. **Output**: a separate `text` fence with the real, abbreviated output, and
-   the environment and date it was observed (the quick-facts Evidence context
+   the environment and date it was observed (the frontmatter `evidence_context`
    row, or a line beside the fence).
 4. **What to notice**: the field or line that carries the result, what its
    value means, and the tempting wrong reading when there is one.

@@ -1,5 +1,6 @@
 ---
 type: research
+summary: "The research investigates how to correlate application signals and query ClickHouse during incidents."
 rfc: RFC-0031
 status: researching
 status_note: "→ gate passed with provisional RFC"

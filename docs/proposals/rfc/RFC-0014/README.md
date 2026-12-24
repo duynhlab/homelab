@@ -1,5 +1,6 @@
 ---
 type: rfc
+summary: "The proposal moves services and the order worker to OTLP push for metrics, logs and traces."
 status: "implemented (live-cluster drill pending)"
 scope: platform-wide
 created: "2026-07-08"

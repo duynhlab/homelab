@@ -1,5 +1,6 @@
 ---
 type: how-to
+summary: "Platform work is organized through GitHub issues and a private project."
 audience: "Platform owner, contributors, and agents"
 prerequisites: "Repository access; Projects access for board updates"
 environment: "GitHub organization `duynhlab`; no cluster mutation"

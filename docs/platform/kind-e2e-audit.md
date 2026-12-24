@@ -1,3 +1,7 @@
+---
+summary: "The cluster audit checks what Flux delivers to a freshly created Kind cluster."
+---
+
 # Kind E2E audit
 
 The cluster gate: the runbook that proves Flux delivered what the manifests

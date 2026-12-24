@@ -1,3 +1,7 @@
+---
+summary: "The reference collection compares database tools and preserves material on the retired Zalando operator."
+---
+
 # Database reference
 
 Comparisons and retired operator material live here. Nothing in this directory

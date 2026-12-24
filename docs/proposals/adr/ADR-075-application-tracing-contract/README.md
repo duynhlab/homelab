@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "Trace sampling starts at the edge and respects the sampling decision of a remote parent."
 status: accepted
 decision_date: "2026-09-17"
 owners: "`duynhne`"

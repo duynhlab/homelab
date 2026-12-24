@@ -1,5 +1,6 @@
 ---
 type: how-to
+summary: "Go service changes must pass CI tests, linting and quality checks before merge."
 applies_to: "The 11 Go services. The React SPAs call the same `check.yml` with `language: node`: `npm run build` in `Test`, `npm run lint` in `Lint`, no unit tests or coverage yet"
 unit_tests: "`go test -race -coverprofile=coverage.out ./...` — stdlib `testing`, table-driven, hand-written mocks"
 integration_tests: "`//go:build integration`, testcontainers PostgreSQL, `./internal/core/repository/...`"

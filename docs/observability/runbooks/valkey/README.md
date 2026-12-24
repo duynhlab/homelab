@@ -1,3 +1,7 @@
+---
+summary: "The cache index links alerts for the single Valkey node in cache-system to troubleshooting procedures."
+---
+
 # Valkey alert runbooks
 
 Per-alert investigation guides for the platform's only cache — the single-node

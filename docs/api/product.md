@@ -1,3 +1,7 @@
+---
+summary: "Product owns catalog prices and uses Valkey to cache browsing requests."
+---
+
 # Product service API
 
 Product turns a raw catalog table into the platform's price authority: browsing

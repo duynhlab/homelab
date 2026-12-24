@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "The shared Temporal client registers the OpenTelemetry v2 plugin when it connects."
 status: accepted
 decision_date: "2026-08-27"
 owners: "`duynhne`"

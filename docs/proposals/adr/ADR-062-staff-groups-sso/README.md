@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "Infrastructure tools authorize staff using the groups claim in Keycloak staff realm tokens."
 status: accepted
 decision_date: "2026-08-26"
 owners: "`duynhne`"

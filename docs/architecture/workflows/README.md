@@ -1,5 +1,6 @@
 ---
 type: diagrams
+summary: "Diagrams show how Temporal workers receive tasks, scale and roll out a release."
 ---
 
 # Workflow architecture diagrams

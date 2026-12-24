@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "Application repositories promote changes through protected dev and main branches with an optional UAT branch."
 status: accepted
 decision_date: "2026-12-17"
 owners: "`duynhne`"

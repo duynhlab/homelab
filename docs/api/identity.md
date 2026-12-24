@@ -1,3 +1,7 @@
+---
+summary: "Services and workers verify tokens against the appropriate Keycloak realm at defined trust boundaries."
+---
+
 # Identity and tokens
 
 The verification contract every service and worker follows — two Keycloak realms, where a token is checked and by whom, the claim that becomes `user_id`, and the `OIDC_*` env pair that decides whether a pod can verify anything at all.

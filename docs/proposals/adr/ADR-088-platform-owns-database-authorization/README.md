@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "The platform manages application database roles and object privileges centrally."
 status: accepted
 decision_date: "2026-10-12"
 owners: "`platform`"

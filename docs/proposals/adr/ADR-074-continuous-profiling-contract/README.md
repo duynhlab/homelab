@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "Processes configure profiling through obsx.SetupProfiling using shared service and environment labels."
 status: accepted
 decision_date: "2026-09-17"
 owners: "`duynhne`"

@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "The platform chose the official Temporal chart and Worker Versioning for workflow releases."
 status: accepted
 decision_date: "2026-07-28"
 related_rfc: "[RFC-0021](../../rfc/RFC-0021/)"

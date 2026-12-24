@@ -1,3 +1,7 @@
+---
+summary: "The archive preserves the earlier microservices dashboard layout for historical reference."
+---
+
 # Historical microservices dashboard reference
 
 > **Historical reference, archived 2026-10-23.** The content below describes the

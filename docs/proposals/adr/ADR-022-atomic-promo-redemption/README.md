@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "Checkout records promo redemption transactionally before the confirmation attempt marker and skips it on retries with that marker."
 status: accepted
 decision_date: "2026-07-13"
 related_rfc: "[RFC-0015](../../rfc/RFC-0015/)"

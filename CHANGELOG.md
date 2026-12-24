@@ -175,6 +175,12 @@ Skeleton (copy what you need):
 
 #### Docs
 
+- **Page metadata is frontmatter, titles are plain** — the attribute table at the
+  top of runbooks, design records and learning chapters is now YAML
+  frontmatter with a `summary` on every page, so the docs site and the MCP
+  index of `duynhlab/knowledge-base` read type, status and severity as data.
+  Titles name the subject in sentence case; diagram embeds are Markdown
+  images. `scripts/docs-check.sh` checks the frontmatter shape.
 - **No hub around a single page.** `homelab-docs` 1.3.2 adds the rule: a
   subsystem with one doc lives in `docs/api/<subsystem>.md` with its Design
   record on top; an area directory opens only when it holds several docs.

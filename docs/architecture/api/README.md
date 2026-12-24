@@ -1,5 +1,6 @@
 ---
 type: diagrams
+summary: "Diagrams trace browser requests through the gateway to backend services."
 ---
 
 # API architecture diagrams

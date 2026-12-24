@@ -1,3 +1,7 @@
+---
+summary: "Database investigations cover CloudNativePG rules, custom PostgreSQL signals and operator health."
+---
+
 # PostgreSQL alert runbooks
 
 Per-alert investigation guides for CloudNativePG chart rules, homelab deep-signal

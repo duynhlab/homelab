@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "Cart exposes a read-only gRPC method that returns a user's basket snapshot to checkout."
 status: accepted
 decision_date: "2026-07-12"
 related_rfc: "[RFC-0015](../../rfc/RFC-0015/)"

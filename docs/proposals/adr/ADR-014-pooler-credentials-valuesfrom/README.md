@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "The earlier pooler design sourced service passwords from Secrets through Helm valuesFrom entries."
 status: "superseded by [adr-025](../adr-025-pgdog-passthrough-dynamic-db-creds/)"
 decision_date: "2026-07-08"
 related_rfc: "[RFC-0012](../../rfc/RFC-0012/)"

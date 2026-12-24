@@ -1,5 +1,6 @@
 ---
 type: rfc
+summary: "The proposal combines auth, shared and Temporal databases in a three-instance CloudNativePG cluster."
 status: implemented
 scope: infra
 created: "2026-07-17"

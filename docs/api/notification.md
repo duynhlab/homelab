@@ -1,3 +1,7 @@
+---
+summary: "Notification records email and SMS attempts and exposes a user inbox."
+---
+
 # Notification service API
 
 Notification turns machine events into a user-visible inbox: it records every

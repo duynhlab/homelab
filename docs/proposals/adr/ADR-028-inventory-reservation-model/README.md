@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "Inventory tracks on-hand, reserved and safety stock in one row per SKU and warehouse."
 status: accepted
 decision_date: "2026-07-24"
 related_rfc: "[RFC-0021](../../rfc/RFC-0021/)"

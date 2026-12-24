@@ -1,5 +1,6 @@
 ---
 type: adr
+summary: "The team chose to test standalone Envoy Gateway in Compose with Kind as the fallback for end-to-end checks."
 status: accepted
 decision_date: "2026-08-11"
 owners: "`duynhne`"

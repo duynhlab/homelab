@@ -13,10 +13,15 @@ local_stack: "not present — compose runs no KEDA"
 
 ## Meaning
 
-A trigger on one `ScaledObject` has returned an error on every poll for five
-minutes. Here the only trigger type is `temporal`, so the failing call is
-`DescribeWorkerDeploymentVersion` against `temporal-frontend.temporal.svc:7233` for
-one worker version's task queue. While the trigger errors, KEDA keeps that
+The five-minute error rate for a KEDA trigger has stayed above zero for five
+minutes. The counter counts failed metric fetches of one trigger on one
+`ScaledObject`; the rule fires on any sustained error and does not mean every
+poll failed. A `ScaledObject` that fails to reconcile is the other alert,
+[KedaScaledObjectErrors](KedaScaledObjectErrors.md).
+
+Here the only trigger type is `temporal`, so the failing call is
+`DescribeWorkerDeploymentVersion` against `temporal-frontend.temporal.svc:7233`
+for one worker version's task queue. While the trigger errors, KEDA keeps that
 version at its last replica count; the backlog it should drain is invisible.
 
 Labels tell you where: `exported_namespace` (order / checkout), `scaledObject`
@@ -24,11 +29,24 @@ Labels tell you where: `exported_namespace` (order / checkout), `scaledObject`
 
 ## Impact
 
-One worker version stops following load. If it is the Current version, the
-queue grows and `TemporalTaskQueueBacklogGrowing` follows; if it is a draining
-version, nothing visible happens (it sits at `minReplicaCount: 1` anyway) and
-the alert is mostly telling you a build id the server no longer knows is still
-being polled.
+One worker version stops following load. Which version decides the cost
+(`kubectl -n "$NS" get wd -o wide` names the Current one):
+
+- **Current version:** the queue grows and `TemporalTaskQueueBacklogGrowing`
+  follows.
+- **Draining version:** nothing visible happens (it sits at
+  `minReplicaCount: 1` anyway). The alert is mostly saying that a build id the
+  server no longer knows is still being polled.
+
+## Safety
+
+Every command in Diagnosis reads, except the reachability probe, which starts a
+short-lived `busybox` pod in the `keda` namespace and removes it on exit.
+Confirm the context first:
+
+```bash
+kubectl config current-context
+```
 
 ## Diagnosis
 
@@ -36,17 +54,17 @@ being polled.
 
 ```promql
 # The alert expr
-sum by (exported_namespace, scaledObject, scaler) (rate(keda_scaler_detail_errors_total[5m]))
+sum by (exported_namespace, scaledObject, scaler) (rate(keda_scaler_detail_errors_total[5m])) > 0
 
-# Is it every scaler (frontend / network) or one (bad metadata for one version)
+# Drill-down: every scaler (frontend or network) or one (bad metadata for one version)
 count by (scaler) (rate(keda_scaler_detail_errors_total[5m]) > 0)
 
-# Latency of the calls that do succeed
+# Drill-down: latency of the calls that do succeed
 max by (scaler, scaledObject) (keda_scaler_metrics_latency_seconds{exported_namespace=~"order|checkout"})
 # (a GAUGE of the last fetch, not a histogram — keda_scaler_metrics_latency_seconds_bucket
 #  does not exist; verified against pkg/metricscollector/prommetrics.go at v2.20.2)
 
-# Is the frontend itself unhappy
+# Drill-down: is the frontend itself unhappy
 sum(rate(service_error_with_type{job=~".*temporal.*"}[5m]))
 ```
 
@@ -58,9 +76,14 @@ sum(rate(service_error_with_type{job=~".*temporal.*"}[5m]))
 
 ### kubectl / logs
 
+Set the variables from the alert labels first: `exported_namespace` and
+`scaledObject`. `WD` is the worker deployment the object belongs to,
+`order-fulfillment` or `checkout-abandon`.
+
 ```bash
-NS=order                                         # or checkout
-SO=<scaledObject from the alert>
+NS="${NS:?set NS to the alert's exported_namespace (order or checkout)}"
+SO="${SO:?set SO to the alert's scaledObject label}"
+WD="${WD:?set WD to order-fulfillment or checkout-abandon}"
 
 # Conditions: Ready=False carries the trigger's error text
 kubectl -n "$NS" describe scaledobject "$SO" | sed -n '/Conditions/,/Events/p'
@@ -72,7 +95,7 @@ kubectl -n "$NS" get scaledobject "$SO" -o jsonpath='{.spec.triggers[0].metadata
 kubectl -n "$NS" get wd -o wide
 POD=$(kubectl get pods -n temporal -o name | grep admintools | head -1)
 kubectl exec -n temporal ${POD#pod/} -- temporal worker deployment describe \
-  --name "$NS/<worker-deployment>" --namespace mop
+  --name "$NS/$WD" --namespace mop
 
 # The operator's own words
 kubectl -n keda logs deploy/keda-operator --since=15m | grep -i -E "temporal|error" | tail -30
@@ -83,35 +106,34 @@ kubectl -n keda run probe --rm -it --restart=Never --image=busybox:1.37 -- \
   nc -zv temporal-frontend.temporal.svc.cluster.local 7233
 ```
 
-Read the results as:
-
-1. **Every scaler errors, frontend unreachable** — network or the frontend
-   Service; `TemporalServerDown` or `TemporalServiceErrorRateHigh` usually
-   co-fires.
-2. **One scaler errors with "build id not found" / "deployment not found"** —
-   the version was deleted on the server side but its `ScaledObject` copy is
-   still there. The controller removes the copy with the Deployment
-   (`deleteDelay` 24h); until then the poll fails harmlessly. Confirm with
-   `kubectl -n "$NS" get wrt -o yaml` (per-version apply status).
-3. **Metadata wrong** — `workerDeploymentName` / `workerDeploymentBuildId` /
-   `namespace` empty or hardcoded. Empty means the controller did not inject
-   (template missing the `""` sentinel keys); hardcoded means the webhook was
-   bypassed. Fix the template, never the rendered object.
-4. **Resource exhausted / rate limited** — the frontend's 50 RPS per-namespace
-   budget. Two scalers at 15 s cannot reach it; something else is calling the
-   API.
+| Observation | Confirm | Next step |
+|---|---|---|
+| **Frontend unreachable:** every scaler errors | Network or the frontend Service; `TemporalServerDown` or `TemporalServiceErrorRateHigh` usually co-fires | Mitigation 1 |
+| **Unknown build id:** one scaler errors with "build id not found" or "deployment not found" | The version was deleted on the server but its `ScaledObject` copy is still there. The controller removes the copy with the Deployment (`deleteDelay` 24h); until then the poll fails harmlessly. `kubectl -n "$NS" get wrt -o yaml` shows the per-version apply status | Mitigation 2 |
+| **Wrong trigger metadata:** `workerDeploymentName`, `workerDeploymentBuildId` or `namespace` is empty or hardcoded | Empty means the controller did not inject (the template is missing the `""` sentinel keys); hardcoded means the webhook was bypassed | Mitigation 3 |
+| **Rate limited:** resource exhausted | The frontend's 50 RPS per-namespace budget. Two scalers at 15 s cannot reach it; something else is calling the API | Mitigation 4 |
 
 ## Mitigation
 
-1. Shape 1 → fix the frontend first; the scaler recovers on its next poll.
-2. Shape 2 → nothing, unless the copy outlives its Deployment: then
+1. **Frontend unreachable.** Fix the frontend first; the scaler recovers on its
+   next poll.
+2. **Unknown build id.** Nothing, unless the copy outlives its Deployment: then
    `kubectl -n "$NS" get wrt -o yaml` and check the controller logs for the
    failed delete.
-3. Shape 3 → edit `kubernetes/apps/<worker-deployment>-scaler.yaml` by PR; the
-   controller re-renders every version's `ScaledObject`.
-4. Shape 4 → find the other caller before touching KEDA's `pollingInterval`.
-5. Do not `kubectl delete scaledobject` to clear the error — the controller
+3. **Wrong trigger metadata.** Edit
+   `kubernetes/apps/<worker-deployment>-scaler.yaml` by PR; the controller
+   re-renders every version's `ScaledObject`. Fix the template, never the
+   rendered object.
+4. **Rate limited.** Find the other caller before touching KEDA's
+   `pollingInterval`.
+5. Do not `kubectl delete scaledobject` to clear the error: the controller
    re-applies it within a reconcile and the HPA history is lost.
+
+## Recovery validation
+
+The alert expression returns nothing for two evaluation intervals (the group
+evaluates every minute), and the `ScaledObject` reports `Ready=True` in
+`kubectl -n "$NS" describe scaledobject "$SO"`.
 
 ## Escalation
 

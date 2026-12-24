@@ -4,17 +4,23 @@ summary: "The KEDA index links worker autoscaling alerts to diagnostic procedure
 
 # KEDA alert runbooks
 
-Per-alert investigation guides for KEDA, the autoscaler
-[ADR-055](../../../proposals/adr/ADR-055-keda-worker-autoscaling/) installed to
-size both Temporal workers from task-queue backlog. Four rules, all about
-KEDA's own health: the operator being scraped, the external-metrics adapter
-being scraped, a trigger failing its metric fetch, and a `ScaledObject` failing
-to reconcile. The first two are separate on purpose — the operator publishes
-every `keda_*` series while the adapter serves `external.metrics.k8s.io`, so the
-adapter can die with the operator perfectly healthy and scaling still stops. What the scaler *does* to the
-workers is alerted on the Temporal side
-(`TemporalTaskQueueBacklogGrowing`, `TemporalScheduleToStartLatencyHigh` —
-[runbooks/temporal/](../temporal/README.md)). One file per alert name.
+Runbooks for KEDA's own health. KEDA sizes both Temporal workers from
+task-queue backlog ([ADR-055](../../../proposals/adr/ADR-055-keda-worker-autoscaling/)).
+What the scaler does to the workers is alerted on the Temporal side
+(`TemporalTaskQueueBacklogGrowing`, `TemporalScheduleToStartLatencyHigh`,
+[runbooks/temporal/](../temporal/README.md)).
+
+| Symptom | Check first | Runbook |
+|---|---|---|
+| No `ScaledObject` is evaluated; no `keda_*` series arrive | `up` for the operator job, `absent(keda_build_info)` | [KedaOperatorDown](KedaOperatorDown.md) |
+| HPAs report `ScalingActive=False` while the operator is healthy | `up` for the metrics-apiserver job: it serves `external.metrics.k8s.io` | [KedaMetricsApiServerDown](KedaMetricsApiServerDown.md) |
+| One worker version stops following its backlog; the trigger's fetch fails | `Ready` condition on the `ScaledObject`: it carries the trigger's error text | [KedaScalerErrors](KedaScalerErrors.md) |
+| A `ScaledObject` does not reconcile: target gone, HPA rejected or object paused | `scaleTargetRef` against the Deployments that exist | [KedaScaledObjectErrors](KedaScaledObjectErrors.md) |
+
+The operator and the adapter are separate on purpose: the operator publishes
+every `keda_*` series while the adapter serves the external metrics API, so the
+adapter can die with the operator healthy and scaling still stops. Severity
+and status of each alert are in its runbook's frontmatter.
 
 | Quick facts | |
 |---|---|
@@ -25,18 +31,8 @@ workers is alerted on the Temporal side
 | Scaler templates | [`apps/order-fulfillment-scaler.yaml`](../../../../kubernetes/apps/order-fulfillment-scaler.yaml), [`apps/checkout-abandon-scaler.yaml`](../../../../kubernetes/apps/checkout-abandon-scaler.yaml) |
 | Template | [`_TEMPLATE.md`](../_TEMPLATE.md) |
 
-## Index
-
-| Alert | Sev | Source | Status | Runbook |
-|-------|-----|--------|--------|---------|
-| KedaOperatorDown | critical | keda/alerts | active | [KedaOperatorDown.md](KedaOperatorDown.md) |
-| KedaMetricsApiServerDown | critical | keda/alerts | active | [KedaMetricsApiServerDown](KedaMetricsApiServerDown.md) |
-| KedaScalerErrors | warning | keda/alerts | active | [KedaScalerErrors.md](KedaScalerErrors.md) |
-| KedaScaledObjectErrors | warning | keda/alerts | active | [KedaScaledObjectErrors.md](KedaScaledObjectErrors.md) |
-
 ## Domain specifics
 
-- **Extra quick-facts rows:** none beyond the standard template set.
 - **Metric names are KEDA 2.20's.** `keda_scaler_detail_errors_total` is the
   per-scaler error counter; `keda_scaler_errors_total` does not exist, and the
   chart's own values example still cites a pre-2.x name. Check
@@ -56,8 +52,3 @@ workers is alerted on the Temporal side
   long and how wide.
 - **Local-stack:** none of these alerts exist on the compose stack — it runs no
   KEDA — so every runbook carries the same "not present" row.
-
-## Template
-
-Every runbook here follows [`_TEMPLATE.md`](../_TEMPLATE.md): quick facts →
-Meaning → Impact → Diagnosis → Mitigation → Escalation (→ Related).

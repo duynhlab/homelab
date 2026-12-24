@@ -13,7 +13,8 @@ local_stack: "not present — compose runs no KEDA"
 
 ## Meaning
 
-The KEDA **external-metrics adapter** has been unreachable for five minutes.
+For five minutes, a KEDA **external-metrics adapter** scrape has reported
+`up == 0`, or no matching `up` series has existed.
 
 KEDA is two processes, and this is the one that is easy to forget. The operator
 (`keda-operator`) watches `ScaledObject`s, evaluates the triggers, and owns every
@@ -46,7 +47,11 @@ fail, and an unavailable APIService can slow API discovery for other clients.
 ### PromQL
 
 ```promql
-# The alert expr, both halves. The absent() half is load-bearing: scaling the
+# Alert expr
+up{job=~".*keda.*metrics-apiserver.*"} == 0
+or absent(up{job=~".*keda.*metrics-apiserver.*"})
+
+# Check both halves separately. The absent() half is load-bearing: scaling the
 # Deployment to 0 removes the Service endpoint, so the target disappears and `up`
 # is ABSENT rather than 0 — measured on Kind 2026-09-05, where `== 0` alone
 # matched nothing while the HPA was already reporting ScalingActive=False.
@@ -94,7 +99,7 @@ kubectl -n checkout describe hpa   # look for FailedGetExternalMetric / ScalingA
 | APIService certificate expired or not yet issued | `kubectl get apiservice v1beta1.external.metrics.k8s.io` shows `FailedDiscoveryCheck` | The chart self-generates its serving cert; delete the pod to re-issue, then re-check |
 | Scheduling failure after a node reclaim | Pod `Pending` | Kind has been CPU-starved before — check node allocatable |
 
-## Resolution
+## Mitigation
 
 1. Confirm the contrast above (operator up, adapter down). If **both** are down,
    work [`KedaOperatorDown`](KedaOperatorDown.md) instead — it is the wider fault.
@@ -106,11 +111,14 @@ kubectl -n checkout describe hpa   # look for FailedGetExternalMetric / ScalingA
    absent from the `WorkerDeployment`), nothing writes it back. The
    `WorkerResourceTemplate` will re-render the `ScaledObject` on the next
    reconcile anyway.
-4. If the adapter is genuinely unrecoverable and a burst is in progress, the
-   manual bridge is `kubectl -n <ns> scale deploy <versioned-deployment>
-   --replicas=N`. The HPA will take the value back the moment the adapter
-   returns; record it in the incident notes so the change is not mistaken for
-   drift.
+
+## Escalation
+
+If the adapter is genuinely unrecoverable and a burst is in progress, the
+manual bridge is `kubectl -n <ns> scale deploy <versioned-deployment>
+--replicas=N`. The HPA will take the value back the moment the adapter
+returns; record it in the incident notes so the change is not mistaken for
+drift.
 
 ## Related
 

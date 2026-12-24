@@ -56,7 +56,7 @@ histogram_quantile(0.95, sum by (app, le)
 ### kubectl / logs
 
 ```bash
-APP=<app label>; NS=<namespace label>
+APP="${APP:?set APP to the alert app label}"; NS="${NS:?set NS to the alert namespace label}"
 kubectl -n "$NS" get pods -l app.kubernetes.io/name="$APP"          # replica count vs usual
 kubectl -n "$NS" logs deploy/"$APP" --since=15m | grep -i "acquire\|timeout"
 ```

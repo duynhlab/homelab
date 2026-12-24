@@ -41,8 +41,10 @@ kubectl describe rs -n $NAMESPACE $(kubectl get rs -n $NAMESPACE -l app.kubernet
 
 ```promql
 # Alert expr
-kube_deployment_spec_replicas
-!= kube_deployment_status_replicas_ready
+label_replace(
+  kube_deployment_spec_replicas
+  != kube_deployment_status_replicas_ready,
+"namespace", "$1", "exported_namespace", "(.+)")
 
 # Verify mismatch
 kube_deployment_spec_replicas{namespace="$NAMESPACE", deployment="$DEPLOYMENT"}

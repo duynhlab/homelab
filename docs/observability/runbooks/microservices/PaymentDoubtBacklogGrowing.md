@@ -9,12 +9,11 @@ metrics: "`payment_doubt_open`, `payment_provider_unknown_total`, `payment_attem
 # PaymentDoubtBacklogGrowing
 
 ## Meaning
-More than ten provider round-trips have been unanswered for half an hour. No
-single one is old enough to page yet — that is
-[PaymentDoubtStale](PaymentDoubtStale.md) — but the set is not draining.
+The maximum count of unresolved provider round-trips has stayed above ten for half an hour.
+[PaymentDoubtStale](PaymentDoubtStale.md) pages separately on age.
 
 Doubt is created by `payment_provider_unknown_total` and settled by
-`payment_attempt_resolution_total`. A standing backlog means the first rate
+`payment_attempt_resolution_total`. A growing backlog means the first rate
 exceeds the second.
 
 ## Impact
@@ -44,9 +43,13 @@ histogram_quantile(0.95, sum by (le, op, outcome) (
 | creation high, resolution ~0 | The provider is down. Resolution has nothing to learn. |
 | creation ~0, resolution ~0, backlog flat | The sweep is not running — check the payment pod's job logs for `Resolve unknown provider outcomes`. |
 
-## Recovery
+## Mitigation
 Usually none from our side: the mechanism is doing what it was built to do
-while an upstream is unhealthy. Act when the backlog stops draining after the
+while an upstream is unhealthy.
+
+## Escalation
+
+Act when the backlog stops draining after the
 provider recovers — that points at the sweep, not the provider.
 
 ## Prevention

@@ -13,12 +13,16 @@ local_stack: "not present — no Altinity table exporter"
 Retention can stop while inserts and queries remain healthy; this alert makes
 the 90-day OTel TTL an observable lifecycle invariant.
 
-## Meaning and impact
+## Meaning
 
-One OTel table retains more daily partitions than its 90-day DELETE TTL allows
-after boundary and merge-scheduling headroom. Ingestion may remain healthy while
-hot and cold storage grows without bound. The rule filters `active="1"` and
+An OTel table has exceeded 93 active daily partitions for six hours.
+That exceeds the 90-day DELETE TTL even with boundary and merge-scheduling
+headroom. The rule filters `active="1"` and
 takes the maximum across replicas; inactive historical parts must not be added.
+
+## Impact
+
+Ingestion may remain healthy while hot and cold storage grows without bound.
 
 ## Diagnosis
 
@@ -35,7 +39,7 @@ max by (database, table) (
 Authenticate interactively so the password is not exposed in shell history:
 
 ```bash
-POD="<clickhouse-replica-pod>"
+POD="${POD:?set POD to a ClickHouse replica pod for the alerted database and table}"
 kubectl -n monitoring exec -it "$POD" -- clickhouse-client --ask-password
 ```
 

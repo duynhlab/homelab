@@ -58,7 +58,10 @@ impact is conditional ("only during a deploy", "only if X co-fires").
 ### PromQL
 
 ```promql
-# The alert expr verbatim, then the drill-down queries that localize the cause
+# The alert expr
+<the rule's expr, comparison included: scripts/docs-alertcheck.py compares it>
+
+# Drill-down: one query per question that localizes the cause
 ```
 
 ### Grafana
@@ -68,7 +71,9 @@ impact is conditional ("only during a deploy", "only if X co-fires").
 ### kubectl / logs
 
 ```bash
-# Export identifiers from the alert labels FIRST, then the commands.
+# Identifiers from the alert labels first, failing fast when unset:
+NS="${NS:?set NS to the alert's namespace label}"
+# then the commands.
 ```
 
 ### VictoriaLogs / traces

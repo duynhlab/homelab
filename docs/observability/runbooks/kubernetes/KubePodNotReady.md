@@ -13,8 +13,8 @@ local_stack: "not present — no Kubernetes in the compose stack"
 
 ## Meaning
 
-Pod stuck in Pending/Unknown state for 15 minutes. The pod never started
-running at all — it is waiting on scheduling, storage, or an image, which is a
+Pod stuck in Pending/Unknown state for 15 minutes. A Pending pod may be
+waiting on scheduling, storage, or an image, which is a
 different failure class from a crash.
 
 ## Impact
@@ -48,9 +48,13 @@ kubectl get pvc -n $NAMESPACE
 
 ```promql
 # Alert expr
-sum by (namespace, pod) (
-  max by (namespace, pod) (kube_pod_status_phase{phase=~"Pending|Unknown"})
-) > 0
+# Grouping by namespace/pod here used to collapse every pending pod
+# into ONE series keyed to the kube-state-metrics pod (KSM label
+# collision, see above): group by the exported identity instead.
+label_replace(label_replace(
+  max by (exported_namespace, exported_pod) (kube_pod_status_phase{phase=~"Pending|Unknown"}) > 0,
+"namespace", "$1", "exported_namespace", "(.+)"),
+"pod", "$1", "exported_pod", "(.+)")
 ```
 
 ## Mitigation

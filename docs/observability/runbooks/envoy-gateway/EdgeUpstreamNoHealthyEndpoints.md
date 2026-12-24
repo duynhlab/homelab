@@ -38,9 +38,12 @@ load the storefront.
 ### PromQL
 
 ```promql
-# The alert expr, then how many endpoints Envoy expects
+# Alert expr
 sum by (envoy_cluster_name) (envoy_cluster_membership_healthy{job="envoy-gateway"}) == 0
-  and sum by (envoy_cluster_name) (envoy_cluster_membership_total{job="envoy-gateway"}) > 0
+and
+sum by (envoy_cluster_name) (envoy_cluster_membership_total{job="envoy-gateway"}) > 0
+
+# How many endpoints Envoy expects
 sum by (envoy_cluster_name) (envoy_cluster_membership_total{job="envoy-gateway"})
 
 # Active health check vs passive ejection — which mechanism took them out
@@ -55,9 +58,9 @@ edge_cluster:rq_5xx:rate5m
 
 ```bash
 # From envoy_cluster_name=httproute/<ns>/<route>/rule/<n>
-NS=<ns>; ROUTE=<route>
+NS="${NS:?set NS to the HTTPRoute namespace from the alert envoy_cluster_name}"; ROUTE="${ROUTE:?set ROUTE to the HTTPRoute name from the alert envoy_cluster_name}"
 kubectl -n "$NS" get httproute "$ROUTE" -o jsonpath='{.spec.rules[*].backendRefs[*].name}'; echo
-SVC=<backend service from the line above>
+SVC="${SVC:?set SVC to the backend service from the HTTPRoute identified by envoy_cluster_name}"
 kubectl -n "$NS" get endpointslice -l kubernetes.io/service-name="$SVC"
 kubectl -n "$NS" get pods -l app.kubernetes.io/name="$SVC" -o wide
 kubectl -n "$NS" logs -l app.kubernetes.io/name="$SVC" --tail=100

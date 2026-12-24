@@ -2,18 +2,28 @@
 type: runbook
 severity: warning
 signal: "non-`OK` share of `rpc_server_call_duration_seconds_count{app=\"inventory\"}` > 5% for 10m"
-meaning: "More than one in twenty inbound gRPC calls to inventory is answered with a non-`OK` status"
 ---
 
 # InventoryGrpcErrorRatio
 
-## Read this before escalating
+## Meaning
+
+For 10 minutes, more than 5% of inbound `inventory.v1.InventoryService`
+gRPC calls have returned non-`OK` status, measured over rolling five-minute windows.
 
 **A non-`OK` status here is not automatically a fault.** Inventory answers a
 genuine stock shortage with `FailedPrecondition`, and an unknown SKU with
 `FailedPrecondition` + `SKU_NOT_FOUND` — both are *correct* answers that count
 against this ratio. A promotion that sells out will push this alert past 5%
 while the service is perfectly healthy.
+
+## Impact
+
+Checkout answers 503 when inventory is unavailable, so
+a real fault surfaces to shoppers as "try again" — confirm with
+`CheckoutAvailabilityErrors`.
+
+## Diagnosis
 
 So the first job is classification, not mitigation:
 
@@ -27,8 +37,6 @@ sum by (outcome) (rate(inventory_reservation_total[5m]))
 | `conflict` | idempotent replays — check whether a caller is retrying too aggressively. |
 | `unknown_sku` | data gap; [`InventoryReserveUnknownSKU`](InventoryReserveUnknownSKU.md) pages separately and is the alert to work. |
 | `error` | infra/logic fault; work [`InventoryReservationInfraErrors`](InventoryReservationInfraErrors.md). |
-
-## Diagnosis
 
 1. **Which method?** Drop the `sum` to see the split — a ratio driven by
    `CheckAvailability` (a read) means something different from one driven by
@@ -45,14 +53,15 @@ sum by (outcome) (rate(inventory_reservation_total[5m]))
    the `DBClient*` alerts, and inventory's own logs. Inventory has no
    downstream service calls, so a fault is either its own process or Postgres.
 4. **Callers.** Order (saga activities) and checkout (fail-closed availability)
-   are the only callers. Checkout answers 503 when inventory is unavailable, so
-   a real fault surfaces to shoppers as "try again" — confirm with
-   `CheckoutAvailabilityErrors`.
+   are the only callers.
 
 ## Mitigation
 
 - **Business shortage:** no platform action. If it is sustained, the finding
   belongs to the catalog/procurement side, not on-call.
+
+## Escalation
+
 - **Real fault:** treat the underlying alert (`InventoryReservationInfraErrors`,
   the CNPG alerts, or `MicroserviceDown`) as the incident — this ratio is a
   symptom view, not a root cause.

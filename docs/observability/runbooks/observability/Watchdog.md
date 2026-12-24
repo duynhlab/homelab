@@ -21,7 +21,7 @@ Because it always fires, its presence at the receiving end proves the entire
 pipeline works: vmalert evaluated a rule, sent it to Alertmanager, and
 Alertmanager routed it. Its absence proves one of those links is broken.
 
-## Impact of its absence
+## Impact
 
 If Watchdog stops arriving, **assume every other alert is also not arriving.**
 The platform has no other way to detect that, because every other detection
@@ -32,7 +32,9 @@ That covers exactly the failure
 [VMAlertAlertmanagerErrors](../victoriametrics/VMAlertAlertmanagerErrors.md)
 describes and cannot itself report.
 
-## Diagnosis — when it goes missing
+## Diagnosis
+
+### When it goes missing
 
 Walk the pipeline in order; each step tells you whether to continue:
 

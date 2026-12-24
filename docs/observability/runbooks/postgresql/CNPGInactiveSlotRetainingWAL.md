@@ -86,7 +86,7 @@ archive-recover, and **it will never self-heal** — the loop
 stays `Ready` the whole time, because `hot_standby` answers queries fine; only
 this alert and the lag alert reveal it.
 
-## Resolution
+## Mitigation
 
 For a diverged standby, the instance must be re-cloned. CNPG will rebuild it from
 the primary when its PVC and pod are removed:
@@ -96,6 +96,8 @@ kubectl delete pvc -n "$NS" "$STANDBY" && kubectl delete pod -n "$NS" "$STANDBY"
 ```
 
 Once it rejoins, the slot goes active and the retained WAL is released.
+
+## Escalation
 
 **Do not drop the slot to make the alert stop.** The slot is what lets the
 standby catch up; dropping it forfeits that and the standby then needs a rebuild

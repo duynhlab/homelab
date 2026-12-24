@@ -52,16 +52,19 @@ Three causes, distinguishable from the row:
 | Sweep failures counted for the same operation | The row will not load, or the refund has no key. See [PaymentDoubtSweepFailing](PaymentDoubtSweepFailing.md). |
 | Neither | The provider is still not answering. Check `payment_provider_unknown_total` and the provider's own health. |
 
-## Recovery
+## Mitigation
 1. **Ask the provider yourself** for the reference in `provider_ref` (or, for
    an authorize with none, search the provider by amount and time window).
 2. **Drive the answer through the service, not through SQL.** Any operation on
    the payment resolves it first — a `Capture`/`Void` retry, or a refund retry
    under the original key. That path posts the ledger legs and closes the
    attempt; hand-edited rows do neither.
-3. Only if the service cannot reach the provider at all, record the operator
-   decision and open an incident — do **not** flip `payments.status` by hand
-   while the ledger says otherwise.
+
+## Escalation
+
+Only if the service cannot reach the provider at all, record the operator
+decision and open an incident — do **not** flip `payments.status` by hand
+while the ledger says otherwise.
 
 ## Prevention
 - An `authorize` attempt with no recorded key is the one unresolvable shape.

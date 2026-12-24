@@ -32,11 +32,6 @@ So one traffic burst produces a single ~40-minute warning that clears itself.
 50 minutes — trading a known-benign local annoyance for a real production blind
 spot. The alert stays `warning` (non-paging on this Alertmanager).
 
-Treat it as real when the service is **supposed** to be under load: after a
-deploy that should be serving, or when a sibling service still has traffic and
-this one does not. The durable fix is a continuous synthetic probe so silence
-becomes meaningful — **not deployed**.
-
 ## Diagnosis
 ### Possible causes
 - Upstream service stopped calling this service
@@ -74,3 +69,10 @@ count by (app, namespace, k8s_pod_name) (go_goroutine_count{app="$APP"})
 2. If pods not ready: check readiness probe failures
 3. If upstream issue: check upstream service health
 4. May be expected during maintenance windows -- verify with team
+
+## Escalation
+
+Treat it as real when the service is **supposed** to be under load: after a
+deploy that should be serving, or when a sibling service still has traffic and
+this one does not. The durable fix is a continuous synthetic probe so silence
+becomes meaningful — **not deployed**.

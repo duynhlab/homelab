@@ -13,7 +13,7 @@ local_stack: "not present — no Kubernetes in the compose stack"
 
 ## Meaning
 
-StatefulSet ready replicas != desired replicas for 15 minutes. Because
+StatefulSet ready replicas != total replicas reported in status for 15 minutes. Because
 StatefulSets scale strictly in order, one stuck member blocks every member
 behind it — the mismatch usually points at a single wedged pod.
 
@@ -38,8 +38,10 @@ kubectl get pvc -n $NAMESPACE -l app=$STATEFULSET
 
 ```promql
 # Alert expr
-kube_statefulset_status_replicas_ready
-!= kube_statefulset_status_replicas
+label_replace(
+  kube_statefulset_status_replicas_ready
+  != kube_statefulset_status_replicas,
+"namespace", "$1", "exported_namespace", "(.+)")
 ```
 
 ## Mitigation

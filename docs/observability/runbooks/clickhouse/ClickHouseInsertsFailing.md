@@ -38,7 +38,7 @@ does not exist anywhere else.
 ```bash
 CH_USER="$(kubectl -n monitoring get secret clickhouse-credentials \
   -o jsonpath='{.data.username}' | base64 -d)"
-POD="<replica-pod-from-alert>"
+POD="${POD:?set POD to the pod for the alert replica label}"
 # The client prompts for the password; it never enters shell history or argv.
 CH="kubectl -n monitoring exec -it $POD -- clickhouse-client --user=$CH_USER --ask-password --query"
 

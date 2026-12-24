@@ -7,7 +7,7 @@ manifest: "[`alerts.yaml`](../../../../kubernetes/infra/configs/observability/me
 # MicroserviceNoSuccessfulRequests
 
 ## Meaning
-Zero 2xx responses for 10 minutes, but the service had traffic in the prior hour.
+For 10 minutes, the service has had traffic but zero 2xx responses in each rolling 10-minute window.
 
 ## Impact
 See alert summary in [alert catalog](../../alerting/alert-catalog.md#1-microservices-red-metrics).
@@ -27,12 +27,7 @@ continuous synthetic load, that was every gate run — measured at **8**
 whether `MicroserviceNoTraffic` was firing for the same `app` and, if so, to
 treat this page as a consequence.
 
-The guard is now `rate(total[10m]) > 0` — traffic **now** — so the alert fires
-only in the case that same paragraph called "real and paging". Idleness stays
-with `MicroserviceNoTraffic` (warning, non-paging); a service receiving nothing
-at all is covered at critical by `MicroserviceDown`,
-`MicroserviceAllInstancesDown` and the edge's `EdgeUpstreamUnhealthy` /
-`Edge5xxRatioCritical`.
+## Diagnosis
 
 First question, then: **what status codes is it returning?**
 
@@ -47,7 +42,6 @@ callers or the route (a path that no longer exists will do it); nothing but
 `3..` means the "success" class needs widening rather than the service being
 broken — see the note beside the expression in `alerts.yaml`.
 
-## Diagnosis
 ### Possible causes
 - Complete application failure (all requests returning 5xx)
 - Misconfigured routing (Ingress/Service pointing to wrong port)
@@ -67,3 +61,12 @@ app:http_server_request_duration_seconds:rate5m{app="$APP"}
 1. If all 5xx: follow `MicroserviceErrorRateCritical` runbook
 2. If no traffic at all: follow `MicroserviceNoTraffic` runbook
 3. If all 4xx: check for authentication/authorization issues
+
+## Escalation
+
+The guard is now `rate(total[10m]) > 0` — traffic **now** — so the alert fires
+only for the "real and paging" case. Idleness stays
+with `MicroserviceNoTraffic` (warning, non-paging); a service receiving nothing
+at all is covered at critical by `MicroserviceDown`,
+`MicroserviceAllInstancesDown` and the edge's `EdgeUpstreamUnhealthy` /
+`Edge5xxRatioCritical`.

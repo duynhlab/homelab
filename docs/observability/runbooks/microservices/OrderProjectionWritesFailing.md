@@ -41,11 +41,14 @@ WHERE status = 'confirmed' AND completed_at IS NULL
 ORDER BY updated_at DESC LIMIT 20;                      -- completes that never landed
 ```
 
-## Recovery
+## Mitigation
 1. Fix the database fault; both series stop climbing on their own (the
    projection self-heals at each next boundary; completes only apply to
    orders whose tail runs after the fix).
-2. Orders stuck at `confirmed` whose tail already finished stay `confirmed`
-   — harmless. If the ladder matters for a specific order, the operator
-   resolve path in [OrderManualReviewBacklog](OrderManualReviewBacklog.md)
-   documents the by-hand command discipline.
+
+## Escalation
+
+Orders stuck at `confirmed` whose tail already finished stay `confirmed`
+— harmless. If the ladder matters for a specific order, the operator
+resolve path in [OrderManualReviewBacklog](OrderManualReviewBacklog.md)
+documents the by-hand command discipline.

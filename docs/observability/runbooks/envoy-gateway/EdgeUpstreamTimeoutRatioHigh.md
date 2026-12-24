@@ -16,7 +16,8 @@ local_stack: "`job=\"envoy\"` instead of `job=\"envoy-gateway\"`"
 
 More than 5% of upstream requests to one cluster hit the 15-second
 `requestTimeout` every `BackendTrafficPolicy` in `policies/btp-api.yaml` sets,
-sustained for 10 minutes, on a route carrying at least ~3 requests a minute.
+sustained for 10 minutes, on a route carrying more than 3 completed requests a minute
+(0.05/s), using five-minute rates.
 The edge answers those with 504 and response flag `UT`.
 
 The ratio is per route against that route's own traffic, which is what
@@ -38,11 +39,14 @@ too slow, so the condition tends to worsen rather than clear on its own.
 ### PromQL
 
 ```promql
-# The alert expr
+# Alert expr
 (
   sum by (envoy_cluster_name) (rate(envoy_cluster_upstream_rq_timeout{job="envoy-gateway"}[5m]))
-  / sum by (envoy_cluster_name) (rate(envoy_cluster_upstream_rq_completed{job="envoy-gateway"}[5m]))
+  /
+  sum by (envoy_cluster_name) (rate(envoy_cluster_upstream_rq_completed{job="envoy-gateway"}[5m]))
 ) > 0.05
+and
+sum by (envoy_cluster_name) (rate(envoy_cluster_upstream_rq_completed{job="envoy-gateway"}[5m])) > 0.05
 
 # Is the backend slow, or is the edge waiting on something else?
 edge_cluster:upstream_latency_ms:p95_5m{envoy_cluster_name="<cluster>"}
@@ -66,7 +70,7 @@ and `upstream_rq_pending_overflow`).
 ### kubectl / logs
 
 ```bash
-NS=<ns>; SVC=<service>
+NS="${NS:?set NS to the HTTPRoute namespace from the alert envoy_cluster_name}"; SVC="${SVC:?set SVC to the backend service from the HTTPRoute identified by envoy_cluster_name}"
 kubectl -n "$NS" top pods -l app.kubernetes.io/name="$SVC"
 kubectl -n "$NS" get deploy "$SVC" -o jsonpath='{.spec.template.spec.containers[0].resources}'; echo
 # Access log lines with the UT flag name the route and the upstream host

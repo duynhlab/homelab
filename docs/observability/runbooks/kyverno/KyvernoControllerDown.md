@@ -70,7 +70,7 @@ pods.
 ### kubectl / logs
 
 ```bash
-JOB="<from the alert's job label>"
+JOB="${JOB:?set JOB to the alert job label or the affected Kyverno scrape job if absent}"
 
 kubectl -n kyverno get pods
 kubectl -n kyverno get svc | grep metrics          # four -metrics Services, :8000

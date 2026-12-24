@@ -34,7 +34,7 @@ max by (database) (pgdog_cl_waiting{namespace="product"})
 ### kubectl / logs
 
 ```bash
-DB=<database label>
+DB="${DB:?set DB to the alert database label}"
 kubectl -n product get pods -l app.kubernetes.io/name=pgdog
 kubectl -n product logs deploy/pgdog-product -c pgdog --since=15m | grep -E "WARN|ERROR" | grep "$DB" | tail -20
 ```

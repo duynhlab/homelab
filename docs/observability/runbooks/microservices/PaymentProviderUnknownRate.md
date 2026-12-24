@@ -11,8 +11,8 @@ metrics: "`payment_provider_unknown_total{operation}`, `payment_provider_request
 
 ## Meaning
 Provider round-trips are returning **no verdict at all** — a timeout, a
-transport failure, or a 5xx — faster than one every twenty seconds. Each one
-parks a payment.
+transport failure, or a 5xx — at a 15-minute rate above one every twenty seconds
+for 15 minutes. Each one parks a payment.
 
 This is the leading indicator: it fires while the backlog is still small, and
 it points at the provider rather than at us. The distinction the metric encodes
@@ -23,8 +23,7 @@ counted here means the work may have happened.
 ## Impact
 Customers on the affected path get 503 with "retry with the same
 Idempotency-Key". Nothing is lost — resolution re-asks under the same key, so
-the provider replays rather than repeats — but the doubt worklist fills and
-will age into [PaymentDoubtStale](PaymentDoubtStale.md) if answers never come.
+the provider replays rather than repeats — but the doubt worklist fills.
 
 ## Diagnosis
 ```promql
@@ -51,10 +50,14 @@ signature. So does a magic-amount test: a charge ending in `13` withholds its
 answer for 15 seconds on purpose, so an e2e run will move this counter
 legitimately.
 
-## Recovery
+## Mitigation
 Restore the provider. Payment needs no intervention: every parked payment is
 resolved by the next request that touches it, or by the one-minute sweep, both
 re-asking under the original key.
+
+## Escalation
+
+The backlog will age into [PaymentDoubtStale](PaymentDoubtStale.md) if answers never come.
 
 ## Prevention
 - The sweep is bounded per tick so recovery does not become a stampede against

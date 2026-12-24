@@ -14,7 +14,10 @@ ClickHouse's own log tables (`system.*`) share the replica's data volume with
 the `otel` data. One of them without a TTL grows until it competes for that
 disk; this alert catches the growth before it reaches the disk alerts.
 
-## Meaning and impact
+## Meaning
+
+Active parts across all `system` tables on one hostname have exceeded 2 GiB
+for one hour.
 
 The 7-day and 30-day TTLs in the CHI file `02-system-log-retention.xml` keep
 every declared log table bounded. Crossing 2 GiB usually means one of these:
@@ -26,6 +29,8 @@ every declared log table bounded. Crossing 2 GiB usually means one of these:
   drops it. A leftover keeps its old TTL, so it empties out unless the
   original had none;
 - a TTL that stopped retiring parts (merges stuck, disk or Keeper trouble).
+
+## Impact
 
 Nothing breaks at the threshold itself. The risk is the next stage:
 `ClickHouseDiskAlmostFull`, then refused inserts.
@@ -43,7 +48,7 @@ topk(5, sum by (hostname, table) (
 Authenticate interactively so the password is not exposed in shell history:
 
 ```bash
-POD="<clickhouse-replica-pod>"
+POD="${POD:?set POD to the ClickHouse replica pod for the alert hostname label}"
 kubectl -n monitoring exec -it "$POD" -c clickhouse -- clickhouse-client --ask-password
 ```
 

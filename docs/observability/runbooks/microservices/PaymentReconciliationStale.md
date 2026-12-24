@@ -9,7 +9,7 @@ metrics: "`payment_reconciliation_watermark_age_seconds`, `payment_reconciliatio
 # PaymentReconciliationStale
 
 ## Meaning
-Reconciliation has not **completed** a pass in over 30 minutes.
+The maximum reconciliation watermark age has stayed above 30 minutes for 15 minutes.
 
 The frontier (`reconciliation_watermark`) is where the last completed pass
 finished, and it advances only on completion. Its age is therefore the one
@@ -22,7 +22,7 @@ Nothing user-facing is broken at the moment this fires. What it takes with it
 is the reason it pages: while reconciliation is stopped,
 [PaymentReconciliationDiscrepancy](PaymentReconciliationDiscrepancy.md) —
 itself a page — **cannot fire at all**, so real ledger-vs-provider drift
-accumulates unseen. A monitor that has stopped monitoring is an incident.
+accumulates unseen.
 
 Healthy values sit **under ~600 seconds**: the window deliberately stops short
 of now by a 5-minute settlement lag, and the age then oscillates by the
@@ -56,7 +56,7 @@ SELECT id, status, started_at, finished_at, scanned, found
 FROM reconciliation_runs ORDER BY id DESC LIMIT 10;
 ```
 
-## Recovery
+## Mitigation
 1. **Restore whatever stopped the pass** — the pod, the database, or the
    provider ledger endpoint. The ticker resumes on its own; nothing needs
    re-arming.
@@ -72,6 +72,10 @@ FROM reconciliation_runs ORDER BY id DESC LIMIT 10;
    [PaymentReconciliationDiscrepancy](PaymentReconciliationDiscrepancy.md):
    drift that accumulated while the detector was down surfaces on the first
    successful pass.
+
+## Escalation
+
+A monitor that has stopped monitoring is an incident.
 
 ## Prevention
 A pass holds one pooled connection for its duration (the single-writer lease),

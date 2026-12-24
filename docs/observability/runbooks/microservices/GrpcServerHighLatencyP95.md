@@ -61,7 +61,7 @@ histogram_quantile(0.95, sum by (app, le)
 ### kubectl / logs
 
 ```bash
-APP=<app label>; NS=<namespace label>
+APP="${APP:?set APP to the alert app label}"; NS="${NS:?set NS to the alert namespace label}"
 kubectl -n "$NS" get pods -l app.kubernetes.io/name="$APP"
 kubectl top pod -n "$NS" -l app.kubernetes.io/name="$APP"     # CPU throttling slows every RPC
 ```

@@ -36,8 +36,10 @@ kubectl describe hpa -n $NAMESPACE $HPA
 
 ```promql
 # Alert expr
-kube_horizontalpodautoscaler_status_current_replicas
-== kube_horizontalpodautoscaler_spec_max_replicas
+label_replace(
+  kube_horizontalpodautoscaler_status_current_replicas
+  == kube_horizontalpodautoscaler_spec_max_replicas,
+"namespace", "$1", "exported_namespace", "(.+)")
 
 # Check current vs max
 kube_horizontalpodautoscaler_status_current_replicas{namespace="$NAMESPACE"}

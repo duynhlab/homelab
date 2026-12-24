@@ -74,7 +74,7 @@ alert covered that failure then.
 | Primary refused the connection | primary log shows auth or `max_wal_senders` errors | Check `pg_hba` entries and `max_wal_senders` |
 | Slot dropped while the standby was down | `pg_replication_slots` has no row for it | Re-bootstrap the instance |
 
-## Resolution
+## Mitigation
 
 1. Identify which of the causes above applies — the timeline check in step 2 of
    the diagnosis settles the common one immediately.
@@ -86,6 +86,8 @@ alert covered that failure then.
    while it rebuilds.
 3. Verify the slot goes `active = t` and its retained WAL falls back to near
    zero, and that this alert clears.
+
+## Escalation
 
 > Do **not** drop the inactive slot to reclaim WAL without also fixing or removing
 > the standby. Dropping the slot lets the primary discard WAL the standby still

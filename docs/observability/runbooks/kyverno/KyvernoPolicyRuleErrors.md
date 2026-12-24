@@ -70,7 +70,7 @@ sum by (rule_result) (rate(kyverno_policy_results_total[10m]))
 ### kubectl / logs
 
 ```bash
-POLICY="<from the alert's policy_name label>"
+POLICY="${POLICY:?set POLICY to the policy_name from the grouped PromQL query}"
 
 # The report carries the evaluation message, which the metric does not
 kubectl get clusterpolicyreport -o json \

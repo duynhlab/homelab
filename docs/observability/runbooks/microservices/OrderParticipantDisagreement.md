@@ -92,10 +92,13 @@ temporal workflow show --workflow-id order-fulfillment-<id> \
    Do **not** rewrite `participant` to match: the column is the record of what was
    decided, and editing it makes the next reconciler pass judge from a value nobody
    wrote at start time.
-4. If the count keeps rising with nothing above explaining it, a start path is
-   deciding the branch itself. Every start must resolve through
-   `fulfillment.ParticipantFor` and create the saga through `fulfillment.Start`,
-   which refuses an unservable participant (order-service).
+
+## Escalation
+
+If the count keeps rising with nothing above explaining it, a start path is
+deciding the branch itself. Every start must resolve through
+`fulfillment.ParticipantFor` and create the saga through `fulfillment.Start`,
+which refuses an unservable participant (order-service).
 
 ## Prevention
 Every start path — inline gRPC and the outbox dispatcher — resolves the branch from

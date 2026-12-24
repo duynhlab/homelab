@@ -10,7 +10,7 @@
 # kyverno that names the policy it waives (`policyRefs`; CEL policies have no
 # rule names), sets `spec.expiresAt` as well as the
 # platform.duynhlab.dev/{owner,expires-at,justification} annotations, and is
-# registered in https://knowledge-base.duyne.workers.dev/guides/security/policy-exceptions/.
+# registered in https://knowledge-base.duyne.workers.dev/docs/security/policy-exceptions/.
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources: []

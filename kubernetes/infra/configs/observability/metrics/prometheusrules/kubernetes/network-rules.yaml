@@ -38,4 +38,4 @@ spec:
           annotations:
             summary: "Network errors ({{ $labels.namespace }}/{{ $labels.pod }})"
             description: "Pod {{ $labels.pod }} in {{ $labels.namespace }} has {{ $value | humanize }} network errors/sec (threshold: 1/s). Check CNI plugin, network policies, and pod networking configuration."
-            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/kubernetes/KubeContainerNetworkErrors/"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/kubernetes/KubeContainerNetworkErrors/"

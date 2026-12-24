@@ -38,7 +38,7 @@
           "showLineNumbers": false,
           "showMiniMap": false
         },
-        "content": "### RFC-0021 cutover-gate baseline — read this first\n\nThis board is the **RFC-0021 order-saga / payment overhaul cutover baseline** (RFC implemented **2026-08-06**). Every panel reads pre-aggregated `rfc0021:*` recording rules — they are fixed 5-minute windows by design, so do not swap them to `$__rate_interval`.\n\nPanels marked **RETIRED** are deliberate tombstones for the old product-stock contract (product-side ReserveStock, checkout shadow compare). **No data on a RETIRED panel is the expected, healthy reading** — it proves the retired contract is dead. Data appearing there is a regression.\n\nDesign record: https://knowledge-base.duyne.workers.dev/guides/proposals/rfc/RFC-0021/.",
+        "content": "### RFC-0021 cutover-gate baseline — read this first\n\nThis board is the **RFC-0021 order-saga / payment overhaul cutover baseline** (RFC implemented **2026-08-06**). Every panel reads pre-aggregated `rfc0021:*` recording rules — they are fixed 5-minute windows by design, so do not swap them to `$__rate_interval`.\n\nPanels marked **RETIRED** are deliberate tombstones for the old product-stock contract (product-side ReserveStock, checkout shadow compare). **No data on a RETIRED panel is the expected, healthy reading** — it proves the retired contract is dead. Data appearing there is a regression.\n\nDesign record: https://knowledge-base.duyne.workers.dev/docs/decisions/rfc/RFC-0021/.",
         "mode": "markdown"
       },
       "pluginVersion": "12.1.0",

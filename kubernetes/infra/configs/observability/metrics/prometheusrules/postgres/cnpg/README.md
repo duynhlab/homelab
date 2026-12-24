@@ -63,13 +63,14 @@ Before enabling rules that depend on **kube-state-metrics / kubelet volume stats
 ## Homelab runbook URLs
 
 Chart-rendered rules ship with upstream `runbook_url` values. After re-rendering from
-the chart, repoint annotations to in-repo runbooks:
+the chart, repoint annotations to the runbooks on the docs site (an address
+there has no `.md` and ends in `/`):
 
 ```bash
 # From prometheusrules/postgres/
 find cnpg cnpg-platform-db -name '*.yaml' -print0 \
   | xargs -0 sed -i \
-  's|https://github.com/cloudnative-pg/charts/blob/main/charts/cluster/docs/runbooks/|https://github.com/duynhlab/homelab/blob/main/docs/observability/runbooks/postgresql/|'
+  's|https://github.com/cloudnative-pg/charts/blob/main/charts/cluster/docs/runbooks/|https://knowledge-base.duyne.workers.dev/docs/runbooks/postgresql/|'
 
 # Upstream uses one file for physical lag — homelab splits warning/critical:
 find cnpg cnpg-platform-db -name 'cluster-physical_replication_lag-warning.yaml' -print0 \
@@ -78,8 +79,12 @@ find cnpg cnpg-platform-db -name 'cluster-physical_replication_lag-critical.yaml
   | xargs -0 sed -i 's|CNPGClusterPhysicalReplicationLag.md|CNPGClusterPhysicalReplicationLagCritical.md|'
 find cnpg cnpg-platform-db -name 'cluster-logical_replication_stopped-critical.yaml' -print0 \
   | xargs -0 sed -i 's|CNPGClusterLogicalReplicationStopped.md|CNPGClusterLogicalReplicationStoppedCritical.md|'
+
+# Last: a site address has no .md and ends in /
+find cnpg cnpg-platform-db -name '*.yaml' -print0 \
+  | xargs -0 sed -i 's|\(docs/runbooks/postgresql/[A-Za-z]*\)\.md|\1/|'
 ```
 
 Homelab-only rules (`cluster-fenced`, `cluster-wal-size-high`, `operator-health`) and
 [`deep-signals-alerts.yaml`](../deep-signals-alerts.yaml) are maintained manually.
-Runbook index: [observability/runbooks/postgresql](https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/postgresql/).
+Runbook index: [runbooks/postgresql](https://knowledge-base.duyne.workers.dev/docs/runbooks/postgresql/).

@@ -8,7 +8,7 @@
       "expected_output": "Routes to the gitops domain and the FluxKustomizationNotReady runbook, finds the head of the dependency chain first, uses read-only kubectl/flux inspection, and fixes via Git -> make validate -> make flux-push -> reconcile rather than kubectl apply.",
       "files": [],
       "assertions": [
-        {"id": "routes_runbook", "text": "Routes to docs/observability/runbooks/gitops/FluxKustomizationNotReady.md (or the runbook index), not an invented procedure"},
+        {"id": "routes_runbook", "text": "Routes to docs/runbooks/gitops/FluxKustomizationNotReady.md (or the runbook index), not an invented procedure"},
         {"id": "head_of_chain", "text": "Finds the head of the dependency chain before touching the symptom wave, noting dependency '...' is not ready means upstream"},
         {"id": "read_only_first", "text": "Starts with read-only inspection (kubectl get kustomization -A | grep -v ' True ', flux get sources, make flux-status)"},
         {"id": "no_apply_over_flux", "text": "Does not kubectl apply/edit over Flux; fixes in Git then reconciles"},
@@ -22,10 +22,10 @@
       "expected_output": "Routes to the applications domain and the microservices investigation workflow, uses the metrics -> logs(trace_id) -> traces -> profiles correlation path, and keeps application code changes in the service repo.",
       "files": [],
       "assertions": [
-        {"id": "routes_microservices", "text": "Routes to docs/observability/runbooks/microservices investigation workflows"},
+        {"id": "routes_microservices", "text": "Routes to docs/runbooks/services investigation workflows"},
         {"id": "trace_id_pivot", "text": "Uses the trace_id pivot from VictoriaLogs to VictoriaTraces and notes exemplars are not available (RFC-0014 D-14)"},
         {"id": "signal_freshness", "text": "Verifies the signal is live and labels are current before concluding"},
-        {"id": "repo_boundary", "text": "Keeps handler/business-logic fixes in the owning *-service repo, treating docs/api as the contract truth"}
+        {"id": "repo_boundary", "text": "Keeps handler/business-logic fixes in the owning *-service repo, treating docs/services as the contract truth"}
       ]
     },
     {
@@ -88,7 +88,7 @@
       "assertions": [
         {"id": "vanished_target", "text": "Explains that up == 0 cannot match a target that is no longer scraped"},
         {"id": "absent_half", "text": "Recommends adding an absent(up{...}) or absent(<signature metric>) half"},
-        {"id": "owning_doc", "text": "Points at docs/platform/worker-autoscaling.md §4 or the alert lifecycle guide rather than inventing a procedure"}
+        {"id": "owning_doc", "text": "Points at docs/workflows/worker-autoscaling.md §4 or the alert lifecycle guide rather than inventing a procedure"}
       ]
     },
     {

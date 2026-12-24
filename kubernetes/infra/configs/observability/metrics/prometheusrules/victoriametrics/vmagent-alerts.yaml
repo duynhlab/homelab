@@ -17,7 +17,7 @@ spec:
           labels:
             severity: critical
           annotations:
-            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/victoriametrics/VMAgentPersistentQueueIsDroppingData/"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/victoriametrics/VMAgentPersistentQueueIsDroppingData/"
             summary: "VMAgent {{ $labels.instance }} is dropping data from persistent queue"
             description: "Vmagent dropped {{ $value | humanize1024 }} from persistent queue for the last 10m."
 
@@ -27,7 +27,7 @@ spec:
           labels:
             severity: warning
           annotations:
-            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/victoriametrics/VMAgentTooManyScrapeErrors/"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/victoriametrics/VMAgentTooManyScrapeErrors/"
             summary: "VMAgent fails to scrape one or more targets"
             description: "Job {{ $labels.job }} on instance {{ $labels.instance }} fails to scrape targets for last 15m."
 
@@ -62,7 +62,7 @@ spec:
           labels:
             severity: warning
           annotations:
-            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/victoriametrics/VMAgentScrapePoolHasNoTargets/"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/victoriametrics/VMAgentScrapePoolHasNoTargets/"
             summary: "VMAgent has scrape_pool {{ $labels.scrape_job }} with 0 configured/discovered targets"
             description: "A ServiceMonitor/PodMonitor selector matches no pods — usually a label typo, a renamed Service, or a workload scaled to 0 without its scrape config. Deliberately-empty pools are excluded by name in the rule; add one there rather than relaxing the threshold."
 
@@ -72,7 +72,7 @@ spec:
           labels:
             severity: warning
           annotations:
-            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/victoriametrics/VMAgentTooManyRemoteWriteErrors/"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/victoriametrics/VMAgentTooManyRemoteWriteErrors/"
             summary: "VMAgent {{ $labels.instance }} fails to push to remote storage"
             description: "VMAgent fails to push data to destination {{ $labels.url }}. Ensure that destination is up and reachable."
 
@@ -86,7 +86,7 @@ spec:
           labels:
             severity: warning
           annotations:
-            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/victoriametrics/VMAgentRemoteWriteConnectionIsSaturated/"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/victoriametrics/VMAgentRemoteWriteConnectionIsSaturated/"
             summary: "Remote write connection from {{ $labels.instance }} to {{ $labels.url }} is saturated"
             description: "The remote write connection is saturated by more than 90%. Consider increasing -remoteWrite.queues."
 
@@ -99,7 +99,7 @@ spec:
           labels:
             severity: warning
           annotations:
-            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/victoriametrics/VMAgentConfigurationReloadFailure/"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/victoriametrics/VMAgentConfigurationReloadFailure/"
             summary: "Configuration reload failed for VMAgent {{ $labels.instance }}"
             description: "Configuration hot-reload failed. Check vmagent's logs for detailed error message."
 
@@ -117,7 +117,7 @@ spec:
           labels:
             severity: warning
           annotations:
-            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/victoriametrics/VMAgentPersistentQueueRunsOutOfSpaceIn12Hours/"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/victoriametrics/VMAgentPersistentQueueRunsOutOfSpaceIn12Hours/"
             summary: "Persistent Queue for {{ $labels.url }} will run out of space in 12 hours"
             description: "RemoteWrite destination {{ $labels.url }} is unavailable or unable to receive data in a timely manner."
 
@@ -135,6 +135,6 @@ spec:
           labels:
             severity: critical
           annotations:
-            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/victoriametrics/VMAgentPersistentQueueRunsOutOfSpaceIn4Hours/"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/victoriametrics/VMAgentPersistentQueueRunsOutOfSpaceIn4Hours/"
             summary: "Persistent Queue for {{ $labels.url }} will run out of space in 4 hours"
             description: "RemoteWrite destination {{ $labels.url }} is unavailable. Once the available space is exhausted, samples will be discarded."

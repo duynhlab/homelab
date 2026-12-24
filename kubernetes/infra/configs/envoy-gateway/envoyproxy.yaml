@@ -1,5 +1,5 @@
 # Data-plane settings for the platform GatewayClass.
-# Routing and telemetry: https://knowledge-base.duyne.workers.dev/guides/platform/envoy-gateway/.
+# Routing and telemetry: https://knowledge-base.duyne.workers.dev/docs/networking/envoy-gateway/.
 ---
 apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: EnvoyProxy

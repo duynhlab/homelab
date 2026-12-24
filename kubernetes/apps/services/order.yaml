@@ -12,7 +12,7 @@ spec:
     name: order
     # Legacy product-participant orders are refused, not rerouted to inventory.
     # Keep API/worker compatibility; the controller owns worker activation.
-    # See https://knowledge-base.duyne.workers.dev/guides/api/temporal/ and the FulfillmentStartOutboxFailed runbook.
+    # See https://knowledge-base.duyne.workers.dev/docs/workflows/temporal/ and the FulfillmentStartOutboxFailed runbook.
     image_tag: "sha-3f144df" # {"$imagepolicy": "flux-system:order:tag"}
     namespace: order
     # RFC-0024 P3: authmw consumer — the domain template injects the explicit

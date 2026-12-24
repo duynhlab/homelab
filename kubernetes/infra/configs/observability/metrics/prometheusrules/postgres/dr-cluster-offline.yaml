@@ -34,4 +34,4 @@ spec:
           annotations:
             summary: "CNPG DR cluster has no running instances"
             description: "product/product-db-replica has exposed no CNPG collector target for 5 minutes. The serving product-db cluster may remain healthy, but the platform has lost its continuously recovering DR layer and promotion target. Check the Cluster phase, recovery Jobs, and Barman archive preconditions."
-            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/postgresql/CNPGDRClusterOffline/"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/postgresql/CNPGDRClusterOffline/"

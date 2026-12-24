@@ -2,7 +2,7 @@
 # and owns rollout/draining. Do not set TEMPORAL_DEPLOYMENT_NAME or
 # TEMPORAL_WORKER_BUILD_ID by hand. Drain live histories before renaming.
 # This is a raw PodSpec; chart-default changes do not propagate here.
-# Operations and ownership: https://knowledge-base.duyne.workers.dev/guides/api/temporal/ (ADR-054/ADR-055).
+# Operations and ownership: https://knowledge-base.duyne.workers.dev/docs/workflows/temporal/ (ADR-054/ADR-055).
 ---
 apiVersion: temporal.io/v1alpha1
 kind: WorkerDeployment

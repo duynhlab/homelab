@@ -21,4 +21,4 @@ spec:
           annotations:
             summary: "CNPG cluster fenced ({{ $labels.namespace }}/{{ $labels.cluster }})"
             description: "CloudNativePG cluster is fenced. All write operations are blocked."
-            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/postgresql/CnpgClusterFenced/"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/postgresql/CnpgClusterFenced/"

@@ -18,7 +18,7 @@
 # passwordSecret for the DatabaseRole below, and CNPG requires basic-auth
 # there. Secret `type` is immutable — migrating a live cluster requires
 # deleting the old Secret so ESO recreates it
-# (see https://knowledge-base.duyne.workers.dev/guides/databases/runbooks/rotate-cnpg-service-password/).
+# (see https://knowledge-base.duyne.workers.dev/docs/runbooks/postgresql/rotate-cnpg-service-password/).
 apiVersion: external-secrets.io/v1
 kind: ExternalSecret
 metadata:

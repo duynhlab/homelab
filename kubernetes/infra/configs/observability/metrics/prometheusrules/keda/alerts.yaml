@@ -59,7 +59,7 @@ spec:
           annotations:
             summary: "KEDA operator down or not scraped"
             description: "The KEDA operator is unreachable, or no keda_* series is being scraped at all. No ScaledObject is being evaluated: both Temporal workers are frozen at their current replica count and will not follow the backlog."
-            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/keda/KedaOperatorDown/"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/keda/KedaOperatorDown/"
 
         # The OTHER half of KEDA, and the one the group header's promise requires.
         # `keda-operator-metrics-apiserver` (cmd/adapter) is what serves
@@ -98,7 +98,7 @@ spec:
           annotations:
             summary: "KEDA external-metrics adapter down"
             description: "keda-operator-metrics-apiserver is unreachable. It serves external.metrics.k8s.io, so every HPA KEDA owns now fails its metric fetch and reports ScalingActive=False: both Temporal workers freeze at their current replica count even though the operator is healthy and still publishing keda_* series."
-            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/keda/KedaMetricsApiServerDown/"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/keda/KedaMetricsApiServerDown/"
 
         - alert: KedaScalerErrors
           # Any sustained error from the temporal trigger: frontend unreachable
@@ -113,7 +113,7 @@ spec:
           annotations:
             summary: "KEDA scaler errors ({{ $labels.scaler }} on {{ $labels.exported_namespace }}/{{ $labels.scaledObject }})"
             description: "The {{ $labels.scaler }} trigger on ScaledObject {{ $labels.scaledObject }} has been failing its metric fetch for 5m. The worker version behind it keeps its last replica count; the backlog it should drain is invisible to KEDA."
-            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/keda/KedaScalerErrors/"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/keda/KedaScalerErrors/"
 
         - alert: KedaScaledObjectErrors
           # Reconcile errors on the object itself, not its trigger: scaleTargetRef
@@ -128,4 +128,4 @@ spec:
           annotations:
             summary: "KEDA ScaledObject errors ({{ $labels.exported_namespace }}/{{ $labels.scaledObject }})"
             description: "ScaledObject {{ $labels.scaledObject }} has failed to reconcile for 5m — usually its scaleTargetRef Deployment is gone (a version the controller already deleted) or the HPA it owns was rejected. Check the WorkerResourceTemplate status for that build id."
-            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/keda/KedaScaledObjectErrors/"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/keda/KedaScaledObjectErrors/"

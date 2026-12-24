@@ -195,7 +195,7 @@ spec:
     #
     # PARTITION BY moves WITH the TTL, and that pairing is the point. These five
     # ship monthly-partitioned (toYYYYMM). A 7-day TTL on a monthly partition is
-    # the misaligned case in https://knowledge-base.duyne.workers.dev/guides/observability/clickhouse/fundamentals/:
+    # the misaligned case in https://knowledge-base.duyne.workers.dev/docs/databases/clickhouse/fundamentals/:
     # ttl_only_drop_parts is 0 by default (verified on this cluster) so expiry
     # deletes ROWS, which means rewriting month-sized parts to trim 7-day-old
     # data. Daily partitions make each expiry a bounded, one-day rewrite. This is
@@ -265,7 +265,7 @@ spec:
     # not by the interval -- 1 row in the same 10-minute window, 490 KiB total --
     # and per-second resolution on errors is worth having.
     #
-    # ONE OPTIONAL CLEANUP STEP REMAINS -- see https://knowledge-base.duyne.workers.dev/guides/observability/clickhouse/
+    # ONE OPTIONAL CLEANUP STEP REMAINS -- see https://knowledge-base.duyne.workers.dev/docs/databases/clickhouse/
     # "The engine's own log tables". Changing a system table's engine definition
     # does not ALTER it: ClickHouse renames the old table to `<name>_N` and
     # creates a fresh one. The renamed copy keeps its OLD engine, including its

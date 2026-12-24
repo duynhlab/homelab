@@ -183,8 +183,8 @@ already mint their own for this reason.
 > **These rows are asserted by a k6 suite.** [`scripts/k6/`](../../scripts/k6/)
 > expresses each HTTP-shaped row as a check with a per-row threshold, so a failed
 > row exits non-zero and prints the evidence table this document asks you to fill
-> in by hand ([ADR-056](https://knowledge-base.duyne.workers.dev/guides/proposals/adr/ADR-056-k6-e2e-assertion-layer/),
-> [testing/k6](https://knowledge-base.duyne.workers.dev/guides/testing/k6/)).
+> in by hand ([ADR-056](https://knowledge-base.duyne.workers.dev/docs/decisions/adr/ADR-056-k6-e2e-assertion-layer/),
+> [reliability/k6](https://knowledge-base.duyne.workers.dev/docs/reliability/k6/)).
 >
 > | Rows | Command |
 > |---|---|
@@ -1159,7 +1159,7 @@ audit_curl -s -o /dev/null -w '%{http_code}\n' \
   -H "Authorization: Bearer $KCT_STAFF"   # 400
 
 # A23. THE SPLIT SERVICES' THREE DATABASE ROLES (RFC-0029, ADR-088,
-#      https://knowledge-base.duyne.workers.dev/guides/databases/authorization/): all ten services — review, user,
+#      https://knowledge-base.duyne.workers.dev/docs/databases/postgresql/authorization/): all ten services — review, user,
 #      shipping, notification, product, inventory, cart, order, checkout,
 #      payment.
 #      Run as the real logins over TCP (password auth), not as postgres: the
@@ -2486,6 +2486,6 @@ a passing decision, continue with the
 ## References
 
 - [local-stack overview](../README.md)
-- [Canonical API contracts](https://knowledge-base.duyne.workers.dev/guides/api/)
-- [Application delivery](https://knowledge-base.duyne.workers.dev/guides/platform/application-delivery/)
+- [Canonical API contracts](https://knowledge-base.duyne.workers.dev/docs/services/)
+- [Application delivery](https://knowledge-base.duyne.workers.dev/docs/platform/application-delivery/)
 - [Agent workflow: E2E release gate](../../AGENTS.md#build-test-deploy)

@@ -10,7 +10,7 @@
 # compose: the heartbeats are the `analytics-heartbeat` container; the API is
 # reached through the edge with a staff token minted by scripts/keycloak-token.sh.
 # kind: the heartbeats are product-db's pg_cron jobs, carried by PeerDB's
-# mirrors (https://knowledge-base.duyne.workers.dev/guides/databases/cdc/); the drill pauses them. The API is reached
+# mirrors (https://knowledge-base.duyne.workers.dev/docs/databases/postgresql/cdc/); the drill pauses them. The API is reached
 # through ANALYTICS_URL (a port-forward, or the edge once the route exists).
 #
 # The clock is the heartbeat's own: the last heartbeat may have landed up to

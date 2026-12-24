@@ -2,7 +2,7 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
 # Observability configs, organized by pillar (mirrors controllers/ and
-# https://knowledge-base.duyne.workers.dev/guides/observability/). Collectors/operators live in controllers/; this tree
+# https://knowledge-base.duyne.workers.dev/docs/observability/). Collectors/operators live in controllers/; this tree
 # holds their configuration CRs.
 #   metrics/  — VictoriaMetrics CRs, scrape objects, rules, Karma
 #   logging/  — VictoriaLogs storage (Vector ships to it)

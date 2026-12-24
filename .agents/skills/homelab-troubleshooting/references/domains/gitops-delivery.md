@@ -5,17 +5,17 @@ downstream via `dependsOn`. Find the head, not a symptom.
 
 ## Authoritative docs
 
-- Per-alert: [FluxKustomizationNotReady](https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/gitops/FluxKustomizationNotReady/),
-  [FluxSourceNotReady](https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/gitops/FluxSourceNotReady/),
-  [FluxReconciliationFailure](https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/gitops/FluxReconciliationFailure/),
-  [FluxSuspendedResource](https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/gitops/FluxSuspendedResource/),
-  [FluxHelmReleaseNotReady](https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/gitops/FluxHelmReleaseNotReady/),
-  [FluxReconcileDurationHigh](https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/gitops/FluxReconcileDurationHigh/).
+- Per-alert: [FluxKustomizationNotReady](https://knowledge-base.duyne.workers.dev/docs/runbooks/gitops/FluxKustomizationNotReady/),
+  [FluxSourceNotReady](https://knowledge-base.duyne.workers.dev/docs/runbooks/gitops/FluxSourceNotReady/),
+  [FluxReconciliationFailure](https://knowledge-base.duyne.workers.dev/docs/runbooks/gitops/FluxReconciliationFailure/),
+  [FluxSuspendedResource](https://knowledge-base.duyne.workers.dev/docs/runbooks/gitops/FluxSuspendedResource/),
+  [FluxHelmReleaseNotReady](https://knowledge-base.duyne.workers.dev/docs/runbooks/gitops/FluxHelmReleaseNotReady/),
+  [FluxReconcileDurationHigh](https://knowledge-base.duyne.workers.dev/docs/runbooks/gitops/FluxReconcileDurationHigh/).
 - `CertManager*` runbooks also sit in `runbooks/gitops/`, but route them as
   [Secrets / TLS](secrets-tls.md).
-- Dependency graph + bring-up gotchas: [platform/setup.md](https://knowledge-base.duyne.workers.dev/guides/platform/setup/)
+- Dependency graph + bring-up gotchas: [platform/setup.md](https://knowledge-base.duyne.workers.dev/docs/platform/setup/)
   and [AGENTS.md § Gotchas](../../../../../AGENTS.md#gotchas--non-obvious-rules).
-- Delivery model: [platform/application-delivery.md](https://knowledge-base.duyne.workers.dev/guides/platform/application-delivery/).
+- Delivery model: [platform/application-delivery.md](https://knowledge-base.duyne.workers.dev/docs/platform/application-delivery/).
 
 ## Manifests
 
@@ -59,6 +59,6 @@ kubectl get kustomization -n flux-system <name> \
 Verified against the repo on 2026-10-29. Each line points at the doc that
 owns the detail.
 
-- Merging is not deploying: Flux serves what `make flux-push` built from the working tree. Read the live object back — [setup § Step 2](https://knowledge-base.duyne.workers.dev/guides/platform/setup/#step-2-publish-manifests-to-the-oci-registry).
-- A reconcile re-runs nothing unchanged; `force: enabled` recreates a Job only on an immutable-field failure — [application-delivery §8.2](https://knowledge-base.duyne.workers.dev/guides/platform/application-delivery/#82-debug-checklist-kustomization-failure).
-- Changing a HelmRelease's chart name uninstalls and reinstalls it unless `chartNameChangeStrategy: InPlaceUpdate` — [application-delivery §4.3](https://knowledge-base.duyne.workers.dev/guides/platform/application-delivery/#43-chart-value-shapes).
+- Merging is not deploying: Flux serves what `make flux-push` built from the working tree. Read the live object back — [setup § Step 2](https://knowledge-base.duyne.workers.dev/docs/platform/setup/#step-2-publish-manifests-to-the-oci-registry).
+- A reconcile re-runs nothing unchanged; `force: enabled` recreates a Job only on an immutable-field failure — [application-delivery §8.2](https://knowledge-base.duyne.workers.dev/docs/platform/application-delivery/#82-debug-checklist-kustomization-failure).
+- Changing a HelmRelease's chart name uninstalls and reinstalls it unless `chartNameChangeStrategy: InPlaceUpdate` — [application-delivery §4.3](https://knowledge-base.duyne.workers.dev/docs/platform/application-delivery/#43-chart-value-shapes).

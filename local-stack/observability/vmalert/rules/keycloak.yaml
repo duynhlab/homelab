@@ -22,7 +22,7 @@ groups:
         annotations:
           summary: "Keycloak identity provider down"
           description: "Keycloak has been unreachable for more than 5 minutes. New logins and token refreshes fail; already-issued access tokens keep verifying until expiry (15 min)."
-          runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/keycloak/KeycloakDown/"
+          runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/keycloak/KeycloakDown/"
 
   - name: keycloak-auth
     interval: 1m
@@ -47,7 +47,7 @@ groups:
         annotations:
           summary: "More than 20% of Keycloak logins are failing"
           description: "{{ $value | humanizePercentage }} of login events carry an error (threshold 20% for 10m with real login traffic). A brute-force/credential-stuffing run, a broken SPA auth flow, or a misconfigured client — split by error and client_id on keycloak_user_events_total to tell which."
-          runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/keycloak/KeycloakLoginFailureRatioHigh/"
+          runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/keycloak/KeycloakLoginFailureRatioHigh/"
 
   - name: keycloak-latency
     interval: 1m
@@ -67,7 +67,7 @@ groups:
         annotations:
           summary: "Keycloak token endpoint p99 above 1s"
           description: "p99 latency on /realms/{realm}/protocol/{protocol}/token is {{ $value | humanize }}s (threshold 1s for 10m). Logins and refreshes feel slow platform-wide. The #1 cause is DB connection-pool saturation — check KeycloakDbPoolExhausted and agroal_available_count first."
-          runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/keycloak/KeycloakTokenLatencyHigh/"
+          runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/keycloak/KeycloakTokenLatencyHigh/"
 
   - name: keycloak-database
     interval: 1m
@@ -86,4 +86,4 @@ groups:
         annotations:
           summary: "Keycloak DB connection pool exhausted (threads waiting)"
           description: "{{ $value | humanize }} thread(s) have been waiting for a pooled DB connection for 2 minutes (datasource {{ $labels.datasource }}). Every login/refresh queues behind the pool — check the platform DB health, long-running transactions, and the pool max size before Keycloak starts timing out."
-          runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/keycloak/KeycloakDbPoolExhausted/"
+          runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/keycloak/KeycloakDbPoolExhausted/"

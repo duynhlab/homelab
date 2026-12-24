@@ -31,6 +31,6 @@ spec:
             severity: critical
             category: observability
           annotations:
-            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/observability/OtelCollectorDown/"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/observability/OtelCollectorDown/"
             summary: "OTel collector is down ({{ $labels.instance }})"
             description: "The OpenTelemetry collector target has been down for more than 5 minutes — application metrics, traces and logs (the whole OTLP path) are not being ingested."

@@ -7,7 +7,7 @@
 # both payload shapes, the wrapped one unfixably because the operator's content
 # resolver injects a root `id`. So the artifact ships GrafanaManifest resources
 # with the App Platform object inlined, and Flux applies them. See
-# https://knowledge-base.duyne.workers.dev/guides/observability/grafana/dashboards-v2/ for the measurements.
+# https://knowledge-base.duyne.workers.dev/docs/observability/grafana/dashboards-v2/ for the measurements.
 #
 # GrafanaManifest has no content sources of its own (no oci, no url, no
 # configMapRef — checked against the 5.25.0 CRD), which is why the pull happens

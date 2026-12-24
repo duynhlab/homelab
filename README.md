@@ -48,10 +48,10 @@ How a request travels once the platform is up, and what each hop talks to. The
 primary flow (requests) moves in the diagram.
 
 <p align="center">
-  <a href="https://knowledge-base.duyne.workers.dev/raw/docs/architecture/platform/topology.svg"><img src="https://knowledge-base.duyne.workers.dev/raw/docs/architecture/platform/topology.svg" alt="Request-path topology: browser, Envoy Gateway, applications, workflows, data, secrets and observability inside the Kind cluster" width="920"></a>
+  <a href="https://knowledge-base.duyne.workers.dev/raw/docs/platform/diagrams/topology.svg"><img src="https://knowledge-base.duyne.workers.dev/raw/docs/platform/diagrams/topology.svg" alt="Request-path topology: browser, Envoy Gateway, applications, workflows, data, secrets and observability inside the Kind cluster" width="920"></a>
 </p>
 
-<p align="center"><sub>From the <a href="https://knowledge-base.duyne.workers.dev/guides/architecture/platform/">platform architecture</a> page, where the Draw.io source lives</sub></p>
+<p align="center"><sub>From the <a href="https://knowledge-base.duyne.workers.dev/docs/platform/diagrams/">platform architecture</a> page, where the Draw.io source lives</sub></p>
 
 ---
 

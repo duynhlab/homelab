@@ -131,7 +131,7 @@ spec:
 
     # ---------------------------------------------------------------------
     # Reserve p95 < 250 ms — RFC-0021's own number
-    # (docs/proposals/rfc/RFC-0021/README.md, "Starting SLO targets"), not the
+    # (https://knowledge-base.duyne.workers.dev/guides/proposals/rfc/RFC-0021/, "Starting SLO targets"), not the
     # chart's 500 ms. Reserve is synchronous inside checkout confirm: its
     # latency is spent inside a shopper's request, so it gets an east-west
     # budget, not an edge one.

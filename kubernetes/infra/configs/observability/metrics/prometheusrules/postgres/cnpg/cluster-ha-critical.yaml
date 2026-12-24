@@ -36,7 +36,7 @@ spec:
           This alarm will be always trigger if your cluster is configured to run with only 1 instance. In this
 
           case you may want to silence it.'
-        runbook_url: https://github.com/duynhlab/homelab/blob/main/docs/observability/runbooks/postgresql/CNPGClusterHACritical.md
+        runbook_url: https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/postgresql/CNPGClusterHACritical/
       # Local deviation (cnpg/README.md): product-db-replica runs 1 instance by design.
       expr: max by (job) (cnpg_pg_replication_streaming_replicas{namespace="product",job!="product/product-db-replica"} - cnpg_pg_replication_is_wal_receiver_up{namespace="product",job!="product/product-db-replica"}) < 1
       for: 5m

@@ -8,8 +8,8 @@
 |---|---|
 | **Scope** | `local-stack/` (Docker Compose) — telemetry plane only |
 | **Reference stack** | `kubernetes/` (source of truth for signal shape) |
-| **Design records** | [RFC-0014](../../docs/proposals/rfc/RFC-0014/), [RFC-0019](../../docs/proposals/rfc/RFC-0019/), [ADR-023](../../docs/proposals/adr/ADR-023-clickhouse-observability-olap/) |
-| **In-repo docs** | [`docs/observability/README.md`](../../docs/observability/README.md), [`docs/observability/clickhouse/README.md`](../../docs/observability/clickhouse/README.md), [`local-stack/README.md`](../README.md), [`e2e-audit.md`](e2e-audit.md) |
+| **Design records** | [RFC-0014](https://knowledge-base.duyne.workers.dev/guides/proposals/rfc/RFC-0014/), [RFC-0019](https://knowledge-base.duyne.workers.dev/guides/proposals/rfc/RFC-0019/), [ADR-023](https://knowledge-base.duyne.workers.dev/guides/proposals/adr/ADR-023-clickhouse-observability-olap/) |
+| **In-repo docs** | [observability](https://knowledge-base.duyne.workers.dev/guides/observability/), [observability/clickhouse](https://knowledge-base.duyne.workers.dev/guides/observability/clickhouse/), [`local-stack/README.md`](../README.md), [`e2e-audit.md`](e2e-audit.md) |
 | **Status** | Data-plane telemetry ✅ · Engine scrape + alert loop ✅ · Alert routing ❌ (deliberate — see Non-goals) |
 | **Owner** | Platform |
 
@@ -187,7 +187,7 @@ per-pod series are what say *which* replica is sick, and
 `ClickHouseMetrics_ReadonlyReplica` has no equivalent in the exporter's view at
 all, so the cluster now scrapes the same endpoint through
 `podmonitors/clickhouse-server.yaml`
-([clickhouse hub § Metrics & alerting](../../docs/observability/clickhouse/README.md#metrics--alerting)).
+([clickhouse hub § Metrics & alerting](https://knowledge-base.duyne.workers.dev/guides/observability/clickhouse/#metrics--alerting)).
 Locally there is still no operator, so this endpoint **is** the engine view —
 and local-stack stays single-node with no keeper, a deliberate divergence.
 
@@ -195,7 +195,7 @@ and local-stack stays single-node with no keeper, a deliberate divergence.
 
 Two Compose services on the local VM pin (`v1.154.0`, the same tag the cluster
 pins; see the skew note in
-[`docs/observability/README.md`](../../docs/observability/README.md)):
+[observability](https://knowledge-base.duyne.workers.dev/guides/observability/)):
 
 - **vmagent** (`:8429`) scrapes six jobs — `clickhouse:9363`,
   `otel-collector:8888`, the edge's two halves (`gateway:19001`,
@@ -213,7 +213,7 @@ pins; see the skew note in
 
 Same alert **names** as the merged cluster catalog
 (`kubernetes/infra/configs/observability/metrics/prometheusrules/observability/clickhouse-alerts.yaml`,
-[alert-catalog § 8b](../../docs/observability/alerting/alert-catalog.md#8b-clickhouse-otel-olap-engine)),
+[alert-catalog § 8b](https://knowledge-base.duyne.workers.dev/guides/observability/alerting/alert-catalog/#8b-clickhouse-otel-olap-engine)),
 so a runbook practised locally transfers. Different series by design:
 
 | Alert (cluster name) | Cluster expr | Local expr |
@@ -353,10 +353,10 @@ The pinned tag is in
 
 ## 9. References
 
-- [`docs/observability/README.md`](../../docs/observability/README.md) ·
-  [`docs/observability/clickhouse/README.md`](../../docs/observability/clickhouse/README.md) ·
-  [`docs/observability/alerting/alert-catalog.md`](../../docs/observability/alerting/alert-catalog.md) ·
-  [`docs/observability/opentelemetry/collector.md`](../../docs/observability/opentelemetry/collector.md)
-- [`RFC-0019`](../../docs/proposals/rfc/RFC-0019/) ·
-  [`ADR-023`](../../docs/proposals/adr/ADR-023-clickhouse-observability-olap/)
+- [observability](https://knowledge-base.duyne.workers.dev/guides/observability/) ·
+  [observability/clickhouse](https://knowledge-base.duyne.workers.dev/guides/observability/clickhouse/) ·
+  [observability/alerting/alert-catalog](https://knowledge-base.duyne.workers.dev/guides/observability/alerting/alert-catalog/) ·
+  [observability/opentelemetry/collector](https://knowledge-base.duyne.workers.dev/guides/observability/opentelemetry/collector/)
+- [`RFC-0019`](https://knowledge-base.duyne.workers.dev/guides/proposals/rfc/RFC-0019/) ·
+  [`ADR-023`](https://knowledge-base.duyne.workers.dev/guides/proposals/adr/ADR-023-clickhouse-observability-olap/)
 - [`local-stack/README.md`](../README.md) · [`e2e-audit.md`](e2e-audit.md)

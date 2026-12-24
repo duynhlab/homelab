@@ -16,7 +16,7 @@ spec:
           labels:
             severity: warning
           annotations:
-            runbook_url: "https://github.com/duynhlab/homelab/blob/main/docs/observability/runbooks/gitops/CertManagerCertExpiringSoon.md"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/gitops/CertManagerCertExpiringSoon/"
             summary: "Certificate {{ $labels.namespace }}/{{ $labels.name }} expires in less than 7 days"
             description: "Certificate {{ $labels.name }} in namespace {{ $labels.namespace }} will expire in {{ $value | humanizeDuration }}."
 
@@ -26,7 +26,7 @@ spec:
           labels:
             severity: critical
           annotations:
-            runbook_url: "https://github.com/duynhlab/homelab/blob/main/docs/observability/runbooks/gitops/CertManagerCertExpiryCritical.md"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/gitops/CertManagerCertExpiryCritical/"
             summary: "Certificate {{ $labels.namespace }}/{{ $labels.name }} expires in less than 24 hours"
             description: "Certificate {{ $labels.name }} in namespace {{ $labels.namespace }} will expire in {{ $value | humanizeDuration }}. Immediate action required."
 
@@ -36,6 +36,6 @@ spec:
           labels:
             severity: warning
           annotations:
-            runbook_url: "https://github.com/duynhlab/homelab/blob/main/docs/observability/runbooks/gitops/CertManagerCertNotReady.md"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/gitops/CertManagerCertNotReady/"
             summary: "Certificate {{ $labels.namespace }}/{{ $labels.name }} is not ready"
             description: "Certificate {{ $labels.name }} in namespace {{ $labels.namespace }} has not been issued or renewed. Check cert-manager logs."

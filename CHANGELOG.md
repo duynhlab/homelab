@@ -88,6 +88,22 @@ Skeleton (copy what you need):
 
 ## [Unreleased]
 
+### Breaking Change
+
+#### Docs
+
+- **The documentation left this repository.** `docs/` is deleted; the pages
+  live in `duynhlab/knowledge-base` and are read at
+  https://knowledge-base.duyne.workers.dev/guides/. Every link into `docs/`
+  from a manifest, an alert's `runbook_url`, a dashboard, AGENTS.md, README.md
+  and `local-stack/` is now that page's address on the site. The
+  `homelab-docs`, `homelab-proposals` and `homelab-drawio` skills, the
+  `proposals-researcher` agent, `make docs-check`, the link, status, alert
+  and event-catalog checks, and the `markdown-links` and `diagrams` CI jobs
+  went with the pages. `local-stack/docs/` stays. Older entries below keep
+  their `docs/` paths as written; the tree before the deletion is the branch
+  `backup/docs-before-cutover`.
+
 ### Feature
 
 #### Observability

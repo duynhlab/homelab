@@ -26,7 +26,7 @@ spec:
           annotations:
             summary: "PgDog clients waiting for a server connection on {{ $labels.database }}"
             description: "Clients of {{ $labels.database }} have queued in PgDog for 5 minutes. Check pool saturation (pgdog_sv_active vs poolSize) and slow queries on product-db."
-            runbook_url: "https://github.com/duynhlab/homelab/blob/main/docs/observability/runbooks/postgresql/PgDogClientsWaiting.md"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/postgresql/PgDogClientsWaiting/"
 
         # A client gave up waiting (checkout_timeout, 5s): a request already failed.
         # increase(), not rate(): the first timeout creates the series.
@@ -39,7 +39,7 @@ spec:
           annotations:
             summary: "PgDog checkout timeouts on {{ $labels.database }}"
             description: "{{ $value | humanize }} clients of {{ $labels.database }} timed out waiting for a server connection in 5 minutes. With passthrough auth a wrong password also times out here."
-            runbook_url: "https://github.com/duynhlab/homelab/blob/main/docs/observability/runbooks/postgresql/PgDogCheckoutTimeouts.md"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/postgresql/PgDogCheckoutTimeouts/"
 
         # PgDog banned a backend after errors: its traffic moved elsewhere or fails.
         - alert: PgDogPoolBanned
@@ -52,4 +52,4 @@ spec:
           annotations:
             summary: "PgDog banned the {{ $labels.role }} backend of {{ $labels.database }}"
             description: "PgDog has banned the {{ $labels.role }} pool of {{ $labels.database }} for over a minute (ban_timeout 5m). Check the backend's health and PgDog's log for the error that caused it."
-            runbook_url: "https://github.com/duynhlab/homelab/blob/main/docs/observability/runbooks/postgresql/PgDogPoolBanned.md"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/postgresql/PgDogPoolBanned/"

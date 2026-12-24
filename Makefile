@@ -91,9 +91,6 @@ flux-status: ## Show Flux status (all resources)
 validate: ## Validate Kubernetes manifests (Kustomize)
 	./scripts/flux-validate.sh
 
-.PHONY: docs-check
-docs-check: ## Check Markdown changed against origin/main (links, fences, Mermaid, inbound links)
-	./scripts/docs-check.sh
 
 ##@ End-to-end assertions
 
@@ -179,19 +176,6 @@ e2e-conformance: ## Row C22: stop Weaver's live-check, save its report, fail on 
 	  python3 -c "import json,sys;c=json.load(open('.weaver-live-check.json'))['statistics'].get('advice_level_counts') or {};print('C22 advice:',c);sys.exit(1 if c.get('violation',0) else 0)" || code=violations; \
 	  if [ "$$code" = 0 ]; then echo 'C22 OK: every emitted name is in the registry'; else echo "C22 FAIL: weaver exit/verdict $$code — see local-stack/.weaver-live-check.json"; exit 1; fi
 
-# The registry lives in duynhlab/pkg; pin the commit whose catalog logs.md is
-# held to, and bump it in the same change that updates the table.
-SEMCONV_PKG_REF ?= 7032b6b
-
-.PHONY: semconv-catalog-refresh
-semconv-catalog-refresh: ## Vendor the registry's generated event catalog from pkg at SEMCONV_PKG_REF
-	gh api "repos/duynhlab/pkg/contents/semconv/docs/event-catalog.md?ref=$(SEMCONV_PKG_REF)" \
-	  -H 'Accept: application/vnd.github.raw' > docs/api/event-catalog.generated.md
-	sed -i '1s|$$| pkg @ $(SEMCONV_PKG_REF) — refresh with make semconv-catalog-refresh -->|;1s|-- do not edit; run make semconv-generate -->||' docs/api/event-catalog.generated.md
-
-.PHONY: semconv-catalog-check
-semconv-catalog-check: ## docs/api/logs.md event catalog == the registry's (names, classes, attributes, owners)
-	python3 scripts/semconv-catalog-check.py
 
 .PHONY: e2e-observability
 e2e-observability: ## Datasources, dashboards, panel path, scrape targets (compose C17-C20)

@@ -6,6 +6,14 @@ Newest first.
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-24
+
+- The pages left this repository: a `docs/...` name is a file in the docs
+  repository, read through the `duynhlab-kb` MCP server or on the docs site.
+  Alert-led routing searches with `search_docs` instead of grepping a tree,
+  links to pages are site addresses, and the page edit goes to the
+  `homelab-docs` skill there.
+
 ## [0.2.3] - 2026-12-22
 
 - Point at the duynhlab plugin's `git-pr` skill and AGENTS.md § Working in

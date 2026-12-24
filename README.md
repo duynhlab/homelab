@@ -48,10 +48,10 @@ How a request travels once the platform is up, and what each hop talks to. The
 primary flow (requests) moves in the diagram.
 
 <p align="center">
-  <a href="docs/architecture/platform/topology.svg"><img src="docs/architecture/platform/topology.svg" alt="Request-path topology: browser, Envoy Gateway, applications, workflows, data, secrets and observability inside the Kind cluster" width="920"></a>
+  <a href="https://knowledge-base.duyne.workers.dev/raw/docs/architecture/platform/topology.svg"><img src="https://knowledge-base.duyne.workers.dev/raw/docs/architecture/platform/topology.svg" alt="Request-path topology: browser, Envoy Gateway, applications, workflows, data, secrets and observability inside the Kind cluster" width="920"></a>
 </p>
 
-<p align="center"><sub>Source <a href="docs/architecture/platform/topology.drawio"><code>platform/topology.drawio</code></a> · <a href="docs/architecture/platform/img/topology.png">PNG</a></sub></p>
+<p align="center"><sub>From the <a href="https://knowledge-base.duyne.workers.dev/guides/architecture/platform/">platform architecture</a> page, where the Draw.io source lives</sub></p>
 
 ---
 
@@ -64,7 +64,6 @@ primary flow (requests) moves in the diagram.
 | `kubernetes/apps/` | Domain ResourceSets and per-service InputProviders |
 | `terraform/` | OpenTofu bootstrap of Flux Operator + `FluxInstance` |
 | `local-stack/` | Docker Compose e2e stack (no cluster required) |
-| `docs/` | Platform documentation |
 | `scripts/` | Kind, Flux, and validation helpers (Makefile targets) |
 
 ---

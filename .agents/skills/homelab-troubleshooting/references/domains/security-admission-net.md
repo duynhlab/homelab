@@ -6,12 +6,12 @@ other failures.
 
 ## Authoritative docs
 
-- Security hub (the two fences): [security/README.md](../../../../../docs/security/README.md).
-- Kyverno policy catalog + modes: [security/policy-catalog.md](../../../../../docs/security/policy-catalog.md),
-  platform view [platform/kyverno.md](../../../../../docs/platform/kyverno.md).
-- Exceptions register (owner + TTL): [security/policy-exceptions.md](../../../../../docs/security/policy-exceptions.md).
-- East-west allow matrix: [security/network-policies.md](../../../../../docs/security/network-policies.md).
-- Kyverno alerts: [kyverno runbooks](../../../../../docs/observability/runbooks/kyverno/README.md).
+- Security hub (the two fences): [security/README.md](https://knowledge-base.duyne.workers.dev/guides/security/).
+- Kyverno policy catalog + modes: [security/policy-catalog.md](https://knowledge-base.duyne.workers.dev/guides/security/policy-catalog/),
+  platform view [platform/kyverno.md](https://knowledge-base.duyne.workers.dev/guides/platform/kyverno/).
+- Exceptions register (owner + TTL): [security/policy-exceptions.md](https://knowledge-base.duyne.workers.dev/guides/security/policy-exceptions/).
+- East-west allow matrix: [security/network-policies.md](https://knowledge-base.duyne.workers.dev/guides/security/network-policies/).
+- Kyverno alerts: [kyverno runbooks](https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/kyverno/).
 
 ## Manifests
 
@@ -37,5 +37,5 @@ make edge-isolation ARGS=--live   # edge allow-list
   apply → the platform/catalog docs + events.
 - **Do not loosen a policy** to pass admission. If an exception is justified, it
   is a PR under `kyverno/exceptions/` with `owner` + `expires-at` and a
-  [policy-exceptions](../../../../../docs/security/policy-exceptions.md) update —
+  [policy-exceptions](https://knowledge-base.duyne.workers.dev/guides/security/policy-exceptions/) update —
   not a mitigation you apply live.

@@ -44,7 +44,7 @@ spec:
         memory: 64Mi
       limits:
         # No memory limit until 2026-08-24, and nothing caught it: kube-system is
-        # one of the admission-excluded namespaces (see docs/platform/kyverno.md),
+        # one of the admission-excluded namespaces (see https://knowledge-base.duyne.workers.dev/guides/platform/kyverno/),
         # so require-resources never saw this container even though AGENTS.md asks
         # for limits.memory on every one. It OOMKilled 10 times during a host
         # saturation episode, at a working set of 117 MiB against a 64Mi request.

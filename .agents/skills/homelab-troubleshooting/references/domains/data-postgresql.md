@@ -5,13 +5,13 @@ the wrong recovery replicates a bad write.
 
 ## Authoritative docs
 
-- Symptom → metric → SQL → runbook: [databases/observability-and-troubleshooting.md](../../../../../docs/databases/observability-and-troubleshooting.md).
-- **Start here when it's down**: [emergency-recovery.md](../../../../../docs/databases/runbooks/emergency-recovery.md).
+- Symptom → metric → SQL → runbook: [databases/observability-and-troubleshooting.md](https://knowledge-base.duyne.workers.dev/guides/databases/observability-and-troubleshooting/).
+- **Start here when it's down**: [emergency-recovery.md](https://knowledge-base.duyne.workers.dev/guides/databases/runbooks/emergency-recovery/).
 - Procedural runbooks (backup, pooler, rotation, DR bootstrap, maintenance):
-  [databases/runbooks/README.md](../../../../../docs/databases/runbooks/README.md).
-- Per-alert CNPG/PgDog: [postgresql runbooks](../../../../../docs/observability/runbooks/postgresql/README.md).
+  [databases/runbooks/README.md](https://knowledge-base.duyne.workers.dev/guides/databases/runbooks/).
+- Per-alert CNPG/PgDog: [postgresql runbooks](https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/postgresql/).
 - Plan regression ("10× slower — what plan ran?"):
-  [plan-regression-investigation.md](../../../../../docs/observability/runbooks/postgresql/plan-regression-investigation.md).
+  [plan-regression-investigation.md](https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/postgresql/plan-regression-investigation/).
 
 ## Manifests
 
@@ -54,7 +54,7 @@ a live edit and reconcile the commit after.
 Verified against the repo on 2026-10-29. Each line points at the doc that
 owns the detail.
 
-- Keep Cluster `enablePodMonitor: false`: `cnpg_io_cluster` comes only from the repo PodMonitor, and a custom query named like a built-in shadows it — [built-in metrics § Operations](../../../../../docs/observability/metrics/postgresql/builtin-metrics.md#operations).
-- A verify-full PgBouncer Pooler needs `clientTLSSecret` with the pooler SAN — [poolers § TLS](../../../../../docs/databases/poolers.md#tls).
-- pg_stat_ch sends LZ4 and decodes ZSTD responses since v0.4.1, rollup views need `SQL SECURITY DEFINER`, and rejected inserts are lost silently — [query telemetry](../../../../../docs/observability/metrics/postgresql/query-telemetry.md#why-the-pieces-are-shaped-this-way).
-- `CNPGWALArchiveFailing` pages about 5 min after archiving stops; check `pg_wal` space first — [runbook § Meaning](../../../../../docs/observability/runbooks/postgresql/CNPGWALArchiveFailing.md#meaning).
+- Keep Cluster `enablePodMonitor: false`: `cnpg_io_cluster` comes only from the repo PodMonitor, and a custom query named like a built-in shadows it — [built-in metrics § Operations](https://knowledge-base.duyne.workers.dev/guides/observability/metrics/postgresql/builtin-metrics/#operations).
+- A verify-full PgBouncer Pooler needs `clientTLSSecret` with the pooler SAN — [poolers § TLS](https://knowledge-base.duyne.workers.dev/guides/databases/poolers/#tls).
+- pg_stat_ch sends LZ4 and decodes ZSTD responses since v0.4.1, rollup views need `SQL SECURITY DEFINER`, and rejected inserts are lost silently — [query telemetry](https://knowledge-base.duyne.workers.dev/guides/observability/metrics/postgresql/query-telemetry/#why-the-pieces-are-shaped-this-way).
+- `CNPGWALArchiveFailing` pages about 5 min after archiving stops; check `pg_wal` space first — [runbook § Meaning](https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/postgresql/CNPGWALArchiveFailing/#meaning).

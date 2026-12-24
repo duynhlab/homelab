@@ -26,7 +26,7 @@ make hosts
 ```
 
 **Access Points** (through the Envoy Gateway edge; the full table is in
-[setup.md § Accessing Services](../../../docs/platform/setup.md#accessing-services)):
+[setup.md § Accessing Services](https://knowledge-base.duyne.workers.dev/guides/platform/setup/#accessing-services)):
 - Flux UI: https://ui.duynh.me
 - Grafana: https://grafana.duynh.me
 - VictoriaMetrics: https://vmui.duynh.me
@@ -103,7 +103,7 @@ Flux automatically deploys in correct dependency order via `dependsOn` field in 
 30 files in this directory declare one Kustomization CR each; `mcp.yaml` is
 commented out of `kustomization.yaml`, so 29 apply, and the FluxInstance adds
 `flux-system`. Count them at run time rather than trusting this number. The
-full graph is in [`docs/platform/setup.md`](../../../docs/platform/setup.md);
+full graph is in [platform/setup](https://knowledge-base.duyne.workers.dev/guides/platform/setup/);
 the edges that matter most:
 
 ```

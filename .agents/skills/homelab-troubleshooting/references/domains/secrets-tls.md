@@ -5,16 +5,16 @@ symptoms are "ExternalSecret NotReady" or "cert won't issue".
 
 ## Authoritative docs
 
-- Pipeline hub + secret catalog: [secrets/README.md](../../../../../docs/secrets/README.md).
-- Task + troubleshooting runbooks: [secrets/runbooks/README.md](../../../../../docs/secrets/runbooks/README.md)
+- Pipeline hub + secret catalog: [secrets/README.md](https://knowledge-base.duyne.workers.dev/guides/secrets/).
+- Task + troubleshooting runbooks: [secrets/runbooks/README.md](https://knowledge-base.duyne.workers.dev/guides/secrets/runbooks/)
   (ESO sync failure, reviewer JWT ~1h post-bootstrap, dynamic-credentials debug,
   unseal, rotation, compromise revoke).
-- cert-manager + trust-manager CA bundle: [secrets/cert-manager.md](../../../../../docs/secrets/cert-manager.md).
+- cert-manager + trust-manager CA bundle: [secrets/cert-manager.md](https://knowledge-base.duyne.workers.dev/guides/secrets/cert-manager/).
 - `CertManager*` alerts (their runbooks live under `runbooks/gitops/`):
-  [CertManagerCertNotReady](../../../../../docs/observability/runbooks/gitops/CertManagerCertNotReady.md),
-  [CertManagerCertExpiringSoon](../../../../../docs/observability/runbooks/gitops/CertManagerCertExpiringSoon.md),
-  [CertManagerCertExpiryCritical](../../../../../docs/observability/runbooks/gitops/CertManagerCertExpiryCritical.md).
-- OpenBAO internals: [secrets/openbao.md](../../../../../docs/secrets/openbao.md).
+  [CertManagerCertNotReady](https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/gitops/CertManagerCertNotReady/),
+  [CertManagerCertExpiringSoon](https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/gitops/CertManagerCertExpiringSoon/),
+  [CertManagerCertExpiryCritical](https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/gitops/CertManagerCertExpiryCritical/).
+- OpenBAO internals: [secrets/openbao.md](https://knowledge-base.duyne.workers.dev/guides/secrets/openbao/).
 
 ## Manifests
 
@@ -34,7 +34,7 @@ kubectl get certificate,certificaterequest -A | grep -v ' True '
 - After a GitOps change, prefer `flux reconcile ks <name> -n flux-system
   --with-source` to realign the cluster.
 - Prod `letsencrypt-*` issuers NotReady → the bootstrap-only Cloudflare token
-  must be re-seeded ([platform/setup.md](../../../../../docs/platform/setup.md));
+  must be re-seeded ([platform/setup.md](https://knowledge-base.duyne.workers.dev/guides/platform/setup/));
   this is **not** a local bring-up blocker (`homelab-ca` issues the local edge).
 
 ## Boundary

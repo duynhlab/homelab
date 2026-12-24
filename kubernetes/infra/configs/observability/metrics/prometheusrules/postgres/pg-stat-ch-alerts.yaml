@@ -29,7 +29,7 @@ spec:
           failed in the last 10m and were discarded. Query telemetry has a gap; PostgreSQL
           itself is unaffected. Check pg_stat_ch_stats().last_error_text, the pg_stat_ch
           ClickHouse user and the clickhouse-schema Job.
-        runbook_url: "https://github.com/duynhlab/homelab/blob/main/docs/observability/runbooks/postgresql/PgStatChExportFailing.md"
+        runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/postgresql/PgStatChExportFailing/"
 
     - alert: PgStatChDroppingEvents
       expr: sum by (cnpg_io_cluster) (increase(cnpg_pg_stat_ch_dropped_events[10m])) > 0
@@ -44,7 +44,7 @@ spec:
           because the shared-memory ring filled faster than the background worker drained it.
           Percentiles for the window are biased; raise pg_stat_ch.queue_capacity or lower
           flush_interval_ms only after confirming ClickHouse is accepting inserts.
-        runbook_url: "https://github.com/duynhlab/homelab/blob/main/docs/observability/runbooks/postgresql/PgStatChDroppingEvents.md"
+        runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/postgresql/PgStatChDroppingEvents/"
 
     - alert: PgStatChNotExporting
       expr: >-
@@ -61,4 +61,4 @@ spec:
           successful export and without counting a send failure — the pg_stat_ch background
           worker is not running or cannot reach ClickHouse at all. Expect a rising
           queue_usage_pct followed by PgStatChDroppingEvents.
-        runbook_url: "https://github.com/duynhlab/homelab/blob/main/docs/observability/runbooks/postgresql/PgStatChNotExporting.md"
+        runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/postgresql/PgStatChNotExporting/"

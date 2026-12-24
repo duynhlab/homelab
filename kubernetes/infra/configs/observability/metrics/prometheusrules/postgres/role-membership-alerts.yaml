@@ -32,7 +32,7 @@ spec:
           {{ $labels.cnpg_io_cluster }} is missing or its ADMIN / INHERIT / SET
           options differ from the shape ADR-086 specifies. Missing ADMIN breaks
           credential rotation; extra INHERIT or SET hands over the parent's data.
-        runbook_url: "https://github.com/duynhlab/homelab/blob/main/docs/observability/runbooks/postgresql/CNPGRoleMembershipDrift.md"
+        runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/postgresql/CNPGRoleMembershipDrift/"
     - alert: CNPGRoleMembershipGuardMissing
       # The query returns a row for every guarded edge even when it is revoked,
       # so no series means the query, the ConfigMap or the exporter is broken.
@@ -72,7 +72,7 @@ spec:
           cnpg_pg_role_membership_drift has no series for {{ $labels.member }} →
           {{ $labels.parent }} on {{ $labels.cnpg_io_cluster }}, so drift on that
           edge would go unseen.
-        runbook_url: "https://github.com/duynhlab/homelab/blob/main/docs/observability/runbooks/postgresql/CNPGRoleMembershipGuardMissing.md"
+        runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/postgresql/CNPGRoleMembershipGuardMissing/"
     - alert: CNPGRoleConfigDrift
       expr: max by (cnpg_io_cluster, role) (cnpg_pg_role_config_drift) > 0
       # Longer than one CronJob period: only drift the catalog cannot repair pages.
@@ -86,7 +86,7 @@ spec:
           {{ $labels.role }} on {{ $labels.cnpg_io_cluster }} is missing or its
           rolconfig differs from what ADR-088 specifies. Without role=<owner> the
           migrator creates objects it owns itself, which the runtime cannot use.
-        runbook_url: "https://github.com/duynhlab/homelab/blob/main/docs/observability/runbooks/postgresql/CNPGRoleConfigDrift.md"
+        runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/postgresql/CNPGRoleConfigDrift/"
     - alert: CNPGDefaultPrivilegesDrift
       expr: max by (cnpg_io_cluster, datname, objtype) (cnpg_pg_default_privileges_drift) > 0
       for: 15m
@@ -100,7 +100,7 @@ spec:
           {{ $labels.datname }} differ from ADR-088: the next migration's tables
           would be unreadable by the runtime, over-granted, or (functions)
           executable by PUBLIC.
-        runbook_url: "https://github.com/duynhlab/homelab/blob/main/docs/observability/runbooks/postgresql/CNPGDefaultPrivilegesDrift.md"
+        runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/postgresql/CNPGDefaultPrivilegesDrift/"
     - alert: CNPGAuthorizationGuardMissing
       expr: |-
         absent(cnpg_pg_role_config_drift{cnpg_io_cluster="platform-db", role="review_migrator"})
@@ -152,4 +152,4 @@ spec:
         description: >-
           A pg_role_config or pg_default_privileges series is missing on
           {{ $labels.cnpg_io_cluster }}, so drift there would go unseen.
-        runbook_url: "https://github.com/duynhlab/homelab/blob/main/docs/observability/runbooks/postgresql/CNPGAuthorizationGuardMissing.md"
+        runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/postgresql/CNPGAuthorizationGuardMissing/"

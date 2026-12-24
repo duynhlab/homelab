@@ -75,7 +75,7 @@ spec:
           annotations:
             summary: "CNPG standby not streaming ({{ $labels.namespace }}/{{ $labels.pod }})"
             description: "{{ $labels.pod }} in cluster {{ $labels.cnpg_io_cluster }} is in recovery but has no WAL receiver, so it is not replicating. It will fall further behind until it is rejoined, and the primary retains WAL for its slot in the meantime. A timeline mismatch after a failover is the usual cause - check the pod log for 'Refusing to restore future timeline history file'."
-            runbook_url: "https://github.com/duynhlab/homelab/blob/main/docs/observability/runbooks/postgresql/CNPGClusterStandbyNotStreaming.md"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/postgresql/CNPGClusterStandbyNotStreaming/"
 
         # Byte lag, read from the primary's slot view. 100 MB is roughly six 16 MB
         # WAL segments -- enough to ignore normal streaming jitter, small enough to
@@ -92,7 +92,7 @@ spec:
           annotations:
             summary: "CNPG replica behind by >100MB ({{ $labels.cnpg_io_cluster }} / {{ $labels.slot_name }})"
             description: "Replication slot {{ $labels.slot_name }} on cluster {{ $labels.cnpg_io_cluster }} is {{ $value | humanize1024 }}B of WAL behind the primary. The slot name identifies the replica. Unlike the chart's time-based rule this cannot fire on an idle cluster: a caught-up replica reads 0 bytes however long nothing has been written."
-            runbook_url: "https://github.com/duynhlab/homelab/blob/main/docs/observability/runbooks/postgresql/CNPGClusterPhysicalReplicationLagWarning.md"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/postgresql/CNPGClusterPhysicalReplicationLagWarning/"
 
         # 1 GB is ~64 WAL segments.
         #
@@ -117,4 +117,4 @@ spec:
           annotations:
             summary: "CNPG replica behind by >1GB ({{ $labels.cnpg_io_cluster }} / {{ $labels.slot_name }})"
             description: "Replication slot {{ $labels.slot_name }} on cluster {{ $labels.cnpg_io_cluster }} is {{ $value | humanize1024 }}B behind. The primary is retaining at least that much WAL for the slot, so this is a disk-fill risk as well as a redundancy one. If the slot is inactive the replica is gone rather than slow - CNPGClusterStandbyNotStreaming names the instance and CNPGInactiveSlotRetainingWAL owns the WAL-reclaim procedure."
-            runbook_url: "https://github.com/duynhlab/homelab/blob/main/docs/observability/runbooks/postgresql/CNPGClusterPhysicalReplicationLagCritical.md"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/postgresql/CNPGClusterPhysicalReplicationLagCritical/"

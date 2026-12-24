@@ -53,72 +53,10 @@ jobs:
       - name: Validate manifests
         run: ./scripts/flux-validate.sh
 
-      - name: Event catalog matches the registry
-        run: make semconv-catalog-check
-
-  # 3. Validate links in Markdown added or changed by a pull request
-  markdown-links:
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 0
-
-      - name: Check Markdown links
-        uses: tcort/github-action-markdown-link-check@e047c5b37f24ab722bbef1a27b6fab7f96bc4068 # v1.1.3
-        with:
-          use-quiet-mode: 'yes'
-          check-modified-files-only: 'yes'
-          base-branch: main
-          config-file: .github/markdown-link-check.json
-
-      # Anchors, fence language tags, token patterns and inbound links on the
-      # changed pages. Mermaid renders locally (mmdc needs Chromium), not here.
-      - name: Check changed docs pages
-        run: ./scripts/docs-check.sh --no-mermaid
-
-      # A rule edit can strand a runbook that the pull request never touched,
-      # so every quoted alert expression is compared with its rule, every
-      # page's status is checked against the set of its type, and the checkers
-      # are run against fixtures that must pass and must fail.
-      - name: Check alert expressions, page status and the checkers themselves
-        run: |
-          python3 -I scripts/docs-alertcheck.py
-          python3 -I scripts/docs-statuscheck.py
-          ./scripts/docs-check-selftest.sh
-
-  # 4. Draw.io diagrams: every IR still generates its committed .drawio byte for
-  # byte, no quality-gate ERROR, warnings within the baseline ratchet, and the
-  # skill's own tests. Layout comes from Graphviz, so the runner's apt dot must
-  # match the one the diagrams were generated with (2.43.0 on Ubuntu 24.04).
-  diagrams:
-    runs-on: ubuntu-24.04
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - name: Setup Graphviz and the Python dependencies
-        run: |
-          set -euo pipefail
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq graphviz
-          dot -V
-          python3 -m venv /tmp/drawio
-          /tmp/drawio/bin/pip install -q -r .agents/skills/homelab-drawio/requirements.txt
-
-      - name: Skill tests
-        working-directory: .agents/skills/homelab-drawio
-        run: /tmp/drawio/bin/python -m unittest discover -s tests
-
-      - name: Committed diagrams
-        run: /tmp/drawio/bin/python .agents/skills/homelab-drawio/scripts/check_all.py
-
-  # 5. Final Status Notification
+  # 3. Final Status Notification
   notify:
     if: always()
-    needs: [pr-checks, validate, markdown-links, diagrams]
+    needs: [pr-checks, validate]
     uses: duynhlab/gha-workflows/.github/workflows/status.yml@main
     with:
       slack_channel_id: "C0AD82A9A74"

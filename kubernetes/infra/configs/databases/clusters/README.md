@@ -25,9 +25,9 @@ For detailed architecture, configuration, and components of each cluster, please
 
 ### DR replica troubleshooting
 
-See **[PostgreSQL DRP](../../../../../docs/databases/disaster-recovery.md)** for the
+See **[PostgreSQL DRP](https://knowledge-base.duyne.workers.dev/guides/databases/disaster-recovery/)** for the
 recovery decision flow and DR promotion controls, and
-**[HA and DR Architecture Deep-Dive](../../../../../docs/databases/disaster-recovery.md)**
+**[HA and DR Architecture Deep-Dive](https://knowledge-base.duyne.workers.dev/guides/databases/disaster-recovery/)**
 for CNPG recovery internals.
 
 ---
@@ -124,7 +124,7 @@ When a Product Service calls `INSERT INTO products (name, price) VALUES ('Widget
 ### Deep Dive Documentation
 
 For vendor-neutral explanations of the PostgreSQL engine, see the
-**[PostgreSQL internals learning path](../../../../../docs/databases/fundamentals/README.md)**.
+**[PostgreSQL internals learning path](https://knowledge-base.duyne.workers.dev/guides/databases/fundamentals/)**.
 
 Topics covered:
 - Backend processes, shared memory, and connection lifecycle
@@ -134,14 +134,14 @@ Topics covered:
 - Physical and logical replication
 
 CloudNativePG behavior and this repository's deployed topology remain in the
-[database platform docs](../../../../../docs/databases/README.md), not in the
+[database platform docs](https://knowledge-base.duyne.workers.dev/guides/databases/), not in the
 fundamentals path.
 
 ---
 
 ## Related Documentation
 
-- **Database Architecture Overview**: [`docs/databases/architecture.md`](../../../../../docs/databases/architecture.md)
-- **Pooler inventory**: [`docs/databases/poolers.md`](../../../../../docs/databases/poolers.md)
-- **Monitoring Setup**: [`docs/observability/metrics/README.md`](../../../../../docs/observability/metrics/README.md)
-- **Replication and slots**: [`docs/databases/fundamentals/12-replication-and-slots.md`](../../../../../docs/databases/fundamentals/12-replication-and-slots.md)
+- **Database Architecture Overview**: [databases/architecture](https://knowledge-base.duyne.workers.dev/guides/databases/architecture/)
+- **Pooler inventory**: [databases/poolers](https://knowledge-base.duyne.workers.dev/guides/databases/poolers/)
+- **Monitoring Setup**: [observability/metrics](https://knowledge-base.duyne.workers.dev/guides/observability/metrics/)
+- **Replication and slots**: [databases/fundamentals/12-replication-and-slots](https://knowledge-base.duyne.workers.dev/guides/databases/fundamentals/12-replication-and-slots/)

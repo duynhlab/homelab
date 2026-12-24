@@ -12,7 +12,7 @@ spec:
     name: payment
     # The API and order worker must support unknown payment outcomes before rollout.
     # The migration init container must use this image before the app starts.
-    # Compatibility gates: docs/proposals/rfc/RFC-0021/cutover-rollback.md.
+    # Compatibility gates: https://knowledge-base.duyne.workers.dev/guides/proposals/rfc/RFC-0021/cutover-rollback/.
     image_tag: "sha-7c5d06d" # {"$imagepolicy": "flux-system:payment:tag"}
     namespace: payment
     # RFC-0024 P3: authmw consumer — the domain template injects the explicit

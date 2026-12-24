@@ -31,7 +31,7 @@ spec:
           annotations:
             summary: "CDC slot {{ $labels.slot_name }} has no consumer"
             description: "PeerDB is not streaming from {{ $labels.database }} and the slot is retaining WAL. A mirror can still report STATUS_RUNNING while this fires."
-            runbook_url: "https://github.com/duynhlab/homelab/blob/main/docs/databases/cdc/README.md#operations"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/databases/cdc/#operations"
         - alert: CDCReplicationSlotRetentionHigh
           expr: |
             max by (namespace, cnpg_io_cluster, database, slot_name) (
@@ -43,7 +43,7 @@ spec:
           annotations:
             summary: "CDC slot {{ $labels.slot_name }} retains {{ $value | humanize1024 }}B of WAL"
             description: "Half of the 1 GB max_slot_wal_keep_size. Past it PostgreSQL invalidates the slot and the mirror needs a full resync."
-            runbook_url: "https://github.com/duynhlab/homelab/blob/main/docs/databases/cdc/README.md#operations"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/databases/cdc/#operations"
         - alert: CDCReplicationSlotNearInvalidation
           expr: |
             max by (namespace, cnpg_io_cluster, database, slot_name) (
@@ -55,7 +55,7 @@ spec:
           annotations:
             summary: "CDC slot {{ $labels.slot_name }} is about to be invalidated"
             description: "{{ $value | humanize1024 }}B retained against the 1 GB cap. Resume or fix the mirror now, or plan the resync."
-            runbook_url: "https://github.com/duynhlab/homelab/blob/main/docs/databases/cdc/README.md#operations"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/databases/cdc/#operations"
         # Fires while a mirror is terminated for a resync, and on a cold bring-up
         # until peerdb-bootstrap has created all three; 15 minutes covers the latter.
         - alert: CDCReplicationSlotMissing
@@ -70,7 +70,7 @@ spec:
           annotations:
             summary: "{{ $value }} of 3 CDC slots exist on product-db"
             description: "A mirror was terminated or its slot was dropped. peerdb-bootstrap recreates the mirror and its slot."
-            runbook_url: "https://github.com/duynhlab/homelab/blob/main/docs/databases/cdc/README.md#operations"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/databases/cdc/#operations"
         # #1377: after a switchover the demoted primary keeps non-synced PeerDB
         # slots and PostgreSQL's slot sync stops on that standby. 15 min covers
         # the seconds a healthy standby needs to sync after a promotion.
@@ -85,7 +85,7 @@ spec:
           annotations:
             summary: "Standby {{ $labels.pod }} lacks synced copies of the CDC slots"
             description: "A promotion of this standby would lose the mirrors. After a switchover, drop its non-synced peerflow slots (guarded command in the runbook); the slot-sync worker then recreates synced copies."
-            runbook_url: "https://github.com/duynhlab/homelab/blob/main/docs/databases/cdc/README.md#operations"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/databases/cdc/#operations"
     - name: cdc-peerdb
       interval: 30s
       rules:
@@ -99,7 +99,7 @@ spec:
           annotations:
             summary: "PeerDB mirror {{ $labels.flowName }} is {{ $labels.flowStatus }}"
             description: "The mirror is paused, resyncing or failed. A resync or a pause for maintenance also fires this; past 10 minutes, check the mirror."
-            runbook_url: "https://github.com/duynhlab/homelab/blob/main/docs/databases/cdc/README.md#operations"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/databases/cdc/#operations"
         - alert: PeerDBMetricsMissing
           expr: absent_over_time(peerdb_instance_status[10m])
           for: 5m
@@ -108,4 +108,4 @@ spec:
           annotations:
             summary: "PeerDB stopped exporting metrics"
             description: "flow-worker is down or cannot reach the OTel collector; the mirror alerts above are blind. The slot alerts still work."
-            runbook_url: "https://github.com/duynhlab/homelab/blob/main/docs/databases/cdc/README.md#operations"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/databases/cdc/#operations"

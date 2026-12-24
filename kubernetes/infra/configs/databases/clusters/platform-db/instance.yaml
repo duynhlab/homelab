@@ -46,7 +46,7 @@ spec:
 
     pg_hba:
       # Each app database admits its runtime and migrator only; <svc>_owner
-      # never logs in (RFC-0029, docs/databases/authorization.md). hostssl:
+      # never logs in (RFC-0029, https://knowledge-base.duyne.workers.dev/guides/databases/authorization/). hostssl:
       # PgBouncer and migrate both verify this server (ADR-089), so a
       # plaintext login falls through to the reject.
       - hostssl user         user_runtime          all scram-sha-256

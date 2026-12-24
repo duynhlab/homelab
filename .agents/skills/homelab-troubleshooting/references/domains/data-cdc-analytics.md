@@ -6,14 +6,14 @@ feeds, and the Valkey cache.
 ## Authoritative docs
 
 - Commerce CDC (components, operations, drills, alerts):
-  [databases/cdc/README.md](../../../../../docs/databases/cdc/README.md).
-- Analytics read model + freshness: [api/analytics.md](../../../../../docs/api/analytics.md),
-  [observability/analytics/](../../../../../docs/observability/analytics/README.md).
-- ClickHouse day-2 + alerts: [clickhouse/operations.md](../../../../../docs/observability/clickhouse/operations.md),
-  [clickhouse runbooks](../../../../../docs/observability/runbooks/clickhouse/README.md).
-- Cache (Cache-Aside, eviction): [caching/README.md](../../../../../docs/caching/README.md),
-  [api/caching.md](../../../../../docs/api/caching.md);
-  [valkey runbooks](../../../../../docs/observability/runbooks/valkey/README.md).
+  [databases/cdc/README.md](https://knowledge-base.duyne.workers.dev/guides/databases/cdc/).
+- Analytics read model + freshness: [api/analytics.md](https://knowledge-base.duyne.workers.dev/guides/api/analytics/),
+  [observability/analytics/](https://knowledge-base.duyne.workers.dev/guides/observability/analytics/).
+- ClickHouse day-2 + alerts: [clickhouse/operations.md](https://knowledge-base.duyne.workers.dev/guides/observability/clickhouse/operations/),
+  [clickhouse runbooks](https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/clickhouse/).
+- Cache (Cache-Aside, eviction): [caching/README.md](https://knowledge-base.duyne.workers.dev/guides/caching/),
+  [api/caching.md](https://knowledge-base.duyne.workers.dev/guides/api/caching/);
+  [valkey runbooks](https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/valkey/).
 
 ## Manifests
 
@@ -49,7 +49,7 @@ report that split as a gap if it blocks you.
 Verified against the repo on 2026-10-29. Each line points at the doc that
 owns the detail.
 
-- A mirror reports `STATUS_RUNNING` while disconnected; judge by slot `active` and heartbeat age. After a switchover, drop the demoted primary's non-synced slots — [CDC § Operations](../../../../../docs/databases/cdc/README.md#operations).
-- ClickHouse users are config (`CREATE USER` fails), and a `Replicated` database still needs `Replicated*` table engines — [CDC § Operations](../../../../../docs/databases/cdc/README.md#operations), [§ Platform behavior](../../../../../docs/databases/cdc/README.md#platform-behavior).
-- `--` inside an XML comment in CHI `configuration.files` crash-loops ClickHouse — [ClickHouse config](../../../../../docs/observability/clickhouse/README.md#writing-this-config-xml-forbids----inside-a-comment).
-- `system.*_log` tables are created on first write; audit the declared `<*_log>` sections, not `system.tables` — [ClickHouse log tables](../../../../../docs/observability/clickhouse/README.md#the-engines-own-log-tables).
+- A mirror reports `STATUS_RUNNING` while disconnected; judge by slot `active` and heartbeat age. After a switchover, drop the demoted primary's non-synced slots — [CDC § Operations](https://knowledge-base.duyne.workers.dev/guides/databases/cdc/#operations).
+- ClickHouse users are config (`CREATE USER` fails), and a `Replicated` database still needs `Replicated*` table engines — [CDC § Operations](https://knowledge-base.duyne.workers.dev/guides/databases/cdc/#operations), [§ Platform behavior](https://knowledge-base.duyne.workers.dev/guides/databases/cdc/#platform-behavior).
+- `--` inside an XML comment in CHI `configuration.files` crash-loops ClickHouse — [ClickHouse config](https://knowledge-base.duyne.workers.dev/guides/observability/clickhouse/#writing-this-config-xml-forbids----inside-a-comment).
+- `system.*_log` tables are created on first write; audit the declared `<*_log>` sections, not `system.tables` — [ClickHouse log tables](https://knowledge-base.duyne.workers.dev/guides/observability/clickhouse/#the-engines-own-log-tables).

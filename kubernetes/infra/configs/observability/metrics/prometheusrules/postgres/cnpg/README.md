@@ -82,4 +82,4 @@ find cnpg cnpg-platform-db -name 'cluster-logical_replication_stopped-critical.y
 
 Homelab-only rules (`cluster-fenced`, `cluster-wal-size-high`, `operator-health`) and
 [`deep-signals-alerts.yaml`](../deep-signals-alerts.yaml) are maintained manually.
-Runbook index: [`docs/observability/runbooks/postgresql/README.md`](../../../../../../../../docs/observability/runbooks/postgresql/README.md).
+Runbook index: [observability/runbooks/postgresql](https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/postgresql/).

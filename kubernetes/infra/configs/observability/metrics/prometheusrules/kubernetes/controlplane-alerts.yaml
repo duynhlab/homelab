@@ -19,7 +19,7 @@ spec:
           labels:
             severity: critical
           annotations:
-            runbook_url: "https://github.com/duynhlab/homelab/blob/main/docs/observability/runbooks/kubernetes/EtcdMembersDown.md"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/kubernetes/EtcdMembersDown/"
             summary: "Etcd cluster members are down"
             description: "Etcd cluster has unhealthy members. Cluster stability is at risk."
 
@@ -32,7 +32,7 @@ spec:
           labels:
             severity: warning
           annotations:
-            runbook_url: "https://github.com/duynhlab/homelab/blob/main/docs/observability/runbooks/kubernetes/EtcdHighFsyncDurations.md"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/kubernetes/EtcdHighFsyncDurations/"
             summary: "Etcd WAL fsync duration is high (P99 > 500ms)"
             description: "High fsync duration indicates disk I/O issues that can affect etcd stability."
 
@@ -45,7 +45,7 @@ spec:
           labels:
             severity: warning
           annotations:
-            runbook_url: "https://github.com/duynhlab/homelab/blob/main/docs/observability/runbooks/kubernetes/EtcdHighCommitDurations.md"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/kubernetes/EtcdHighCommitDurations/"
             summary: "Etcd backend commit duration is high (P99 > 250ms)"
             description: "High commit duration indicates disk I/O pressure on etcd."
 
@@ -55,7 +55,7 @@ spec:
           labels:
             severity: warning
           annotations:
-            runbook_url: "https://github.com/duynhlab/homelab/blob/main/docs/observability/runbooks/kubernetes/EtcdHighNumberOfLeaderChanges.md"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/kubernetes/EtcdHighNumberOfLeaderChanges/"
             summary: "Etcd has seen {{ $value }} leader changes in the last hour"
             description: "Frequent leader changes indicate network or resource issues in the etcd cluster."
 
@@ -65,7 +65,7 @@ spec:
           labels:
             severity: critical
           annotations:
-            runbook_url: "https://github.com/duynhlab/homelab/blob/main/docs/observability/runbooks/kubernetes/CoreDNSDown.md"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/kubernetes/CoreDNSDown/"
             summary: "CoreDNS is down"
             description: "CoreDNS has no running instances. DNS resolution in the cluster will fail."
 
@@ -78,7 +78,7 @@ spec:
           labels:
             severity: warning
           annotations:
-            runbook_url: "https://github.com/duynhlab/homelab/blob/main/docs/observability/runbooks/kubernetes/CoreDNSHighErrorRate.md"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/kubernetes/CoreDNSHighErrorRate/"
             summary: "CoreDNS SERVFAIL error rate is above 3%"
             description: "{{ $value | humanizePercentage }} of DNS queries are failing with SERVFAIL."
 
@@ -88,7 +88,7 @@ spec:
           labels:
             severity: critical
           annotations:
-            runbook_url: "https://github.com/duynhlab/homelab/blob/main/docs/observability/runbooks/kubernetes/KubeletDown.md"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/kubernetes/KubeletDown/"
             summary: "Kubelet is down"
             description: "No kubelet instances are reporting metrics. Node health cannot be determined."
 
@@ -104,7 +104,7 @@ spec:
         #
         # Same failure class as the PVC and CNPG disk rules — see
         # workload-alerts.yaml's kubernetes-storage group for the long version, and
-        # docs/observability/alerting/alert-catalog.md for the durable record.
+        # https://knowledge-base.duyne.workers.dev/guides/observability/alerting/alert-catalog/ for the durable record.
         - alert: KubeletTooManyPods
           expr: |
             max(kubelet_running_pods) by (instance)
@@ -114,6 +114,6 @@ spec:
           labels:
             severity: warning
           annotations:
-            runbook_url: "https://github.com/duynhlab/homelab/blob/main/docs/observability/runbooks/kubernetes/KubeletTooManyPods.md"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/kubernetes/KubeletTooManyPods/"
             summary: "Kubelet on {{ $labels.instance }} is running more than 90% of max pods"
             description: "Node is approaching the pod capacity limit. New pods may fail to schedule."

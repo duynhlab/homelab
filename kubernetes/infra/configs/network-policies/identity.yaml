@@ -3,7 +3,7 @@
 # identity namespace hosts Keycloak (HTTP :8080 app, :9000 management). Both the
 # edge AND the eleven services that run pkg/authmw reach :8080 — the edge for its
 # route and remoteJWKS, the services because their own verifier is the
-# authoritative one (docs/api/api.md § edge exposure) and is fail-closed.
+# authoritative one (https://knowledge-base.duyne.workers.dev/guides/api/api/ § edge exposure) and is fail-closed.
 # Keycloak connects DIRECT to platform-db-rw:5432 — no pooler (RFC-0022 OQ#8 /
 # ADR-041); the matching ingress allow lives in platform.yaml.
 ---
@@ -61,7 +61,7 @@ spec:
     # Services that verify tokens themselves → Keycloak JWKS (:8080).
     #
     # ADDED 2026-08-22, and it closed a real outage this policy was causing. The
-    # edge check is COARSE by design; `docs/api/api.md` names the in-service
+    # edge check is COARSE by design; https://knowledge-base.duyne.workers.dev/guides/api/api/ names the in-service
     # `pkg/authmw` verifier the AUTHORITATIVE one (edge → authmw → role gate), and
     # authmw is fail-closed: a JWKS it cannot fetch means every token is rejected.
     # With no rule here, `authmw` could not reach

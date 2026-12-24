@@ -118,7 +118,7 @@ same change — the CRDs and the controller are versioned together.
   CRDs.
 - `prune: false` on the Kustomization is load-bearing: deleting a Gateway API
   CRD cascade-deletes every `HTTPRoute` and policy on the cluster.
-- Design record: [`ADR-044`](../../../../docs/proposals/adr/ADR-044-envoy-gateway-platform-edge/README.md),
+- Design record: [`ADR-044`](https://knowledge-base.duyne.workers.dev/guides/proposals/adr/ADR-044-envoy-gateway-platform-edge/),
   amendments "CRD delivery" (2026-08-17) and "Envoy Gateway v1.9.0" (2026-08-18).
 
 _Last updated: 2026-12-05 — extension CRDs regenerated at v1.10.0 (all 8 `gateway.envoyproxy.io` CRDs; Gateway API standard CRDs identical, still bundle `v1.6.1`). 2026-10-28: Envoy Gateway v1.9.3 ships the same CRDs as v1.9.2 (`charts/gateway-crds-helm` identical between the tags), so nothing was regenerated. 2026-09-30: extension CRDs regenerated at v1.9.2 (only envoyproxies, securitypolicies and envoyextensionpolicies change; Gateway API standard CRDs identical). Earlier: 2026-08-18_

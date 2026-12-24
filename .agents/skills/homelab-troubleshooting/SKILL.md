@@ -12,7 +12,7 @@ description: >-
   docs. Not for application code (owned by service repos) or new runbook alerts
   without a backing rule.
 metadata:
-  version: "0.2.3"
+  version: "0.3.0"
 ---
 
 # Homelab troubleshooting
@@ -26,14 +26,19 @@ Read [AGENTS.md § Working in this repo](../../../AGENTS.md#working-in-this-repo
 first for repo scope and the gates. Application code lives in service repos; `docs/api/`
 is the API source of truth.
 
+The pages live in the docs repository, not here. A name like
+`docs/observability/runbooks/<domain>/<AlertName>.md` is a page's file there:
+read it with the `duynhlab-kb` MCP server (`search_docs`, then `read_doc`) or
+at the linked address on the docs site.
+
 ## Pick the entry mode
 
 | You have | Mode | Start at |
 |----------|------|----------|
-| A firing alert with an `alertname` | **Alert-led** | grep `docs/observability/runbooks/**/<AlertName>.md`; else [runbook index](../../../docs/observability/runbooks/README.md) |
+| A firing alert with an `alertname` | **Alert-led** | `search_docs` the alert name for `docs/observability/runbooks/<domain>/<AlertName>.md`; else [runbook index](https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/) |
 | A user-visible symptom, no alert | **Symptom-led** | the domain row below → its symptom hub |
-| A known task (rotate, unseal, add DB, promote) | **Task-led** | [databases/runbooks](../../../docs/databases/runbooks/README.md) or [secrets/runbooks](../../../docs/secrets/runbooks/README.md) |
-| "Does it still work?" (pre-tag, regression) | **Qualification** | [kind-e2e-audit](../../../docs/platform/kind-e2e-audit.md), [k6](../../../docs/testing/k6.md) — not an incident |
+| A known task (rotate, unseal, add DB, promote) | **Task-led** | [databases/runbooks](https://knowledge-base.duyne.workers.dev/guides/databases/runbooks/) or [secrets/runbooks](https://knowledge-base.duyne.workers.dev/guides/secrets/runbooks/) |
+| "Does it still work?" (pre-tag, regression) | **Qualification** | [kind-e2e-audit](https://knowledge-base.duyne.workers.dev/guides/platform/kind-e2e-audit/), [k6](https://knowledge-base.duyne.workers.dev/guides/testing/k6/) — not an incident |
 | Messy debug notes in docs | **Cleanup** | [references/docs-hygiene.md](references/docs-hygiene.md) |
 
 ## Non-negotiables
@@ -90,8 +95,9 @@ that owns it. Check them before forming a new hypothesis.
    user symptom gone (drain/replica/queue checks, not just an instantaneous 0).
 7. **Record** — put durable findings in their owning runbook/hub; keep dated
    evidence with its record ([docs-hygiene](references/docs-hygiene.md)).
-   Write or edit the page itself through [homelab-docs](../homelab-docs/SKILL.md),
-   which owns every doc edit (runbook shape, verification, review).
+   Write or edit the page itself in the docs repository, through its
+   `homelab-docs` skill, which owns every doc edit (runbook shape,
+   verification, review).
 
 For a fix that edits manifests, run `make validate` before every push and
 write the commit and PR text with the duynhlab plugin's `git-pr` skill. Diagrams stay Mermaid (AGENTS.md).

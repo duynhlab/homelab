@@ -10,7 +10,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Use this form when an accepted ADR needs an independent tracker; otherwise link the shared initiative. Set the issue type to **adr** (`gh issue create --type adr`) and link it from the ADR's `Implementation tracking` row. The ADR keeps the decision; this issue keeps the working log. Process: `docs/proposals/adr/README.md` § Process.
+        Use this form when an accepted ADR needs an independent tracker; otherwise link the shared initiative. Set the issue type to **adr** (`gh issue create --type adr`) and link it from the ADR's `Implementation tracking` row. The ADR keeps the decision; this issue keeps the working log. Process: https://knowledge-base.duyne.workers.dev/guides/proposals/adr/ § Process.
   - type: input
     id: adr
     attributes:

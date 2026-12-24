@@ -29,7 +29,7 @@ Pause and get explicit approval before:
 - **Database state changes** — failover, promote DR replica, PITR, or editing a
   CNPG `Cluster`. Availability and integrity incidents diverge: HA/DR
   **replicates** a bad write, so only PITR undoes corruption. Start at
-  [emergency-recovery.md](../../../../docs/databases/runbooks/emergency-recovery.md);
+  [emergency-recovery.md](https://knowledge-base.duyne.workers.dev/guides/databases/runbooks/emergency-recovery/);
   the IC owns the go/no-go, not the first responder.
 - **Live non-GitOps edits** — never `kubectl apply`/`edit` over a
   Flux-owned object. It is reverted on the next reconcile and leaves the
@@ -37,13 +37,13 @@ Pause and get explicit approval before:
   → `flux reconcile`. If you must edit live mid-incident, `flux suspend` the
   owning Kustomization first and reconcile the commit afterwards.
 - **Secret material** — rotation, revocation, or writing KV. Follow
-  [secrets/runbooks](../../../../docs/secrets/runbooks/README.md); do not copy
+  [secrets/runbooks](https://knowledge-base.duyne.workers.dev/guides/secrets/runbooks/); do not copy
   local floci/recovery-key practices to prod.
 
 ## PostgreSQL interactive-session header
 
 Start any read-only diagnosis session with the bounded header from
-[databases/observability-and-troubleshooting.md](../../../../docs/databases/observability-and-troubleshooting.md#safe-session-header):
+[databases/observability-and-troubleshooting.md](https://knowledge-base.duyne.workers.dev/guides/databases/observability-and-troubleshooting/#safe-session-header):
 
 ```sql
 SET application_name = 'sre-readonly-diagnosis';

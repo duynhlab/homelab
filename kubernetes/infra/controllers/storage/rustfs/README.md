@@ -70,7 +70,7 @@ Rotation: re-seed the consumer's OpenBAO path, force-sync its
 ClusterExternalSecret and `rustfs-consumer-credentials`, run the CronJob once
 (`kubectl -n rustfs create job --from=cronjob/setup-pg-backup-buckets rotate-$(date +%s)`),
 then restart the consumer — see
-[rotate-static-secret](../../../../../docs/secrets/runbooks/rotate-static-secret.md).
+[rotate-static-secret](https://knowledge-base.duyne.workers.dev/guides/secrets/runbooks/rotate-static-secret/).
 
 ## Switch to Distributed Mode
 
@@ -144,7 +144,7 @@ The log is not error output. It is span noise from the `s3s` crate at `INFO` —
 a `new`/`close` pair per S3 request signature — so the volume tracks **traffic**,
 not incidents. Barman WAL archiving, Tempo and Pyroscope push objects
 continuously, which on this cluster came to roughly **17 GB/hour**. That
-measurement predates [RFC-0027](../../../../../docs/proposals/rfc/RFC-0027/README.md):
+measurement predates [RFC-0027](https://knowledge-base.duyne.workers.dev/guides/proposals/rfc/RFC-0027/):
 Tempo is retired, so **two** writers remain and the figure is an upper bound now.
 
 Hourly rotation was already working; the files were named by hour. The cap that
@@ -158,5 +158,5 @@ stay **below** `storageclass.logStorageSize` (today 50 MB × 3 = 150 MB < 256Mi)
 Nothing alerted, and on Kind nothing could:
 `KubePersistentVolumeFillingUp` and `CNPGClusterLowDiskSpace*` are marked
 *inactive on Kind* because local-path reports no `kubelet_volume_stats_*`
-(see [`alert-catalog.md`](../../../../../docs/observability/alerting/alert-catalog.md)).
+(see [`alert-catalog.md`](https://knowledge-base.duyne.workers.dev/guides/observability/alerting/alert-catalog/)).
 The cap is the control; there is no safety net behind it.

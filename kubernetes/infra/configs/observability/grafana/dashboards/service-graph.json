@@ -20,7 +20,7 @@
       },
       "options": {
         "mode": "markdown",
-        "content": "This board answers one question: **who calls whom, and how is that call doing?**\n\n- **Service map** comes from the VictoriaTraces dependency API (`/select/jaeger/api/dependencies`). It carries `callCount` only \u2014 that is the whole trade recorded in [ADR-059](https://github.com/duynhlab/homelab/blob/main/docs/proposals/adr/ADR-059-retire-tempo/README.md).\n- **Per-edge RED** comes from the ClickHouse self-join below, which adds failure and p95 that the map cannot show.\n\nThe map is **not retroactive**: VictoriaTraces builds it from a background task on a 1-minute interval, so a freshly rebuilt cluster shows an empty graph until traffic flows. Query and caveats: `docs/observability/tracing/service-graph.md`."
+        "content": "This board answers one question: **who calls whom, and how is that call doing?**\n\n- **Service map** comes from the VictoriaTraces dependency API (`/select/jaeger/api/dependencies`). It carries `callCount` only \u2014 that is the whole trade recorded in [ADR-059](https://knowledge-base.duyne.workers.dev/guides/proposals/adr/ADR-059-retire-tempo/).\n- **Per-edge RED** comes from the ClickHouse self-join below, which adds failure and p95 that the map cannot show.\n\nThe map is **not retroactive**: VictoriaTraces builds it from a background task on a 1-minute interval, so a freshly rebuilt cluster shows an empty graph until traffic flows. Query and caveats: https://knowledge-base.duyne.workers.dev/guides/observability/tracing/service-graph/."
       }
     },
     {

@@ -1,5 +1,5 @@
 # Kyverno admission policies — Tier 1 audit-mode rollout.
-# See docs/platform/kyverno.md for adoption strategy.
+# See https://knowledge-base.duyne.workers.dev/guides/platform/kyverno/ for adoption strategy.
 #
 # Depends on:
 #   - controllers-local: Kyverno HelmRelease + CRDs

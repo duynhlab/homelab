@@ -1,20 +1,22 @@
-# Storage, pages, and tuples — where a row physically lives
+---
+type: chapter
+summary: "Where a row physically lives."
+audience: foundation
+audience_note: physical layout before any engine dynamics
+prerequisites: "[Processes and memory](01-processes-and-memory.md); glossary terms page, tuple, TOAST"
+deployment_status: deployed
+deployment_status_note: "the layout of every database on `platform-db` and `product-db`"
+platform_scope: "On-disk anatomy; examples use the `product` database"
+evidence_context: "Live Kind cluster `kind-homelab`, 2026-10-01 02:43 UTC, PostgreSQL 18.1 — read-only lab below; other rows are labelled by evidence class"
+this_page_owns: "The data directory, page, and tuple-header anatomy, and what `ctid`/`xmin`/`xmax` expose"
+not_this_page: "Which tuple versions a snapshot may *see* — [MVCC and snapshots](05-mvcc-and-snapshots.md); how pages reach RAM — [Buffer manager and I/O](03-buffer-manager-and-io.md)"
+---
+
+# Storage, pages, and tuples
 
 `UPDATE products SET price = 9.99` does not change a row — it writes a new
 tuple into an 8 KiB page inside a numbered file under `base/`, and everything
 from vacuum to index-only scans follows from that fact.
-
-| Quick facts | |
-|---|---|
-| **Page type** | Explanation-first learning chapter |
-| **Audience** | Foundation — physical layout before any engine dynamics |
-| **Prerequisites** | [Processes and memory](01-processes-and-memory.md); glossary terms page, tuple, TOAST |
-| **Deployment status** | Deployed — the layout of every database on `platform-db` and `product-db` |
-| **Platform scope** | On-disk anatomy; examples use the `product` database |
-| **Evidence context** | Live Kind cluster `kind-homelab`, 2026-10-01 02:43 UTC, PostgreSQL 18.1 — read-only lab below; other rows are labelled by evidence class |
-| **This page owns** | The data directory, page, and tuple-header anatomy, and what `ctid`/`xmin`/`xmax` expose |
-| **Not this page** | Which tuple versions a snapshot may *see* — [MVCC and snapshots](05-mvcc-and-snapshots.md); how pages reach RAM — [Buffer manager and I/O](03-buffer-manager-and-io.md) |
-| **Previous / next** | [Processes and memory](01-processes-and-memory.md) / [Buffer manager and I/O](03-buffer-manager-and-io.md) |
 
 ## Questions this chapter answers
 

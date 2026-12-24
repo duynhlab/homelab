@@ -1,4 +1,8 @@
-# Tracing Backends: what we chose, and what we gave up
+---
+summary: "The backend comparison records the tradeoffs behind the platform's trace storage choice."
+---
+
+# Tracing backends compared
 
 The "which trace backend" question is **closed**. This page is the comparison that
 closed it: what each engine offered, what the platform actually needed, and which

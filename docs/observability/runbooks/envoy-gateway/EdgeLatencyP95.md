@@ -1,11 +1,13 @@
-# EdgeLatencyP95High / EdgeLatencyP95Critical
+---
+type: runbook
+severity: "warning, critical"
+severity_note: "(>1000 ms) · critical (>2000 ms)"
+category: latency
+source: "[`envoy-gateway/alerts.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/envoy-gateway/alerts.yaml)"
+metrics: "`edge:latency_ms:p95_5m` (histogram quantile over `envoy_http_downstream_rq_time`)"
+---
 
-| | |
-|---|---|
-| **Severity** | warning (>1000 ms) · critical (>2000 ms) |
-| **Category** | latency |
-| **Source** | [`envoy-gateway/alerts.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/envoy-gateway/alerts.yaml) |
-| **Metrics** | `edge:latency_ms:p95_5m` (histogram quantile over `envoy_http_downstream_rq_time`) |
+# EdgeLatencyP95High / EdgeLatencyP95Critical
 
 ## Meaning
 

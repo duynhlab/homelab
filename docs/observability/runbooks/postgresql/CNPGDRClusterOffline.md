@@ -1,17 +1,18 @@
+---
+type: runbook
+severity: critical
+category: databases
+cluster: "`product/product-db-replica`"
+metric: "`cnpg_collector_up`"
+threshold: zero collector targets for 5 minutes
+source: "`prometheusrules/postgres/dr-cluster-offline.yaml`"
+dashboard: "Databases → PostgreSQL / CloudNativePG"
+---
+
 # CNPGDRClusterOffline
 
 The product database can still serve while its disaster-recovery layer has
 silently disappeared; this alert names that loss directly.
-
-| Quick facts | |
-|---|---|
-| **Severity** | critical |
-| **Category** | databases |
-| **Cluster** | `product/product-db-replica` |
-| **Metric** | `cnpg_collector_up` |
-| **Threshold** | zero collector targets for 5 minutes |
-| **Source** | `prometheusrules/postgres/dr-cluster-offline.yaml` |
-| **Dashboard** | Databases → PostgreSQL / CloudNativePG |
 
 ## Meaning
 

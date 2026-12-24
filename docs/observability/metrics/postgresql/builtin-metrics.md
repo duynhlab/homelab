@@ -1,3 +1,7 @@
+---
+summary: "CloudNativePG exposes PostgreSQL metrics on every cluster without requiring custom SQL."
+---
+
 # CNPG built-in metrics
 
 CloudNativePG ships a set of **built-in** PostgreSQL metrics that run on every
@@ -15,7 +19,7 @@ for a [custom query](custom-metrics.md).
 | Custom counterpart | [custom-metrics.md](custom-metrics.md) |
 | Scrape | repo `PodMonitor` (`monitoring/podmonitor.yaml`) with `podTargetLabels: [cnpg.io/cluster, cnpg.io/instanceRole, cnpg.io/instanceName]` → `cnpg_io_cluster` label |
 
-## Overview
+## Sources of built-in CNPG metrics
 
 Two independent built-in sources feed the `cnpg_*` namespace:
 

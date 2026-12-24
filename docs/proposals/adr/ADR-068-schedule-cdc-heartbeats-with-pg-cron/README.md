@@ -1,3 +1,19 @@
+---
+type: adr
+summary: "PostgreSQL schedules CDC heartbeat updates with pg_cron packaged in a custom image."
+status: accepted
+decision_date: "2026-09-09"
+owners: "`duynhne`"
+deciders: "`duynhne`"
+scope: "Scheduling and operating the RFC-0030 source heartbeat on the `product-db` CNPG cluster"
+affected_components: "Custom PostgreSQL 18 system image; `product-db`; `product-db-replica`; restore path; `pg_cron`; three heartbeat tables and jobs; monitoring and runbook"
+related_rfc: "[RFC-0030](../../rfc/RFC-0030/)"
+related_research: "[research.md](../../rfc/RFC-0030/research.md)"
+implementation_tracking: "[#1325](https://github.com/duynhlab/homelab/issues/1325) — native Task sub-issues and tradeoff log"
+adoption: complete
+adoption_note: "pg_cron operand, heartbeats, restore, rollback and freshness drills passed on Kind (2026-10-23)"
+---
+
 # ADR-068: Schedule CDC Freshness Heartbeats with pg_cron
 
 > **Decision summary:** We will schedule source-local CDC freshness heartbeats
@@ -6,21 +22,6 @@
 > accept a custom CNPG image, preload restart, background-worker capacity, and
 > restore/failover duties in exchange for removing an external credential and
 > connection path.
-
-| Attribute | Value |
-|-----------|-------|
-| **Status** | Accepted |
-| **Decision date** | 2026-09-09 |
-| **Owners** | `duynhne` |
-| **Deciders** | `duynhne` |
-| **Scope** | Scheduling and operating the RFC-0030 source heartbeat on the `product-db` CNPG cluster |
-| **Affected components** | Custom PostgreSQL 18 system image; `product-db`; `product-db-replica`; restore path; `pg_cron`; three heartbeat tables and jobs; monitoring and runbook |
-| **Related RFC** | [RFC-0030](../../rfc/RFC-0030/) |
-| **Related research** | [research.md](../../rfc/RFC-0030/research.md) |
-| **Supersedes** | — |
-| **Superseded by** | — |
-| **Implementation tracking** | [#1325](https://github.com/duynhlab/homelab/issues/1325) — native Task sub-issues and tradeoff log |
-| **Adoption** | Complete — pg_cron operand, heartbeats, restore, rollback and freshness drills passed on Kind (2026-10-23) |
 
 ## Context
 

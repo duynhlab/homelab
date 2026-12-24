@@ -1,14 +1,15 @@
-# VMServiceDown
+---
+type: runbook
+severity: critical
+category: observability
+source: "`.../prometheusrules/victoriametrics/health-alerts.yaml`"
+metrics: "`up{job=~\"vm.*|.*victoria.*\"} == 0`"
+status: active
+dashboard: "VictoriaMetrics → Health"
+local_stack: present
+---
 
-| | |
-|---|---|
-| **Severity** | critical |
-| **Category** | observability |
-| **Source** | `.../prometheusrules/victoriametrics/health-alerts.yaml` |
-| **Metrics** | `up{job=~"vm.*|.*victoria.*"} == 0` |
-| **Status** | active |
-| **Dashboard** | VictoriaMetrics → Health |
-| **Local-stack** | present |
+# VMServiceDown
 
 ## Meaning
 

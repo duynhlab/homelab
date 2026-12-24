@@ -1,3 +1,18 @@
+---
+type: template
+status: proposed
+owners: "`{person or team responsible for the record}`"
+deciders: "`{people or architecture group that accepts the decision}`"
+scope: "`{bounded scope of this decision}`"
+affected_components: "`{services, workers, databases, frontend, platform}`"
+related_rfc: "`RFC-NNNN` (link the owning RFC) or —"
+related_research: "`RFC-NNNN/research.md` (link the owning research) or —"
+supersedes: "ADR-NNN or —"
+superseded_by: "ADR-NNN or —"
+implementation_tracking: "`#NNN` — owning initiative or independent ADR tracker; tasks map the adoption obligations"
+adoption: Not started / Partial / Complete
+---
+
 # ADR-NNN: {Imperative decision title}
 
 <!--
@@ -17,21 +32,6 @@ Avoid:
 
 > **Decision summary:** We will {decision} because {primary reason}. We accept
 > {main cost or limitation} in exchange for {main benefit}.
-
-| Attribute | Value |
-|-----------|-------|
-| **Status** | Proposed |
-| **Decision date** | — |
-| **Owners** | `{person or team responsible for the record}` |
-| **Deciders** | `{people or architecture group that accepts the decision}` |
-| **Scope** | `{bounded scope of this decision}` |
-| **Affected components** | `{services, workers, databases, frontend, platform}` |
-| **Related RFC** | `RFC-NNNN` (link the owning RFC) or — |
-| **Related research** | `RFC-NNNN/research.md` (link the owning research) or — |
-| **Supersedes** | ADR-NNN or — |
-| **Superseded by** | ADR-NNN or — |
-| **Implementation tracking** | `#NNN` — owning initiative or independent ADR tracker; tasks map the adoption obligations |
-| **Adoption** | Not started / Partial / Complete |
 
 <!--
 Decision status:

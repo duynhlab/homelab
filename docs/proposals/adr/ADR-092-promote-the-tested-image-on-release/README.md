@@ -1,3 +1,17 @@
+---
+type: adr
+summary: "Release tags promote the image already built and tested for the same source tree."
+status: accepted
+decision_date: "2026-12-17"
+owners: "`duynhne`"
+deciders: "`duynhne`"
+scope: "How `build.yml` in `gha-workflows` publishes images on branch pushes and on `v*` tags"
+affected_components: "`gha-workflows` (`build.yml`), the 11 Go service repos, `frontend`, `admin-service`, the homelab image pins"
+implementation_tracking: "[#1687](https://github.com/duynhlab/homelab/issues/1687)"
+adoption: complete
+adoption_note: "(2026-12-17) — 13 repositories release by promoting the tested digest"
+---
+
 # ADR-092: Promote the Tested Image on Release Instead of Rebuilding
 
 > **Decision summary:** We will build each service image once per source
@@ -6,21 +20,6 @@
 > the same code. We accept that a release fails when no tested image exists for
 > its tree, and that the build workflow must look an image up before building,
 > in exchange for a release digest that is provably the tested one.
-
-| Attribute | Value |
-|-----------|-------|
-| **Status** | Accepted |
-| **Decision date** | 2026-12-17 |
-| **Owners** | `duynhne` |
-| **Deciders** | `duynhne` |
-| **Scope** | How `build.yml` in `gha-workflows` publishes images on branch pushes and on `v*` tags |
-| **Affected components** | `gha-workflows` (`build.yml`), the 11 Go service repos, `frontend`, `admin-service`, the homelab image pins |
-| **Related RFC** | — |
-| **Related research** | — |
-| **Supersedes** | — |
-| **Superseded by** | — |
-| **Implementation tracking** | [#1687](https://github.com/duynhlab/homelab/issues/1687) |
-| **Adoption** | Complete (2026-12-17) — 13 repositories release by promoting the tested digest |
 
 ## Context
 

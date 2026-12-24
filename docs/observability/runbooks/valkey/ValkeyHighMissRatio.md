@@ -1,14 +1,15 @@
-# ValkeyHighMissRatio
+---
+type: runbook
+severity: warning
+category: errors
+source: "`kubernetes/infra/configs/observability/metrics/prometheusrules/valkey/alerts.yaml`"
+metrics: "`redis_keyspace_misses_total`, `redis_keyspace_hits_total`"
+status: active
+dashboard: "Cache → Redis"
+local_stack: "not alerted locally — compose runs Valkey as `cache` with no redis_exporter and no valkey alert rules"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | errors |
-| **Source** | `kubernetes/infra/configs/observability/metrics/prometheusrules/valkey/alerts.yaml` |
-| **Metrics** | `redis_keyspace_misses_total`, `redis_keyspace_hits_total` |
-| **Status** | active |
-| **Dashboard** | Cache → Redis |
-| **Local-stack** | not alerted locally — compose runs Valkey as `cache` with no redis_exporter and no valkey alert rules |
+# ValkeyHighMissRatio
 
 ## Meaning
 

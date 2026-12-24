@@ -1,20 +1,24 @@
+---
+summary: "The logging index covers how to use platform logs to investigate service failures."
+---
+
 # Logging
 
-The **logs pillar** of the platform — the "**why is it broken?**" signal
-(alongside metrics "is something wrong?", traces "where is it slow?", and
-profiles "which line of code?"; see [`../README.md`](../README.md)). Logs reach
-VictoriaLogs by **two complementary paths**: instrumented Go services ship over
-**OTLP** (otelzap → OpenTelemetry Collector), and everything not OTel-instrumented
-(databases, the frontend, system pods, the edge's *runtime* lines) is tailed by
-**Vector**. Both land in **VictoriaLogs**, queryable with LogsQL and correlated
-to traces by `trace_id`. Both paths additionally write to **ClickHouse**
-`otel_logs` (Vector's since 2026-09-29, through the collector's `otlp/vector`
-receiver) — a second store on purpose, for 90-day SQL
-([ADR-023](../../proposals/adr/ADR-023-clickhouse-observability-olap/)); see
-[ClickHouse](../clickhouse/README.md). The one stream that does **not** follow
-this shape is the edge's **access log**: it is ClickHouse-**only**
-([ADR-061](../../proposals/adr/ADR-061-edge-log-routing/)) — see
-[Edge logs](#edge-logs-adr-061-access--clickhouse-runtime--victorialogs).
+Go services send logs over OTLP, Vector tails infrastructure logs, and edge access logs go only to ClickHouse.
+
+## Documentation map
+
+| Task | Page |
+|---|---|
+| Filter streams or build a query with pipes | [LogsQL recipes](logsql-guide.md) |
+| Check VLSingle ingestion, retention or scaling | [VictoriaLogs](victorialogs.md) |
+| Diagnose missing infrastructure logs, PostgreSQL plans or pgaudit events | [Vector transforms and self-monitoring](vector.md) |
+| Configure service logging and trace IDs | [Application logging](../../api/logs.md) |
+| Follow the OTLP pipeline | [Collector](../opentelemetry/collector.md) |
+| Query 90 days of logs in SQL | [ClickHouse](../clickhouse/README.md), [fundamentals](../clickhouse/fundamentals.md) and [schema](../clickhouse/schema-and-queries.md) |
+| Distinguish access logs from runtime lines | [Edge logs](#edge-logs-adr-061-access--clickhouse-runtime--victorialogs) |
+
+## Log delivery facts
 
 | | |
 |---|---|
@@ -25,21 +29,10 @@ this shape is the edge's **access log**: it is ClickHouse-**only**
 | **Query** | LogsQL → [`logsql-guide.md`](logsql-guide.md) |
 | **Visualization** | Grafana — `victorialogs` datasource (`victoriametrics-logs-datasource`) |
 | **Correlation** | `trace_id` field ↔ VictoriaTraces, both directions in Grafana — see [`victorialogs.md`](victorialogs.md#grafana-datasource--trace-correlation) |
-| **App logging** | How services emit logs (libraries, format, levels, wiring) → [`../../api/logs.md`](../../api/logs.md) |
+| **App logging** | Service onboarding, `zapx`, otelzap tee, JSON fields, levels and trace-id wiring → [`../../api/logs.md`](../../api/logs.md) |
+| Second store | Both paths write to ClickHouse `otel_logs` ([ADR-023](../../proposals/adr/ADR-023-clickhouse-observability-olap/)). Vector has used the Collector's `otlp/vector` receiver since 2026-09-29 |
 
-> This doc is the **architecture** view: the pipeline, why this stack, and how it
-> scales. For **how to implement logging in a service** — the `zapx` logger, the
-> otelzap tee, the JSON field contract, the level schema, trace-id wiring, and
-> onboarding — see the source of truth,
-> [**Application logging**](../../api/logs.md). Backend/ops detail lives in
-> [**`victorialogs.md`**](victorialogs.md) (store, ingest contracts, verification)
-> and [**`vector.md`**](vector.md) (collection pipeline, troubleshooting).
-> For the full before/after migration story, see
-> [**OTel fundamentals § How this platform got here**](../opentelemetry/fundamentals.md#how-this-platform-got-here--rfc-0014-in-pictures).
-
----
-
-## Overview
+## Application and infrastructure log paths
 
 The platform has **two log paths**, and the OTLP one lands in **two stores**:
 
@@ -256,21 +249,6 @@ trace_id:abc123def456                                    # everything for one tr
 - **Log → trace:** a record's `trace_id` field carries a **View trace** link to
   the span in VictoriaTraces
   ([details](victorialogs.md#grafana-datasource--trace-correlation)).
-
-## Documentation map
-
-```text
-logging/
-├── README.md          # This hub — the two paths, architecture, edge, why VictoriaLogs, scaling
-├── victorialogs.md    # The store: streams model, VLSingle, ingest contracts, retention, scale-out
-├── vector.md          # The infra pipeline: DaemonSet, transforms, PG plans/pgaudit, self-monitoring
-└── logsql-guide.md    # LogsQL: streams on this platform, filters, pipes, runnable recipes
-```
-
-App-side contract (how services emit logs): [`../../api/logs.md`](../../api/logs.md).
-The Collector's logs pipeline: [`../opentelemetry/collector.md`](../opentelemetry/collector.md).
-The 90-day SQL store: [`../clickhouse/README.md`](../clickhouse/README.md)
-([fundamentals](../clickhouse/fundamentals.md), [schema-and-queries](../clickhouse/schema-and-queries.md)).
 
 ## Operations quick-start
 

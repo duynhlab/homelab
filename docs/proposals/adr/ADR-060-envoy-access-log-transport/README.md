@@ -1,3 +1,19 @@
+---
+type: adr
+summary: "Envoy Gateway sends a second copy of access logs to the OpenTelemetry Collector over OTLP."
+status: accepted
+decision_date: "2026-08-24"
+owners: "`duynhne`"
+deciders: "`duynhne`"
+scope: "The transport for Envoy Gateway access logs; not their format or content"
+affected_components: "Envoy Gateway (`EnvoyProxy` telemetry), OTel Collector, Vector, VictoriaLogs, ClickHouse"
+related_rfc: "[RFC-0027](../../rfc/RFC-0027/)"
+related_research: "[research.md](../../rfc/RFC-0027/research.md)"
+implementation_tracking: RFC-0027 rollout
+adoption: complete
+adoption_note: "RFC-0027 P6 (#886). Measured on Kind 2026-08-24: `otel.otel_logs` went from 0 `platform.envoy-gateway` rows to 30 for 30 requests, VictoriaLogs carried 70 lines under stream `service.name`, and the Vector path went to 0 — no double count"
+---
+
 # ADR-060: Send Envoy access logs over OTLP in addition to stdout
 
 > **Decision summary:** We will add an `OpenTelemetry` access-log sink to Envoy
@@ -6,21 +22,6 @@
 > adding any component. We accept that `kubectl logs` and the OTLP path then
 > describe the same requests twice, and close the resulting double-count with the
 > label guard the platform already uses.
-
-| Attribute | Value |
-|-----------|-------|
-| **Status** | Accepted |
-| **Decision date** | 2026-08-24 |
-| **Owners** | `duynhne` |
-| **Deciders** | `duynhne` |
-| **Scope** | The transport for Envoy Gateway access logs; not their format or content |
-| **Affected components** | Envoy Gateway (`EnvoyProxy` telemetry), OTel Collector, Vector, VictoriaLogs, ClickHouse |
-| **Related RFC** | [RFC-0027](../../rfc/RFC-0027/) |
-| **Related research** | [research.md](../../rfc/RFC-0027/research.md) |
-| **Supersedes** | — |
-| **Superseded by** | — |
-| **Implementation tracking** | RFC-0027 rollout |
-| **Adoption** | **Complete** — RFC-0027 P6 (#886). Measured on Kind 2026-08-24: `otel.otel_logs` went from **0** `platform.envoy-gateway` rows to 30 for 30 requests, VictoriaLogs carried 70 lines under stream `service.name`, and the Vector path went to **0** — no double count |
 
 ## Context
 

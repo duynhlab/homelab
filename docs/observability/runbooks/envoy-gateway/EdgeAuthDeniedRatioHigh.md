@@ -1,12 +1,13 @@
-# EdgeAuthDeniedRatioHigh
+---
+type: runbook
+severity: warning
+category: errors / identity
+source: "[`envoy-gateway/alerts.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/envoy-gateway/alerts.yaml)"
+metrics: "`envoy_http_jwt_authn_denied`, `envoy_http_jwt_authn_allowed` (verified live 2026-08-20)"
+local_stack: "same metrics on `job=\"envoy\"` (cluster data plane is `job=\"envoy-gateway\"`)"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | errors / identity |
-| **Source** | [`envoy-gateway/alerts.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/envoy-gateway/alerts.yaml) |
-| **Metrics** | `envoy_http_jwt_authn_denied`, `envoy_http_jwt_authn_allowed` (verified live 2026-08-20) |
-| **Local-stack** | same metrics on `job="envoy"` (cluster data plane is `job="envoy-gateway"`) |
+# EdgeAuthDeniedRatioHigh
 
 ## Meaning
 

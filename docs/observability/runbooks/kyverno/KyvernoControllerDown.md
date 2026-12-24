@@ -1,14 +1,15 @@
-# KyvernoControllerDown
+---
+type: runbook
+severity: critical
+category: availability
+source: "[`kyverno/alerts.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/kyverno/alerts.yaml)"
+metrics: "`up{job=~\"kyverno-.*-metrics|kyverno-svc-metrics\"}`, `kyverno_info` — from the chart's per-controller ServiceMonitors ([`kyverno/helmrelease.yaml`](../../../../kubernetes/infra/controllers/kyverno/helmrelease.yaml))"
+status: active
+dashboard: "GitOps → Kyverno"
+local_stack: "not present — no Kubernetes admission layer in the compose stack"
+---
 
-| | |
-|---|---|
-| **Severity** | critical |
-| **Category** | availability |
-| **Source** | [`kyverno/alerts.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/kyverno/alerts.yaml) |
-| **Metrics** | `up{job=~"kyverno-.*-metrics\|kyverno-svc-metrics"}`, `kyverno_info` — from the chart's per-controller ServiceMonitors ([`kyverno/helmrelease.yaml`](../../../../kubernetes/infra/controllers/kyverno/helmrelease.yaml)) |
-| **Status** | active |
-| **Dashboard** | GitOps → Kyverno |
-| **Local-stack** | not present — no Kubernetes admission layer in the compose stack |
+# KyvernoControllerDown
 
 ## Meaning
 
@@ -69,7 +70,7 @@ pods.
 ### kubectl / logs
 
 ```bash
-JOB="<from the alert's job label>"
+JOB="${JOB:?set JOB to the alert job label or the affected Kyverno scrape job if absent}"
 
 kubectl -n kyverno get pods
 kubectl -n kyverno get svc | grep metrics          # four -metrics Services, :8000

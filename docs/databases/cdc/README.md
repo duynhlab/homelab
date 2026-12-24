@@ -1,4 +1,8 @@
-# Commerce CDC (PeerDB)
+---
+summary: "PeerDB streams order, checkout and payment ledger changes from product-db into ClickHouse."
+---
+
+# Commerce CDC with PeerDB
 
 Orders, checkout sessions and the payment ledger leave product-db as a
 continuous change stream and land in ClickHouse, where analytics-service reads
@@ -101,8 +105,8 @@ platform moves to ClickHouse Cloud — the triggers ADR-066 records.
 The topology answers which components carry a committed row from product-db to
 the analytics read API, and what each hop speaks.
 
-<p align="center"><a href="../../architecture/databases/cdc.svg"><img src="../../architecture/databases/cdc.svg" alt="Commerce CDC path: pg_cron heartbeats and logical replication on product-db flow through the CDC pooler to PeerDB's flow-worker and snapshot worker, which stage Avro in RustFS and load ClickHouse raw tables; serving views feed analytics-service; flow-api and peerdb-server use Temporal and the platform-db catalog" width="960"></a></p>
-<p align="center"><sub>Source <a href="../../architecture/databases/cdc.drawio"><code>databases/cdc.drawio</code></a> · <a href="../../architecture/databases/img/cdc.png">PNG</a></sub></p>
+[![Commerce CDC path: pg_cron heartbeats and logical replication on product-db flow through the CDC pooler to PeerDB's flow-worker and snapshot worker, which stage Avro in RustFS and load ClickHouse raw tables; serving views feed analytics-service; flow-api and peerdb-server use Temporal and the platform-db catalog](../../architecture/databases/cdc.svg)](../../architecture/databases/cdc.svg)
+Source: [`databases/cdc.drawio`](../../architecture/databases/cdc.drawio) · [PNG](../../architecture/databases/img/cdc.png)
 
 A row's path through one mirror:
 

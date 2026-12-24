@@ -1,13 +1,14 @@
-# DBClientErrorRate
+---
+type: runbook
+severity: warning
+category: database
+source: "`kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/alerts.yaml`"
+metrics: "`db_client_operation_errors_total` (otelpgx)"
+status: active
+dashboard: "Microservices → the service RED board"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | database |
-| **Source** | `kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/alerts.yaml` |
-| **Metrics** | `db_client_operation_errors_total` (otelpgx) |
-| **Status** | active |
-| **Dashboard** | Microservices → the service RED board |
+# DBClientErrorRate
 
 ## Meaning
 
@@ -53,7 +54,7 @@ sum by (app) (rate(db_client_operation_errors_total{app!=""}[5m]))
 ### kubectl / logs
 
 ```bash
-APP=<app label>; NS=<namespace label>
+APP="${APP:?set APP to the alert app label}"; NS="${NS:?set NS to the alert namespace label}"
 kubectl -n "$NS" logs deploy/"$APP" --since=10m | grep -i "sqlstate\|timeout\|conn"
 kubectl get cluster -A            # CNPG cluster status — primary healthy?
 kubectl -n "$NS" get pods -l app.kubernetes.io/name="$APP"

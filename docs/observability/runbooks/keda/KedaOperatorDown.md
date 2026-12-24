@@ -1,21 +1,22 @@
-# KedaOperatorDown
+---
+type: runbook
+severity: critical
+category: platform
+source: "`kubernetes/infra/configs/observability/metrics/prometheusrules/keda/alerts.yaml`"
+metrics: "`up{job=~\".*keda-operator.*\"}` (the chart's ServiceMonitor), `keda_build_info`"
+status: active
+dashboard: "Workflows / Async → KEDA — Worker Autoscaling (row \"KEDA health\")"
+local_stack: "not present — compose runs no KEDA"
+---
 
-| | |
-|---|---|
-| **Severity** | critical |
-| **Category** | platform |
-| **Source** | `kubernetes/infra/configs/observability/metrics/prometheusrules/keda/alerts.yaml` |
-| **Metrics** | `up{job=~".*keda-operator.*"}` (the chart's ServiceMonitor), `keda_build_info` |
-| **Status** | active |
-| **Dashboard** | Workflows / Async → KEDA — Worker Autoscaling (row "KEDA health") |
-| **Local-stack** | not present — compose runs no KEDA |
+# KedaOperatorDown
 
 ## Meaning
 
-The KEDA operator scrape has read `0` for five minutes, or **no `keda_*` series
-exists at all** (`absent(keda_build_info)` — `keda_build_info` is the one metric
+The KEDA operator scrape has read `0` for five minutes, or `keda_build_info`
+has been absent for five minutes. This is the one metric
 KEDA exports even with zero scalers, so its absence means the scrape itself is
-gone, not that KEDA is idle).
+gone, not that KEDA is idle.
 
 KEDA is the only thing that evaluates a `ScaledObject`. With the operator down
 nothing polls `temporal-frontend:7233`, the HPAs KEDA owns receive no metric, and
@@ -36,9 +37,9 @@ until KEDA is back (the controller still renders the copy; KEDA just never reads
 ### PromQL
 
 ```promql
-# The alert expr, both halves
-up{job=~".*keda-operator.*", job!~".*metrics-apiserver.*"}
-absent(keda_build_info)
+# Alert expr
+up{job=~".*keda-operator.*", job!~".*metrics-apiserver.*"} == 0
+or absent(keda_build_info)
 
 # Which job labels the KEDA scrape actually produces on this cluster
 label_values(up, job)   # Grafana Explore; or: count by (job) (up{job=~".*keda.*"})

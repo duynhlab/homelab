@@ -1,14 +1,15 @@
-# TemporalServerDown
+---
+type: runbook
+severity: critical
+category: workflow
+source: "`kubernetes/infra/configs/temporal/prometheusrule.yaml`"
+metrics: "`up{job=~\".*temporal.*\"} == 0`"
+status: active
+dashboard: "Temporal → Server · Temporal Web (`temporal.duynh.me`)"
+local_stack: present
+---
 
-| | |
-|---|---|
-| **Severity** | critical |
-| **Category** | workflow |
-| **Source** | `kubernetes/infra/configs/temporal/prometheusrule.yaml` |
-| **Metrics** | `up{job=~".*temporal.*"} == 0` |
-| **Status** | active |
-| **Dashboard** | Temporal → Server · Temporal Web (`temporal.duynh.me`) |
-| **Local-stack** | present |
+# TemporalServerDown
 
 ## Meaning
 
@@ -53,7 +54,7 @@ kubectl logs -n temporal <pod> --previous --tail=50
 
 Every component crashlooping at once with:
 
-```
+```text
 sql schema version compatibility check failed:
   pq: relation "schema_version" does not exist
 ```

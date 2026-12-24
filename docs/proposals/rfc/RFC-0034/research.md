@@ -1,12 +1,14 @@
-# RFC-0034 — Research: Kubernetes labels and annotations standard
+---
+type: research
+summary: "The research inventories Kubernetes metadata to assess which labels and annotations the platform should standardize."
+rfc: RFC-0034
+status: researching
+scope: platform-wide
+created: "2026-10-27"
+last_updated: "2026-10-28"
+---
 
-| | |
-|---|---|
-| **RFC** | RFC-0034 |
-| **Status** | researching |
-| **Scope** | platform-wide |
-| **Created** | 2026-10-27 |
-| **Last updated** | 2026-10-28 |
+# RFC-0034 research: Kubernetes labels and annotations standard
 
 > **Research only.** Nothing described here is applied to the cluster or the `duynh`
 > chart. This document inventories how Homelab labels and annotates objects today,

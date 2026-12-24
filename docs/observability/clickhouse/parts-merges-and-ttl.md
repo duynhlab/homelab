@@ -1,3 +1,7 @@
+---
+summary: "ClickHouse writes telemetry batches as immutable parts and merges them in the background as retention rules take effect."
+---
+
 # ClickHouse parts, merges, partitions, and TTL
 
 One OpenTelemetry batch becomes an immutable part; background merges make that
@@ -13,7 +17,7 @@ write pattern affordable, and TTL merges eventually move or remove it.
 | **Safety rule** | Fix insert cadence or merge capacity before changing a part guard |
 | **Operations** | [ClickHouse operations](operations.md) and [alert runbooks](../runbooks/clickhouse/README.md) |
 
-## Overview
+## How inserts become MergeTree parts
 
 MergeTree does not append rows to one mutable table file. Each INSERT produces
 one or more immutable **parts**. A part contains sorted column files, marks, and

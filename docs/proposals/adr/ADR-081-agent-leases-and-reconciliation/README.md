@@ -1,24 +1,24 @@
+---
+type: adr
+summary: "One trusted dispatcher serializes state changes for each task revision during early agent rollout."
+status: accepted
+decision_date: "2026-10-01"
+owners: "`duynhne`"
+deciders: "`duynhne`"
+scope: "Dispatch, leasing, retries, reconciliation, heartbeat, and dead-letter behavior for RFC-0033"
+affected_components: "Planned dispatcher, bounded jobs, GitHub ledger, later routine triggers, heartbeat checker"
+related_rfc: "[RFC-0033](../../rfc/RFC-0033/)"
+related_research: "[research.md](../../rfc/RFC-0033/research.md)"
+implementation_tracking: "[#1501](https://github.com/duynhlab/homelab/issues/1501) — current obligations, blockers, and gate evidence"
+adoption: not started
+---
+
 # ADR-081: Serialize Agent Work with Leases and Reconciliation
 
 > **Decision summary:** We will run agent work as bounded, serialized jobs whose
 > leases and recovery state live in the GitHub ledger. We accept hourly,
 > best-effort reconciliation instead of continuous availability so a trigger
 > can never become the system of record.
-
-| Attribute | Value |
-|-----------|-------|
-| **Status** | Accepted |
-| **Decision date** | 2026-10-01 |
-| **Owners** | `duynhne` |
-| **Deciders** | `duynhne` |
-| **Scope** | Dispatch, leasing, retries, reconciliation, heartbeat, and dead-letter behavior for RFC-0033 |
-| **Affected components** | Planned dispatcher, bounded jobs, GitHub ledger, later routine triggers, heartbeat checker |
-| **Related RFC** | [RFC-0033](../../rfc/RFC-0033/) |
-| **Related research** | [research.md](../../rfc/RFC-0033/research.md) |
-| **Supersedes** | — |
-| **Superseded by** | — |
-| **Implementation tracking** | [#1501](https://github.com/duynhlab/homelab/issues/1501) — current obligations, blockers, and gate evidence |
-| **Adoption** | Not started |
 
 ## Context
 

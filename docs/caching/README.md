@@ -1,4 +1,8 @@
-# Caching (Valkey)
+---
+summary: "A single Valkey node in cache-system backs the product service's cache for catalog reads."
+---
+
+# Caching with Valkey
 
 Platform cache tier — a **single-node Valkey** instance (`cache-system` namespace) backing product-service Cache-Aside on db `0`. App-side patterns (Cache-Aside, stampede lock, keys, env) are normative in [`../api/caching.md`](../api/caching.md).
 
@@ -19,7 +23,7 @@ Platform cache tier — a **single-node Valkey** instance (`cache-system` namesp
 
 ---
 
-## Overview
+## Valkey reads for the product catalog
 
 Valkey backs read-heavy catalog caching for product-service. Reads through the
 cache are **fail-open** (degrade to PostgreSQL); a Valkey outage affects latency,
@@ -59,7 +63,7 @@ flowchart LR
 
 ## Key eviction policy
 
-### Overview
+### How memory limits trigger eviction
 
 Key eviction policy determines how Valkey behaves when memory limits are reached. By default, Valkey uses `noeviction` policy, which rejects write operations when memory is full. For caching use cases, this is **not recommended** as it prevents new cache entries from being stored.
 

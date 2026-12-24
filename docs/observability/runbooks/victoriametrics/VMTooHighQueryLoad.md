@@ -1,14 +1,15 @@
-# VMTooHighQueryLoad
+---
+type: runbook
+severity: warning
+category: observability
+source: "`.../prometheusrules/victoriametrics/health-alerts.yaml`"
+metrics: concurrent-select queue vs its limit
+status: active
+dashboard: "VictoriaMetrics → Health"
+local_stack: present
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | observability |
-| **Source** | `.../prometheusrules/victoriametrics/health-alerts.yaml` |
-| **Metrics** | concurrent-select queue vs its limit |
-| **Status** | active |
-| **Dashboard** | VictoriaMetrics → Health |
-| **Local-stack** | present |
+# VMTooHighQueryLoad
 
 ## Meaning
 

@@ -1,8 +1,14 @@
-# RFC-0029 PostgreSQL authorization and access governance
+---
+type: rfc
+summary: "The proposal centralizes PostgreSQL permissions and defines how workloads connect to databases."
+status: implemented
+scope: platform-wide
+research: "[./research.md](./research.md) — gate passed 2026-10-06"
+created: "2026-10-06"
+last_updated: "2026-10-16"
+---
 
-| Status | Scope | Research | Created | Last updated |
-|--------|-------|----------|---------|--------------|
-| Implemented | platform-wide | [./research.md](./research.md) — gate passed 2026-10-06 | 2026-10-06 | 2026-10-16 |
+# RFC-0029: PostgreSQL authorization and access governance
 
 > **Don't forget: every decision is a tradeoff.** The cost of the leading
 > direction is more Secrets, more HBA pairs and a coordinated consumer cutover

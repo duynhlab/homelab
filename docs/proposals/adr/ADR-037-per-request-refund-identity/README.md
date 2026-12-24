@@ -1,3 +1,18 @@
+---
+type: adr
+summary: "Callers supply a refund request identifier to distinguish separate refunds from retries."
+status: accepted
+decision_date: "2026-08-04"
+owners: "`duynhne`"
+deciders: "`duynhne`"
+scope: "The refund idempotency key on payment-service's internal gRPC surface, and the ids order-service sends"
+affected_components: "payment-service (gRPC), order-service (fulfillment saga + cancellation workflow), `duynhlab/pkg` proto"
+related_rfc: "[RFC-0021](../../rfc/RFC-0021/) (Phase 6)"
+related_research: "[research.md](../../rfc/RFC-0021/research.md)"
+implementation_tracking: "pkg v0.32.0, payment-service #51, order-service #169"
+adoption: complete
+---
+
 # ADR-037: Let the Caller Name Each Refund
 
 > **Decision summary:** We will scope refund idempotency by a caller-supplied
@@ -5,21 +20,6 @@
 > two refunds are the same intent. We accept validating caller-supplied text that
 > reaches a provider key in exchange for an order being able to owe more than one
 > refund.
-
-| Attribute | Value |
-|-----------|-------|
-| **Status** | Accepted |
-| **Decision date** | 2026-08-04 |
-| **Owners** | `duynhne` |
-| **Deciders** | `duynhne` |
-| **Scope** | The refund idempotency key on payment-service's internal gRPC surface, and the ids order-service sends |
-| **Affected components** | payment-service (gRPC), order-service (fulfillment saga + cancellation workflow), `duynhlab/pkg` proto |
-| **Related RFC** | [RFC-0021](../../rfc/RFC-0021/) (Phase 6) |
-| **Related research** | [research.md](../../rfc/RFC-0021/research.md) |
-| **Supersedes** | — |
-| **Superseded by** | — |
-| **Implementation tracking** | pkg v0.32.0, payment-service #51, order-service #169 |
-| **Adoption** | Complete |
 
 ## Context
 

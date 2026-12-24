@@ -1,19 +1,20 @@
-# Rulesets
+---
+type: reference
+summary: "GitHub rulesets protect application branches and tags."
+applied_by: "`gh-patcher`, workflow `apply-rulesets.yml`, daily at 02:00 UTC and on `workflow_dispatch`. The scheduled run applies (`DRY_RUN=false`); a manual run defaults to `dry_run: true`"
+repositories_matched: "`REPO_PATTERN: \".*-service frontend pkg\"`, `REPO_EXCLUDE_PATTERN: \"^$\"`; archived repositories are always skipped"
+rulesets: "`gh-standard-branch-ruleset` (every repository), `gh-release-tag-ruleset` (every repository), `gh-main-branch-ruleset` (only a repository that has a `dev` branch)"
+required_check: "`STATUS_CHECK_CONTEXTS: \"check / Test\"` (gh-patcher #35), one context for Go and Node repositories"
+evidence_context: "`gh-patcher` `6774f9d` (#41); applied by run 49986495067 and read back with `gh api repos/duynhlab/<repo>/rulesets`, 2026-12-17"
+known_fault: "A failed run still exits 0 — see [Known faults](#known-faults)"
+---
+
+# Repository rulesets
 
 Branch and tag protection for the application repositories is a set of GitHub
 repository rulesets that the `duynhlab/gh-patcher` tool creates or updates in
 each matching repository every night. Change the rules in `gh-patcher`, not by
 hand in one repository: the next run overwrites a hand edit.
-
-| Quick facts | |
-|---|---|
-| **Page type** | Reference + how-to |
-| **Applied by** | `gh-patcher`, workflow `apply-rulesets.yml`, daily at 02:00 UTC and on `workflow_dispatch`. The scheduled run applies (`DRY_RUN=false`); a manual run defaults to `dry_run: true` |
-| **Repositories matched** | `REPO_PATTERN: ".*-service frontend pkg"`, `REPO_EXCLUDE_PATTERN: "^$"`; archived repositories are always skipped |
-| **Rulesets** | `gh-standard-branch-ruleset` (every repository), `gh-release-tag-ruleset` (every repository), `gh-main-branch-ruleset` (only a repository that has a `dev` branch) |
-| **Required check** | `STATUS_CHECK_CONTEXTS: "check / Test"` (gh-patcher #35), one context for Go and Node repositories |
-| **Evidence context** | `gh-patcher` `6774f9d` (#41); applied by run 49986495067 and read back with `gh api repos/duynhlab/<repo>/rulesets`, 2026-12-17 |
-| **Known fault** | A failed run still exits 0 — see [Known faults](#known-faults) |
 
 ## Which rulesets a repository gets
 

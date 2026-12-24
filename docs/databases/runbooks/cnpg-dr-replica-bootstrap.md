@@ -1,4 +1,8 @@
-# Runbook: CNPG DR Replica Bootstrap
+---
+summary: "Bootstrap and recovery checks for product-db-replica point to the main disaster recovery plan."
+---
+
+# Bootstrap the CNPG DR replica
 
 This runbook is a focused pointer for `product-db-replica` bootstrap and recovery
 checks. The canonical DRP now lives in [../disaster-recovery.md](../disaster-recovery.md); the CNPG

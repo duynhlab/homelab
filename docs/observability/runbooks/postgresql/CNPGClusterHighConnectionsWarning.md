@@ -1,10 +1,11 @@
-# CNPGClusterHighConnectionsWarning
+---
+type: runbook
+severity: warning
+source: chart
+clusters: "`platform-db`, `product-db`"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Source** | chart |
-| **Clusters** | `platform-db`, `product-db` |
+# CNPGClusterHighConnectionsWarning
 
 ## Meaning
 

@@ -1,21 +1,22 @@
-# Sharding and Distributed tables — what one shard means here
+---
+type: chapter
+summary: "What one shard means here."
+audience: practitioner
+audience_note: read after the replication and Keeper chapters
+prerequisites: "[Replication](05-replication.md), [Keeper](06-keeper.md)"
+deployment_status: "Deployed: one shard × three replicas. Everything multi-shard on this page is **Reference — not deployed**"
+platform_scope: "Cluster `otel` in the `clickhouse` installation; `system.clusters`"
+evidence_context: "Live Kind cluster `kind-homelab`, 2026-09-30 11:20 UTC, ClickHouse 26.7.17.7 — read-only lab below; other rows are labelled by evidence class"
+this_page_owns: "How replication, sharding, distributed reads, and distributed INSERTs differ"
+not_this_page: "Replica convergence ([Replication](05-replication.md)); coordination ([Keeper](06-keeper.md)); when to scale which axis ([Scaling decisions](12-scaling.md))"
+---
+
+# Sharding and Distributed tables
 
 Every row in `otel.otel_logs` exists three times on this cluster, yet the
 cluster can never hold more data than one node's disk. That asymmetry — full
 copies, no horizontal split — is the difference between replication and
 sharding, and confusing the two is the fastest way to scale the wrong axis.
-
-| Quick facts | |
-|---|---|
-| **Page type** | Explanation-first learning chapter |
-| **Audience** | Practitioner — read after the replication and Keeper chapters |
-| **Prerequisites** | [Replication](05-replication.md), [Keeper](06-keeper.md) |
-| **Deployment status** | Deployed: one shard × three replicas. Everything multi-shard on this page is **Reference — not deployed** |
-| **Platform scope** | Cluster `otel` in the `clickhouse` installation; `system.clusters` |
-| **Evidence context** | Live Kind cluster `kind-homelab`, 2026-09-30 11:20 UTC, ClickHouse 26.7.17.7 — read-only lab below; other rows are labelled by evidence class |
-| **This page owns** | How replication, sharding, distributed reads, and distributed INSERTs differ |
-| **Not this page** | Replica convergence ([Replication](05-replication.md)); coordination ([Keeper](06-keeper.md)); when to scale which axis ([Scaling decisions](12-scaling.md)) |
-| **Previous / next** | [Keeper](06-keeper.md) / [Ingestion pipeline](08-ingestion-pipeline.md) |
 
 ## Questions this chapter answers
 

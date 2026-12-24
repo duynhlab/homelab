@@ -1,8 +1,14 @@
-# RFC-0002 East-west mTLS for internal gRPC
+---
+type: rfc
+summary: "The superseded proposal explored mutual TLS for gRPC calls between services."
+status: superseded
+superseded_by: "[RFC-0020](../RFC-0020/research.md), [RFC-0006](../RFC-0006/README.md)"
+scope: platform-wide
+created: "2026-06-26"
+last_updated: "2026-07-21"
+---
 
-| Status | Scope | Created | Last updated |
-|--------|-------|---------|--------------|
-| superseded | platform-wide | 2026-06-26 | 2026-07-21 |
+# RFC-0002: East-west mTLS for internal gRPC
 
 > **Superseded (2026-07-21).** This RFC's substance has been split and re-homed to
 > remove the overlap between the east-west mTLS docs:

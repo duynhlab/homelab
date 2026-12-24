@@ -1,9 +1,10 @@
-# DBClientQueryP95High
+---
+type: runbook
+severity: warning
+manifest: "[`alerts.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/alerts.yaml)"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Manifest** | [`alerts.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/alerts.yaml) |
+# DBClientQueryP95High
 
 ## Meaning
 P95 of `db_client_operation_duration_seconds_bucket{pgx_operation_type="query"}` exceeds 100ms for 10 minutes.

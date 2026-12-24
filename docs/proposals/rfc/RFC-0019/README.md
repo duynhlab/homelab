@@ -1,8 +1,15 @@
-# RFC-0019: ClickHouse for OTel logs/traces SQL (+ optional commerce analytics)
+---
+type: rfc
+summary: "The proposal pilots ClickHouse for SQL analysis of OpenTelemetry logs and traces."
+status: implemented
+status_note: "(Phase B)"
+scope: platform-wide
+research: "[./research.md](./research.md) — gate passed 2026-07-17"
+created: "2026-07-17"
+last_updated: "2026-08-07"
+---
 
-| Status | Scope | Research | Created | Last updated |
-|--------|-------|----------|---------|--------------|
-| implemented (Phase B) | platform-wide | [./research.md](./research.md) — gate passed 2026-07-17 | 2026-07-17 | 2026-08-07 |
+# RFC-0019: ClickHouse for OTel logs/traces SQL (+ optional commerce analytics)
 
 > **Decision (2026-07-19):** implementing **Phase B only** (OTel logs+traces SQL). **Phase A
 > (commerce facts) is out of scope** for this implementation — observability-only. ClickHouse

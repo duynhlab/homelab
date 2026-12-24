@@ -1,3 +1,12 @@
+---
+type: adr
+summary: "The proposed database model rotates fixed service logins and issues short-lived credentials to people and jobs."
+status: proposed
+decision_date: "2026-07-20"
+related_rfc: "[RFC-0008](../../rfc/RFC-0008/) · [RFC-0012](../../rfc/RFC-0012/)"
+related_adrs: "[ADR-013](../ADR-013-per-service-db-triplet/) · [ADR-014](../ADR-014-pooler-credentials-valuesfrom/) · [ADR-015](../ADR-015-pg-hba-connection-isolation/) · [ADR-024](../ADR-024-floci-kms-emulator-auto-unseal/) · [ADR-026](../ADR-026-platform-db-pgbouncer-pilot/)"
+---
+
 # ADR-025: PostgreSQL credential delivery & role model
 
 The authoritative design record for **how PostgreSQL credentials are delivered, rotated,
@@ -6,10 +15,6 @@ schema-per-service), the role model (flat today vs a tiered target), the credent
 spectrum (static → static-rotated → dynamic), pooler authentication modes, delivery &
 rotation mechanics, and human/DBA access. It supersedes the original narrow ADR-025
 ("PgDog passthrough") by folding that PoC into the wider picture.
-
-| Status | Date | Related RFC | Related ADRs |
-|--------|------|-------------|--------------|
-| Proposed | 2026-07-20 | [RFC-0008](../../rfc/RFC-0008/) · [RFC-0012](../../rfc/RFC-0012/) | [ADR-013](../ADR-013-per-service-db-triplet/) · [ADR-014](../ADR-014-pooler-credentials-valuesfrom/) · [ADR-015](../ADR-015-pg-hba-connection-isolation/) · [ADR-024](../ADR-024-floci-kms-emulator-auto-unseal/) · [ADR-026](../ADR-026-platform-db-pgbouncer-pilot/) |
 
 > **Every decision is a tradeoff.** Stronger credential hygiene (short-lived, rotated,
 > least-privilege) costs operational churn, pooler complexity, and app-side reconnection.

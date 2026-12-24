@@ -1,14 +1,15 @@
-# ValkeyDown
+---
+type: runbook
+severity: critical
+category: availability
+source: "`kubernetes/infra/configs/observability/metrics/prometheusrules/valkey/alerts.yaml`"
+metrics: "`redis_up` (redis_exporter)"
+status: active
+dashboard: "Cache → Redis"
+local_stack: "not alerted locally — compose runs Valkey as `cache` with no redis_exporter and no valkey alert rules"
+---
 
-| | |
-|---|---|
-| **Severity** | critical |
-| **Category** | availability |
-| **Source** | `kubernetes/infra/configs/observability/metrics/prometheusrules/valkey/alerts.yaml` |
-| **Metrics** | `redis_up` (redis_exporter) |
-| **Status** | active |
-| **Dashboard** | Cache → Redis |
-| **Local-stack** | not alerted locally — compose runs Valkey as `cache` with no redis_exporter and no valkey alert rules |
+# ValkeyDown
 
 ## Meaning
 

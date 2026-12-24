@@ -1,4 +1,10 @@
-# Auth Service API
+---
+summary: "The archived auth service issued short-lived RS256 access tokens and rotated refresh tokens in families."
+status: archived
+superseded_by: "[Identity and tokens](identity.md)"
+---
+
+# Auth service API
 
 Auth turns credentials into short-lived RS256 access tokens and rotating refresh-token families.
 

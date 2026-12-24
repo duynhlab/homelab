@@ -10,7 +10,7 @@ description: >-
   this skill only when Draw.io is asked for by name or a `.drawio` already
   exists. For a plain Mermaid diagram, do NOT use this skill.
 metadata:
-  version: "1.2.1"
+  version: "1.2.2"
 ---
 
 # homelab-drawio
@@ -118,9 +118,10 @@ scenario whose tiers, phases or product logos carry meaning. Branches (`alt`,
    moves; GitHub renders it with its labels) and links the PNG, under a
    one-line lead-in saying which question this copy answers (and, beside a Mermaid
    map of the same question, what it adds). The caption is only the source link:
-   ```html
-   <p align="center"><a href="../architecture/<domain>/<name>.svg"><img src="../architecture/<domain>/<name>.svg" alt="…" width="960"></a></p>
-   <p align="center"><sub>Source <a href="../architecture/<domain>/<name>.drawio"><code><domain>/<name>.drawio</code></a> · <a href="../architecture/<domain>/img/<name>.png">PNG</a></sub></p>
+   ```markdown
+   [![…](../architecture/{domain}/{name}.svg)](../architecture/{domain}/{name}.svg)
+
+   Source: [`{domain}/{name}.drawio`](../architecture/{domain}/{name}.drawio) · [PNG](../architecture/{domain}/img/{name}.png)
    ```
    Commit the `.ir.yaml`, the `.drawio`, the SVG and the PNG together, and add the
    row to `docs/architecture/README.md`.

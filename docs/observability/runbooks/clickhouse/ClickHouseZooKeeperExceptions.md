@@ -1,14 +1,16 @@
-# ClickHouseZooKeeperExceptions
+---
+type: runbook
+severity: warning
+category: observability
+source: "`.../prometheusrules/observability/clickhouse-alerts.yaml`"
+metrics: "`ClickHouseProfileEvents_ZooKeeperHardwareExceptions` — server `:9363`, per pod"
+status: active
+status_note: re-enabled by RFC-0028
+dashboard: "ClickHouse → Server engine"
+local_stack: "not present — no Keeper in the compose stack"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | observability |
-| **Source** | `.../prometheusrules/observability/clickhouse-alerts.yaml` |
-| **Metrics** | `ClickHouseProfileEvents_ZooKeeperHardwareExceptions` — server `:9363`, per pod |
-| **Status** | active — **re-enabled** by RFC-0028 |
-| **Dashboard** | ClickHouse → Server engine |
-| **Local-stack** | not present — no Keeper in the compose stack |
+# ClickHouseZooKeeperExceptions
 
 ## Meaning
 

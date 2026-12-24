@@ -1,14 +1,15 @@
-# ClickHouseReadonlyReplica
+---
+type: runbook
+severity: warning
+category: observability
+source: "`.../prometheusrules/observability/clickhouse-alerts.yaml`"
+metrics: "`ClickHouseMetrics_ReadonlyReplica` — the server's own `:9363` endpoint, **per pod**"
+status: active
+dashboard: "ClickHouse → Server engine"
+local_stack: "not present — no replication in the compose stack"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | observability |
-| **Source** | `.../prometheusrules/observability/clickhouse-alerts.yaml` |
-| **Metrics** | `ClickHouseMetrics_ReadonlyReplica` — the server's own `:9363` endpoint, **per pod** |
-| **Status** | active |
-| **Dashboard** | ClickHouse → Server engine |
-| **Local-stack** | not present — no replication in the compose stack |
+# ClickHouseReadonlyReplica
 
 ## Meaning
 

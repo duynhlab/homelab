@@ -1,4 +1,8 @@
-# Dynamic Credentials Debug
+---
+summary: "The investigation traces missing runtime passwords from OpenBao database roles to service pods."
+---
+
+# Debug dynamic credentials
 
 Use this when a service runtime password stops syncing or rotating:
 `database/static-creds/<svc>-runtime` does not reach the pod,

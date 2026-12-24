@@ -1,4 +1,8 @@
-# Architecture Decision Records (ADRs)
+---
+summary: "The decision index collects architectural choices with their context, alternatives and consequences."
+---
+
+# Architecture decision records
 
 Short, structured records of **one durable architectural decision** — the context
 that forced it, the alternatives rejected, the trade-offs accepted, and the rules

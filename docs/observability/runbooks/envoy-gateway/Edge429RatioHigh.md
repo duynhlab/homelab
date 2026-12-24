@@ -1,11 +1,12 @@
-# Edge429RatioHigh
+---
+type: runbook
+severity: warning
+category: traffic
+source: "[`envoy-gateway/alerts.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/envoy-gateway/alerts.yaml)"
+metrics: "`edge:rq_429_ratio:rate5m` (local rate-limit `rate_limited` counter)"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | traffic |
-| **Source** | [`envoy-gateway/alerts.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/envoy-gateway/alerts.yaml) |
-| **Metrics** | `edge:rq_429_ratio:rate5m` (local rate-limit `rate_limited` counter) |
+# Edge429RatioHigh
 
 ## Meaning
 

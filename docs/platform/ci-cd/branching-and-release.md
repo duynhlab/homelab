@@ -1,3 +1,14 @@
+---
+type: how-to
+summary: "Application changes move through branches, merges and release steps before reaching the cluster."
+applies_to: "The 13 application repositories. Library and infrastructure repos (`pkg`, `helm-charts`, `gha-workflows`, `images`, `homelab`) stay trunk-based on `main`"
+branches: "`dev` (default branch, integration, runs on Kind) and `main` (releases); `uat` optional and off. All 13 repositories, checked 2026-12-17"
+release: "Promotion PR `dev` → `main` (merge commit), then an annotated tag `vX.Y.Z` on `main`. The tag adds `X.Y.Z` and `X.Y` to the digest `dev` built and the gates tested; nothing is rebuilt"
+who_decides_what_runs: "A pin pull request in `homelab` (`kubernetes/apps/services/<name>.yaml`, `image_tag`). Kind pins `sha-<short>` from `dev`"
+first_release_on_this_model: "2026-12-17, all 13 repositories: promotions merged, `main` pushes reused the image, tag digests equal the tested digests ([#1693](https://github.com/duynhlab/homelab/issues/1693))"
+not_this_page: "What the CI jobs do ([Pipeline](pipeline.md)); branch protection ([Rulesets](rulesets.md)); homelab's own branches and commits (the duynhlab plugin's `git-pr` skill)"
+---
+
 # Branching and release
 
 How a change in an application repository moves from a branch to a running
@@ -7,16 +18,6 @@ and tag a version, how to ship a hotfix and how to roll back. The model is
 (branches) and
 [ADR-092](../../proposals/adr/ADR-092-promote-the-tested-image-on-release/README.md)
 (a release tags the tested image).
-
-| Quick facts | |
-|---|---|
-| **Page type** | How-to |
-| **Applies to** | The 13 application repositories. Library and infrastructure repos (`pkg`, `helm-charts`, `gha-workflows`, `images`, `homelab`) stay trunk-based on `main` |
-| **Branches** | `dev` (default branch, integration, runs on Kind) and `main` (releases); `uat` optional and off. All 13 repositories, checked 2026-12-17 |
-| **Release** | Promotion PR `dev` → `main` (merge commit), then an annotated tag `vX.Y.Z` on `main`. The tag adds `X.Y.Z` and `X.Y` to the digest `dev` built and the gates tested; nothing is rebuilt |
-| **Who decides what runs** | A pin pull request in `homelab` (`kubernetes/apps/services/<name>.yaml`, `image_tag`). Kind pins `sha-<short>` from `dev` |
-| **First release on this model** | 2026-12-17, all 13 repositories: promotions merged, `main` pushes reused the image, tag digests equal the tested digests ([#1693](https://github.com/duynhlab/homelab/issues/1693)) |
-| **Not this page** | What the CI jobs do ([Pipeline](pipeline.md)); branch protection ([Rulesets](rulesets.md)); homelab's own branches and commits (the duynhlab plugin's `git-pr` skill) |
 
 ## The model
 

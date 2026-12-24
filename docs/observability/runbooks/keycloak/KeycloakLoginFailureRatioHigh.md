@@ -1,13 +1,14 @@
-# KeycloakLoginFailureRatioHigh
+---
+type: runbook
+severity: warning
+category: errors
+source: "[`keycloak/alerts.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/keycloak/alerts.yaml)"
+metrics: "`keycloak_user_events_total{event=\"login\", error, realm, client_id}`"
+status: active
+local_stack: "vendored in [`vmalert/rules/keycloak.yaml`](../../../../local-stack/observability/vmalert/rules/keycloak.yaml) — same labels, no rewrite"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | errors |
-| **Source** | [`keycloak/alerts.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/keycloak/alerts.yaml) |
-| **Metrics** | `keycloak_user_events_total{event="login", error, realm, client_id}` |
-| **Status** | active |
-| **Local-stack** | vendored in [`vmalert/rules/keycloak.yaml`](../../../../local-stack/observability/vmalert/rules/keycloak.yaml) — same labels, no rewrite |
+# KeycloakLoginFailureRatioHigh
 
 ## Meaning
 
@@ -31,7 +32,16 @@ which; the two have opposite mitigations.
 ### PromQL
 
 ```promql
-# The alert expr, then split the numerator — the error value IS the diagnosis:
+# Alert expr
+(
+  sum(rate(keycloak_user_events_total{event="login", error!=""}[5m]))
+  /
+  sum(rate(keycloak_user_events_total{event="login"}[5m]))
+) > 0.2
+and
+sum(rate(keycloak_user_events_total{event="login"}[5m])) > 0.05
+
+# Split the numerator by error, client and realm
 sum by (error, client_id, realm) (rate(keycloak_user_events_total{event="login", error!=""}[5m]))
 ```
 

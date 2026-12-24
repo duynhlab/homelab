@@ -1,3 +1,8 @@
+---
+type: diagrams
+summary: "Diagrams show PostgreSQL client connections, backup and recovery paths and data flow into analytics."
+---
+
 # Database architecture diagrams
 
 How clients reach PostgreSQL, how backups and recovery flow, and how commerce
@@ -11,8 +16,8 @@ Which pooler or direct host each client uses, who manages the clusters, and how
 WAL and backups reach the DR replica. Explained in
 [`databases/architecture.md` § Current topology](../../databases/architecture.md#current-topology).
 
-<p align="center"><a href="topology.svg"><img src="topology.svg" alt="Database clients, poolers, CNPG clusters, backups to RustFS and the DR replica" width="960"></a></p>
-<p align="center"><sub>Source <a href="topology.drawio"><code>topology.drawio</code></a> · <a href="img/topology.png">PNG</a></sub></p>
+[![Database clients, poolers, CNPG clusters, backups to RustFS and the DR replica](topology.svg)](topology.svg)
+Source: [`topology.drawio`](topology.drawio) · [PNG](img/topology.png)
 
 ## Commerce CDC path
 
@@ -21,5 +26,5 @@ PeerDB → RustFS staging → ClickHouse → analytics-service, and which
 control-plane pieces (Temporal, the PeerDB catalog) run it. Explained in
 [`databases/cdc/README.md` § Architecture](../../databases/cdc/README.md#architecture).
 
-<p align="center"><a href="cdc.svg"><img src="cdc.svg" alt="Commerce CDC from product-db through the CDC pooler and PeerDB to ClickHouse and analytics-service" width="960"></a></p>
-<p align="center"><sub>Source <a href="cdc.drawio"><code>cdc.drawio</code></a> · <a href="img/cdc.png">PNG</a></sub></p>
+[![Commerce CDC from product-db through the CDC pooler and PeerDB to ClickHouse and analytics-service](cdc.svg)](cdc.svg)
+Source: [`cdc.drawio`](cdc.drawio) · [PNG](img/cdc.png)

@@ -1,22 +1,24 @@
-# Vacuum and freezing — why reclamation exists and when it loses
+---
+type: chapter
+summary: "Why reclamation exists and when it loses."
+audience: operator
+audience_note: maintenance pressure and wraparound reasoning
+prerequisites: "[MVCC and snapshots](05-mvcc-and-snapshots.md); glossary terms [vacuum, XID, page](README.md#shared-glossary)"
+deployment_status: deployed
+deployment_status_note: "autovacuum tuned on `platform-db` and `product-db`; progress and age exported and alerted"
+platform_scope: "Engine-wide mechanism; per-table telemetry on the `product`, `cart`, and `order` databases"
+evidence_context: "Live Kind cluster `kind-homelab`, 2026-10-01 02:43 UTC, PostgreSQL 18.1 — read-only lab below; other rows are labelled by evidence class"
+this_page_owns: "Vacuum phases, autovacuum triggers, freezing, and wraparound risk"
+not_this_page: "Why dead versions exist — [MVCC and snapshots](05-mvcc-and-snapshots.md); the visibility map's read-side payoff — [Indexes and access methods](09-indexes-and-access-methods.md)"
+---
+
+# Vacuum and freezing
 
 MVCC never deletes anything at commit time, so something else must — and if
 that something falls behind, the endgame is not slow queries but a cluster
 that refuses writes to protect itself. This chapter explains vacuum's phases,
 the freezing debt every insert creates, and the deployed alerts that measure
 both.
-
-| Quick facts | |
-|---|---|
-| **Page type** | Explanation-first learning chapter |
-| **Audience** | Operator — maintenance pressure and wraparound reasoning |
-| **Prerequisites** | [MVCC and snapshots](05-mvcc-and-snapshots.md); glossary terms [vacuum, XID, page](README.md#shared-glossary) |
-| **Deployment status** | Deployed — autovacuum tuned on `platform-db` and `product-db`; progress and age exported and alerted |
-| **Platform scope** | Engine-wide mechanism; per-table telemetry on the `product`, `cart`, and `order` databases |
-| **Evidence context** | Live Kind cluster `kind-homelab`, 2026-10-01 02:43 UTC, PostgreSQL 18.1 — read-only lab below; other rows are labelled by evidence class |
-| **This page owns** | Vacuum phases, autovacuum triggers, freezing, and wraparound risk |
-| **Not this page** | Why dead versions exist — [MVCC and snapshots](05-mvcc-and-snapshots.md); the visibility map's read-side payoff — [Indexes and access methods](09-indexes-and-access-methods.md) |
-| **Previous / next** | [Locking and wait events](06-locking-and-wait-events.md) / [Query processing](08-query-processing.md) |
 
 ## Questions this chapter answers
 

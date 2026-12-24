@@ -1,4 +1,8 @@
-# Application Tracing
+---
+summary: "Go services and workers follow shared rules for sampling, creating spans and propagating trace context."
+---
+
+# Application tracing
 
 Distributed tracing contract for every Go service and worker in the platform service catalog — sampling, span helpers, propagation, and best practices.
 

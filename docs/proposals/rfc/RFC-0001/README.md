@@ -1,8 +1,13 @@
-# RFC-0001 Temporal for durable cross-service orchestration
+---
+type: rfc
+summary: "The proposal moves post-checkout steps into a durable Temporal saga with order confirmation as the pivot."
+status: implemented
+scope: platform-wide
+created: "2026-06-26"
+last_updated: "2026-07-28"
+---
 
-| Status | Scope | Created | Last updated |
-|--------|-------|---------|--------------|
-| implemented | platform-wide | 2026-06-26 | 2026-07-28 |
+# RFC-0001: Temporal for durable cross-service orchestration
 
 > This is a **retrospective** RFC: Temporal order-fulfillment is already shipped and
 > verified. It exists as the worked example for the [RFC process](../README.md) and as

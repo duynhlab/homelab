@@ -1,14 +1,15 @@
-# TemporalWorkerRequestErrorRateHigh
+---
+type: runbook
+severity: warning
+category: workflow
+source: "`kubernetes/infra/configs/temporal/prometheusrule.yaml`"
+metrics: "`temporal_request_failure_total`, `temporal_request_total` — **Go SDK** client metrics"
+status: active
+dashboard: "Temporal → Workers"
+local_stack: present
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | workflow |
-| **Source** | `kubernetes/infra/configs/temporal/prometheusrule.yaml` |
-| **Metrics** | `temporal_request_failure_total`, `temporal_request_total` — **Go SDK** client metrics |
-| **Status** | active |
-| **Dashboard** | Temporal → Workers |
-| **Local-stack** | present |
+# TemporalWorkerRequestErrorRateHigh
 
 ## Meaning
 
@@ -43,7 +44,7 @@ kubectl logs -n checkout -l app.kubernetes.io/name=checkout-worker  --tail=100 |
 Workers logging, at `warn` level and with **zero** `error` lines and zero
 restarts:
 
-```
+```text
 Failed to poll for task.
   Error: task queue is not ready to process polls from this deployment
          version, try again shortly

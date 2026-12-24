@@ -1,3 +1,7 @@
+---
+summary: "A sampler checks commerce data freshness even when the staff portal receives no traffic."
+---
+
 # Analytics telemetry and operations
 
 Analytics must reveal stale commerce data even when nobody opens the portal.

@@ -1,3 +1,20 @@
+---
+type: adr
+summary: "Retiring both Tempo installations leaves VictoriaTraces and ClickHouse as the trace stores."
+status: accepted
+decision_date: "2026-08-24"
+owners: "`duynhne`"
+deciders: "`duynhne`"
+scope: "Whether Tempo stays; and where service-graph capability comes from afterwards"
+affected_components: "Tempo (both installs), OTel Collector, Grafana datasources, RustFS, ExternalSecrets, Envoy Gateway routes, `TempoDown` alert, ServiceMonitor, VictoriaTraces"
+related_rfc: "[RFC-0027](../../rfc/RFC-0027/)"
+related_research: "[research.md](../../rfc/RFC-0027/research.md)"
+supersedes: "[ADR-040](../ADR-040-tempo-community-helm-chart/) (withdrawn 2026-08-24 — phase 1 shipped, phase 2 never started, both installs now removed)"
+implementation_tracking: "RFC-0027 rollout P3–P5"
+adoption: complete
+adoption_note: "both installs retired to `*.yaml.bak` and dropped from their kustomizations (#881); verified on a cluster rebuilt from scratch 2026-08-24: 22/22 Kustomizations Ready, 0 Tempo workloads, datasources 8 → 7 with no `tempo` type, RustFS writers 4 → 2. The replacement service graph measured 31 edges, including database dependencies (`cart -> cart:postgresql`) and edge-originated ones (`platform.envoy-gateway -> checkout`, 300 calls)"
+---
+
 # ADR-059: Retire both Tempo installs and take service graphs from VictoriaTraces
 
 > **Decision summary:** We will retire both Tempo installs — the hand-written
@@ -6,21 +23,6 @@
 > question of *how* to deliver Tempo has now failed to land twice. We accept losing
 > Tempo's native TraceQL surface and per-edge service-graph **metrics**, in
 > exchange for two trace stores instead of four and a closed decision lineage.
-
-| Attribute | Value |
-|-----------|-------|
-| **Status** | Accepted |
-| **Decision date** | 2026-08-24 |
-| **Owners** | `duynhne` |
-| **Deciders** | `duynhne` |
-| **Scope** | Whether Tempo stays; and where service-graph capability comes from afterwards |
-| **Affected components** | Tempo (both installs), OTel Collector, Grafana datasources, RustFS, ExternalSecrets, Envoy Gateway routes, `TempoDown` alert, ServiceMonitor, VictoriaTraces |
-| **Related RFC** | [RFC-0027](../../rfc/RFC-0027/) |
-| **Related research** | [research.md](../../rfc/RFC-0027/research.md) |
-| **Supersedes** | [ADR-040](../ADR-040-tempo-community-helm-chart/) (withdrawn 2026-08-24 — phase 1 shipped, phase 2 never started, both installs now removed) |
-| **Superseded by** | — |
-| **Implementation tracking** | RFC-0027 rollout P3–P5 |
-| **Adoption** | **Complete** — both installs retired to `*.yaml.bak` and dropped from their kustomizations (#881); verified on a cluster rebuilt from scratch 2026-08-24: 22/22 Kustomizations Ready, **0** Tempo workloads, datasources 8 → 7 with no `tempo` type, RustFS writers 4 → 2. The replacement service graph measured **31 edges**, including database dependencies (`cart -> cart:postgresql`) and edge-originated ones (`platform.envoy-gateway -> checkout`, 300 calls) |
 
 ## Context
 

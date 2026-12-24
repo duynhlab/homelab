@@ -1,4 +1,8 @@
-# Kyverno Admission Alert Runbooks
+---
+summary: "The Kyverno index maps admission policy alerts to troubleshooting steps."
+---
+
+# Kyverno admission alert runbooks
 
 Per-alert investigation guides for the policy engine. Four files cover four
 alerts — the first signals Kyverno has ever had on this platform. Before

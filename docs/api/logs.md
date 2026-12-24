@@ -1,4 +1,8 @@
-# Application Logging
+---
+summary: "Go services and workers use the slogx facade to emit structured JSON events."
+---
+
+# Application logging
 
 Structured logging contract for every Go service and worker in the platform service catalog — the `logger/slogx` facade, JSON shape, levels, and OTLP export of the same redacted record.
 
@@ -13,7 +17,7 @@ Structured logging contract for every Go service and worker in the platform serv
 
 ---
 
-## Overview
+## Shared logging through slogx
 
 Every service and worker logs through the shared **`logger/slogx`** facade — a
 context-first API over the standard library's `slog`. Each call builds **one**
@@ -525,7 +529,7 @@ Do not log collector or Pyroscope endpoints when they could contain embedded cre
 RFC-0031 Phase 3 (2026-09-24) moved every service and worker from `zapx` to
 `logger/slogx` in one release train and removed `zapx`, `zerolog` and `clog` from
 `duynhlab/pkg`; stdout envelope keys were kept, the error and access-record fields
-changed (see [Overview](#overview)).
+changed (see [Shared logging through slogx](#shared-logging-through-slogx)).
 
 Pre-P4 library migrations (RFC-0014 P4 converged the fleet on `zapx`, historical):
 

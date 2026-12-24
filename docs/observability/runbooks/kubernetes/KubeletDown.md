@@ -1,14 +1,15 @@
-# KubeletDown
+---
+type: runbook
+severity: critical
+category: availability
+source: "`.../prometheusrules/kubernetes/controlplane-alerts.yaml`"
+metrics: "`absent(up{job=\"kubelet\"} == 1)` — 8 targets on this 4-node cluster"
+status: active
+dashboard: "Observability → Kubernetes cluster overview"
+local_stack: not present
+---
 
-| | |
-|---|---|
-| **Severity** | critical |
-| **Category** | availability |
-| **Source** | `.../prometheusrules/kubernetes/controlplane-alerts.yaml` |
-| **Metrics** | `absent(up{job="kubelet"} == 1)` — 8 targets on this 4-node cluster |
-| **Status** | active |
-| **Dashboard** | Observability → Kubernetes cluster overview |
-| **Local-stack** | not present |
+# KubeletDown
 
 ## Meaning
 

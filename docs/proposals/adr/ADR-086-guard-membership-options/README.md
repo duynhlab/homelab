@@ -1,3 +1,19 @@
+---
+type: adr
+summary: "CloudNativePG monitoring queries pg_auth_members to detect unexpected role membership options."
+status: accepted
+decision_date: "2026-10-06"
+owners: "`platform`"
+deciders: "`owner (duynhlab)`"
+scope: "Membership edges whose PG18 options carry a security boundary, on `platform-db` and `product-db`"
+affected_components: "`platform-db/configmaps/monitoring-queries.yaml` (and the `product-db` twin), VictoriaMetrics alert rules, database runbooks"
+related_rfc: "[RFC-0029](../../rfc/RFC-0029/)"
+related_research: "[research.md](../../rfc/RFC-0029/research.md)"
+implementation_tracking: "RFC-0029 Phase 0 step 6, then each ADR-084 cutover"
+adoption: complete
+adoption_note: "(2026-10-16)"
+---
+
 # ADR-086: Guard PostgreSQL Membership Options with a CNPG Monitoring Query
 
 > **Decision summary:** We will export the `ADMIN`, `INHERIT` and `SET` options of
@@ -6,21 +22,6 @@
 > membership's name and silently recreates it with PostgreSQL defaults. We accept
 > detection rather than prevention in exchange for no new component and no new
 > credential.
-
-| Attribute | Value |
-|-----------|-------|
-| **Status** | Accepted |
-| **Decision date** | 2026-10-06 |
-| **Owners** | `platform` |
-| **Deciders** | `owner (duynhlab)` |
-| **Scope** | Membership edges whose PG18 options carry a security boundary, on `platform-db` and `product-db` |
-| **Affected components** | `platform-db/configmaps/monitoring-queries.yaml` (and the `product-db` twin), VictoriaMetrics alert rules, database runbooks |
-| **Related RFC** | [RFC-0029](../../rfc/RFC-0029/) |
-| **Related research** | [research.md](../../rfc/RFC-0029/research.md) |
-| **Supersedes** | — |
-| **Superseded by** | — |
-| **Implementation tracking** | RFC-0029 Phase 0 step 6, then each ADR-084 cutover |
-| **Adoption** | Complete (2026-10-16) |
 
 ## Context
 

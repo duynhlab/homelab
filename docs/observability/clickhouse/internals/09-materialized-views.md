@@ -1,22 +1,23 @@
-# Materialized views — when the trace-ID view runs and what it sees
+---
+type: chapter
+summary: "When the trace-ID view runs and what it sees."
+audience: practitioner
+audience_note: read after the parts and ingestion chapters
+prerequisites: "[MergeTree layout](03-mergetree.md), [Parts and merges](04-parts-and-merges.md), [Ingestion pipeline](08-ingestion-pipeline.md)"
+deployment_status: "Deployed: `otel.otel_traces_trace_id_ts_mv`; refreshable views are **Reference — not deployed**"
+platform_scope: "`otel.otel_traces` → MV → `otel.otel_traces_trace_id_ts`"
+evidence_context: "Live Kind cluster `kind-homelab`, 2026-09-30 11:20 UTC, ClickHouse 26.7.17.7 — read-only lab below; other rows are labelled by evidence class"
+this_page_owns: When an incremental materialized view runs and what data it sees
+not_this_page: "The deployed view's operational description and lookup query pattern ([Materialized views platform page](../materialized-views.md)); part lifecycle of the target table ([04](04-parts-and-merges.md))"
+---
+
+# Materialized views
 
 Looking up a trace by ID in Grafana is fast because every insert into
 `otel.otel_traces` pays a small tax at write time: a materialized view copies
 `(TraceId, Start, End)` into a lookup table. Understanding *when* that view
 runs — and, more importantly, what data it can and cannot see — is what
 separates it from a stored query or a Postgres index.
-
-| Quick facts | |
-|---|---|
-| **Page type** | Explanation-first learning chapter |
-| **Audience** | Practitioner — read after the parts and ingestion chapters |
-| **Prerequisites** | [MergeTree layout](03-mergetree.md), [Parts and merges](04-parts-and-merges.md), [Ingestion pipeline](08-ingestion-pipeline.md) |
-| **Deployment status** | Deployed: `otel.otel_traces_trace_id_ts_mv`; refreshable views are **Reference — not deployed** |
-| **Platform scope** | `otel.otel_traces` → MV → `otel.otel_traces_trace_id_ts` |
-| **Evidence context** | Live Kind cluster `kind-homelab`, 2026-09-30 11:20 UTC, ClickHouse 26.7.17.7 — read-only lab below; other rows are labelled by evidence class |
-| **This page owns** | When an incremental materialized view runs and what data it sees |
-| **Not this page** | The deployed view's operational description and lookup query pattern ([Materialized views platform page](../materialized-views.md)); part lifecycle of the target table ([04](04-parts-and-merges.md)) |
-| **Previous / next** | [Ingestion pipeline](08-ingestion-pipeline.md) / [Tiered storage](10-storage-s3.md) |
 
 ## Questions this chapter answers
 

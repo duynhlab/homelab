@@ -1,3 +1,19 @@
+---
+type: adr
+summary: "The superseded model assigned object grants to service migrations running under the database owner role."
+status: superseded
+decision_date: "2026-10-06"
+owners: "`platform`"
+deciders: "`owner (duynhlab)`"
+scope: Object privileges and default privileges inside every application database
+affected_components: "Service repositories (migrations), migration Jobs, the platform's database runbooks"
+related_rfc: "[RFC-0029](../../rfc/RFC-0029/)"
+related_research: "[research.md](../../rfc/RFC-0029/research.md)"
+superseded_by: "[ADR-088](../ADR-088-platform-owns-database-authorization/)"
+implementation_tracking: "RFC-0029 Phase 2 (canary `review`) and Phase 3"
+adoption: partial
+---
+
 # ADR-085: Own Object ACLs and Default Privileges in Service Migrations
 
 > **Superseded by [ADR-088](../ADR-088-platform-owns-database-authorization/)** (2026-10-12): the platform applies database authorization; service repositories carry no role names, grants or `SET ROLE`.
@@ -7,21 +23,6 @@
 > existing objects, because the repository that changes a schema is the only
 > place that knows which objects exist. We accept authorization SQL in every
 > service repo in exchange for no second schema-migration system.
-
-| Attribute | Value |
-|-----------|-------|
-| **Status** | Superseded |
-| **Decision date** | 2026-10-06 |
-| **Owners** | `platform` |
-| **Deciders** | `owner (duynhlab)` |
-| **Scope** | Object privileges and default privileges inside every application database |
-| **Affected components** | Service repositories (migrations), migration Jobs, the platform's database runbooks |
-| **Related RFC** | [RFC-0029](../../rfc/RFC-0029/) |
-| **Related research** | [research.md](../../rfc/RFC-0029/research.md) |
-| **Supersedes** | — |
-| **Superseded by** | [ADR-088](../ADR-088-platform-owns-database-authorization/) |
-| **Implementation tracking** | RFC-0029 Phase 2 (canary `review`) and Phase 3 |
-| **Adoption** | Partial |
 
 ## Context
 

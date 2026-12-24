@@ -1,14 +1,15 @@
-# KyvernoAdmissionLatencyHigh
+---
+type: runbook
+severity: warning
+category: latency
+source: "[`kyverno/alerts.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/kyverno/alerts.yaml)"
+metrics: "`kyverno_admission_review_duration_seconds_bucket`"
+status: active
+dashboard: "GitOps → Kyverno"
+local_stack: "not present — no Kubernetes admission layer in the compose stack"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | latency |
-| **Source** | [`kyverno/alerts.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/kyverno/alerts.yaml) |
-| **Metrics** | `kyverno_admission_review_duration_seconds_bucket` |
-| **Status** | active |
-| **Dashboard** | GitOps → Kyverno |
-| **Local-stack** | not present — no Kubernetes admission layer in the compose stack |
+# KyvernoAdmissionLatencyHigh
 
 ## Meaning
 
@@ -27,7 +28,7 @@ worth internalising — **it does not fail looking like a Kyverno problem**.
 That exact chain played out on 2026-08-21. A full node disk made webhook calls
 exceed their 5s budget, and what an operator saw was:
 
-```
+```text
 ClusterSecretStore/openbao dry-run failed (InternalError): Internal error occurred:
 failed calling webhook "validate.clustersecretstore.external-secrets.io": ...
 context deadline exceeded

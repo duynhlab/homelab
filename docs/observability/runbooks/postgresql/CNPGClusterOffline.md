@@ -1,11 +1,12 @@
-# CNPGClusterOffline
+---
+type: runbook
+severity: critical
+source: chart
+clusters: "`platform-db`, `product-db`"
+grafana: CloudNativePG Cluster Overview
+---
 
-| | |
-|---|---|
-| **Severity** | critical |
-| **Source** | chart |
-| **Clusters** | `platform-db`, `product-db` |
-| **Grafana** | CloudNativePG Cluster Overview |
+# CNPGClusterOffline
 
 ## Meaning
 

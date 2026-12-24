@@ -1,3 +1,13 @@
+---
+type: reference
+summary: "Application repositories follow shared GitHub Actions requirements for producing release images."
+page_type_note: "(normative)"
+applies_to: "The 13 application repositories listed in the [CI/CD hub](README.md)"
+mirrors: "`.github/workflows/{check,build}.yml` in each repo; `duynhlab/gha-workflows`"
+evidence_context: "Caller workflows of the 13 repos and `gha-workflows` `d65de35`, 2026-12-16; branch model, triggers and release by tree re-checked against `gha-workflows` `8862a21` and the 13 callers on `dev`, 2026-12-17"
+not_this_page: "The pipeline walkthrough ([Pipeline](pipeline.md)); test conventions ([Testing and quality gates](testing-and-quality.md))"
+---
+
 # CI/CD standard
 
 The rules every application repository's GitHub Actions pipeline follows. A
@@ -8,15 +18,7 @@ This page states requirements. How the pipeline runs is in
 [Pipeline](pipeline.md); how to move a change to a release is in
 [Branching and release](branching-and-release.md).
 
-| Quick facts | |
-|---|---|
-| **Page type** | Reference (normative) |
-| **Applies to** | The 13 application repositories listed in the [CI/CD hub](README.md) |
-| **Mirrors** | `.github/workflows/{check,build}.yml` in each repo; `duynhlab/gha-workflows` |
-| **Evidence context** | Caller workflows of the 13 repos and `gha-workflows` `d65de35`, 2026-12-16; branch model, triggers and release by tree re-checked against `gha-workflows` `8862a21` and the 13 callers on `dev`, 2026-12-17 |
-| **Not this page** | The pipeline walkthrough ([Pipeline](pipeline.md)); test conventions ([Testing and quality gates](testing-and-quality.md)) |
-
-## Overview
+## Pull request and build workflows
 
 A repository runs two workflow files. `check.yml` runs on pull requests and
 proves the change: tests, lint, dependency vulnerability scan, secret scan,

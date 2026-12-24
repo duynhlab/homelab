@@ -1,3 +1,7 @@
+---
+summary: "A Go service can wire shared telemetry, instrument a business operation and verify the resulting signals."
+---
+
 # Implement telemetry in a Go service
 
 Wire the shared instrumentation, add the signals that explain your business

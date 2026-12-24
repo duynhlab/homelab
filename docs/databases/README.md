@@ -1,44 +1,18 @@
+---
+summary: "The database index connects PostgreSQL lessons with deployed cluster design and recovery procedures."
+---
+
 # Databases
 
-Learn PostgreSQL, understand the database platform deployed by this repository,
-or find the right recovery procedure without mixing those three concerns.
-
-| Item | Current state |
-|---|---|
-| **Operator** | CloudNativePG 1.30.1 |
-| **PostgreSQL** | 18.6 |
-| **Operational clusters** | `platform-db`, `product-db` |
-| **DR cluster** | `product-db-replica` — one instance, co-located recovery copy |
-| **Poolers** | CNPG PgBouncer for `platform-db`; PgDog for `product-db`; a session-mode CNPG PgBouncer for CDC (`product-db-pooler-cdc`) |
-| **CDC** | PeerDB mirrors `order`, `checkout`, `payment` into ClickHouse — [Commerce CDC](./cdc/README.md) |
-| **Backup** | Barman Cloud plugin to RustFS-compatible object storage |
-| **Historical operator** | Zalando Postgres Operator — reference only, not deployed |
+CloudNativePG manages PostgreSQL for the platform and commerce workloads.
 
 ## Choose a path
 
 ### Learn PostgreSQL
 
-The [PostgreSQL internals learning path](./fundamentals/README.md) is an
-explanation-first curriculum grounded in the deployed CNPG clusters
-([#1137](https://github.com/duynhlab/homelab/issues/1137)): fourteen chapters,
-each with one read-only evidence lab. Its README owns the curriculum order,
-evidence vocabulary, glossary, and safety boundary.
-
-1. [Learning path overview](./fundamentals/README.md)
-2. [Processes and memory](./fundamentals/01-processes-and-memory.md)
-3. [Storage, pages, and tuples](./fundamentals/02-storage-pages-and-tuples.md)
-4. [Buffer manager and I/O](./fundamentals/03-buffer-manager-and-io.md)
-5. [WAL and checkpoints](./fundamentals/04-wal-and-checkpoints.md)
-6. [MVCC and snapshots](./fundamentals/05-mvcc-and-snapshots.md)
-7. [Locking and wait events](./fundamentals/06-locking-and-wait-events.md)
-8. [Vacuum and freezing](./fundamentals/07-vacuum-and-freezing.md)
-9. [Query processing](./fundamentals/08-query-processing.md)
-10. [Indexes and access methods](./fundamentals/09-indexes-and-access-methods.md)
-11. [Schema and integrity](./fundamentals/10-schema-and-integrity.md)
-12. [Partitioning and retention](./fundamentals/11-partitioning-and-retention.md)
-13. [Replication and slots](./fundamentals/12-replication-and-slots.md)
-14. [Backup and PITR](./fundamentals/13-backup-and-pitr.md)
-15. [Monitoring and capacity](./fundamentals/14-monitoring-and-capacity.md)
+| Task | Start here |
+|---|---|
+| Study internals on deployed CNPG clusters | [14 chapters with a read-only lab each](./fundamentals/README.md) ([#1137](https://github.com/duynhlab/homelab/issues/1137)) |
 
 ### Understand this homelab
 
@@ -56,23 +30,11 @@ audit. Historical lab/drill records retain the versions they actually measured.
 | 6 | What must survive to recover data? | [Backup policy](./backup-policy.md), [DR](./disaster-recovery.md), then [targets and evidence](./reliability-targets.md) |
 | 7 | How do we diagnose and change the platform? | [Troubleshooting](./observability-and-troubleshooting.md), then [maintenance](./runbooks/maintenance-and-upgrades.md) |
 | 8 | How does data leave for analytics? | [Commerce CDC (PeerDB)](./cdc/README.md) |
-
-Additional platform topics:
-
-- [Extensions](./extensions.md)
-- [Query telemetry — pg_stat_ch into ClickHouse](../observability/metrics/postgresql/query-telemetry.md) — per-execution events, server-side percentiles
-- [Database authorization (owner / migrator / runtime)](./authorization.md) — platform-owned roles and grants for every service on platform-db and product-db (RFC-0029, ADR-088)
-- [RFC-0029 access contract](../proposals/rfc/RFC-0029/) — planned direct migration, pooled consumers, verified TLS and workload attribution; current routing remains in the database architecture guide.
-- [Cross-region DR roadmap](./cross-region-dr.md) — **planned, not
-  deployed**
+| 9 | Which extensions are installed or allowed? | [Extensions](./extensions.md) |
+| 10 | Which roles own, migrate and serve data on both clusters? | [Authorization](./authorization.md) (RFC-0029, ADR-088) |
+| 11 | Where can I inspect per-execution events and server-side percentiles? | [pg_stat_ch and ClickHouse](../observability/metrics/postgresql/query-telemetry.md) |
 
 ### Operate and recover
-
-Start with [Emergency recovery](./runbooks/emergency-recovery.md) when the failure
-mode is not yet known. Task-specific procedures live in the
-[runbook index](./runbooks/README.md), including backup/restore, DR replica
-bootstrap, pooler operations, credential rotation, and adding a service
-database.
 
 | Need | Start here |
 |---|---|
@@ -81,72 +43,30 @@ database.
 | Restore a backup or prove recovery | [Backup/restore](./runbooks/backup-restore.md), then [drills](./runbooks/restore-and-failover-drills.md) |
 | Login breaks after a credential change | [Pooler operations](./runbooks/pooler-operations.md), then the owning [rotation runbook](./runbooks/README.md) |
 | Assess remaining platform risks | [Review findings and follow-ups](./reference/platform-review.md) |
+| Add a service database or bootstrap a DR replica | [Database runbooks](./runbooks/README.md) |
+| Check measured RTO and data convergence | [GameDay drills](../proposals/rfc/RFC-0021/gameday.md) |
 
 ### Reference and history
 
-These pages support design study and historical review. They are not current
-operating procedures.
-
-- [Operator comparison](./reference/operator-comparison.md)
-- [Backup tooling comparison](./reference/backup-tooling-comparison.md)
-- [Zalando Postgres Operator](./reference/zalando/operator.md) — **historical,
-  not deployed**
-- [Further reading](./reference/further-reading.md)
-- Historical Zalando procedures are listed separately in the
-  [runbook index](./runbooks/README.md).
-
-## Architecture
-
-This diagram answers only how readers should navigate the documentation; the
-deployed database topology belongs to the architecture guide.
-
-```mermaid
-flowchart LR
-    Hub["Database hub"]
-    Learn["Learn<br/>stable concepts"]
-    Platform["Understand<br/>deployed or planned state"]
-    Operate["Operate<br/>current runbooks"]
-    Reference["Reference<br/>historical or comparative"]
-
-    Hub --> Learn
-    Hub --> Platform
-    Hub --> Operate
-    Hub -. "background only" .-> Reference
-
-    classDef platform fill:#ede9fe,color:#4c1d95,stroke:#7c3aed;
-    classDef service fill:#cffafe,color:#164e63,stroke:#0891b2;
-    classDef worker fill:#fef3c7,color:#78350f,stroke:#d97706;
-    classDef external fill:#f1f5f9,color:#334155,stroke:#64748b;
-    class Hub platform;
-    class Learn service;
-    class Platform platform;
-    class Operate worker;
-    class Reference external;
-```
-
-Legend: cyan = learning, purple = platform, amber = operations, slate = reference.
-
-## Document ownership
-
-| Fact or concern | Canonical owner |
+| Task | Reference |
 |---|---|
-| Cluster inventory, namespaces, PostgreSQL/operator versions | `architecture.md` |
-| CloudNativePG control plane and operand behavior | `cloudnativepg.md` |
-| Storage, memory/concurrency budgets and placement | `storage-and-capacity.md` |
-| TLS, HBA, authentication and access boundaries | `security-and-access.md` |
-| Backup schedules, retention, and object paths | `backup-policy.md` |
-| Recovery paths and DR topology | `disaster-recovery.md` |
-| RPO/RTO objectives and measured evidence | `reliability-targets.md` |
-| Pooler deployment and connection ownership | `poolers.md` |
-| Installed and allowed extension model | `extensions.md` |
-| Database, role, and credential reconciliation | `declarative-role-management.md` |
-| Who owns objects, who migrates, who serves traffic | `authorization.md` |
-| Commands used during operations | [`runbooks/`](./runbooks/README.md) |
-| PostgreSQL internal mechanics | `fundamentals/` |
-| Symptom-to-signal troubleshooting | `observability-and-troubleshooting.md` |
+| Compare operators and backup tools or study retired Zalando procedures | [Database reference](./reference/README.md) |
+| Review planned direct migration, pooled consumers, verified TLS and workload attribution | [RFC-0029](../proposals/rfc/RFC-0029/) for the plan and [architecture](./architecture.md) for current routing |
+| Assess independent failure domains | [Cross-region DR roadmap](./cross-region-dr.md) (**planned**, not deployed) |
+| Find a design decision | [RFCs and ADRs](../proposals/README.md) |
 
-Architecture decisions remain in [RFC and ADR records](../proposals/README.md);
-this area documents the resulting platform and its operation.
+## Database inventory
+
+| Item | Current state |
+|---|---|
+| **Operator** | CloudNativePG 1.30.1 |
+| **PostgreSQL** | 18.6 |
+| **Operational clusters** | `platform-db`, `product-db` |
+| **DR cluster** | `product-db-replica` — one instance, co-located recovery copy |
+| **Poolers** | CNPG PgBouncer for `platform-db`; PgDog for `product-db`; a session-mode CNPG PgBouncer for CDC (`product-db-pooler-cdc`) |
+| **CDC** | PeerDB mirrors `order`, `checkout`, `payment` into ClickHouse — [Commerce CDC](./cdc/README.md) |
+| **Backup** | Barman Cloud plugin to RustFS-compatible object storage |
+| **Historical operator** | Zalando Postgres Operator — reference only, not deployed |
 
 ## References
 

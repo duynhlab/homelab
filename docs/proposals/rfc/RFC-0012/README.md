@@ -1,8 +1,13 @@
-# RFC-0012: Converge CNPG role & database management on declarative CRDs
+---
+type: rfc
+summary: "The proposal upgrades CloudNativePG and groups each service's secret, role and database in declarative resources."
+status: implemented
+scope: infra
+created: "2026-07-05"
+last_updated: "2026-07-08"
+---
 
-| Status | Scope | Created | Last updated |
-|--------|-------|---------|--------------|
-| implemented | infra | 2026-07-05 | 2026-07-08 |
+# RFC-0012: Converge CNPG role & database management on declarative CRDs
 
 > **Origin:** a CloudNativePG v1.30.0 release review (June 2026) surfaced the new
 > `DatabaseRole` CRD — and, while mapping it against this platform, an archaeology

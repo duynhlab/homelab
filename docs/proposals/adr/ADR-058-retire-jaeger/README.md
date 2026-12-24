@@ -1,3 +1,19 @@
+---
+type: adr
+summary: "Retiring Jaeger removes its deployment, trace exporter, data source and gateway exposure."
+status: accepted
+decision_date: "2026-08-24"
+owners: "`duynhne`"
+deciders: "`duynhne`"
+scope: "Whether the Jaeger deployment stays; not how VictoriaTraces is queried"
+affected_components: "Jaeger, OTel Collector, Grafana datasources, Envoy Gateway routes and admin policies"
+related_rfc: "[RFC-0027](../../rfc/RFC-0027/)"
+related_research: "[research.md](../../rfc/RFC-0027/research.md)"
+implementation_tracking: RFC-0027 rollout P2
+adoption: complete
+adoption_note: "HelmRelease and `jaegertracing` HelmRepository retired to `*.yaml.bak` (#881); verified 2026-08-24 on a cluster rebuilt from scratch: 0 Jaeger workloads. The Grafana datasource of type `jaeger` deliberately remains — that is VictoriaTraces' query interface, and 14 services answer on it"
+---
+
 # ADR-058: Retire Jaeger, keeping the Jaeger query API as VictoriaTraces' interface
 
 > **Decision summary:** We will remove the Jaeger deployment and its Grafana
@@ -6,21 +22,6 @@
 > losing the Jaeger UI's own pages in exchange for one fewer exporter on the hot
 > path — and we explicitly keep the `jaeger` **datasource type**, which is how
 > VictoriaTraces is queried.
-
-| Attribute | Value |
-|-----------|-------|
-| **Status** | Accepted |
-| **Decision date** | 2026-08-24 |
-| **Owners** | `duynhne` |
-| **Deciders** | `duynhne` |
-| **Scope** | Whether the Jaeger deployment stays; not how VictoriaTraces is queried |
-| **Affected components** | Jaeger, OTel Collector, Grafana datasources, Envoy Gateway routes and admin policies |
-| **Related RFC** | [RFC-0027](../../rfc/RFC-0027/) |
-| **Related research** | [research.md](../../rfc/RFC-0027/research.md) |
-| **Supersedes** | — |
-| **Superseded by** | — |
-| **Implementation tracking** | RFC-0027 rollout P2 |
-| **Adoption** | **Complete** — HelmRelease and `jaegertracing` HelmRepository retired to `*.yaml.bak` (#881); verified 2026-08-24 on a cluster rebuilt from scratch: **0** Jaeger workloads. The Grafana datasource of **type `jaeger`** deliberately remains — that is VictoriaTraces' query interface, and 14 services answer on it |
 
 ## Context
 

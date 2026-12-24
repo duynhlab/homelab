@@ -1,14 +1,16 @@
-# VMAlertAlertingRulesError
+---
+type: runbook
+severity: warning
+category: observability
+source: "`.../prometheusrules/victoriametrics/vmalert-alerts.yaml`"
+metrics: "`vmalert_alerting_rules_errors_total`"
+status: active
+status_note: "814 rules evaluating, 0 lastError at last audit"
+dashboard: "VictoriaMetrics → VMAlert"
+local_stack: present
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | observability |
-| **Source** | `.../prometheusrules/victoriametrics/vmalert-alerts.yaml` |
-| **Metrics** | `vmalert_alerting_rules_errors_total` |
-| **Status** | active · 814 rules evaluating, 0 lastError at last audit |
-| **Dashboard** | VictoriaMetrics → VMAlert |
-| **Local-stack** | present |
+# VMAlertAlertingRulesError
 
 ## Meaning
 

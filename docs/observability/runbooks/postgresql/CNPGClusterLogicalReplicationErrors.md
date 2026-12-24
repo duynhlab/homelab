@@ -1,10 +1,12 @@
-# CNPGClusterLogicalReplicationErrors
+---
+type: runbook
+severity: warning
+source: chart
+status: inactive
+status_note: "on homelab: no logical replication subscriptions configured"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Source** | chart |
-| **Status** | **Inactive on homelab** — no logical replication subscriptions configured |
+# CNPGClusterLogicalReplicationErrors
 
 ## Meaning
 

@@ -1,14 +1,16 @@
-# KubePersistentVolumeFillingUp
+---
+type: runbook
+severity: warning
+category: storage
+source: "`kubernetes/infra/configs/observability/metrics/prometheusrules/kubernetes/workload-alerts.yaml`"
+metrics: "`kubelet_volume_stats_available_bytes`, `kubelet_volume_stats_capacity_bytes` (kubelet)"
+status: inactive
+status_note: "on Kind: local-path CSI reports no kubelet VolumeStats"
+dashboard: "Observability → Kubernetes cluster overview"
+local_stack: "not present — no Kubernetes in the compose stack"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | storage |
-| **Source** | `kubernetes/infra/configs/observability/metrics/prometheusrules/kubernetes/workload-alerts.yaml` |
-| **Metrics** | `kubelet_volume_stats_available_bytes`, `kubelet_volume_stats_capacity_bytes` (kubelet) |
-| **Status** | inactive on Kind — local-path CSI reports no kubelet VolumeStats |
-| **Dashboard** | Observability → Kubernetes cluster overview |
-| **Local-stack** | not present — no Kubernetes in the compose stack |
+# KubePersistentVolumeFillingUp
 
 ## Meaning
 

@@ -1,4 +1,8 @@
-# ClickHouse fundamentals — why this OLAP store exists
+---
+summary: "Why this OLAP store exists."
+---
+
+# ClickHouse fundamentals
 
 The engine behind the 90-day `otel_logs` / `otel_traces` SQL store: why
 **columnar OLAP** is a different job from LogsQL or Postgres, how **MergeTree**
@@ -14,7 +18,7 @@ prunes granules, and how this cluster maps onto the published architecture
 
 ---
 
-## Overview
+## When to use columnar analytics
 
 VictoriaLogs and VictoriaTraces answer *find this line / this trace* inside a
 **7-day** window. ClickHouse answers *how does the whole set look?* over **90

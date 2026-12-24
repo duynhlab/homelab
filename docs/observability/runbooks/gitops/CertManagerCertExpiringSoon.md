@@ -1,14 +1,15 @@
-# CertManagerCertExpiringSoon
+---
+type: runbook
+severity: warning
+category: gitops
+source: "`.../prometheusrules/gitops/cert-manager-alerts.yaml`"
+metrics: "`certmanager_certificate_expiration_timestamp_seconds`"
+status: active
+dashboard: "GitOps → cert-manager"
+local_stack: not present
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | gitops |
-| **Source** | `.../prometheusrules/gitops/cert-manager-alerts.yaml` |
-| **Metrics** | `certmanager_certificate_expiration_timestamp_seconds` |
-| **Status** | active |
-| **Dashboard** | GitOps → cert-manager |
-| **Local-stack** | not present |
+# CertManagerCertExpiringSoon
 
 ## Meaning
 

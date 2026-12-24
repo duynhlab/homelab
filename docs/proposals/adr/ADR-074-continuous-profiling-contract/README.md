@@ -1,3 +1,19 @@
+---
+type: adr
+summary: "Processes configure profiling through obsx.SetupProfiling using shared service and environment labels."
+status: accepted
+decision_date: "2026-09-17"
+owners: "`duynhne`"
+deciders: "`duynhne`"
+scope: "Application continuous profiling on every Go service and worker: lifecycle, profile types, labels, overhead and failure behaviour"
+affected_components: "`pkg/obsx` profiling helper and tracer-provider wrapper; `pkg/temporalx` worker interceptor, `pkg/httpmw` / `pkg/grpcx` server middleware (2026-12-15 amendment); `scripts/k6`; domain ResourceSets (`PROFILING_ENABLED`, version input); `mockpay` manifest; Pyroscope label queries and dashboards; `docs/api/profiling.md`"
+related_rfc: "[RFC-0031](../../rfc/RFC-0031/)"
+related_research: "[research.md](../../rfc/RFC-0031/research.md)"
+implementation_tracking: "RFC-0031 delivery plan Tasks 1.2, 1.4, 3.3, 4.2"
+adoption: complete
+adoption_note: "four profile labels derived from the resource (obsx v0.44.0+), verified on Kind 2026-09-24 for all 13 identities incl. mockpay; the 2026-12-15 amendment (`temporal_activity`, `k6_test_run_id`, the span-to-profile link) verified on Kind 2026-12-15"
+---
+
 # ADR-074: Govern Continuous Profiling Identity, Labels and Overhead
 
 > **Decision summary:** We will keep one shared profiler lifecycle in `pkg/obsx`
@@ -10,21 +26,6 @@
 > labels set with `runtime/pprof` in the shared package extend the set:
 > `temporal_activity` on worker activities, and `k6_test_run_id` on k6 traffic in
 > test environments only (amended 2026-12-15).
-
-| Attribute | Value |
-|-----------|-------|
-| **Status** | Accepted |
-| **Decision date** | 2026-09-17 |
-| **Owners** | `duynhne` |
-| **Deciders** | `duynhne` |
-| **Scope** | Application continuous profiling on every Go service and worker: lifecycle, profile types, labels, overhead and failure behaviour |
-| **Affected components** | `pkg/obsx` profiling helper and tracer-provider wrapper; `pkg/temporalx` worker interceptor, `pkg/httpmw` / `pkg/grpcx` server middleware (2026-12-15 amendment); `scripts/k6`; domain ResourceSets (`PROFILING_ENABLED`, version input); `mockpay` manifest; Pyroscope label queries and dashboards; `docs/api/profiling.md` |
-| **Related RFC** | [RFC-0031](../../rfc/RFC-0031/) |
-| **Related research** | [research.md](../../rfc/RFC-0031/research.md) |
-| **Supersedes** | — |
-| **Superseded by** | — |
-| **Implementation tracking** | RFC-0031 delivery plan Tasks 1.2, 1.4, 3.3, 4.2 |
-| **Adoption** | Complete — four profile labels derived from the resource (obsx v0.44.0+), verified on Kind 2026-09-24 for all 13 identities incl. mockpay; the 2026-12-15 amendment (`temporal_activity`, `k6_test_run_id`, the span-to-profile link) verified on Kind 2026-12-15 |
 
 ## Context
 

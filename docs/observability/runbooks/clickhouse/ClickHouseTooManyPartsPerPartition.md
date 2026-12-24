@@ -1,14 +1,16 @@
-# ClickHouseTooManyPartsPerPartition
+---
+type: runbook
+severity: warning
+category: observability
+source: "`.../prometheusrules/observability/clickhouse-alerts.yaml`"
+metrics: "`ClickHouseAsyncMetrics_MaxPartCountForPartition` > 300, `max by (replica)`, from `:9363`"
+status: active
+status_note: "`live-signal` on Kind 2026-09-10 (3 series at 5; guards 1,000/3,000)"
+dashboard: "ClickHouse → Server engine (parts and merges row)"
+local_stack: "same series under `job=\"clickhouse\"`; the compose rule file has only the server-wide `ClickHouseTooManyParts`"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | observability |
-| **Source** | `.../prometheusrules/observability/clickhouse-alerts.yaml` |
-| **Metrics** | `ClickHouseAsyncMetrics_MaxPartCountForPartition` > 300, `max by (replica)`, from `:9363` |
-| **Status** | active · `live-signal` on Kind 2026-09-10 (3 series at 5; guards 1,000/3,000) |
-| **Dashboard** | ClickHouse → Server engine (parts and merges row) |
-| **Local-stack** | same series under `job="clickhouse"`; the compose rule file has only the server-wide `ClickHouseTooManyParts` |
+# ClickHouseTooManyPartsPerPartition
 
 ## Meaning
 

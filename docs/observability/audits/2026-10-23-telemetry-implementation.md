@@ -1,3 +1,8 @@
+---
+type: audit
+summary: "The October implementation audit examines telemetry code, configuration, unit tests and isolated test results."
+---
+
 # Telemetry implementation audit
 
 **Audit date:** 2026-10-23. **Method:** static code/configuration review, existing unit tests, and isolated synthetic reproductions. **Runtime verification:** not performed. This is an evidence record and a proposal for follow-up work, not a new normative contract.

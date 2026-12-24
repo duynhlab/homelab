@@ -1,8 +1,14 @@
-# RFC-0020 Internal TLS on the `homelab-ca` root
+---
+type: rfc
+summary: "The proposal extends certificates issued by homelab-ca to every internal endpoint."
+status: provisional
+scope: platform-wide
+research: "[./research.md](./research.md) — gate passed 2026-07-22"
+created: "2026-07-22"
+last_updated: "2026-10-01"
+---
 
-| Status | Scope | Research | Created | Last updated |
-|--------|-------|----------|---------|--------------|
-| provisional | platform-wide | [./research.md](./research.md) — gate passed 2026-07-22 | 2026-07-22 | 2026-10-01 |
+# RFC-0020: Internal TLS on the `homelab-ca` root
 
 > **Don't forget: every decision is a tradeoff.** This RFC buys encrypted, identity-verified
 > internal transport at the cost of per-tier certificate wiring, strict rollout ordering, and

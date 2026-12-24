@@ -1,12 +1,13 @@
-# PgStatChNotExporting
+---
+type: runbook
+severity: warning
+source: "homelab-authored (`pg-stat-ch-alerts.yaml`)"
+clusters: "`platform-db`, `product-db`"
+custom_queries: "`pg_stat_ch` (`enqueued_events`, `exported_events`, `queue_usage_pct`)"
+grafana: "postgresql-query-telemetry → *Exporter health*"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Source** | homelab-authored (`pg-stat-ch-alerts.yaml`) |
-| **Clusters** | `platform-db`, `product-db` |
-| **Custom queries** | `pg_stat_ch` (`enqueued_events`, `exported_events`, `queue_usage_pct`) |
-| **Grafana** | postgresql-query-telemetry → *Exporter health* |
+# PgStatChNotExporting
 
 ## Meaning
 

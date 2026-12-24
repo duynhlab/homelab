@@ -1,3 +1,18 @@
+---
+type: adr
+summary: "Application repositories promote changes through protected dev and main branches with an optional UAT branch."
+status: accepted
+decision_date: "2026-12-17"
+owners: "`duynhne`"
+deciders: "`duynhne`"
+scope: "Branch model, CI triggers, image tags and environment mapping of the application repositories"
+affected_components: "11 Go service repos, `frontend`, `admin-service`, `gha-workflows` (`pr-checks.yml`), `gh-patcher` rulesets, the homelab image pins"
+related_rfc: "[RFC-0011](../../rfc/RFC-0011/) (mini-PC homelab, provisional) — the environment that runs tags"
+implementation_tracking: "[#1686](https://github.com/duynhlab/homelab/issues/1686)"
+adoption: complete
+adoption_note: "(2026-12-17) — 13 repositories on `dev` + `main`; first release promoted and tagged"
+---
+
 # ADR-091: Promote Service Changes from dev to main
 
 > **Decision summary:** Application repositories will integrate on a protected
@@ -6,21 +21,6 @@
 > mini-PC homelab will run. We accept
 > a second long-lived branch and a back-merge after every hotfix in exchange
 > for a tested integration line that is separate from what we release.
-
-| Attribute | Value |
-|-----------|-------|
-| **Status** | Accepted |
-| **Decision date** | 2026-12-17 |
-| **Owners** | `duynhne` |
-| **Deciders** | `duynhne` |
-| **Scope** | Branch model, CI triggers, image tags and environment mapping of the application repositories |
-| **Affected components** | 11 Go service repos, `frontend`, `admin-service`, `gha-workflows` (`pr-checks.yml`), `gh-patcher` rulesets, the homelab image pins |
-| **Related RFC** | [RFC-0011](../../rfc/RFC-0011/) (mini-PC homelab, provisional) — the environment that runs tags |
-| **Related research** | — |
-| **Supersedes** | — |
-| **Superseded by** | — |
-| **Implementation tracking** | [#1686](https://github.com/duynhlab/homelab/issues/1686) |
-| **Adoption** | Complete (2026-12-17) — 13 repositories on `dev` + `main`; first release promoted and tagged |
 
 ## Context
 

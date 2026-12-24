@@ -1,22 +1,23 @@
-# Failure reasoning — which layer failed and what evidence proves it
+---
+type: chapter
+summary: "Which layer failed and what evidence proves it."
+audience: operator
+prerequisites: "Chapters [01](01-architecture.md)–[10](10-storage-s3.md); this chapter assumes the mechanisms and only adds the reasoning order"
+deployment_status: deployed topology
+deployment_status_note: "the failure behaviors themselves are upstream invariants and inferences — none was induced on this cluster"
+platform_scope: "The whole ingestion-to-query path: Collector → ClickHouse (3 replicas) → Keeper (3 members) → RustFS → Grafana"
+evidence_context: "Live Kind cluster `kind-homelab`, 2026-09-30 11:20–11:24 UTC, ClickHouse 26.7.17.7 — read-only lab below; other rows are labelled by evidence class"
+this_page_owns: "The propagation model: symptom → failing layer → evidence, and which invariant survives each failure"
+not_this_page: "Recovery *procedures* — [ClickHouse operations](../operations.md#recovery-checklist) and the [per-alert runbooks](../../runbooks/clickhouse/README.md) own every command that changes state"
+---
+
+# Failure reasoning
 
 "Grafana shows no logs for the last hour" has at least six distinct causes,
 and the ones that page loudest are rarely the ones losing data. This chapter
 gives you the diagnosis order: from a symptom, walk the layers in a fixed
 sequence, and let one piece of read-only evidence eliminate each layer before
 you touch anything.
-
-| Quick facts | |
-|---|---|
-| **Page type** | Explanation-first learning chapter |
-| **Audience** | Operator |
-| **Prerequisites** | Chapters [01](01-architecture.md)–[10](10-storage-s3.md); this chapter assumes the mechanisms and only adds the reasoning order |
-| **Deployment status** | Deployed topology; the failure behaviors themselves are upstream invariants and inferences — none was induced on this cluster |
-| **Platform scope** | The whole ingestion-to-query path: Collector → ClickHouse (3 replicas) → Keeper (3 members) → RustFS → Grafana |
-| **Evidence context** | Live Kind cluster `kind-homelab`, 2026-09-30 11:20–11:24 UTC, ClickHouse 26.7.17.7 — read-only lab below; other rows are labelled by evidence class |
-| **This page owns** | The propagation model: symptom → failing layer → evidence, and which invariant survives each failure |
-| **Not this page** | Recovery *procedures* — [ClickHouse operations](../operations.md#recovery-checklist) and the [per-alert runbooks](../../runbooks/clickhouse/README.md) own every command that changes state |
-| **Previous / next** | [Tiered storage](10-storage-s3.md) / [Scaling decisions](12-scaling.md) |
 
 ## Questions this chapter answers
 

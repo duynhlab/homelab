@@ -18,14 +18,15 @@ _anchor_cache: dict[Path, set[str]] = {}
 
 def slug(heading: str) -> str:
     text = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", heading.strip())
-    text = re.sub(r"[`*_]", "", text).lower()
-    kept = [c for c in text if c.isalnum() or c in " -" or unicodedata.category(c).startswith("L")]
+    text = re.sub(r"[`*]", "", text).lower()  # GitHub keeps underscores
+    kept = [c for c in text if c.isalnum() or c in " -_" or unicodedata.category(c).startswith("L")]
     return "".join(kept).replace(" ", "-")
 
 
 def anchors(path: Path) -> set[str]:
     if path not in _anchor_cache:
         found: set[str] = set()
+        seen: dict[str, int] = {}
         in_fence = False
         for line in path.read_text(encoding="utf-8").splitlines():
             if line.startswith("```"):
@@ -35,9 +36,28 @@ def anchors(path: Path) -> set[str]:
                 continue
             m = HEADING.match(line)
             if m:
-                found.add(slug(m.group(1)))
+                # A repeated heading gets -1, -2, ... as GitHub numbers them.
+                base = slug(m.group(1))
+                seen[base] = seen.get(base, -1) + 1
+                found.add(base if not seen[base] else f"{base}-{seen[base]}")
         _anchor_cache[path] = found
     return _anchor_cache[path]
+
+
+_names: dict[Path, set[str]] = {}
+
+
+def exact_case(dest: Path) -> bool:
+    """True when every component is spelled as on disk; macOS would accept any case."""
+    for part in [dest, *dest.parents]:
+        parent = part.parent
+        if parent == part:
+            break
+        if parent not in _names:
+            _names[parent] = {p.name for p in parent.iterdir()}
+        if part.name not in _names[parent]:
+            return False
+    return True
 
 
 def check(file: str) -> int:
@@ -56,7 +76,7 @@ def check(file: str) -> int:
                 continue  # external, or a template placeholder such as {link}
             rel, _, anchor = target.partition("#")
             dest = (path.parent / rel).resolve() if rel else path.resolve()
-            if not dest.exists():
+            if not dest.exists() or not exact_case(dest):
                 print(f"{file}:{lineno} link target missing: {target}")
                 broken += 1
                 continue

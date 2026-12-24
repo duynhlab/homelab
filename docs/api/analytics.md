@@ -1,3 +1,7 @@
+---
+summary: "Staff can query a commerce overview from ClickHouse views while PostgreSQL remains the source of record."
+---
+
 # Commerce analytics API
 
 The analytics service provides one staff-only commerce overview from

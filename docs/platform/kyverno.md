@@ -1,4 +1,8 @@
-# Kyverno — Admission Policies
+---
+summary: "Admission Policies."
+---
+
+# Kyverno
 
 Kyverno is the policy engine for the duynhlab platform. It validates,
 generates, and cleans up Kubernetes resources at admission and in the
@@ -97,7 +101,7 @@ flowchart LR
 
 ## Repository layout
 
-```
+```text
 kubernetes/
   infra/
     controllers/kyverno/          # HelmRelease (Kyverno chart 3.9.1)

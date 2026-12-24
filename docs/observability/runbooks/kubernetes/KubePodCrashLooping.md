@@ -1,20 +1,21 @@
-# KubePodCrashLooping
+---
+type: runbook
+severity: critical
+category: resources
+source: "`kubernetes/infra/configs/observability/metrics/prometheusrules/kubernetes/pod-resources-alerts.yaml`"
+metrics: "`kube_pod_container_status_waiting_reason` (kube-state-metrics)"
+status: active
+dashboard: "Observability → Kubernetes cluster overview"
+local_stack: "not present — no Kubernetes in the compose stack"
+---
 
-| | |
-|---|---|
-| **Severity** | critical |
-| **Category** | resources |
-| **Source** | `kubernetes/infra/configs/observability/metrics/prometheusrules/kubernetes/pod-resources-alerts.yaml` |
-| **Metrics** | `kube_pod_container_status_waiting_reason` (kube-state-metrics) |
-| **Status** | active |
-| **Dashboard** | Observability → Kubernetes cluster overview |
-| **Local-stack** | not present — no Kubernetes in the compose stack |
+# KubePodCrashLooping
 
 ## Meaning
 
-Container is in CrashLoopBackOff for 10 minutes. The kubelet keeps restarting
-the container and it keeps dying — after 10 minutes of backoff this is a
-failure mode, not a slow start.
+For 10 minutes, each rolling five-minute window has included a
+`CrashLoopBackOff` sample for the container. Repeated restarts suggest a
+failure rather than a slow start, even if the container runs between samples.
 
 ## Impact
 
@@ -47,7 +48,11 @@ kubectl get externalsecrets -n $NAMESPACE
 
 ```promql
 # Alert expr
-max_over_time(kube_pod_container_status_waiting_reason{reason="CrashLoopBackOff"}[5m]) == 1
+label_replace(label_replace(label_replace(
+  max_over_time(kube_pod_container_status_waiting_reason{reason="CrashLoopBackOff"}[5m]) == 1,
+"namespace", "$1", "exported_namespace", "(.+)"),
+"pod", "$1", "exported_pod", "(.+)"),
+"container", "$1", "exported_container", "(.+)")
 ```
 
 ## Mitigation

@@ -1,4 +1,8 @@
-# Temporal Alert Runbooks
+---
+summary: "Temporal investigations cover alerts from server components and workers."
+---
+
+# Temporal alert runbooks
 
 Per-alert investigation guides for the Temporal work layer — the server
 (frontend/history/matching/worker roles of the official chart), the two

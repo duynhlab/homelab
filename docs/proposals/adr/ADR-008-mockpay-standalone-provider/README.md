@@ -1,12 +1,16 @@
+---
+type: adr
+summary: "Mockpay runs as an independent HTTP provider for charge, capture and void operations."
+status: accepted
+decision_date: "2026-07-04"
+related_rfc: "[RFC-0010](../../rfc/RFC-0010/)"
+---
+
 # ADR-008: Run the mock payment provider as a standalone process
 
 Ship `mockpay` — the mock payment provider — as a real out-of-process HTTP
 service (a subcommand of the payment binary), not an in-process stub, so the
 provider integration exercises a genuine network boundary.
-
-| Status | Date | Related RFC |
-|--------|------|-------------|
-| Accepted | 2026-07-04 | [RFC-0010](../../rfc/RFC-0010/) |
 
 > **Don't forget: every decision is a tradeoff.** Record what you gave up, not just
 > what you gained.

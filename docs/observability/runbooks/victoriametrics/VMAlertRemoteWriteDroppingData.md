@@ -1,14 +1,15 @@
-# VMAlertRemoteWriteDroppingData
+---
+type: runbook
+severity: critical
+category: observability
+source: "`.../prometheusrules/victoriametrics/vmalert-alerts.yaml`"
+metrics: "`vmalert_remotewrite_dropped_rows_total`"
+status: active
+dashboard: "VictoriaMetrics → VMAlert"
+local_stack: present
+---
 
-| | |
-|---|---|
-| **Severity** | critical |
-| **Category** | observability |
-| **Source** | `.../prometheusrules/victoriametrics/vmalert-alerts.yaml` |
-| **Metrics** | `vmalert_remotewrite_dropped_rows_total` |
-| **Status** | active |
-| **Dashboard** | VictoriaMetrics → VMAlert |
-| **Local-stack** | present |
+# VMAlertRemoteWriteDroppingData
 
 ## Meaning
 

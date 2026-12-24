@@ -1,4 +1,8 @@
-# Review Service API
+---
+summary: "Review stores one rating per shopper and product and serves ratings to clients."
+---
+
+# Review service API
 
 Review turns a shopper's opinion into exactly one durable rating per user per
 product, and serves that data to both the browser and product-service's

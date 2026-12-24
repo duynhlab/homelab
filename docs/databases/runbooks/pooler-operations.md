@@ -1,4 +1,8 @@
-# Pooler Operations Runbook
+---
+summary: "Pooler procedures cover status checks, credential rotation, backend changes and known failures."
+---
+
+# Pooler operations
 
 Day-2 operations for the connection poolers — status checks, rotations, backend
 changes, and the failure modes we have actually hit.

@@ -1,8 +1,15 @@
-# RFC-0032 Move the Kind baseline to Kubernetes 1.36 (closed at 1.35.8)
+---
+type: rfc
+summary: "The proposal recreates the local Kind cluster on a digest-pinned Kubernetes 1.36.4 image."
+status: implemented
+status_note: "(closed at 1.35.8, [amendment 2026-09-30](#amendment-2026-09-30--close-at-1358))"
+scope: infra
+research: "[./research.md](./research.md) — gate passed 2026-09-22"
+created: "2026-09-22"
+last_updated: "2026-09-30"
+---
 
-| Status | Scope | Research | Created | Last updated |
-|--------|-------|----------|---------|--------------|
-| implemented (closed at 1.35.8, [amendment 2026-09-30](#amendment-2026-09-30--close-at-1358)) | infra | [./research.md](./research.md) — gate passed 2026-09-22 | 2026-09-22 | 2026-09-30 |
+# RFC-0032: Move the Kind baseline to Kubernetes 1.36 (closed at 1.35.8)
 
 > **Don't forget: every decision is a tradeoff.** The cost of this one is named
 > in the Summary rather than buried: the platform will run a Kyverno/Kubernetes

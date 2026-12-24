@@ -1,12 +1,13 @@
-# CNPGIdleInTransaction
+---
+type: runbook
+severity: warning
+source: deep-signal
+clusters: "`platform-db`, `product-db`"
+custom_queries: "`pg_long_running_transactions`"
+grafana: pg-maintenance
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Source** | deep-signal |
-| **Clusters** | `platform-db`, `product-db` |
-| **Custom queries** | `pg_long_running_transactions` |
-| **Grafana** | pg-maintenance |
+# CNPGIdleInTransaction
 
 ## Meaning
 

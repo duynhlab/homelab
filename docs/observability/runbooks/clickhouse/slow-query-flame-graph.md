@@ -1,3 +1,7 @@
+---
+summary: "Flame graphs help isolate expensive ClickHouse operations behind slow queries and memory failures."
+---
+
 # Slow query or memory failure → flame graph
 
 | | |

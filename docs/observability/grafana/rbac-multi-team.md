@@ -1,19 +1,10 @@
+---
+summary: "Organization roles, team membership and anonymous access determine what Grafana users can see and do."
+---
+
 # Grafana RBAC and multi-team access
 
 This document explains **Grafana organization roles**, **Teams**, and how they combine with **anonymous access** in this homelab. It complements [VMAuth / vmauth](../metrics/victoriametrics.md#vmauth--vmauth-planned), which protects VictoriaMetrics HTTP APIs—not the Grafana UI.
-
-## Table of contents
-
-1. [Roles: Viewer, Editor, Admin](#roles-viewer-editor-admin)
-2. [Teams (folder permissions)](#teams-folder-permissions)
-3. [Anonymous vs named users](#anonymous-vs-named-users)
-4. [SRE vs other teams (recommended patterns)](#sre-vs-other-teams-recommended-patterns)
-5. [Local users without SSO](#local-users-without-sso)
-6. [This repository (homelab defaults)](#this-repository-homelab-defaults)
-7. [Diagrams](#diagrams)
-8. [References](#references)
-
----
 
 ## Roles: Viewer, Editor, Admin
 

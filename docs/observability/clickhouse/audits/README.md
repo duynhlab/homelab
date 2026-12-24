@@ -1,3 +1,7 @@
+---
+summary: "The audit index collects dated runtime evidence for ClickHouse behavior that manifests alone cannot establish."
+---
+
 # ClickHouse runtime audit evidence
 
 Dated, sanitized evidence for claims that cannot be proved from manifests

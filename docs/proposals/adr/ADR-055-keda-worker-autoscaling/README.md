@@ -1,3 +1,19 @@
+---
+type: adr
+summary: "KEDA scales each running worker version through a separate ScaledObject using the Temporal scaler."
+status: accepted
+decision_date: "2026-09-05"
+owners: "`platform`"
+deciders: "`platform owner`"
+scope: "How a versioned Temporal worker's replica count is decided, and which signal decides it. Not whether to version workers ([ADR-030](../ADR-030-temporal-workflow-versioning/)), not who owns the version lifecycle ([ADR-054](../ADR-054-temporal-worker-controller/)), not autoscaling for HTTP services"
+affected_components: "homelab (`kubernetes/infra/controllers/keda/`, `kubernetes/infra/controllers/temporal/`, `kubernetes/apps/*-scaler.yaml`, `configs/temporal/prometheusrule.yaml`, `docs/observability/runbooks/temporal/`), both versioned workers — `order/order-fulfillment` and `checkout/checkout-abandon`"
+related_rfc: "[RFC-0026](../../rfc/RFC-0026/)"
+related_research: "[RFC-0026 research](../../rfc/RFC-0026/research.md) — § Scaling and the signals we already have; KEDA scaler fields via Context7 `/websites/keda_sh`"
+implementation_tracking: "[#1504](https://github.com/duynhlab/homelab/issues/1504) — current obligations, blockers, and gate evidence"
+adoption: partial
+adoption_note: "merged 2026-09-05 in #996; 11 of 12 Kind rows verified on a from-scratch cluster the same day. One row left: the drained-version delete, which needs a `drainedSince + 1h` wait and is armed on the cluster now. Complete on its evidence"
+---
+
 # ADR-055: Scale Versioned Workers from Task-Queue Backlog with KEDA
 
 > **Decision summary:** We will scale Temporal workers from the task-queue backlog
@@ -10,21 +26,6 @@
 > first actuator on a signal it has been graphing and unable to act on. This ADR is
 > `Proposed` only: the decision is recorded now so it is not re-litigated, and
 > installation is a separate, later change.
-
-| Attribute | Value |
-|-----------|-------|
-| **Status** | Accepted |
-| **Decision date** | 2026-09-05 |
-| **Owners** | `platform` |
-| **Deciders** | `platform owner` |
-| **Scope** | How a versioned Temporal worker's replica count is decided, and which signal decides it. Not whether to version workers ([ADR-030](../ADR-030-temporal-workflow-versioning/)), not who owns the version lifecycle ([ADR-054](../ADR-054-temporal-worker-controller/)), not autoscaling for HTTP services |
-| **Affected components** | homelab (`kubernetes/infra/controllers/keda/`, `kubernetes/infra/controllers/temporal/`, `kubernetes/apps/*-scaler.yaml`, `configs/temporal/prometheusrule.yaml`, `docs/observability/runbooks/temporal/`), both versioned workers — `order/order-fulfillment` and `checkout/checkout-abandon` |
-| **Related RFC** | [RFC-0026](../../rfc/RFC-0026/) |
-| **Related research** | [RFC-0026 research](../../rfc/RFC-0026/research.md) — § Scaling and the signals we already have; KEDA scaler fields via Context7 `/websites/keda_sh` |
-| **Supersedes** | — |
-| **Superseded by** | — |
-| **Implementation tracking** | [#1504](https://github.com/duynhlab/homelab/issues/1504) — current obligations, blockers, and gate evidence |
-| **Adoption** | **Partial** — merged 2026-09-05 in #996; **11 of 12 Kind rows verified** on a from-scratch cluster the same day. One row left: the drained-version delete, which needs a `drainedSince + 1h` wait and is armed on the cluster now. Complete on its evidence |
 
 ## Context
 

@@ -1,4 +1,8 @@
-# Runbook: Rotate a Service Database Password
+---
+summary: "OpenBao rotates service runtime passwords on both PostgreSQL clusters."
+---
+
+# Rotate a service database password
 
 Runtime passwords on both clusters rotate on their own: each `<svc>_runtime`
 login is an OpenBAO database-engine static role (`rotation_period=720h`,

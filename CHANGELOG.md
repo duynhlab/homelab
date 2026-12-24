@@ -175,6 +175,30 @@ Skeleton (copy what you need):
 
 #### Docs
 
+- **Page status is a closed set per type.** `status` holds one value
+  (`inactive`, not `inactive on kind`) and the qualifier moves to
+  `status_note` on 22 pages; a superseded or archived page links its
+  successor in `superseded_by`, added to the 6 superseded records that had
+  none, and `replaced_by` is gone. `scripts/docs-statuscheck.py` checks every
+  page in CI and in `scripts/docs-check.sh`.
+- **Docs read by task and by section.** The root index and the area hubs map
+  a reader's need to the page that answers it; 46 `Overview` headings name
+  their subject, 11 hand-written tables of contents are gone, and the
+  Temporal and Kind audit guides separate learning, as-built, procedure and
+  history. Anchors that changed are recorded for the docs site.
+- **Alert runbooks state the rule's condition.** 15 runbooks quoted an alert
+  expression or described a condition the rule does not have (the KEDA error
+  alerts fire on any error rate above zero for five minutes, not on every
+  poll failing). `scripts/docs-alertcheck.py` now compares each quoted
+  expression with its rule on every pull request, and
+  `scripts/docs-check-selftest.sh` runs the checkers against fixtures.
+
+- **Page metadata is frontmatter, titles are plain** — the attribute table at the
+  top of runbooks, design records and learning chapters is now YAML
+  frontmatter with a `summary` on every page, so the docs site and the MCP
+  index of `duynhlab/knowledge-base` read type, status and severity as data.
+  Titles name the subject in sentence case; diagram embeds are Markdown
+  images. `scripts/docs-check.sh` checks the frontmatter shape.
 - **No hub around a single page.** `homelab-docs` 1.3.2 adds the rule: a
   subsystem with one doc lives in `docs/api/<subsystem>.md` with its Design
   record on top; an area directory opens only when it holds several docs.

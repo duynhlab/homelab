@@ -1,14 +1,15 @@
-# CoreDNSDown
+---
+type: runbook
+severity: critical
+category: availability
+source: "`.../prometheusrules/kubernetes/controlplane-alerts.yaml`"
+metrics: "`absent(up{job=\"kube-dns\"} == 1)` — 2 targets on this cluster"
+status: active
+dashboard: "Observability → Kubernetes cluster overview"
+local_stack: "not present — no Kubernetes in the compose stack"
+---
 
-| | |
-|---|---|
-| **Severity** | critical |
-| **Category** | availability |
-| **Source** | `.../prometheusrules/kubernetes/controlplane-alerts.yaml` |
-| **Metrics** | `absent(up{job="kube-dns"} == 1)` — 2 targets on this cluster |
-| **Status** | active |
-| **Dashboard** | Observability → Kubernetes cluster overview |
-| **Local-stack** | not present — no Kubernetes in the compose stack |
+# CoreDNSDown
 
 ## Meaning
 

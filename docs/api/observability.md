@@ -1,4 +1,8 @@
-# Application Observability
+---
+summary: "Go services and workers share instrumentation through pkg/obsx and follow signal-specific contracts."
+---
+
+# Application observability
 
 Cross-cutting instrumentation contract for every Go service and worker in the platform service catalog — `pkg/obsx`, middleware order, environment variables, layer observability responsibilities, and correlation fields. Pillar deep-dives: [logs](./logs.md) · [metrics](./metrics.md) · [tracing](./tracing.md) · [profiling](./profiling.md).
 
@@ -14,7 +18,7 @@ Cross-cutting instrumentation contract for every Go service and worker in the pl
 
 ---
 
-## Overview
+## Service and worker instrumentation through obsx
 
 Every service and worker shares one instrumentation stack wired through **`pkg/obsx`**. Services never build OTel providers, exporters, or resources by hand. Platform backends and the Collector fan-out are documented under
 [`docs/observability/`](../observability/README.md). The full set the collector writes to
@@ -288,6 +292,109 @@ pinned by a unit test in `pkg/httpmw`. A service adds its own exclusions by
 passing extra route patterns to both `httpmw.Tracing` and `httpmw.Logging`.
 
 ---
+
+## 3-Layer Service Architecture & APM Integration
+
+Each Go service is structured as **web → logic → core**. APM data is emitted at every layer so a single trace-id correlates traces, logs, metrics, and profiles end-to-end.
+
+### Code Structure
+
+```mermaid
+graph TD
+    A["HTTP request"] --> B["Gin router"]
+    B --> C["Middleware chain"]
+
+    C --> D["httpmw.Tracing (otelgin)<br/>root span + http.server.* metrics"]
+    D --> E["httpmw.Logging<br/>request log + trace_id"]
+
+    E --> H["Web layer<br/>web/v1"]
+    H --> J["Parse request<br/>validate input<br/>optional child span"]
+    J --> L["Logic layer<br/>logic/v1"]
+    L --> N["Business rules<br/>optional child span<br/>cache-aside"]
+    N --> O["Core layer<br/>domain · database · cache"]
+
+    O --> P["Return domain result"]
+    P --> Q["Format response"]
+    Q --> R["HTTP response"]
+
+    classDef edge fill:#dbeafe,color:#1e3a8a,stroke:#2563eb;
+    classDef service fill:#cffafe,color:#164e63,stroke:#0891b2;
+    classDef data fill:#dcfce7,color:#14532d,stroke:#16a34a;
+    class A,R edge;
+    class B,C,D,E,H,J,L,N,P,Q service;
+    class O data;
+```
+
+The middleware pair is shared code: `httpmw.Tracing(serviceName)` and
+`httpmw.Logging(logger)` in **`pkg/httpmw`** (`httpmw/v0.1.0`), with the
+`logic/v1` span helpers in **`pkg/obsx`** (`obsx/v0.37.1`). Migration off the
+per-service `<svc>-service/middleware/` copies is **in progress**; the shared
+packages are the contract for new and migrated code. Details:
+[Application observability § Middleware and interceptors](#middleware-and-interceptors).
+
+### End-to-End Request with APM
+
+Tracing and profiling are out-of-band: spans go through the OTel Collector before reaching VictoriaTraces and ClickHouse, app logs are teed to OTLP (Vector still ships the non-instrumented pods, to VictoriaLogs and — through the collector's `otlp/vector` receiver — to ClickHouse), and app metrics are pushed over OTLP (SDK → OTel Collector → VMAgent OTLP ingest → VMSingle) — VMAgent still scrapes the infra exporters (kube-state, cAdvisor, pg_exporter, …).
+
+```mermaid
+sequenceDiagram
+    participant Client
+    participant Gin as Gin Router
+    participant MW as Middleware Chain
+    participant Web as Web Layer
+    participant Logic as Logic Layer
+    participant Core as Core Layer
+    participant OTel as OTel Collector
+    participant VictoriaTraces
+    participant VLogs as VictoriaLogs
+    participant VMAgent
+    participant VMSingle
+    participant Pyro as Pyroscope
+
+    Client->>Gin: HTTP Request
+    Gin->>MW: Route to handler
+
+    Note over MW: httpmw.Tracing
+    MW->>MW: Create root span
+    MW->>OTel: Export span (OTLP HTTP :4318)
+
+    Note over MW: otelgin (in httpmw.Tracing) records http.server.* metrics on response
+    MW->>OTel: Metrics (OTLP HTTP :4318)
+
+    Note over MW: httpmw.Logging
+    MW->>MW: Extract trace-id
+    MW->>OTel: Log record (zap OTLP tee, request)
+
+    MW->>Web: Call handler
+    Web->>Web: Parse, validate, create web span
+    Web->>OTel: Export span
+    Web->>OTel: Log record (OTLP tee, handler)
+    Web->>Logic: Call business logic
+
+    Logic->>Logic: Execute rules, create logic span
+    Logic->>OTel: Export span
+    Logic->>OTel: Log record (OTLP tee, business)
+    Logic->>Core: DB / cache via repository
+    Core-->>Logic: Domain objects
+
+    Logic-->>Web: Result
+    Web-->>MW: Response
+    MW->>OTel: Log record (OTLP tee, response)
+    MW->>OTel: Complete root span
+    Gin-->>Client: HTTP Response
+
+    Note over OTel,VictoriaTraces: OTel Collector fan-out
+    OTel->>VictoriaTraces: otlp_http/victoriatraces (10428)
+    OTel->>VLogs: logs (VL-Stream-Fields: service.name)
+
+    Note over OTel,VMSingle: OTLP push metrics
+    MW->>OTel: OTLP metrics (:4318)
+    OTel->>VMAgent: OTLP forward
+    VMAgent->>VMSingle: Remote write
+
+    Note over Pyro: Continuous profiling (push)
+    MW->>Pyro: CPU / heap / goroutine samples
+```
 
 ## Observability responsibilities by layer
 

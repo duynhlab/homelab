@@ -1,14 +1,15 @@
-# TemporalWorkerTaskSlotsExhausted
+---
+type: runbook
+severity: warning
+category: workflow
+source: "`kubernetes/infra/configs/temporal/prometheusrule.yaml`"
+metrics: "`temporal_worker_task_slots_available` — **Go SDK** gauge"
+status: active
+dashboard: "Temporal → Workers"
+local_stack: present
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | workflow |
-| **Source** | `kubernetes/infra/configs/temporal/prometheusrule.yaml` |
-| **Metrics** | `temporal_worker_task_slots_available` — **Go SDK** gauge |
-| **Status** | active |
-| **Dashboard** | Temporal → Workers |
-| **Local-stack** | present |
+# TemporalWorkerTaskSlotsExhausted
 
 ## Meaning
 

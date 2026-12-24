@@ -1,14 +1,15 @@
-# TemporalPersistenceErrorRateHigh
+---
+type: runbook
+severity: warning
+category: workflow
+source: "`kubernetes/infra/configs/temporal/prometheusrule.yaml`"
+metrics: "`persistence_error_with_type` (excluding `serviceerror_*NotFound`), `persistence_requests` — Temporal **server** metrics"
+status: active
+dashboard: "Temporal → Server · Temporal Web (`temporal.duynh.me`)"
+local_stack: "present — the compose stack runs Temporal on Postgres too"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | workflow |
-| **Source** | `kubernetes/infra/configs/temporal/prometheusrule.yaml` |
-| **Metrics** | `persistence_error_with_type` (excluding `serviceerror_*NotFound`), `persistence_requests` — Temporal **server** metrics |
-| **Status** | active |
-| **Dashboard** | Temporal → Server · Temporal Web (`temporal.duynh.me`) |
-| **Local-stack** | present — the compose stack runs Temporal on Postgres too |
+# TemporalPersistenceErrorRateHigh
 
 ## Meaning
 

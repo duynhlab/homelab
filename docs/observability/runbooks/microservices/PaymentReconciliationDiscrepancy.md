@@ -1,11 +1,12 @@
-# PaymentReconciliationDiscrepancy
+---
+type: runbook
+severity: critical
+category: "correctness / money — ledger vs provider drift"
+manifest: "[`rfc0021-phase6.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/rfc0021-phase6.yaml)"
+metrics: "`payment_reconciliation_discrepancies_total{class}`"
+---
 
-| | |
-|---|---|
-| **Severity** | critical |
-| **Category** | correctness / money — ledger vs provider drift |
-| **Manifest** | [`rfc0021-phase6.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/rfc0021-phase6.yaml) |
-| **Metrics** | `payment_reconciliation_discrepancies_total{class}` |
+# PaymentReconciliationDiscrepancy
 
 ## Meaning
 A reconciliation pass found at least one payment whose internal state
@@ -90,15 +91,18 @@ A charge falls out of the automatic window's 1 h lookback about **65 minutes**
 after creation, so this false positive has a signature: clean for an hour, then
 dirty on every pass forever.
 
-## Recovery
+## Mitigation
 1. Confirm the provider's view directly for each discrepancy — the report is a
    snapshot and the provider may have moved since.
 2. Drive corrections **through the service**: a capture retry, a void, or a
    refund posts the ledger legs and the outbox event together. Direct SQL
    changes the row and leaves the ledger asserting the opposite.
-3. For `missing_internal` with no local row at all, the money exists at the
-   provider with nothing claiming it — treat as an incident and reconcile the
-   customer's order by hand.
+
+## Escalation
+
+For `missing_internal` with no local row at all, the money exists at the
+provider with nothing claiming it — treat as an incident and reconcile the
+customer's order by hand.
 
 ## Prevention
 - Auto-heal (`RECON_HEAL_ENABLED`) converges the one safe class. It is enabled

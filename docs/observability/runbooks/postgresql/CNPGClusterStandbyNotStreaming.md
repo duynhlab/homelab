@@ -1,12 +1,13 @@
-# CNPGClusterStandbyNotStreaming
+---
+type: runbook
+severity: critical
+source: "`prometheusrules/postgres/replication-health.yaml` (homelab-authored)"
+metrics: "`cnpg_pg_replication_in_recovery`, `cnpg_pg_replication_is_wal_receiver_up`"
+clusters: "`platform-db`, `product-db`, `product-db-replica` (DR) — every instance whose role is `replica`. The **designated primary** of the DR cluster is excluded: it is in recovery for the life of the cluster and replays from the object-store WAL archive, so it has no WAL receiver by design."
+grafana: CloudNativePG Cluster Overview
+---
 
-| | |
-|---|---|
-| **Severity** | critical |
-| **Source** | `prometheusrules/postgres/replication-health.yaml` (homelab-authored) |
-| **Metrics** | `cnpg_pg_replication_in_recovery`, `cnpg_pg_replication_is_wal_receiver_up` |
-| **Clusters** | `platform-db`, `product-db`, `product-db-replica` (DR) — every instance whose role is `replica`. The **designated primary** of the DR cluster is excluded: it is in recovery for the life of the cluster and replays from the object-store WAL archive, so it has no WAL receiver by design. |
-| **Grafana** | CloudNativePG Cluster Overview |
+# CNPGClusterStandbyNotStreaming
 
 ## Meaning
 
@@ -73,7 +74,7 @@ alert covered that failure then.
 | Primary refused the connection | primary log shows auth or `max_wal_senders` errors | Check `pg_hba` entries and `max_wal_senders` |
 | Slot dropped while the standby was down | `pg_replication_slots` has no row for it | Re-bootstrap the instance |
 
-## Resolution
+## Mitigation
 
 1. Identify which of the causes above applies — the timeline check in step 2 of
    the diagnosis settles the common one immediately.
@@ -85,6 +86,8 @@ alert covered that failure then.
    while it rebuilds.
 3. Verify the slot goes `active = t` and its retained WAL falls back to near
    zero, and that this alert clears.
+
+## Escalation
 
 > Do **not** drop the inactive slot to reclaim WAL without also fixing or removing
 > the standby. Dropping the slot lets the primary discard WAL the standby still

@@ -1,10 +1,11 @@
-# CNPGClusterHAWarning
+---
+type: runbook
+severity: warning
+source: chart
+clusters: "`platform-db`, `product-db` (3 instances each); not the 1-instance DR `product-db-replica`, see [`CNPGDRClusterOffline`](./CNPGDRClusterOffline.md)"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Source** | chart |
-| **Clusters** | `platform-db`, `product-db` (3 instances each); not the 1-instance DR `product-db-replica`, see [`CNPGDRClusterOffline`](./CNPGDRClusterOffline.md) |
+# CNPGClusterHAWarning
 
 ## Meaning
 

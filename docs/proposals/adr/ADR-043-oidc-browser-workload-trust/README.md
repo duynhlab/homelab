@@ -1,3 +1,20 @@
+---
+type: adr
+summary: "Browser applications use OIDC authorization code flow with PKCE while internal calls rely on workload trust."
+status: accepted
+decision_date: "2026-08-11"
+owners: "`duynhne`"
+deciders: "`duynhne`"
+scope: "How browsers obtain tokens, and what kind of trust authenticates service-to-service calls"
+affected_components: "`frontend` (customer SPA token layer), future admin portal (RFC-0023), all internal gRPC callers, Temporal workers, NetworkPolicy set"
+related_rfc: "[RFC-0022](../../rfc/RFC-0022/) — identity design record, **executed by [RFC-0024](../../rfc/RFC-0024/)**"
+related_research: "[RFC-0022 research.md](../../rfc/RFC-0022/research.md)"
+related_adr: "[ADR-041](../ADR-041-keycloak-platform-idp/) (the realm and clients the SPAs authenticate against), [ADR-042](../ADR-042-oidc-sub-as-user-id/) (the subject the internal calls carry), [ADR-044](../ADR-044-envoy-gateway-platform-edge/) (the RFC-0024 edge that verifies the realm's user tokens)"
+implementation_tracking: "RFC-0024 program — phases P1/P3/P5 (PR trains)"
+adoption: complete
+adoption_note: "verified in a real browser against the cluster edge 2026-08-25 (K4.6/K4.7): PKCE `code_challenge_method=S256` on both realms, and `localStorage`, `sessionStorage` and cookies all empty while signed in"
+---
+
 # ADR-043: Authenticate browsers via OIDC; keep east-west trust workload-level
 
 > **Decision summary:** We will authenticate browsers with standard OIDC —
@@ -9,22 +26,6 @@
 > cryptographic identity for now in exchange for exactly one token audience —
 > the human user — verified at the edge and in services, with no token-minting
 > machinery on the internal call graph.
-
-| Attribute | Value |
-|-----------|-------|
-| **Status** | Accepted |
-| **Decision date** | 2026-08-11 |
-| **Owners** | `duynhne` |
-| **Deciders** | `duynhne` |
-| **Scope** | How browsers obtain tokens, and what kind of trust authenticates service-to-service calls |
-| **Affected components** | `frontend` (customer SPA token layer), future admin portal (RFC-0023), all internal gRPC callers, Temporal workers, NetworkPolicy set |
-| **Related RFC** | [RFC-0022](../../rfc/RFC-0022/) — identity design record, **executed by [RFC-0024](../../rfc/RFC-0024/)** |
-| **Related research** | [RFC-0022 research.md](../../rfc/RFC-0022/research.md) |
-| **Related ADR** | [ADR-041](../ADR-041-keycloak-platform-idp/) (the realm and clients the SPAs authenticate against), [ADR-042](../ADR-042-oidc-sub-as-user-id/) (the subject the internal calls carry), [ADR-044](../ADR-044-envoy-gateway-platform-edge/) (the RFC-0024 edge that verifies the realm's user tokens) |
-| **Supersedes** | — |
-| **Superseded by** | — |
-| **Implementation tracking** | RFC-0024 program — phases P1/P3/P5 (PR trains) |
-| **Adoption** | **Complete** — verified in a real browser against the cluster edge 2026-08-25 (K4.6/K4.7): PKCE `code_challenge_method=S256` on both realms, and `localStorage`, `sessionStorage` and cookies all empty while signed in |
 
 ## Context
 

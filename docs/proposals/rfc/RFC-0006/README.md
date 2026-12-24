@@ -1,8 +1,13 @@
-# RFC-0006 Service mesh evaluation (Istio Ambient vs Linkerd)
+---
+type: rfc
+summary: "The proposal compares Istio Ambient and Linkerd to decide whether the platform needs a service mesh."
+status: provisional
+scope: infra
+created: "2026-06-26"
+last_updated: "2026-08-25"
+---
 
-| Status | Scope | Created | Last updated |
-|--------|-------|---------|--------------|
-| provisional | infra | 2026-06-26 | 2026-08-25 |
+# RFC-0006: Service mesh evaluation (Istio Ambient vs Linkerd)
 
 > **Edge predates the RFC-0024 cutover (2026-08-11).** The scope boundary below
 > — *"the mesh, if adopted, governs east-west only; Kong stays the edge

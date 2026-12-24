@@ -1,11 +1,12 @@
-# EnvoyGatewayControllerDown
+---
+type: runbook
+severity: critical
+category: availability / control plane
+source: "[`envoy-gateway/alerts.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/envoy-gateway/alerts.yaml)"
+metrics: "`up{job=\"envoy-gateway-controller\"}` ([`servicemonitors/envoy-gateway-controller.yaml`](../../../../kubernetes/infra/configs/observability/metrics/servicemonitors/envoy-gateway-controller.yaml))"
+---
 
-| | |
-|---|---|
-| **Severity** | critical |
-| **Category** | availability / control plane |
-| **Source** | [`envoy-gateway/alerts.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/envoy-gateway/alerts.yaml) |
-| **Metrics** | `up{job="envoy-gateway-controller"}` ([`servicemonitors/envoy-gateway-controller.yaml`](../../../../kubernetes/infra/configs/observability/metrics/servicemonitors/envoy-gateway-controller.yaml)) |
+# EnvoyGatewayControllerDown
 
 ## Meaning
 

@@ -1,14 +1,15 @@
-# VMAlertConfigurationReloadFailure
+---
+type: runbook
+severity: warning
+category: observability
+source: "`.../prometheusrules/victoriametrics/vmalert-alerts.yaml`"
+metrics: "`vmalert_config_last_reload_successful == 0`"
+status: active
+dashboard: "VictoriaMetrics → VMAlert"
+local_stack: present
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | observability |
-| **Source** | `.../prometheusrules/victoriametrics/vmalert-alerts.yaml` |
-| **Metrics** | `vmalert_config_last_reload_successful == 0` |
-| **Status** | active |
-| **Dashboard** | VictoriaMetrics → VMAlert |
-| **Local-stack** | present |
+# VMAlertConfigurationReloadFailure
 
 ## Meaning
 

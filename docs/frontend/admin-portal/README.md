@@ -1,4 +1,8 @@
-# Admin Portal
+---
+summary: "Operators access the staff application on its own hostname through a dedicated Keycloak realm."
+---
+
+# Admin portal
 
 The operator surface. A separate browser application on a separate hostname,
 authenticated against a **separate Keycloak realm** — so a customer token is
@@ -19,7 +23,7 @@ rejected at the edge as wrong-issuer before any role logic runs.
 
 ---
 
-## Overview
+## Operator commands in the portal
 
 The portal exists to give operators the commands they used to run with `psql`.
 The shape of it is one decision repeated three times:

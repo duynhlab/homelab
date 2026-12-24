@@ -1,11 +1,12 @@
-# OrderStuckCancelling
+---
+type: runbook
+severity: critical
+category: correctness / money
+manifest: "[`rfc0021-phase5.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/rfc0021-phase5.yaml)"
+metrics: "`order_cancelling_backlog`"
+---
 
-| | |
-|---|---|
-| **Severity** | critical |
-| **Category** | correctness / money |
-| **Manifest** | [`rfc0021-phase5.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/rfc0021-phase5.yaml) |
-| **Metrics** | `order_cancelling_backlog` |
+# OrderStuckCancelling
 
 ## Meaning
 An order has sat in `cancelling` for over ~25 minutes (the gauge counts
@@ -48,12 +49,15 @@ activity retries shows which step won't converge (payment? shipping?
 inventory?); a FAILED workflow means even the manual-review park could not
 land (database trouble).
 
-## Recovery
+## Mitigation
 1. Fix the dependency the stuck activity names; the workflow converges on
    its own (all steps retry with compensation-grade budgets).
 2. If the workflow is FAILED: the order is still `cancelling`. Re-cancelling
    from the UI/API is safe — a new epoch opens a fresh episode and re-arms
    the outbox row — once the underlying fault is fixed.
-3. If it cannot converge, the workflow parks the order in `manual_review`
-   by itself; from there follow
-   [OrderManualReviewBacklog](OrderManualReviewBacklog.md).
+
+## Escalation
+
+If the workflow cannot converge, the workflow parks the order in `manual_review`
+by itself; from there follow
+[OrderManualReviewBacklog](OrderManualReviewBacklog.md).

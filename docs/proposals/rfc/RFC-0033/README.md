@@ -1,8 +1,14 @@
-# RFC-0033 Claude-native autonomous engineering organization
+---
+type: rfc
+summary: "The proposal coordinates isolated engineering agents through GitHub tasks and human approval gates."
+status: accepted
+scope: platform-wide
+research: "[./research.md](./research.md) — gate passed 2026-09-28"
+created: "2026-09-28"
+last_updated: "2026-10-01"
+---
 
-| Status | Scope | Research | Created | Last updated |
-|--------|-------|----------|---------|--------------|
-| Accepted | platform-wide | [./research.md](./research.md) — gate passed 2026-09-28 | 2026-09-28 | 2026-10-01 |
+# RFC-0033: Claude-native autonomous engineering organization
 
 Implementation tracking: [#1501](https://github.com/duynhlab/homelab/issues/1501). This work item does not change the record's design status.
 

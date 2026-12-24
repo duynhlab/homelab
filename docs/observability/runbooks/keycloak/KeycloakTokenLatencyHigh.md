@@ -1,13 +1,14 @@
-# KeycloakTokenLatencyHigh
+---
+type: runbook
+severity: warning
+category: latency
+source: "[`keycloak/alerts.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/keycloak/alerts.yaml)"
+metrics: "`http_server_requests_seconds_bucket{job=\"keycloak\", uri=~\".*/token\"}`"
+status: active
+local_stack: "vendored in [`vmalert/rules/keycloak.yaml`](../../../../local-stack/observability/vmalert/rules/keycloak.yaml) — same labels, no rewrite"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | latency |
-| **Source** | [`keycloak/alerts.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/keycloak/alerts.yaml) |
-| **Metrics** | `http_server_requests_seconds_bucket{job="keycloak", uri=~".*/token"}` |
-| **Status** | active |
-| **Local-stack** | vendored in [`vmalert/rules/keycloak.yaml`](../../../../local-stack/observability/vmalert/rules/keycloak.yaml) — same labels, no rewrite |
+# KeycloakTokenLatencyHigh
 
 ## Meaning
 

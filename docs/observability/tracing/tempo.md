@@ -1,3 +1,9 @@
+---
+summary: "The archive records lessons from operating the retired Grafana Tempo deployment."
+status: archived
+superseded_by: "[VictoriaTraces](victoriatraces.md)"
+---
+
 # Grafana Tempo
 
 > **Archived (RFC-0027, 2026-08-24) — kept deliberately as learning material.**

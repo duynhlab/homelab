@@ -10,7 +10,7 @@ task produced the change.
 - Architecture guides use the house shape (model: [`docs/observability/profiling/README.md`](../../../../docs/observability/profiling/README.md)): hook → quick facts → concept → architecture → platform behavior → operations → references. Adapt to the reader's task: hubs prioritize navigation, runbooks prerequisites/actions/expected results/recovery, and references lookup. Include diagrams where they answer a useful question.
 - **Be accurate to the deployed reality.** Mark designed-but-not-yet-deployed things as **planned** (don't describe targets as current); cross-check claims against the manifests.
 - **Synthesize external material in-house** — learn from articles/newsletters, then write it in our own words + Mermaid; **don't embed third-party links** (official product docs already in a References section are fine).
-- One hub per area; link every new doc from [`docs/README.md`](../../../../docs/README.md) and the area index.
+- One hub per area; link every new doc from its area hub. [`docs/README.md`](../../../../docs/README.md) links the hubs, not every page.
 - **No hub around a single page.** A subsystem with one doc gets one
   `docs/api/<subsystem>.md` that opens with a Design record row (RFC and ADR
   links), not a new area directory with a README wrapping it. Open a directory
@@ -19,6 +19,78 @@ task produced the change.
   `docs/api/payments.md`; a one-page hub is only indirection.
 - **New pages start from [`docs/_templates/`](../../../../docs/_templates/README.md)** (the ADR-083 reader contracts: tutorial, how-to, reference, explanation) or the area's own template. Run `make docs-check` before pushing a docs change; CI runs the same script on the changed pages.
 - **RFC domain spin-off:** when an owner promotes research to `docs/<area>/<topic>/README.md`, use the house shape above, English only, link `RFC-NNNN/research.md` + `RFC-NNNN/README.md`. Diagrams may repeat research — keep labels accurate to deployed vs **planned** reality.
+
+## Frontmatter and titles
+
+The docs site and the MCP index (`duynhlab/knowledge-base`) read every page
+under `docs/` as data, so page metadata is YAML frontmatter, not a table in
+the body.
+
+- One `key: value` per line, snake_case keys; a value is plain text or a
+  double-quoted string (quote anything with `:`, backticks, links or quotes).
+  No lists, no nesting. `scripts/docs-check.sh` checks the shape.
+- `summary` is required on every page except runbooks, where the first
+  sentence of **Meaning** is used: one sentence under 160 characters that says
+  what the page covers or decides. It is the line search and agents see.
+- `type` names the shape when it is one of `runbook`, `adr`, `rfc`,
+  `research`, `chapter`, `how-to`, `tutorial`, `reference`, `explanation`,
+  `audit`, `diagrams`, `template`. A copy of a template changes it.
+- `status` is one value from the set of the page's `type`; where it applies
+  and why go in `status_note`. `scripts/docs-statuscheck.py` holds the sets:
+  - `adr`, `rfc`, `research`: `proposed`, `researching`, `provisional`,
+    `accepted`, `implemented`, `superseded`, `withdrawn`, `rejected`,
+    `deferred`, `deprecated`; a finished `research.md` is `frozen`.
+  - `runbook`: `active`, `inactive`, `inert`, `gated`, `not deployed`.
+  - any other page: `active`, `archived`, `not deployed`, `as-executed`.
+  A page without `status` reads as unknown, never as active.
+- A superseded or archived page names its successor in `superseded_by`: one
+  Markdown link relative to the page, or several separated by commas when the
+  content was split. `status: superseded` requires it.
+- `severity`, `category`, `audience`, `adoption` and `deployment_status` start
+  with one lower-case word or short phrase; the detail goes in a `_note` key.
+- The other rows of a template (source, metrics, dashboard, owners, scope and
+  so on) are frontmatter keys too. Leave a key out instead of writing `—`.
+- Facts about the subsystem (versions, backends, manifests) are content: they
+  stay in a quick-facts table in the body.
+- The H1 names the subject in sentence case: no "Guide", "Documentation" or
+  "Runbook:", no parenthetical, no clause after a dash (that clause is the
+  `summary`). Records are `ADR-NNN: Title` and `RFC-NNNN: Title`; research is
+  `RFC-NNNN research: Title`. An alert runbook's H1 is the alert name.
+- A diagram image is Markdown, `[![alt]({name}.svg)]({name}.svg)`. Raw HTML does not
+  render on the site.
+
+## Pages read by section
+
+A reader arrives from search, and an agent reads one section by its heading
+without seeing the rest of the page.
+
+- A heading names what its section says. `Overview`, `Introduction`, `Notes`
+  and `Details` say nothing in a heading list; learning chapters keep their
+  fixed template headings.
+- No hand-written table of contents: GitHub and the docs site both build one.
+- A hub (`README.md`) navigates: one sentence on the area, then a table from
+  the reader's need to the page that answers it. A fact lives on the page
+  that owns the subject; the hub links to it.
+- Renaming a heading renames its anchor. Fix the links in the same change and
+  record the old anchor for the docs site in `knowledge/redirects.json` of
+  `duynhlab/knowledge-base`. A `runbook_url` points at a file, so a runbook
+  keeps its file name.
+
+## Alert runbooks
+
+- The quoted alert expression is the rule's, comparison included, under a
+  `# Alert expr` or `# The alert expr` comment in a `promql` block.
+  `scripts/docs-alertcheck.py` compares it with the rule of the same name
+  under `kubernetes/`; drill-down queries follow under their own comments.
+- **Meaning** states the condition the rule has: threshold, window and `for`.
+  An error rate above zero is not "every request failed".
+- Causes have names, not numbers: a table of Observation, Confirm and Next
+  step, each row pointing at a Mitigation step.
+- A shell variable the reader must set fails fast when unset:
+  `NS="${NS:?set NS to the alert's exported_namespace}"`. A bare
+  `NS=<namespace>` is a redirect when pasted.
+- `status` is the page's claim about the rule; leave it out when there is no
+  evidence. A rule in Git is not proof that it is loaded.
 
 ## Documentation history and evidence
 

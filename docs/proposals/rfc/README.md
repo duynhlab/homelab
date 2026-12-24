@@ -1,4 +1,8 @@
-# RFCs — Requests for Comments
+---
+summary: "The RFC index tracks substantial design proposals across infrastructure and application repositories."
+---
+
+# Requests for comments
 
 This directory is the **single home for proposing and tracking substantial changes**
 to the duynhlab platform — infrastructure (this repo) *and* the microservice code.

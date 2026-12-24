@@ -1,3 +1,18 @@
+---
+type: adr
+summary: "Reconciliation compares provider and internal charges over the same bounded creation interval."
+status: accepted
+decision_date: "2026-08-04"
+owners: "`duynhne`"
+deciders: "`duynhne`"
+scope: payment-service reconciliation pass boundaries and the provider ledger query
+affected_components: "payment-service (reconciler + internal API), mockpay, homelab alerts"
+related_rfc: "[RFC-0021](../../rfc/RFC-0021/) (Phase 6)"
+related_research: "[research.md](../../rfc/RFC-0021/research.md)"
+implementation_tracking: "payment-service #52 (migration 000012), homelab #646"
+adoption: complete
+---
+
 # ADR-035: Bound a Reconciliation Pass to a Time Window
 
 > **Decision summary:** We will bound each reconciliation pass to a half-open
@@ -5,21 +20,6 @@
 > high-watermark only when a pass completes. We accept a lookback that re-reads
 > recent ground and a settlement lag that delays detection in exchange for a pass
 > whose cost stops growing with the platform's history.
-
-| Attribute | Value |
-|-----------|-------|
-| **Status** | Accepted |
-| **Decision date** | 2026-08-04 |
-| **Owners** | `duynhne` |
-| **Deciders** | `duynhne` |
-| **Scope** | payment-service reconciliation pass boundaries and the provider ledger query |
-| **Affected components** | payment-service (reconciler + internal API), mockpay, homelab alerts |
-| **Related RFC** | [RFC-0021](../../rfc/RFC-0021/) (Phase 6) |
-| **Related research** | [research.md](../../rfc/RFC-0021/research.md) |
-| **Supersedes** | — |
-| **Superseded by** | — |
-| **Implementation tracking** | payment-service #52 (migration 000012), homelab #646 |
-| **Adoption** | Complete |
 
 ## Context
 

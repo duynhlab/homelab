@@ -1,12 +1,22 @@
-# Secrets, TLS & Trust
+---
+summary: "The secrets index traces delivery from OpenBao through External Secrets Operator and covers certificates and trust."
+---
 
-Entry point for the homelab secrets, certificate, and trust chain.
+# Secrets, TLS and trust
 
-The platform treats secrets delivery as one pipeline: OpenBAO is the source of
-truth, External Secrets Operator materializes Kubernetes Secrets, cert-manager
-uses one of those Secrets for DNS-01 TLS issuance, and trust-manager distributes
-the internal CA bundle to opted-in namespaces. Application pods consume Kubernetes
-Secrets — they never call OpenBAO directly.
+Applications consume Kubernetes Secrets that External Secrets Operator (ESO) syncs from OpenBAO, while cert-manager issues certificates and trust-manager distributes the internal CA bundle.
+
+## What To Read
+
+| Need | Canonical doc |
+|---|---|
+| Understand the whole homelab secrets/TLS/trust chain | [Platform pipeline](#platform-pipeline) |
+| Understand OpenBAO internals: HA/Raft, seal, auth, engines, policies | [OpenBAO Architecture](./openbao.md) |
+| Add, rotate, or troubleshoot an ESO-managed secret | [Runbooks](./runbooks/) |
+| Understand cert-manager, Let's Encrypt DNS-01, and `platform-edge-tls` | [cert-manager + Let's Encrypt](./cert-manager.md) |
+| Understand `homelab-ca-bundle`, namespace opt-in, and CA rotation | [cert-manager §11 — trust-manager](./cert-manager.md#11-trust-manager--distributing-the-homelab-ca-bundle) |
+| Study production hardening targets | [§ Current boundaries & hardening](#current-boundaries--production-hardening) and [RFC-0008](../proposals/rfc/RFC-0008/) |
+| Review accepted decisions | [ADR-004](../proposals/adr/ADR-004-enable-openbao-audit-logging/) and [ADR-005](../proposals/adr/ADR-005-openbao-ha-raft/) |
 
 ## Quick Facts
 
@@ -20,19 +30,7 @@ Secrets — they never call OpenBAO directly.
 | Trust distribution | trust-manager distributes `homelab-ca-bundle` to labeled namespaces | Same, with rotation runbooks |
 | Unsafe local choices | Dev placeholders, root token persistence, plaintext listener | Remove before production; tracked by RFC-0008 |
 
-## What To Read
-
-| Need | Canonical doc |
-|---|---|
-| Understand the whole homelab secrets/TLS/trust chain | This file |
-| Understand OpenBAO internals: HA/Raft, seal, auth, engines, policies | [OpenBAO Architecture](./openbao.md) |
-| Add, rotate, or troubleshoot an ESO-managed secret | [Runbooks](./runbooks/) |
-| Understand cert-manager, Let's Encrypt DNS-01, and `platform-edge-tls` | [cert-manager + Let's Encrypt](./cert-manager.md) |
-| Understand `homelab-ca-bundle`, namespace opt-in, and CA rotation | [cert-manager §11 — trust-manager](./cert-manager.md#11-trust-manager--distributing-the-homelab-ca-bundle) |
-| Study production hardening targets | [§ Current boundaries & hardening](#current-boundaries--production-hardening) and [RFC-0008](../proposals/rfc/RFC-0008/) |
-| Review accepted decisions | [ADR-004](../proposals/adr/ADR-004-enable-openbao-audit-logging/) and [ADR-005](../proposals/adr/ADR-005-openbao-ha-raft/) |
-
-## Overview
+## OpenBAO and ESO responsibilities
 
 This project uses **OpenBAO** (Apache 2.0 fork of HashiCorp Vault) as the source of
 truth for secrets, with **External Secrets Operator (ESO)** syncing secrets to
@@ -105,11 +103,9 @@ It follows the manifests where the Mermaid is looser: the listener is plain HTTP
 (TLS is planned), and the CA bundle reaches only `monitoring`, with no consumer
 yet.
 
-<p align="center">
-  <a href="../architecture/secrets/pipeline.svg"><img src="../architecture/secrets/pipeline.svg" alt="Secrets, TLS and trust pipeline: floci and the bootstrap Job keep OpenBao running; ESO turns KV and static creds into Kubernetes Secrets for services, platform components, CNPG and cert-manager" width="960"></a>
-</p>
+[![Secrets, TLS and trust pipeline: floci and the bootstrap Job keep OpenBao running; ESO turns KV and static creds into Kubernetes Secrets for services, platform components, CNPG and cert-manager](../architecture/secrets/pipeline.svg)](../architecture/secrets/pipeline.svg)
 
-<p align="center"><sub>Source <a href="../architecture/secrets/pipeline.drawio"><code>secrets/pipeline.drawio</code></a> · <a href="../architecture/secrets/img/pipeline.png">PNG</a></sub></p>
+Source: [`secrets/pipeline.drawio`](../architecture/secrets/pipeline.drawio) · [PNG](../architecture/secrets/img/pipeline.png)
 
 ### ESO sync path
 
@@ -212,7 +208,7 @@ scalability:
 
 All secret paths follow a standardized 4-level hierarchy:
 
-```
+```text
 secret/{environment}/{category}/{service-or-component}/{resource}
 ```
 

@@ -1,3 +1,8 @@
+---
+type: diagrams
+summary: "Diagrams trace how workloads receive secrets, certificates and trust material."
+---
+
 # Secrets architecture diagrams
 
 How secrets, certificates and trust reach the workloads that use them.
@@ -11,5 +16,5 @@ consumers; database runtime-password rotation; database TLS, edge certificate
 and CA bundle. Explained in
 [`secrets/README.md` § Platform pipeline](../../secrets/README.md#platform-pipeline).
 
-<p align="center"><a href="pipeline.svg"><img src="pipeline.svg" alt="OpenBao through External Secrets to Kubernetes Secrets and their consumers, with rotation and TLS" width="960"></a></p>
-<p align="center"><sub>Source <a href="pipeline.drawio"><code>pipeline.drawio</code></a> · <a href="img/pipeline.png">PNG</a></sub></p>
+[![OpenBao through External Secrets to Kubernetes Secrets and their consumers, with rotation and TLS](pipeline.svg)](pipeline.svg)
+Source: [`pipeline.drawio`](pipeline.drawio) · [PNG](img/pipeline.png)

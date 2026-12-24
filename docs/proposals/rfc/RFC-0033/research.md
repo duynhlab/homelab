@@ -1,12 +1,15 @@
-# RFC-0033 — Research: Claude-native autonomous engineering organization
+---
+type: research
+summary: "The research examines how Claude agents could perform engineering work under human supervision."
+rfc: RFC-0033
+status: researching
+status_note: "→ gate passed with provisional RFC"
+scope: platform-wide
+created: "2026-09-24"
+last_updated: "2026-09-28"
+---
 
-| | |
-|---|---|
-| **RFC** | RFC-0033 |
-| **Status** | researching → gate passed with provisional RFC |
-| **Scope** | platform-wide |
-| **Created** | 2026-09-24 |
-| **Last updated** | 2026-09-28 |
+# RFC-0033 research: Claude-native autonomous engineering organization
 
 > **Research only.** Nothing described here is installed, scheduled, or authorized to
 > merge or deploy. This document separates the useful engineering pattern behind the

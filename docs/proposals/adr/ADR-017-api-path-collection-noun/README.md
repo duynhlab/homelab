@@ -1,8 +1,11 @@
-# ADR-017: Collection-noun segment after the audience in every API path
+---
+type: adr
+summary: "The first API path segment after the audience must name a collection owned by the service."
+status: accepted
+decision_date: "2026-07-12"
+---
 
-| Status | Date | Related RFC |
-|--------|------|-------------|
-| Accepted | 2026-07-12 | — |
+# ADR-017: Collection-noun segment after the audience in every API path
 
 > **Don't forget: every decision is a tradeoff.** Record what you gave up, not just
 > what you gained.
@@ -33,7 +36,7 @@ We will require the segment **immediately after `{audience}` to be a
 collection noun owned by the service** — by default the plural of the
 service's domain noun:
 
-```
+```text
 /{service}/v1/{audience}/{collection}/{resource…}
 ```
 

@@ -1,4 +1,8 @@
-# Proposals — RFCs & ADRs
+---
+summary: "The proposals index separates RFCs for design changes from records of architectural decisions."
+---
+
+# Proposals
 
 Design proposals and architectural decisions for the duynhlab platform live here,
 split by artifact type:

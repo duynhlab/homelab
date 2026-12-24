@@ -1,14 +1,15 @@
-# VMAlertTooManyMissedIterations
+---
+type: runbook
+severity: warning
+category: observability
+source: "`.../prometheusrules/victoriametrics/vmalert-alerts.yaml`"
+metrics: "`vmalert_iteration_missed_total`"
+status: active
+dashboard: "VictoriaMetrics → VMAlert"
+local_stack: present
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | observability |
-| **Source** | `.../prometheusrules/victoriametrics/vmalert-alerts.yaml` |
-| **Metrics** | `vmalert_iteration_missed_total` |
-| **Status** | active |
-| **Dashboard** | VictoriaMetrics → VMAlert |
-| **Local-stack** | present |
+# VMAlertTooManyMissedIterations
 
 ## Meaning
 

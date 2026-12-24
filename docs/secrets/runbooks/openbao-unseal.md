@@ -1,4 +1,8 @@
-# OpenBAO Unseal And Stuck Reconciliation
+---
+summary: "Recovery checks connect sealed OpenBao pods to secret store errors and stalled Flux reconciliation."
+---
+
+# OpenBAO unseal and stuck reconciliation
 
 Use this when OpenBAO pods are sealed, `ClusterSecretStore/openbao` returns 503, or Flux `secrets-local` is stuck.
 

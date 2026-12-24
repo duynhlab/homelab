@@ -1,4 +1,8 @@
-# Keycloak (Identity Provider)
+---
+summary: "Keycloak issues platform tokens from two realms in the identity namespace."
+---
+
+# Keycloak
 
 Keycloak is the platform's only token issuer. It runs as a single hand-written
 Deployment in the `identity` namespace, imports two realms from a ConfigMap, and

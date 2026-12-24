@@ -1,4 +1,8 @@
-# Runbook: Add a Service Database on product-db
+---
+summary: "Onboarding a service to product-db requires a dedicated database, roles and credentials."
+---
+
+# Add a service database on product-db
 
 Give a new service its own database, roles, and credentials on the shared
 `product-db` cluster — a service triplet, client/pooler registrations, and an

@@ -1,12 +1,13 @@
-# OrderParticipantDisagreement
+---
+type: runbook
+severity: warning
+category: correctness / cutover
+manifest: "[`rfc0021-write-migration.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/rfc0021-write-migration.yaml)"
+metrics: "`order_reconciler_participant_disagreements_total{row_participant}`"
+applies_to: "order **1.13.0+** (RFC-0021 P4 removed the product stock branch). On 1.12.x and earlier the resolver fell back to the process's `ORDER_STOCK_PARTICIPANT` and started the saga anyway — the pre-P4 notes below still apply there"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | correctness / cutover |
-| **Manifest** | [`rfc0021-write-migration.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/rfc0021-write-migration.yaml) |
-| **Metrics** | `order_reconciler_participant_disagreements_total{row_participant}` |
-| **Applies to** | order **1.13.0+** (RFC-0021 P4 removed the product stock branch). On 1.12.x and earlier the resolver fell back to the process's `ORDER_STOCK_PARTICIPANT` and started the saga anyway — the pre-P4 notes below still apply there |
+# OrderParticipantDisagreement
 
 ## Meaning
 An order holds an inventory reservation while its own outbox row
@@ -91,10 +92,13 @@ temporal workflow show --workflow-id order-fulfillment-<id> \
    Do **not** rewrite `participant` to match: the column is the record of what was
    decided, and editing it makes the next reconciler pass judge from a value nobody
    wrote at start time.
-4. If the count keeps rising with nothing above explaining it, a start path is
-   deciding the branch itself. Every start must resolve through
-   `fulfillment.ParticipantFor` and create the saga through `fulfillment.Start`,
-   which refuses an unservable participant (order-service).
+
+## Escalation
+
+If the count keeps rising with nothing above explaining it, a start path is
+deciding the branch itself. Every start must resolve through
+`fulfillment.ParticipantFor` and create the saga through `fulfillment.Start`,
+which refuses an unservable participant (order-service).
 
 ## Prevention
 Every start path — inline gRPC and the outbox dispatcher — resolves the branch from

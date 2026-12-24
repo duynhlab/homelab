@@ -1,3 +1,18 @@
+---
+type: adr
+summary: "Envoy access records go to ClickHouse while proxy runtime and controller logs go to VictoriaLogs."
+status: accepted
+decision_date: "2026-08-25"
+owners: "`duynhne`"
+deciders: "`duynhne`"
+scope: "Which store holds each class of Envoy Gateway log; not the access-log format, the OTLP sink, or the label guard — those stay as ADR-060 shipped them"
+affected_components: "OTel Collector (logs pipelines), Vector, Envoy Gateway (`EnvoyProxy` logging level), VictoriaLogs, ClickHouse"
+related_adr: "[ADR-060](../ADR-060-envoy-access-log-transport/) — refined, not superseded: the OTLP transport and the `otlp-logs=true` guard are unchanged; this ADR changes the collector-side fan-out and adds the runtime branch"
+implementation_tracking: "this ADR's PR"
+adoption: complete
+adoption_note: "measured on Kind 2026-08-25 during a full `make e2e GATE=kind` run: see [Verification](#verification-measured)"
+---
+
 # ADR-061: Route edge access logs to ClickHouse only, collect edge runtime logs
 
 > **Decision summary:** We will drop the Envoy Gateway access-log stream from the
@@ -8,20 +23,6 @@
 > while runtime logs are the ops signal that today reaches no store at all. We
 > accept that a ClickHouse outage leaves access logs with only the stdout
 > fallback, and that the trace→log button is blank for edge spans.
-
-| Attribute | Value |
-|-----------|-------|
-| **Status** | Accepted |
-| **Decision date** | 2026-08-25 |
-| **Owners** | `duynhne` |
-| **Deciders** | `duynhne` |
-| **Scope** | Which store holds each class of Envoy Gateway log; not the access-log format, the OTLP sink, or the label guard — those stay as ADR-060 shipped them |
-| **Affected components** | OTel Collector (logs pipelines), Vector, Envoy Gateway (`EnvoyProxy` logging level), VictoriaLogs, ClickHouse |
-| **Related ADR** | [ADR-060](../ADR-060-envoy-access-log-transport/) — refined, not superseded: the OTLP transport and the `otlp-logs=true` guard are unchanged; this ADR changes the collector-side fan-out and adds the runtime branch |
-| **Supersedes** | — |
-| **Superseded by** | — |
-| **Implementation tracking** | this ADR's PR |
-| **Adoption** | **Complete** — measured on Kind 2026-08-25 during a full `make e2e GATE=kind` run: see [Verification](#verification-measured) |
 
 ## Context
 

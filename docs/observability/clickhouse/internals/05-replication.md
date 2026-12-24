@@ -1,22 +1,24 @@
-# Replication — what replicas exchange and how they converge
+---
+type: chapter
+summary: "What replicas exchange and how they converge."
+audience: practitioner to operator
+audience_note: convergence and its evidence
+prerequisites: "[Parts and merges](04-parts-and-merges.md); the [shared glossary](README.md#shared-glossary) terms part, replica, merge"
+deployment_status: deployed
+deployment_status_note: "one shard, three replicas, all `otel` tables on ReplicatedMergeTree"
+platform_scope: "Database `otel` on cluster `otel` (`chi-clickhouse-otel-0-{0,1,2}`)"
+evidence_context: "Live Kind cluster `kind-homelab`, 2026-09-30 11:20–11:24 UTC, ClickHouse 26.7.17.7 — read-only lab below; other rows are labelled by evidence class"
+this_page_owns: "The replication log/queue mechanism, part exchange, insert deduplication, and convergence after downtime"
+not_this_page: "Keeper consensus and session mechanics — [Keeper](06-keeper.md); the decision to run 1×3 — [ADR-065](../../../proposals/adr/ADR-065-clickhouse-replicated-topology/README.md)"
+---
+
+# Replication
 
 When the collector inserts a batch of spans into one replica, the other two
 replicas do not receive rows — they receive an instruction. This chapter
 explains the log-and-queue machinery behind ReplicatedMergeTree: what is
 actually replicated, how a replica that was offline for two hours catches up,
 and why a retried insert usually does not duplicate data.
-
-| Quick facts | |
-|---|---|
-| **Page type** | Explanation-first learning chapter |
-| **Audience** | Practitioner to operator — convergence and its evidence |
-| **Prerequisites** | [Parts and merges](04-parts-and-merges.md); the [shared glossary](README.md#shared-glossary) terms part, replica, merge |
-| **Deployment status** | Deployed — one shard, three replicas, all `otel` tables on ReplicatedMergeTree |
-| **Platform scope** | Database `otel` on cluster `otel` (`chi-clickhouse-otel-0-{0,1,2}`) |
-| **Evidence context** | Live Kind cluster `kind-homelab`, 2026-09-30 11:20–11:24 UTC, ClickHouse 26.7.17.7 — read-only lab below; other rows are labelled by evidence class |
-| **This page owns** | The replication log/queue mechanism, part exchange, insert deduplication, and convergence after downtime |
-| **Not this page** | Keeper consensus and session mechanics — [Keeper](06-keeper.md); the decision to run 1×3 — [ADR-065](../../../proposals/adr/ADR-065-clickhouse-replicated-topology/README.md) |
-| **Previous / next** | [Parts and merges](04-parts-and-merges.md) / [Keeper](06-keeper.md) |
 
 ## Questions this chapter answers
 

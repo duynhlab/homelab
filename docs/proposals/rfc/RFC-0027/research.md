@@ -1,12 +1,15 @@
-# RFC-0027 — Research: consolidating the trace and log backends
+---
+type: research
+summary: "The research examines which trace and log stores provide distinct capabilities worth keeping."
+rfc: RFC-0027
+status: researching
+status_note: "→ gate passed with README"
+scope: platform-wide
+created: "2026-08-23"
+last_updated: "2026-08-24"
+---
 
-| | |
-|---|---|
-| **RFC** | RFC-0027 |
-| **Status** | researching → gate passed with README |
-| **Scope** | platform-wide |
-| **Created** | 2026-08-23 |
-| **Last updated** | 2026-08-24 |
+# RFC-0027 research: Consolidating the trace and log backends
 
 > **Plain-language research.** Written to explain the problem to ourselves before deciding
 > anything. No decision is taken in this file, and no manifest changes belong here.
@@ -257,7 +260,7 @@ of LogsQL and once for ninety days of SQL.
 a separate prefix, so it can be added *beside* the existing Jaeger-type datasource rather than
 replacing it:
 
-```
+```text
 # existing, keeps working
 http://vtsingle-victoria-traces.monitoring.svc.cluster.local:10428/select/jaeger
 

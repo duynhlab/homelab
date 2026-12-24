@@ -1,21 +1,21 @@
-# ClickHouse in this platform — how telemetry reaches and leaves the engine
+---
+type: chapter
+summary: "How telemetry reaches and leaves the engine."
+audience: foundation entry point
+prerequisites: "Basic SQL and `kubectl`; the [learning hub](README.md) safety rules"
+deployment_status: deployed
+platform_scope: "`monitoring` namespace: ClickHouse cluster `otel`, Keeper ensemble, OpenTelemetry Collector, Grafana; `rustfs` namespace for the cold tier"
+evidence_context: "Live Kind cluster `kind-homelab`, 2026-09-30 11:18–11:20 UTC, ClickHouse 26.7.17.7 — read-only lab below; other rows are labelled by evidence class"
+this_page_owns: "Where ClickHouse sits, and how telemetry reaches and leaves it"
+not_this_page: "Deployed component inventory and Grafana wiring — [ClickHouse platform hub](../README.md); engine mechanics — chapters [03](03-mergetree.md)–[04](04-parts-and-merges.md); coordination — chapter [06](06-keeper.md)"
+---
+
+# ClickHouse in this platform
 
 Every log line and span this platform keeps for more than a moment ends up as
 rows inside ClickHouse; when a Grafana panel is slow or a table stops growing,
 the first question is always *which of the co-operating processes between the
 producer and the panel is involved* — and this chapter gives you that map.
-
-| Quick facts | |
-|---|---|
-| **Page type** | Explanation-first learning chapter |
-| **Audience** | Foundation entry point |
-| **Prerequisites** | Basic SQL and `kubectl`; the [learning hub](README.md) safety rules |
-| **Deployment status** | Deployed |
-| **Platform scope** | `monitoring` namespace: ClickHouse cluster `otel`, Keeper ensemble, OpenTelemetry Collector, Grafana; `rustfs` namespace for the cold tier |
-| **Evidence context** | Live Kind cluster `kind-homelab`, 2026-09-30 11:18–11:20 UTC, ClickHouse 26.7.17.7 — read-only lab below; other rows are labelled by evidence class |
-| **This page owns** | Where ClickHouse sits, and how telemetry reaches and leaves it |
-| **Not this page** | Deployed component inventory and Grafana wiring — [ClickHouse platform hub](../README.md); engine mechanics — chapters [03](03-mergetree.md)–[04](04-parts-and-merges.md); coordination — chapter [06](06-keeper.md) |
-| **Previous / next** | [Learning hub](README.md) / [Query pipeline](02-query-pipeline.md) |
 
 ## Questions this chapter answers
 
@@ -88,8 +88,8 @@ the cluster*. The layers are the ones ClickHouse's own architecture overview
 names (access, query processing, storage, orthogonal components, replication
 through Keeper), filled with what this deployment actually runs.
 
-<p align="center"><a href="../../../architecture/observability/clickhouse-engine.svg"><img src="../../../architecture/observability/clickhouse-engine.svg" alt="One ClickHouse replica: clients (Grafana, the OTel Collector, the pg_stat_ch extension, kubelet, vmagent) reach the access layer (native TCP 9000, HTTP 8123, Prometheus 9363); SQL flows through parser, planner and pipeline executor; the executor reads and writes the Replicated databases otel and pg_stat_ch on a hot local disk and an s3_cache cold disk backed by RustFS; parts replicate to replicas 0-1 and 0-2 over 9009 and the replication log lives in Keeper" width="960"></a></p>
-<p align="center"><sub>Source <a href="../../../architecture/observability/clickhouse-engine.drawio"><code>observability/clickhouse-engine.drawio</code></a> · <a href="../../../architecture/observability/img/clickhouse-engine.png">PNG</a></sub></p>
+[![One ClickHouse replica: clients (Grafana, the OTel Collector, the pg_stat_ch extension, kubelet, vmagent) reach the access layer (native TCP 9000, HTTP 8123, Prometheus 9363); SQL flows through parser, planner and pipeline executor; the executor reads and writes the Replicated databases otel and pg_stat_ch on a hot local disk and an s3_cache cold disk backed by RustFS; parts replicate to replicas 0-1 and 0-2 over 9009 and the replication log lives in Keeper](../../../architecture/observability/clickhouse-engine.svg)](../../../architecture/observability/clickhouse-engine.svg)
+Source: [`observability/clickhouse-engine.drawio`](../../../architecture/observability/clickhouse-engine.drawio) · [PNG](../../../architecture/observability/img/clickhouse-engine.png)
 
 What the picture leaves out is as deliberate as what it shows: no Distributed
 table, dictionary, or second shard exists here ([chapter 07](07-sharding.md)

@@ -1,21 +1,26 @@
-# OrderCancellationOutboxStalled
+---
+type: runbook
+severity: warning
+category: availability
+manifest: "[`rfc0021-phase5.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/rfc0021-phase5.yaml)"
+metrics: "`order_cancellation_outbox_oldest_pending_age_seconds`, `order_cancellation_outbox_failed`"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | availability |
-| **Manifest** | [`rfc0021-phase5.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/rfc0021-phase5.yaml) |
-| **Metrics** | `order_cancellation_outbox_oldest_pending_age_seconds`, `order_cancellation_outbox_failed` |
+# OrderCancellationOutboxStalled
 
 ## Meaning
 An accepted cancellation whose CancellationWorkflow has not started for over
-10 minutes (`OrderCancellationOutboxStalled`), or whose start attempts are
-exhausted (`OrderCancellationOutboxFailed`, cap 60 ≈ hours of retries).
+10 minutes triggers `OrderCancellationOutboxStalled` if the oldest pending age
+stays above that threshold for 10 minutes. `OrderCancellationOutboxFailed`
+fires when the failed count stays above zero for 5 minutes after start attempts
+are exhausted (cap 60 ≈ hours of retries).
 
 The cancel handler flips the order to `cancelling` and arms an outbox row in
 one transaction; the inline start closes the row in the common case and the
 worker-side dispatcher sweeps the rest. A stalled row means both paths are
 failing — almost always Temporal or the order worker.
+
+## Impact
 
 Unlike the fulfillment twin there is **no payment-token window** behind the
 cap: every cancellation activity reads current state server-side, so a late
@@ -35,10 +40,13 @@ queue does not register `CancellationWorkflow` — check `kubectl -n order get w
 SELECT * FROM cancellation_requests WHERE status <> 'DISPATCHED' ORDER BY created_at;
 ```
 
-## Recovery
+## Mitigation
 1. Restore Temporal / the worker; the dispatcher self-recovers on its next
    sweep (15s) and PENDING rows drain.
 2. FAILED rows: nothing retries them. After the fault is fixed, cancel the
    order again — a new episode re-arms the same row with a fresh epoch and
    attempt budget.
-3. `OrderStuckCancelling` escalates to critical if orders keep waiting.
+
+## Escalation
+
+`OrderStuckCancelling` escalates to critical if orders keep waiting.

@@ -1,3 +1,20 @@
+---
+type: adr
+summary: "The Admin Portal is a static React and TypeScript application built with Vite in the admin-service repository."
+status: accepted
+decision_date: "2026-08-13"
+owners: "`duynhne`"
+deciders: "`duynhne`"
+scope: "The Admin Portal's application architecture: repository, runtime, routing/state/table/form libraries, styling system, auth adapter, serving model."
+affected_components: "New `admin-service` repository (static SPA), local-stack (`:3009`, admin origin), future `kubernetes/apps/` ResourceSet"
+related_rfc: "[RFC-0023](../../rfc/RFC-0023/)"
+related_research: "[research.md](../../rfc/RFC-0023/research.md) — stack comparison + Context7 audit"
+related_adr: "[ADR-047](../ADR-047-protected-apis-on-owning-services/) (the APIs consumed), [ADR-048](../ADR-048-admin-portal-no-bff/) (direct-call topology), [ADR-041](../ADR-041-keycloak-platform-idp/) (the IdP keycloak-js speaks to)"
+implementation_tracking: "RFC-0023 program — SPA foundation + page trains"
+adoption: complete
+adoption_note: "the portal runs the chosen stack against the cluster edge and holds no token in web storage: `localStorage` and `sessionStorage` both empty while signed in (K4.7, 2026-08-25)"
+---
+
 # ADR-049: Build the Admin Portal as a separate React SPA on the TanStack stack
 
 > **Decision summary:** We will build the Backoffice as its own static React
@@ -9,22 +26,6 @@
 > second frontend convention set beside the customer SPA (react-router/SWR)
 > in exchange for the workload fit, in-memory token handling, and a
 > deliberately narrow, owner-selected toolchain.
-
-| Attribute | Value |
-|-----------|-------|
-| **Status** | Accepted |
-| **Decision date** | 2026-08-13 |
-| **Owners** | `duynhne` |
-| **Deciders** | `duynhne` |
-| **Scope** | The Admin Portal's application architecture: repository, runtime, routing/state/table/form libraries, styling system, auth adapter, serving model. |
-| **Affected components** | New `admin-service` repository (static SPA), local-stack (`:3009`, admin origin), future `kubernetes/apps/` ResourceSet |
-| **Related RFC** | [RFC-0023](../../rfc/RFC-0023/) |
-| **Related research** | [research.md](../../rfc/RFC-0023/research.md) — stack comparison + Context7 audit |
-| **Related ADR** | [ADR-047](../ADR-047-protected-apis-on-owning-services/) (the APIs consumed), [ADR-048](../ADR-048-admin-portal-no-bff/) (direct-call topology), [ADR-041](../ADR-041-keycloak-platform-idp/) (the IdP keycloak-js speaks to) |
-| **Supersedes** | — |
-| **Superseded by** | — |
-| **Implementation tracking** | RFC-0023 program — SPA foundation + page trains |
-| **Adoption** | **Complete** — the portal runs the chosen stack against the cluster edge and holds **no token in web storage**: `localStorage` and `sessionStorage` both empty while signed in (K4.7, 2026-08-25) |
 
 ## Context
 

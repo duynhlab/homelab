@@ -1,18 +1,19 @@
+---
+type: how-to
+summary: "Go service changes must pass CI tests, linting and quality checks before merge."
+applies_to: "The 11 Go services. The React SPAs call the same `check.yml` with `language: node`: `npm run build` in `Test`, `npm run lint` in `Lint`, no unit tests or coverage yet"
+unit_tests: "`go test -race -coverprofile=coverage.out ./...` — stdlib `testing`, table-driven, hand-written mocks"
+integration_tests: "`//go:build integration`, testcontainers PostgreSQL, `./internal/core/repository/...`"
+lint: "`golangci-lint` (the `check.yml` default is v2.14.0; a repo that pins it in `tools/go.mod` uses that) plus the fleet lint policy"
+coverage_gate: "SonarQube Cloud, ≥ 80% on new code — measured, not enforced"
+not_this_page: "The pipeline jobs ([Pipeline](pipeline.md)); the release gate ([Branching and release](branching-and-release.md))"
+---
+
 # Testing and quality gates
 
 How the Go services are tested, linted and measured in CI, and what a change
 must pass before it merges. Use it to write tests that match the existing
 repositories and to reproduce a CI failure on your machine.
-
-| Quick facts | |
-|---|---|
-| **Page type** | How-to |
-| **Applies to** | The 11 Go services. The React SPAs call the same `check.yml` with `language: node`: `npm run build` in `Test`, `npm run lint` in `Lint`, no unit tests or coverage yet |
-| **Unit tests** | `go test -race -coverprofile=coverage.out ./...` — stdlib `testing`, table-driven, hand-written mocks |
-| **Integration tests** | `//go:build integration`, testcontainers PostgreSQL, `./internal/core/repository/...` |
-| **Lint** | `golangci-lint` (the `check.yml` default is v2.14.0; a repo that pins it in `tools/go.mod` uses that) plus the fleet lint policy |
-| **Coverage gate** | SonarQube Cloud, ≥ 80% on new code — measured, not enforced |
-| **Not this page** | The pipeline jobs ([Pipeline](pipeline.md)); the release gate ([Branching and release](branching-and-release.md)) |
 
 ## Pre-push checklist
 

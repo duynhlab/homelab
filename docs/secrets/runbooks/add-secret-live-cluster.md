@@ -1,4 +1,8 @@
-# Add Or Write A KV Secret On A Live Cluster
+---
+summary: "Writing a live KV secret requires authenticated access after bootstrap revokes the initial root token."
+---
+
+# Add or write a KV secret on a live cluster
 
 The bootstrap Job **revokes the root token** at the end of its first run
 (RFC-0008), and the `root_token` field left in `openbao-init-keys` is an

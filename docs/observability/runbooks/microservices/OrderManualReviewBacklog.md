@@ -1,11 +1,12 @@
-# OrderManualReviewBacklog
+---
+type: runbook
+severity: warning
+category: "correctness / money — human worklist"
+manifest: "[`rfc0021-phase5.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/rfc0021-phase5.yaml)"
+metrics: "`order_manual_review_backlog`, `order_operator_resolve_total`"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | correctness / money — human worklist |
-| **Manifest** | [`rfc0021-phase5.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/rfc0021-phase5.yaml) |
-| **Metrics** | `order_manual_review_backlog`, `order_operator_resolve_total` |
+# OrderManualReviewBacklog
 
 ## Meaning
 Orders are parked in `manual_review`. The state exists for exactly one
@@ -22,7 +23,9 @@ Money or stock is in an unverified state per parked order. Nothing
 automatic touches these orders — the reconciler skips `manual_review` on
 purpose (repairing under an operator's feet is worse than parking).
 
-## Diagnosis — start in the portal
+## Diagnosis
+
+### Start in the portal
 The Admin Portal's order case view is now the diagnosis surface: **Orders →
 filter `manual_review` → open the case**. It shows the parked order, the three
 external truths read live (payment with `refunded` vs `amount`, the reservation
@@ -50,7 +53,9 @@ was the refund declined? `refunded_minor` vs `amount_minor`), the
 reservation (`GetReservation` — RESERVED, COMMITTED, RELEASED?), the
 shipment status.
 
-## Recovery — the operator decision tree
+## Mitigation
+
+### The operator decision tree
 1. **Finish the missing side effect by hand** (a refund via the payment
    surface, a release/RETURN via inventory's admin commands, a shipment
    cancel). The workflows' writes are idempotent, so nothing double-moves.
@@ -95,6 +100,8 @@ this command unavailable during exactly the incidents that fill this queue. The
 control is the record — which is why the note is mandatory and why the case view
 puts the external truths in front of you first. Decide from them, not from
 memory. See [ADR-051](../../../proposals/adr/ADR-051-trusted-operator-resolution/).
+
+## Escalation
 
 ### Break-glass: the same write by hand
 Use only when the portal **and** the edge are unavailable. This skips the FSM and

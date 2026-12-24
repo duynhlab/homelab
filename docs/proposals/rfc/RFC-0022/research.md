@@ -1,12 +1,15 @@
-# RFC-0022 — Research: Keycloak as the platform identity provider
+---
+type: research
+summary: "The research weighs replacing the platform's own authentication service with Keycloak."
+rfc: RFC-0022
+status: researching
+status_note: "→ gate passed with README"
+scope: platform-wide
+created: "2026-08-09"
+last_updated: "2026-08-10"
+---
 
-| | |
-|---|---|
-| **RFC** | RFC-0022 |
-| **Status** | researching → gate passed with README |
-| **Scope** | platform-wide |
-| **Created** | 2026-08-09 |
-| **Last updated** | 2026-08-10 |
+# RFC-0022 research: Keycloak as the platform identity provider
 
 > **Plain-language research.** This file is the audit trail for replacing the custom
 > `auth-service` (built and hardened by [RFC-0009](../RFC-0009/README.md)) with
@@ -54,7 +57,7 @@
 | **Situation** | RFC-0009 shipped a production-grade token architecture — but it made this project the **operator of its own identity provider**: credential storage, bcrypt policy, refresh-token family rotation and reuse detection, RS256 key custody and rotation, JWKS publication, and (future) MFA, account recovery, and role administration are all custom Go code we maintain. |
 | **Who feels it** | Platform (key rotation is a manual OpenBAO + Kong + restart procedure); security (every auth bug is ours); product (the RBAC/ABAC backlog row and the Backoffice portal — now designed as [RFC-0023](../RFC-0023/) — both stall on identity features `auth-service` does not have). |
 | **Why now** | The timing window is uniquely cheap: no stable frontend contract to preserve, the Backoffice portal ([RFC-0023](../RFC-0023/)) is not built yet, no production identities to migrate, and local-stack already rebuilds the whole environment from zero. Every quarter of delay adds more schemas, seeds, and tests keyed to the custom issuer. |
-| **If we do nothing** | The RBAC row ([RFC-0009 O1](../RFC-0009/README.md)) forces us to design a custom role model; MFA/account-recovery/social login each become bespoke security-critical projects; the `roles: []` placeholder stays dead weight in every token; key rotation stays a three-system manual drill ([`docs/secrets/openbao.md` § JWT signing key](../../../secrets/openbao.md#jwt-signing-key-auth--kong)). |
+| **If we do nothing** | The RBAC row ([RFC-0009 O1](../RFC-0009/README.md)) forces us to design a custom role model; MFA/account-recovery/social login each become bespoke security-critical projects; the `roles: []` placeholder stays dead weight in every token; key rotation stays a three-system manual drill ([`docs/secrets/openbao.md` § JWT signing key](../../../secrets/openbao.md)). |
 
 > **In plain terms:** we built a small bank vault to learn how vaults work — now we
 > keep guarding it every day. The commerce domain is carts and orders, not password
@@ -274,7 +277,7 @@ assumptions into audited facts.
 | Refresh token | Opaque 32-byte, SHA-256-hashed at rest, **family rotation with reuse detection**: replay ⇒ whole family deleted (`auth-service/internal/logic/v1/service.go:283-433`) | JWT refresh token tied to the SSO session. **`revokeRefreshToken` defaults to `false`** — rotation/reuse-revocation must be switched on (`Revoke Refresh Token` + `refreshTokenMaxReuse: 0`) to keep today's guarantee |
 | Session model | None beyond the refresh family (stateless by design, RFC-0009 Phase 5 dropped `sessions`) | Server-side SSO session (idle 30 min / max 10 h defaults) — a new stateful concept to configure deliberately |
 | Signing key custody | OpenBAO `secret/local/auth/jwt-signing`, ESO fan-out to auth (`JWT_PRIVATE_KEY_PEM`) and Kong (consumer credential) (`kubernetes/infra/configs/secrets/auth-jwt-external-secrets.yaml` — retired by the Keycloak cutover) | Realm-managed key providers; rotation = add higher-priority key, old stays passive; JWKS serves all enabled keys |
-| Rotation procedure | Manual, three systems, documented in [`docs/secrets/openbao.md`](../../../secrets/openbao.md#jwt-signing-key-auth--kong) — JWKS refresh covers services **but not Kong** | Realm console/API for issuer keys; the Kong static-key step **remains** (below) |
+| Rotation procedure | Manual, three systems, documented in [`docs/secrets/openbao.md`](../../../secrets/openbao.md) — JWKS refresh covers services **but not Kong** | Realm console/API for issuer keys; the Kong static-key step **remains** (below) |
 
 ### Verification path
 

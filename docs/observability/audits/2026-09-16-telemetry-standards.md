@@ -1,3 +1,8 @@
+---
+type: audit
+summary: "The September audit checks service code and configuration against telemetry standards."
+---
+
 # Telemetry standards audit
 
 _Audit date: 2026-09-16. Sources: homelab `26f92780`; service SHAs recorded below. This is a static code/config audit; no live cluster or ClickHouse query was run. The normative application contract in `docs/api/` was reviewed after the initial draft and the conclusions below incorporate it._

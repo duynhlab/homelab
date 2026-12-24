@@ -1,3 +1,19 @@
+---
+type: adr
+summary: "The shared Temporal client registers the OpenTelemetry v2 plugin when it connects."
+status: accepted
+decision_date: "2026-08-27"
+owners: "`duynhne`"
+deciders: "`duynhne`"
+scope: "How Temporal SDK telemetry (traces + SDK metrics) is wired, and the fleet rule for `temporalx` pins; not the collector, the stores, or application (non-SDK) metrics"
+affected_components: "`pkg/obsx` + `pkg/temporalx` (both → v0.38.0), order-service, checkout-service, homelab (worker pins, k6 gate, Temporal dashboards + alerts, docs)"
+related_adr: "[ADR-030](../ADR-030-temporal-workflow-versioning/) (Temporal adoption), [ADR-054](../ADR-054-temporal-worker-controller/) (worker lifecycle), [ADR-057](../ADR-057-span-metrics-in-collector/) (span metrics stay in the collector — untouched)"
+related_research: "[Temporal trên homelab](https://claude.ai/code/artifact/42dc7b51-8655-4f0d-808b-bfb1f59cf3ae) §1 §3 §6 (owner review page, 2026-08-27)"
+implementation_tracking: "this ADR's PR train (pkg → services + compose gate → homelab pins/k6/dashboards → Kind gate)"
+adoption: complete
+adoption_note: "Kind gate 2026-08-27: 25/25 rows, 144 assertions (K5.5 single-spelling Temporal leg 5/5, K5.4 both workers split by service_version); fleet emits one measured 49-name `temporal_*` set; consumers (4 alerts, 2 dashboards, k6) on measured names"
+---
+
 # ADR-063: Adopt the OpenTelemetry v2 integration for Temporal telemetry
 
 > **Decision summary:** We will move Temporal telemetry onto the SDK's new
@@ -7,21 +23,6 @@
 > ≥ 1.48.0 everywhere, the fleet converges on **one** `temporalx` version. We
 > accept an experimental v0.1.0 API that may break between releases, and the
 > loss of the span→profile link on Temporal services.
-
-| Attribute | Value |
-|-----------|-------|
-| **Status** | Accepted |
-| **Decision date** | 2026-08-27 |
-| **Owners** | `duynhne` |
-| **Deciders** | `duynhne` |
-| **Scope** | How Temporal SDK telemetry (traces + SDK metrics) is wired, and the fleet rule for `temporalx` pins; not the collector, the stores, or application (non-SDK) metrics |
-| **Affected components** | `pkg/obsx` + `pkg/temporalx` (both → v0.38.0), order-service, checkout-service, homelab (worker pins, k6 gate, Temporal dashboards + alerts, docs) |
-| **Related ADR** | [ADR-030](../ADR-030-temporal-workflow-versioning/) (Temporal adoption), [ADR-054](../ADR-054-temporal-worker-controller/) (worker lifecycle), [ADR-057](../ADR-057-span-metrics-in-collector/) (span metrics stay in the collector — untouched) |
-| **Related research** | [Temporal trên homelab](https://claude.ai/code/artifact/42dc7b51-8655-4f0d-808b-bfb1f59cf3ae) §1 §3 §6 (owner review page, 2026-08-27) |
-| **Supersedes** | — |
-| **Superseded by** | — |
-| **Implementation tracking** | this ADR's PR train (pkg → services + compose gate → homelab pins/k6/dashboards → Kind gate) |
-| **Adoption** | **Complete** — Kind gate 2026-08-27: 25/25 rows, 144 assertions (K5.5 single-spelling Temporal leg 5/5, K5.4 both workers split by service_version); fleet emits one measured 49-name `temporal_*` set; consumers (4 alerts, 2 dashboards, k6) on measured names |
 
 ## Context
 

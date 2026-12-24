@@ -1,14 +1,15 @@
-# ClickHouseOperatorDown
+---
+type: runbook
+severity: warning
+category: observability
+source: "`.../prometheusrules/observability/clickhouse-alerts.yaml`"
+metrics: "`up{job=~\".*clickhouse-operator.*\"} == 0`"
+status: active
+dashboard: "ClickHouse → Server engine"
+local_stack: "not present — no operator in the compose stack"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | observability |
-| **Source** | `.../prometheusrules/observability/clickhouse-alerts.yaml` |
-| **Metrics** | `up{job=~".*clickhouse-operator.*"} == 0` |
-| **Status** | active |
-| **Dashboard** | ClickHouse → Server engine |
-| **Local-stack** | not present — no operator in the compose stack |
+# ClickHouseOperatorDown
 
 ## Meaning
 

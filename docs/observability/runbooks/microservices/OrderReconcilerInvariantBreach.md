@@ -1,12 +1,13 @@
-# OrderReconcilerInvariantBreach
+---
+type: runbook
+severity: critical
+category: correctness
+manifest: "[`rfc0021-write-migration.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/rfc0021-write-migration.yaml)"
+metrics: "`order_reconciler_repairs_total{action=\"breach\"}`"
+applies_to: "order **1.13.0+** (RFC-0021 P4 removed the product stock branch). On 1.12.x and earlier the resolver fell back to the process's `ORDER_STOCK_PARTICIPANT` and started the saga anyway — the pre-P4 notes below still apply there"
+---
 
-| | |
-|---|---|
-| **Severity** | critical |
-| **Category** | correctness |
-| **Manifest** | [`rfc0021-write-migration.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/rfc0021-write-migration.yaml) |
-| **Metrics** | `order_reconciler_repairs_total{action="breach"}` |
-| **Applies to** | order **1.13.0+** (RFC-0021 P4 removed the product stock branch). On 1.12.x and earlier the resolver fell back to the process's `ORDER_STOCK_PARTICIPANT` and started the saga anyway — the pre-P4 notes below still apply there |
+# OrderReconcilerInvariantBreach
 
 ## Meaning
 `increase(order_reconciler_repairs_total{action="breach"}[1h]) > 0`. The reconciler

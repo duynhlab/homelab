@@ -1,14 +1,16 @@
-# CertManagerCertNotReady
+---
+type: runbook
+severity: warning
+category: gitops
+source: "`.../prometheusrules/gitops/cert-manager-alerts.yaml`"
+metrics: "`certmanager_certificate_ready_status{condition=\"False\"} == 1`"
+status: active
+status_note: "24 certificate series on this cluster"
+dashboard: "GitOps → cert-manager"
+local_stack: not present
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | gitops |
-| **Source** | `.../prometheusrules/gitops/cert-manager-alerts.yaml` |
-| **Metrics** | `certmanager_certificate_ready_status{condition="False"} == 1` |
-| **Status** | active · 24 certificate series on this cluster |
-| **Dashboard** | GitOps → cert-manager |
-| **Local-stack** | not present |
+# CertManagerCertNotReady
 
 ## Meaning
 

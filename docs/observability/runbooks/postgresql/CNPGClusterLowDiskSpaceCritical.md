@@ -1,10 +1,12 @@
-# CNPGClusterLowDiskSpaceCritical
+---
+type: runbook
+severity: critical
+source: chart
+status: inactive
+status_note: "on Kind: local-path CSI does not emit `kubelet_volume_stats_*`"
+---
 
-| | |
-|---|---|
-| **Severity** | critical |
-| **Source** | chart |
-| **Status** | **Inactive on Kind** — local-path CSI does not emit `kubelet_volume_stats_*` |
+# CNPGClusterLowDiskSpaceCritical
 
 ## Meaning
 

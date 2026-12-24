@@ -1,8 +1,13 @@
-# RFC-0008 Production secrets hardening & local/prod parity
+---
+type: rfc
+summary: "The proposal defines production controls for OpenBao and identifies which ones Kind can exercise."
+status: accepted
+scope: infra
+created: "2026-06-29"
+last_updated: "2026-08-25"
+---
 
-| Status | Scope | Created | Last updated |
-|--------|-------|---------|--------------|
-| implementable | infra | 2026-06-29 | 2026-08-25 |
+# RFC-0008: Production secrets hardening & local/prod parity
 
 > **Research:** [`./research.md`](./research.md) — plain-language deep dive behind this
 > RFC (auto-unseal spine), including a **local PoC** proving `seal "awskms"` auto-unseal

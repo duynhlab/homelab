@@ -1,3 +1,19 @@
+---
+type: adr
+summary: "Trace sampling starts at the edge and respects the sampling decision of a remote parent."
+status: accepted
+decision_date: "2026-09-17"
+owners: "`duynhne`"
+deciders: "`duynhne`"
+scope: "Application tracing on every Go service and worker: sampling, span naming, kind, scope, status, span events, baggage and probe filtering"
+affected_components: "Envoy Gateway tracing `samplingRate` (base and overlays); `pkg/obsx` tracer provider and span helpers; `pkg/httpmw`, `pkg/grpcx`; manual spans in every service; `docs/api/tracing.md`"
+related_rfc: "[RFC-0031](../../rfc/RFC-0031/)"
+related_research: "[research.md](../../rfc/RFC-0031/research.md)"
+implementation_tracking: "RFC-0031 delivery plan Tasks 1.2, 1.5, 4.4"
+adoption: complete
+adoption_note: "`RecordError`/`RecordOutcome` (obsx v0.43.0+), one exception event without stacktrace, edge-governed ParentBased sampling, the deny list stripped from spans at the source (v0.46.0+); ids typed as strings per the registry"
+---
+
 # ADR-075: Sample at the Edge and Govern Spans and Baggage from the Shared Package
 
 > **Decision summary:** We will keep `ParentBased(TraceIDRatioBased)` with the edge
@@ -7,21 +23,6 @@
 > and automatic instrumentation may implement. We accept that raising any rate first
 > requires the storage arithmetic nobody has done, in exchange for traces whose
 > shape and volume are decided in one place.
-
-| Attribute | Value |
-|-----------|-------|
-| **Status** | Accepted |
-| **Decision date** | 2026-09-17 |
-| **Owners** | `duynhne` |
-| **Deciders** | `duynhne` |
-| **Scope** | Application tracing on every Go service and worker: sampling, span naming, kind, scope, status, span events, baggage and probe filtering |
-| **Affected components** | Envoy Gateway tracing `samplingRate` (base and overlays); `pkg/obsx` tracer provider and span helpers; `pkg/httpmw`, `pkg/grpcx`; manual spans in every service; `docs/api/tracing.md` |
-| **Related RFC** | [RFC-0031](../../rfc/RFC-0031/) |
-| **Related research** | [research.md](../../rfc/RFC-0031/research.md) |
-| **Supersedes** | — |
-| **Superseded by** | — |
-| **Implementation tracking** | RFC-0031 delivery plan Tasks 1.2, 1.5, 4.4 |
-| **Adoption** | Complete — `RecordError`/`RecordOutcome` (obsx v0.43.0+), one exception event without stacktrace, edge-governed ParentBased sampling, the deny list stripped from spans at the source (v0.46.0+); ids typed as strings per the registry |
 
 ## Context
 

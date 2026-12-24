@@ -1,11 +1,16 @@
+---
+type: adr
+summary: "Services use pkg/flagx to validate environment-based feature flags against allowed values."
+status: accepted
+decision_date: "2026-07-24"
+related_rfc: "[RFC-0021](../../rfc/RFC-0021/)"
+related_research: "[RFC-0021 research.md](../../rfc/RFC-0021/research.md)"
+---
+
 # ADR-029: Adopt `pkg/flagx` as the platform feature-flag helper
 
 Adopt a shared, startup-validated env-flag helper (`pkg/flagx`) for runtime
 rollout gates instead of per-service `os.Getenv` parsing.
-
-| Status | Date | Related RFC | Related research |
-|--------|------|-------------|------------------|
-| Accepted | 2026-07-24 | [RFC-0021](../../rfc/RFC-0021/) | [RFC-0021 research.md](../../rfc/RFC-0021/research.md) |
 
 ## Context
 

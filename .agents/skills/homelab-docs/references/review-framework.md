@@ -72,7 +72,7 @@ For a tutorial, an explanation, or a learning chapter
   problem?
 - Did the edit preserve unrelated content and heading anchors?
 - Did it create a contradiction elsewhere?
-- Is every new file necessary, and linked from its hub and `docs/README.md`?
+- Is every new file necessary, and linked from its hub?
 - Did every changed Mermaid block render?
 - Is the page shorter or the same length, unless it added required
   behaviour?

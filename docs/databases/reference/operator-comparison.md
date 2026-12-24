@@ -1,4 +1,8 @@
-# PostgreSQL Kubernetes Operators: Decision Guide
+---
+summary: "The comparison examines how CloudNativePG and the Zalando operator manage PostgreSQL on Kubernetes."
+---
+
+# PostgreSQL Kubernetes operators compared
 
 This is a **conceptual** comparison of two PostgreSQL operators and keeps the
 decision-making surface small. **The platform now runs CloudNativePG only** —

@@ -1,3 +1,7 @@
+---
+summary: "The investigation examines whether a changed PostgreSQL query plan explains a performance regression."
+---
+
 # Plan regression investigation
 
 <!-- Not a per-alert runbook: an investigation workflow. Entry points below. -->

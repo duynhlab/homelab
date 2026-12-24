@@ -1,12 +1,15 @@
-# RFC-0030 — Research: PeerDB commerce analytics
+---
+type: research
+summary: "The research examines whether PeerDB can move PostgreSQL changes into ClickHouse for commerce reporting."
+rfc: RFC-0030
+status: frozen
+status_note: research gate passed; RFC and ADR-066–069 Accepted; Phase 0 in progress
+scope: platform-wide
+created: "2026-09-06"
+last_updated: "2026-09-08"
+---
 
-| | |
-|---|---|
-| **RFC** | RFC-0030 |
-| **Status** | Research gate passed; RFC and ADR-066–069 Accepted; Phase 0 in progress |
-| **Scope** | platform-wide |
-| **Created** | 2026-09-06 |
-| **Last updated** | 2026-09-08 |
+# RFC-0030 research: PeerDB commerce analytics
 
 > **Historical — research as of 2026-09-08.** Where this page says "planned —
 > not deployed", that was true then. Everything it planned was deployed on Kind

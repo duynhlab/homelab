@@ -1,4 +1,8 @@
-# Add Service Dynamic Credentials
+---
+summary: "Service onboarding gives OpenBao responsibility for rotating the runtime database password."
+---
+
+# Add service dynamic credentials
 
 Use this to put a service runtime login under OpenBAO-managed rotation
 (ADR-025 pattern A, ADR-089: one writer per password). Deployed today for all

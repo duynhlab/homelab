@@ -1,21 +1,23 @@
-# Indexes and access methods — how a B-tree finds and punishes you
+---
+type: chapter
+summary: "How a B-tree finds and punishes you."
+audience: practitioner
+audience_note: "access-path mechanics behind the planner's choices"
+prerequisites: "[Storage, pages, and tuples](02-storage-pages-and-tuples.md); [Query processing](08-query-processing.md); glossary terms page, tuple"
+deployment_status: deployed
+deployment_status_note: every service schema on both operational clusters relies on B-tree constraint indexes
+platform_scope: "All CNPG clusters; index statistics exported by the monitoring ConfigMap"
+evidence_context: "Live Kind cluster `kind-homelab`, 2026-10-01 02:43 UTC, PostgreSQL 18.1 — read-only lab below; other rows are labelled by evidence class"
+this_page_owns: "B-tree descent, PG 18 skip scan, HOT interplay, index-only scans, write amplification, non-B-tree methods"
+not_this_page: "Planner cost pricing — [Query processing](08-query-processing.md); visibility-map maintenance — [Vacuum and freezing](07-vacuum-and-freezing.md)"
+---
+
+# Indexes and access methods
 
 An index is an alternative access path with a permanent write tax, not a
 universal accelerator. This chapter explains how a B-tree descends, when
 PostgreSQL 18 can skip through it, and why every index you add bills every
 `INSERT` on `product-db` forever.
-
-| Quick facts | |
-|---|---|
-| **Page type** | Explanation-first learning chapter |
-| **Audience** | Practitioner — access-path mechanics behind the planner's choices |
-| **Prerequisites** | [Storage, pages, and tuples](02-storage-pages-and-tuples.md); [Query processing](08-query-processing.md); glossary terms page, tuple |
-| **Deployment status** | Deployed — every service schema on both operational clusters relies on B-tree constraint indexes |
-| **Platform scope** | All CNPG clusters; index statistics exported by the monitoring ConfigMap |
-| **Evidence context** | Live Kind cluster `kind-homelab`, 2026-10-01 02:43 UTC, PostgreSQL 18.1 — read-only lab below; other rows are labelled by evidence class |
-| **This page owns** | B-tree descent, PG 18 skip scan, HOT interplay, index-only scans, write amplification, non-B-tree methods |
-| **Not this page** | Planner cost pricing — [Query processing](08-query-processing.md); visibility-map maintenance — [Vacuum and freezing](07-vacuum-and-freezing.md) |
-| **Previous / next** | [Query processing](08-query-processing.md) / [Schema and integrity](10-schema-and-integrity.md) |
 
 ## Questions this chapter answers
 

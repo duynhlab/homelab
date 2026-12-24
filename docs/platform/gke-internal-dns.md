@@ -1,4 +1,8 @@
-# GKE internal DNS on GCP (`cluster.local`, Cloud DNS private zones, multi-environment)
+---
+summary: "The reference explores internal name resolution with GKE and Cloud DNS outside the Kind deployment."
+---
+
+# GKE internal DNS on GCP
 
 > **Reference only:** GKE + Cloud DNS patterns — **not** the homelab Kind topology.
 > For in-cluster DNS on the deployed platform, see [`api.md`](../api/api.md#hostnames).

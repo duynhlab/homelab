@@ -1,4 +1,10 @@
-# Jaeger Distributed Tracing Guide
+---
+summary: "The archive describes the retired all-in-one Jaeger installation."
+status: archived
+superseded_by: "[VictoriaTraces](victoriatraces.md)"
+---
+
+# Jaeger
 
 > **Archived (RFC-0027, 2026-08-24) — kept deliberately as learning material.**
 > This documents the retired Jaeger install: an all-in-one deployment whose store
@@ -31,7 +37,7 @@ Recorded so the reasons survive the removal
   the observability stack.
 
 
-## Overview
+## Jaeger before retirement
 
 Jaeger is an open-source distributed tracing platform that runs alongside Grafana Tempo (and the VictoriaTraces pilot — see [victoriatraces.md](victoriatraces.md)) in this project. All **five** sinks receive the same traces via OpenTelemetry Collector fan-out (Tempo (raw), Tempo (chart), Jaeger, VictoriaTraces and ClickHouse), giving you the flexibility to use either UI.
 
@@ -91,7 +97,7 @@ make sync
 3. Click "Find Traces"
 
 **By Tags:**
-```
+```text
 http.status_code=500
 http.method=POST
 user.id=123

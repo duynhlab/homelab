@@ -1,3 +1,17 @@
+---
+type: adr
+summary: "The shared pkg/httpmw module provides HTTP tracing, request logging and a common skip list."
+status: accepted
+decision_date: "2026-08-16"
+owners: "`duynhne`"
+deciders: "`duynhne`"
+scope: "The gin HTTP middleware chain of every Go API service: request tracing, the access log, and trace-context correlation. Not gRPC (`pkg/grpcx` already owns it), not workers"
+affected_components: "`duynhlab/pkg` (`httpmw`, and span helpers in `obsx`), 10 `*-service` repos (auth retired), `docs/api/observability.md`"
+related_rfc: "[RFC-0014](../../rfc/RFC-0014/)"
+implementation_tracking: "[#1503](https://github.com/duynhlab/homelab/issues/1503) — current obligations, blockers, and gate evidence"
+adoption: partial
+---
+
 # ADR-038: Promote the HTTP tracing and logging middleware into `pkg/httpmw`
 
 > **Decision summary:** We will move the copied `TracingMiddleware` /
@@ -7,20 +21,6 @@
 > audit rather than by review. We accept a cross-repo adoption phase — one pkg
 > release, eleven PRs, eleven pins — in exchange for one place where the edge
 > contract of every Go service is written down and tested.
-
-| Attribute | Value |
-|-----------|-------|
-| **Status** | Accepted |
-| **Decision date** | 2026-08-16 |
-| **Owners** | `duynhne` |
-| **Deciders** | `duynhne` |
-| **Scope** | The gin HTTP middleware chain of every Go API service: request tracing, the access log, and trace-context correlation. Not gRPC (`pkg/grpcx` already owns it), not workers |
-| **Affected components** | `duynhlab/pkg` (`httpmw`, and span helpers in `obsx`), 10 `*-service` repos (auth retired), `docs/api/observability.md` |
-| **Related RFC** | [RFC-0014](../../rfc/RFC-0014/) |
-| **Supersedes** | — |
-| **Superseded by** | — |
-| **Implementation tracking** | [#1503](https://github.com/duynhlab/homelab/issues/1503) — current obligations, blockers, and gate evidence |
-| **Adoption** | Partial |
 
 ## Context
 

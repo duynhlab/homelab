@@ -1,22 +1,12 @@
-# Runbook: Zalando Postgres Operator -- Migrate Patroni DCS from Endpoints to ConfigMaps
+---
+summary: "The historical migration moved Patroni coordination data from Kubernetes Endpoints to ConfigMaps."
+---
+
+# Migrate Patroni DCS from Endpoints to ConfigMaps (Zalando)
 
 > **Historical / reference.** The platform migrated all Postgres from the
 > Zalando operator to [CloudNativePG](../../cloudnativepg.md). Zalando is no longer deployed
 > here — this doc is kept for learning.
-
-## Table of Contents
-
-0. [Background: Why This Migration?](#0-background-why-this-migration)
-1. [Risk Analysis](#1-risk-analysis)
-2. [Migration Paths](#2-migration-paths)
-3. [Pre-flight Checklist](#3-pre-flight-checklist)
-4. [Step-by-Step: In-Place Migration](#4-step-by-step-in-place-migration)
-5. [Verification](#5-verification)
-6. [Rollback](#6-rollback)
-7. [Post-Migration Cleanup](#7-post-migration-cleanup)
-8. [Production Tips](#8-production-tips)
-
----
 
 ## 0. Background: Why This Migration?
 
@@ -356,14 +346,13 @@ make down && make up
 
 - [Zalando v1.15.0 Release Notes](https://github.com/zalando/postgres-operator/releases/tag/v1.15.0) -- migration paths documentation
 - [K8s Endpoints Deprecation Blog](https://kubernetes.io/blog/2025/04/24/endpoints-deprecation/) -- official deprecation announcement
-- [EndpointSlice Migration Guide](https://thelinuxnotes.com/migrating-from-endpoints-to-endpointslices-in-kubernetes/) -- general Endpoints to EndpointSlices migration
 - [Zalando HA Scaling Runbook](./ha-scaling.md) -- scaling from 1 to 3 nodes
 - [Prepared Databases Runbook](prepared-databases.md) -- preparedDatabases CreateFailed fix
 - [Operator Comparison](../operator-comparison.md) -- Zalando vs CloudNativePG
 
 ## Manifest Locations
 
-```
+```text
 kubernetes/infra/controllers/databases/
 └── zalando-operator.yaml    # HelmRelease with configKubernetes.kubernetes_use_configmaps
 

@@ -1,23 +1,28 @@
+---
+type: runbook
+severity: warning
+metric: "`chi_clickhouse_table_partitions{database=\"otel\",active=\"1\"}`"
+threshold: more than 93 active daily partitions for 6 hours
+tables: "`otel_logs`, `otel_traces`, `otel_traces_trace_id_ts`"
+source: "`prometheusrules/observability/clickhouse-alerts.yaml`"
+local_stack: "not present — no Altinity table exporter"
+---
+
 # ClickHouseOtelTTLLagging
 
 Retention can stop while inserts and queries remain healthy; this alert makes
 the 90-day OTel TTL an observable lifecycle invariant.
 
-| Quick facts | |
-|---|---|
-| **Severity** | warning |
-| **Metric** | `chi_clickhouse_table_partitions{database="otel",active="1"}` |
-| **Threshold** | more than 93 active daily partitions for 6 hours |
-| **Tables** | `otel_logs`, `otel_traces`, `otel_traces_trace_id_ts` |
-| **Source** | `prometheusrules/observability/clickhouse-alerts.yaml` |
-| **Local-stack** | not present — no Altinity table exporter |
+## Meaning
 
-## Meaning and impact
-
-One OTel table retains more daily partitions than its 90-day DELETE TTL allows
-after boundary and merge-scheduling headroom. Ingestion may remain healthy while
-hot and cold storage grows without bound. The rule filters `active="1"` and
+An OTel table has exceeded 93 active daily partitions for six hours.
+That exceeds the 90-day DELETE TTL even with boundary and merge-scheduling
+headroom. The rule filters `active="1"` and
 takes the maximum across replicas; inactive historical parts must not be added.
+
+## Impact
+
+Ingestion may remain healthy while hot and cold storage grows without bound.
 
 ## Diagnosis
 
@@ -34,7 +39,7 @@ max by (database, table) (
 Authenticate interactively so the password is not exposed in shell history:
 
 ```bash
-POD="<clickhouse-replica-pod>"
+POD="${POD:?set POD to a ClickHouse replica pod for the alerted database and table}"
 kubectl -n monitoring exec -it "$POD" -- clickhouse-client --ask-password
 ```
 

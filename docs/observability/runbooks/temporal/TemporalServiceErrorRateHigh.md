@@ -1,14 +1,15 @@
-# TemporalServiceErrorRateHigh
+---
+type: runbook
+severity: warning
+category: workflow
+source: "`kubernetes/infra/configs/temporal/prometheusrule.yaml`"
+metrics: "`service_error_with_type`, `service_requests` — Temporal server RPC layer"
+status: active
+dashboard: "Temporal → Server"
+local_stack: present
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | workflow |
-| **Source** | `kubernetes/infra/configs/temporal/prometheusrule.yaml` |
-| **Metrics** | `service_error_with_type`, `service_requests` — Temporal server RPC layer |
-| **Status** | active |
-| **Dashboard** | Temporal → Server |
-| **Local-stack** | present |
+# TemporalServiceErrorRateHigh
 
 ## Meaning
 

@@ -1,3 +1,20 @@
+---
+type: adr
+summary: "The Temporal Worker Controller manages worker deployment lifecycles."
+status: accepted
+decision_date: "2026-08-21"
+owners: "`platform`"
+deciders: "`platform owner`"
+scope: "Who owns the lifecycle of a versioned Temporal worker on Kubernetes: build-id derivation, per-version Deployments, Current/Ramping routing, and retirement. Not whether to use Worker Versioning (ADR-030 decided that), not worker autoscaling (ADR-055), not `checkout-worker`'s opt-in."
+affected_components: "homelab (`kubernetes/apps/`, `kubernetes/infra/controllers/temporal/`, `scripts/flux-validate.sh`), `duynhlab/pkg` (`temporalx`), order-service (dependency bump only)"
+related_rfc: "[RFC-0026](../../rfc/RFC-0026/)"
+related_research: "[RFC-0026 research](../../rfc/RFC-0026/research.md) — CRD schema, controller source and env contract read at `temporalio/temporal-worker-controller@7316aee`"
+supersedes: "— (amends [ADR-030](../ADR-030-temporal-workflow-versioning/): its rollout **mechanism**, not its versioning decision)"
+implementation_tracking: "RFC-0026 § Implementation History; work lands in `duynhlab/pkg` → `order-service` → `homelab` in that order"
+adoption: complete
+adoption_note: "merged (#866–#869) and verified on Kind 2026-08-22: `CURRENT` set with no human step (K1.7), a saga completing with `Behavior Pinned` on `order/order-fulfillment` (K4.10), a `Progressive` rollout walking 10 → 50 → promoted, a rollback re-promoting the previous build id, and `service_version` tracking the derived build id (K5.4). Not observed: the `sunset.scaledownDelay` scale-to-zero — it needs 1h and the session was shorter; `drainedSince` was observed"
+---
+
 # ADR-054: Give the Versioned-Worker Lifecycle to the Temporal Worker Controller
 
 > **Decision summary:** We will let Temporal's own Kubernetes controller own the
@@ -11,21 +28,6 @@
 > (the pod template becomes a hand-written PodSpec) and that env can no longer
 > differ between live versions, in exchange for deleting the hand-run activation
 > step that makes every freshly built cluster silently broken.
-
-| Attribute | Value |
-|-----------|-------|
-| **Status** | Accepted |
-| **Decision date** | 2026-08-21 |
-| **Owners** | `platform` |
-| **Deciders** | `platform owner` |
-| **Scope** | Who owns the lifecycle of a versioned Temporal worker on Kubernetes: build-id derivation, per-version Deployments, Current/Ramping routing, and retirement. Not whether to use Worker Versioning (ADR-030 decided that), not worker autoscaling (ADR-055), not `checkout-worker`'s opt-in. |
-| **Affected components** | homelab (`kubernetes/apps/`, `kubernetes/infra/controllers/temporal/`, `scripts/flux-validate.sh`), `duynhlab/pkg` (`temporalx`), order-service (dependency bump only) |
-| **Related RFC** | [RFC-0026](../../rfc/RFC-0026/) |
-| **Related research** | [RFC-0026 research](../../rfc/RFC-0026/research.md) — CRD schema, controller source and env contract read at `temporalio/temporal-worker-controller@7316aee` |
-| **Supersedes** | — (amends [ADR-030](../ADR-030-temporal-workflow-versioning/): its rollout **mechanism**, not its versioning decision) |
-| **Superseded by** | — |
-| **Implementation tracking** | RFC-0026 § Implementation History; work lands in `duynhlab/pkg` → `order-service` → `homelab` in that order |
-| **Adoption** | **Complete** — merged (#866–#869) and verified on Kind 2026-08-22: `CURRENT` set with no human step (K1.7), a saga completing with `Behavior Pinned` on `order/order-fulfillment` (K4.10), a `Progressive` rollout walking 10 → 50 → promoted, a rollback re-promoting the previous build id, and `service_version` tracking the derived build id (K5.4). **Not observed:** the `sunset.scaledownDelay` scale-to-zero — it needs 1h and the session was shorter; `drainedSince` was observed |
 
 ## Context
 

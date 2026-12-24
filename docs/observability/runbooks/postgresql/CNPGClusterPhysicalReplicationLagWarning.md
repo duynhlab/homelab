@@ -1,11 +1,12 @@
-# CNPGClusterPhysicalReplicationLagWarning
+---
+type: runbook
+severity: warning
+source: "`prometheusrules/postgres/replication-health.yaml` (homelab-authored; replaced the chart rule 2026-09-06)"
+clusters: "`platform-db`, `product-db`, `product-db-replica` (DR)"
+grafana: CloudNativePG Cluster Overview
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Source** | `prometheusrules/postgres/replication-health.yaml` (homelab-authored; replaced the chart rule 2026-09-06) |
-| **Clusters** | `platform-db`, `product-db`, `product-db-replica` (DR) |
-| **Grafana** | CloudNativePG Cluster Overview |
+# CNPGClusterPhysicalReplicationLagWarning
 
 ## Meaning
 

@@ -1,3 +1,19 @@
+---
+type: adr
+summary: "Kyverno policies migrate individually to CEL types in Audit mode after their test fixtures move."
+status: accepted
+decision_date: "2026-09-30"
+owners: "`duynhne`"
+deciders: "`duynhne`"
+scope: "The policy objects under `kubernetes/infra/configs/kyverno/` (cluster policies, the cleanup policy, the exceptions) and their CLI fixtures; not the Kyverno controllers' deployment, not which rules the platform enforces"
+affected_components: "`kyverno-policies-local` wave, 6 deployed `ClusterPolicy` objects, 1 `ClusterCleanupPolicy`, 2 `PolicyException` objects, `kubernetes/infra/configs/kyverno/tests/`, `scripts/flux-validate.sh`, Policy Reporter, `docs/platform/kyverno.md`, `docs/security/policy-*.md`"
+related_rfc: "— (standalone; set aside as \"its own record\" by [RFC-0032](../../rfc/RFC-0032/))"
+related_research: "[RFC-0032 research.md](../../rfc/RFC-0032/research.md) (Kyverno 1.19 / legacy API section)"
+implementation_tracking: "One homelab PR per policy family, after this record is Accepted"
+adoption: complete
+adoption_note: "2026-09-30, all four steps; no legacy Kyverno object is rendered (`kustomize build` of `configs/kyverno`)"
+---
+
 # ADR-078: Migrate Kyverno Policies to the CEL Policy Types
 
 > **Decision summary:** We will move every Kyverno policy and exception in this
@@ -8,21 +24,6 @@
 > accept rewriting JMESPath patterns as CEL and redesigning exceptions that
 > currently name rules, in exchange for staying on a supported engine and on
 > the policy model Kyverno now develops.
-
-| Attribute | Value |
-|-----------|-------|
-| **Status** | Accepted |
-| **Decision date** | 2026-09-30 |
-| **Owners** | `duynhne` |
-| **Deciders** | `duynhne` |
-| **Scope** | The policy objects under `kubernetes/infra/configs/kyverno/` (cluster policies, the cleanup policy, the exceptions) and their CLI fixtures; not the Kyverno controllers' deployment, not which rules the platform enforces |
-| **Affected components** | `kyverno-policies-local` wave, 6 deployed `ClusterPolicy` objects, 1 `ClusterCleanupPolicy`, 2 `PolicyException` objects, `kubernetes/infra/configs/kyverno/tests/`, `scripts/flux-validate.sh`, Policy Reporter, `docs/platform/kyverno.md`, `docs/security/policy-*.md` |
-| **Related RFC** | — (standalone; set aside as "its own record" by [RFC-0032](../../rfc/RFC-0032/)) |
-| **Related research** | [RFC-0032 research.md](../../rfc/RFC-0032/research.md) (Kyverno 1.19 / legacy API section) |
-| **Supersedes** | — |
-| **Superseded by** | — |
-| **Implementation tracking** | One homelab PR per policy family, after this record is Accepted |
-| **Adoption** | **Complete** — 2026-09-30, all four steps; no legacy Kyverno object is rendered (`kustomize build` of `configs/kyverno`) |
 
 ## Context
 

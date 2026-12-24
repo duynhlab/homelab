@@ -1,21 +1,23 @@
-# Query processing — how SQL becomes a plan and then rows
+---
+type: chapter
+summary: "How SQL becomes a plan and then rows."
+audience: practitioner
+audience_note: the read path from SQL text to executor output
+prerequisites: "[Buffer manager and I/O](03-buffer-manager-and-io.md); [MVCC and snapshots](05-mvcc-and-snapshots.md); glossary terms page, tuple, snapshot"
+deployment_status: deployed
+deployment_status_note: "every statement on `platform-db` and `product-db` passes through this path"
+platform_scope: "All CNPG clusters; planner GUCs and `auto_explain`/`pg_stat_statements` from the Cluster manifests"
+evidence_context: "Live Kind cluster `kind-homelab`, 2026-10-01 02:43 UTC, PostgreSQL 18.1 — read-only lab below; other rows are labelled by evidence class"
+this_page_owns: "Parse → rewrite → plan → execute, the cost model, and how to read plan evidence"
+not_this_page: "Index internals and access-method choice — [Indexes and access methods](09-indexes-and-access-methods.md); workload capacity — [Monitoring and capacity](14-monitoring-and-capacity.md)"
+---
+
+# Query processing
 
 The same SQL text can run in milliseconds or minutes depending on a plan you
 never wrote. This chapter follows a statement from text to rows, so that a
 surprising plan on `product-db` becomes evidence to read instead of a mystery
 to tune around.
-
-| Quick facts | |
-|---|---|
-| **Page type** | Explanation-first learning chapter |
-| **Audience** | Practitioner — the read path from SQL text to executor output |
-| **Prerequisites** | [Buffer manager and I/O](03-buffer-manager-and-io.md); [MVCC and snapshots](05-mvcc-and-snapshots.md); glossary terms page, tuple, snapshot |
-| **Deployment status** | Deployed — every statement on `platform-db` and `product-db` passes through this path |
-| **Platform scope** | All CNPG clusters; planner GUCs and `auto_explain`/`pg_stat_statements` from the Cluster manifests |
-| **Evidence context** | Live Kind cluster `kind-homelab`, 2026-10-01 02:43 UTC, PostgreSQL 18.1 — read-only lab below; other rows are labelled by evidence class |
-| **This page owns** | Parse → rewrite → plan → execute, the cost model, and how to read plan evidence |
-| **Not this page** | Index internals and access-method choice — [Indexes and access methods](09-indexes-and-access-methods.md); workload capacity — [Monitoring and capacity](14-monitoring-and-capacity.md) |
-| **Previous / next** | [Vacuum and freezing](07-vacuum-and-freezing.md) / [Indexes and access methods](09-indexes-and-access-methods.md) |
 
 ## Questions this chapter answers
 

@@ -1,4 +1,8 @@
-# RFC-NNNN Title
+---
+type: template
+---
+
+# RFC-NNNN: Title
 
 <!-- The title must be short and descriptive. Copy this file ONLY after research.md
      review gate passes and the owner approves "ready for RFC".

@@ -1,12 +1,13 @@
-# FulfillmentStartOutboxFailed
+---
+type: runbook
+severity: critical
+category: correctness
+manifest: "[`rfc0021-write-migration.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/rfc0021-write-migration.yaml)"
+metrics: "`order_fulfillment_start_outbox_failed`"
+applies_to: "All builds. `PARTICIPANT_UNSERVABLE` exists from order **1.13.0** (RFC-0021 P4)"
+---
 
-| | |
-|---|---|
-| **Severity** | critical |
-| **Category** | correctness |
-| **Manifest** | [`rfc0021-write-migration.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/rfc0021-write-migration.yaml) |
-| **Metrics** | `order_fulfillment_start_outbox_failed` |
-| **Applies to** | All builds. `PARTICIPANT_UNSERVABLE` exists from order **1.13.0** (RFC-0021 P4) |
+# FulfillmentStartOutboxFailed
 
 ## Meaning
 At least one outbox row is **FAILED**: the dispatcher will not start that order's

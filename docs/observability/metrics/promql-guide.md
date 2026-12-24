@@ -1,4 +1,8 @@
-# PromQL Guide — Counters, rate(), increase(), and Time Intervals
+---
+summary: "Counters, rate(), increase(), and Time Intervals."
+---
+
+# PromQL Guide
 
 How to query counter metrics correctly in this platform: why raw counters
 mislead, when to use `rate()` vs `increase()`, and how Grafana's **Time Range**
@@ -59,7 +63,7 @@ extrapolate across them.
 `rate()` computes the **average per-second rate of increase** over a window and
 automatically handles counter resets.
 
-```
+```text
 rate(counter[window]) = (value_end - value_start) / window_seconds
 ```
 
@@ -97,7 +101,7 @@ throughput.
 `increase()` computes the **total increase** over a window (it is `rate()`
 multiplied by the window length) and also handles resets.
 
-```
+```text
 increase(counter[window]) = rate(counter[window]) * window_seconds
 ```
 
@@ -187,7 +191,7 @@ variable. It affects `rate()` results and the smoothness of time-series graphs.
 sum(increase(http_server_request_duration_seconds_count{app=~"$app", namespace=~"$namespace"}[$__range]))
 ```
 
-```
+```text
 Time Range: Last 6 hours
 $rate = 30m → 21,600 requests
 $rate = 5m  → 21,600 requests (unchanged)
@@ -199,7 +203,7 @@ $rate = 5m  → 21,600 requests (unchanged)
 sum(rate(http_server_request_duration_seconds_count{app=~"$app", namespace=~"$namespace"}[$rate]))
 ```
 
-```
+```text
 Time Range: Last 6 hours
 $rate = 30m → RPS = 60 (30-minute average)
 $rate = 5m  → RPS = 65 (5-minute average, more sensitive)

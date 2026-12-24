@@ -1,3 +1,9 @@
+---
+summary: "The archive explains how the former Kong OSS gateway handled edge traffic."
+status: archived
+superseded_by: "[Envoy Gateway](envoy-gateway.md)"
+---
+
 # Kong API Gateway
 
 > **Archived (RFC-0024, 2026-08-12) — kept deliberately as learning
@@ -41,28 +47,6 @@ Recorded so the migration's reasons survive the migration
 ---
 
 Kong Ingress Controller (KIC) runs in **DB-less mode** — all configuration is declarative via Kubernetes CRDs and Ingress resources, reconciled by Flux.
-
----
-
-## Table of Contents
-
-- [What is an API gateway?](#what-is-an-api-gateway)
-- [Why Kong?](#why-kong)
-- [Architecture](#architecture)
-- [Domain Routing Strategy](#domain-routing-strategy)
-- [Rate Limiting Deep Dive](#rate-limiting-deep-dive)
-- [Edge Resilience](#edge-resilience)
-- [Plugin Ecosystem](#plugin-ecosystem)
-- [Observability](#observability)
-- [Components](#components)
-- [Local Access](#local-access)
-- [TLS / cert-manager](#tls--cert-manager)
-- [Routing Rules](#routing-rules)
-- [Flux Dependency Chain](#flux-dependency-chain)
-- [Verification Runbook](#verification-runbook)
-- [Troubleshooting](#troubleshooting)
-- [Design Decisions](#design-decisions)
-- [Future Roadmap](#future-roadmap)
 
 ---
 
@@ -204,7 +188,7 @@ flowchart TD
 
 Every request flows through Kong's plugin pipeline. Plugins execute in a defined order based on priority:
 
-```
+```text
 Request → CORS → correlation-id → Prometheus → Rate Limiting (per-route) → Upstream
        → (response) security-headers → Client
 ```
@@ -387,7 +371,7 @@ config:
 
 When rate limiting is active, Kong returns standard headers:
 
-```
+```text
 RateLimit-Limit: 5
 RateLimit-Remaining: 3
 RateLimit-Reset: 3
@@ -446,7 +430,7 @@ Our limits are designed for a homelab/learning platform:
 
 For production, calibrate based on actual traffic patterns:
 
-```
+```text
 Expected Peak QPS × Safety Multiplier (2-3x) = second limit
 second limit × 60 × 0.6 = minute limit (assume 60% sustained)
 minute limit × 60 × 0.5 = hour limit (assume 50% sustained)
@@ -772,7 +756,7 @@ Adding any `internal` audience to a gateway Ingress is a safety/privacy regressi
 
 Kong reconciles in the **infra wave**, independent of app rollout:
 
-```
+```text
 controllers-local (namespaces + operators — cert-manager, OpenBAO/ESO, CNPG, …)
   → secrets-local (./configs/secrets — bootstrap Job + ClusterSecretStore)
   → cert-manager-local (ClusterIssuers + kong-proxy-tls Certificate → Secret)
@@ -951,7 +935,7 @@ curl -s -X OPTIONS https://gateway.duynh.me/product/v1/public/products \
 
 **Expected**:
 
-```
+```text
 access-control-allow-origin: https://local.duynh.me
 access-control-allow-credentials: true
 access-control-allow-headers: Content-Type,Authorization,X-Request-ID

@@ -1,3 +1,18 @@
+---
+type: adr
+summary: "The target PostgreSQL contract routes applications through poolers and migrations directly to the primary with full TLS verification."
+status: accepted
+decision_date: "2026-10-15"
+owners: "`platform`"
+deciders: "`owner (duynhlab)`"
+scope: "Every connection to the CNPG clusters `platform-db` and `product-db`"
+affected_components: "domain ResourceSets and workers (`PGAPPNAME`, endpoints, sslmode), CNPG Pooler `platform-db-pooler-rw`, PgDog `pgdog-product`, certificates (RFC-0020), OpenBAO/ESO credential delivery, local-stack"
+related_rfc: "[RFC-0029](../../rfc/RFC-0029/)"
+related_research: "[research.md](../../rfc/RFC-0029/research.md)"
+implementation_tracking: "[#1283](https://github.com/duynhlab/homelab/issues/1283) (issue type `ADR`; #1269 and #1280 hold the RFC-0029 refactor and close history)"
+adoption: "Partial: `application_name` and PgDog primary-only (2026-10-16); `verify-full` on every application, migration and pooler hop (2026-10-18); automatic rotation of all ten runtime passwords (2026-10-19). Remaining obligations and their current state: [#1283](https://github.com/duynhlab/homelab/issues/1283). The replica and CDC tasks (#1304, #1305) are closed; their evidence remains on those issues"
+---
+
 # ADR-089: Define the PostgreSQL Access Contract Between Applications and the Platform
 
 > **Decision summary:** We will give every PostgreSQL consumer one contract:
@@ -10,21 +25,6 @@
 > reload work, a per-version pooler compatibility matrix and turning off
 > PgDog's automatic read split, in exchange for connections that are
 > encrypted, attributable and predictable in their consistency.
-
-| Attribute | Value |
-|-----------|-------|
-| **Status** | Accepted |
-| **Decision date** | 2026-10-15 |
-| **Owners** | `platform` |
-| **Deciders** | `owner (duynhlab)` |
-| **Scope** | Every connection to the CNPG clusters `platform-db` and `product-db` |
-| **Affected components** | domain ResourceSets and workers (`PGAPPNAME`, endpoints, sslmode), CNPG Pooler `platform-db-pooler-rw`, PgDog `pgdog-product`, certificates (RFC-0020), OpenBAO/ESO credential delivery, local-stack |
-| **Related RFC** | [RFC-0029](../../rfc/RFC-0029/) |
-| **Related research** | [research.md](../../rfc/RFC-0029/research.md) |
-| **Supersedes** | — |
-| **Superseded by** | — |
-| **Implementation tracking** | [#1283](https://github.com/duynhlab/homelab/issues/1283) (issue type `ADR`; #1269 and #1280 hold the RFC-0029 refactor and close history) |
-| **Adoption** | Partial: `application_name` and PgDog primary-only (2026-10-16); `verify-full` on every application, migration and pooler hop (2026-10-18); automatic rotation of all ten runtime passwords (2026-10-19). Remaining obligations and their current state: [#1283](https://github.com/duynhlab/homelab/issues/1283). The replica and CDC tasks (#1304, #1305) are closed; their evidence remains on those issues |
 
 ## Context
 

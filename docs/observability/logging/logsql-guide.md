@@ -1,4 +1,8 @@
-# LogsQL Guide — streams, filters, and pipes on this platform
+---
+summary: "Streams, filters, and pipes on this platform."
+---
+
+# LogsQL Guide
 
 How to query VictoriaLogs correctly here: which **stream** to address (the two
 ingest paths create different stream fields — the #1 cause of "zero results"),

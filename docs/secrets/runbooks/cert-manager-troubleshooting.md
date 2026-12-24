@@ -1,4 +1,8 @@
-# cert-manager and trust-manager Troubleshooting
+---
+summary: "Diagnostic steps isolate reconciliation failures in certificates, issuers, DNS-01 orders and trust bundles."
+---
+
+# Troubleshoot cert-manager and trust-manager
 
 Use this when a `Certificate`, `ClusterIssuer`, DNS-01 `Order`, or the
 trust-manager `homelab-ca-bundle` is not reconciling. Architecture, HelmRelease

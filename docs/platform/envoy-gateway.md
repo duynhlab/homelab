@@ -1,3 +1,7 @@
+---
+summary: "Envoy Gateway translates Gateway API routes and policies into proxy configuration."
+---
+
 # Envoy Gateway
 
 The platform edge: a Gateway API control plane that compiles declarative routing

@@ -1,11 +1,12 @@
-# FulfillmentStartOutboxStalled
+---
+type: runbook
+severity: critical
+category: availability / correctness
+manifest: "[`rfc0021-write-migration.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/rfc0021-write-migration.yaml)"
+metrics: "`order_fulfillment_start_outbox_oldest_age_seconds`"
+---
 
-| | |
-|---|---|
-| **Severity** | critical |
-| **Category** | availability / correctness |
-| **Manifest** | [`rfc0021-write-migration.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/rfc0021-write-migration.yaml) |
-| **Metrics** | `order_fulfillment_start_outbox_oldest_age_seconds` |
+# FulfillmentStartOutboxStalled
 
 ## Meaning
 The oldest PENDING row in `fulfillment_start_requests` has been waiting over

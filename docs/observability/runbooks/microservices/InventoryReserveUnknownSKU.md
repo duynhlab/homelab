@@ -1,23 +1,30 @@
+---
+type: runbook
+severity: critical
+signal: "`increase(inventory_reservation_total{outcome=\"unknown_sku\"}[10m]) > 0`"
+---
+
 # InventoryReserveUnknownSKU
 
-| | |
-|---|---|
-| **Severity** | critical |
-| **Signal** | `increase(inventory_reservation_total{outcome="unknown_sku"}[10m]) > 0` |
-| **Meaning** | A saga tried to reserve a SKU that has **no balance row in any warehouse** — a data gap on the money path, never customer demand |
+## Meaning
 
-## Why this pages
+The alert fires immediately on any increase in `unknown_sku` reservation
+outcomes over the last 10 minutes.
+
+A saga tried to reserve a SKU that has **no balance row in any warehouse**.
+This is a data gap on the money path, never customer demand.
 
 Checkout fails closed on unknown SKUs at session create **and** confirm
 (`CheckoutAvailabilityUnknownSKU` covers that layer), so a reservation can
 only hit this if the balance row disappeared **between** confirm's
 availability check and the saga's `Reserve` — a seeding gap, a bad DELETE, or
-a race with warehouse maintenance. The order fails with reason `UNKNOWN_SKU`
+a race with warehouse maintenance.
+
+## Impact
+
+The order fails with reason `UNKNOWN_SKU`
 (payment voided, nothing reserved, no release needed), so no money or stock
 is wrong — but a purchasable product just refused a real customer.
-
-Count-once semantics: any increase is a distinct reservation attempt; no
-threshold above zero would be honest.
 
 ## Diagnosis
 
@@ -36,6 +43,11 @@ threshold above zero would be honest.
   RFC-0021 P4 contraction removed the backfill path.
 - The failed order does NOT self-heal (terminal). The shopper can re-order
   once the balance exists.
+
+## Escalation
+
+Each increase represents a distinct reservation attempt. Even one pages
+at critical severity, so a threshold above zero would hide a failed order.
 
 ## Related
 

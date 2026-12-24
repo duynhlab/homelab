@@ -1,3 +1,19 @@
+---
+type: adr
+summary: "The telemetry changes ship in one coordinated release starting with shared instrumentation and resource identity."
+status: accepted
+decision_date: "2026-09-17"
+owners: "`duynhne`"
+deciders: "`duynhne`"
+scope: "How the fleet moves from the deployed telemetry shape to the RFC-0031 contract, and how it stays on one contract afterwards"
+affected_components: "`duynhlab/pkg` release process; `duynhlab/gha-workflows` shared lint job; every service repository; ClickHouse and Grafana consumers; `local-stack` and Kind end-to-end gates"
+related_rfc: "[RFC-0031](../../rfc/RFC-0031/)"
+related_research: "[research.md](../../rfc/RFC-0031/research.md)"
+implementation_tracking: "RFC-0031 delivery plan Phases 1–4, checkpoints and final release gate"
+adoption: complete
+adoption_note: "one release train (2026-09-24), no migration mechanism; the fleet lint policy runs blocking on all ten services (2026-09-25) with the version floor encoded (`gomodguard_v2`, gha-workflows #126) and the floor rule written into pkg's release procedure"
+---
+
 # ADR-072: Cut the Fleet Over in One Release with No Migration Mechanism
 
 > **Decision summary:** We will adopt the RFC-0031 telemetry contract as one
@@ -7,21 +23,6 @@
 > keeps every service within one minor version of the shared package thereafter.
 > We accept that a partial rollout is a failed rollout in exchange for never
 > operating two telemetry contracts at once.
-
-| Attribute | Value |
-|-----------|-------|
-| **Status** | Accepted |
-| **Decision date** | 2026-09-17 |
-| **Owners** | `duynhne` |
-| **Deciders** | `duynhne` |
-| **Scope** | How the fleet moves from the deployed telemetry shape to the RFC-0031 contract, and how it stays on one contract afterwards |
-| **Affected components** | `duynhlab/pkg` release process; `duynhlab/gha-workflows` shared lint job; every service repository; ClickHouse and Grafana consumers; `local-stack` and Kind end-to-end gates |
-| **Related RFC** | [RFC-0031](../../rfc/RFC-0031/) |
-| **Related research** | [research.md](../../rfc/RFC-0031/research.md) |
-| **Supersedes** | — |
-| **Superseded by** | — |
-| **Implementation tracking** | RFC-0031 delivery plan Phases 1–4, checkpoints and final release gate |
-| **Adoption** | Complete — one release train (2026-09-24), no migration mechanism; the fleet lint policy runs **blocking** on all ten services (2026-09-25) with the version floor encoded (`gomodguard_v2`, gha-workflows #126) and the floor rule written into pkg's release procedure |
 
 ## Context
 

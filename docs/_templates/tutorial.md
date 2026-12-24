@@ -1,3 +1,16 @@
+---
+type: template
+page_type: tutorial
+audience: "{Foundation / Practitioner / Operator}"
+prerequisites: "{Pages read first; tools; access}"
+environment: "{Kind / local-stack / both; the `make` target that brings it up}"
+time: "{Minutes, measured on a run}"
+deployment_status: "{Deployed / Planned — owning Accepted record}"
+evidence_context: "{Repository SHA and date of the run that produced the outputs below}"
+this_page_owns: "{The one result this tutorial produces}"
+not_this_page: "{The page that owns the mechanism, the reference, or the runbook}"
+---
+
 <!--
 Tutorial template (ADR-083 contract: "Can you help me achieve a first success?").
 Copy the file, replace every {placeholder}, and delete all author comments and
@@ -18,19 +31,6 @@ matters on this platform. No "This tutorial covers".
 -->
 
 {What you will have built or observed, and the operational question it answers.}
-
-| Quick facts | |
-|---|---|
-| **Page type** | Tutorial |
-| **Audience** | {Foundation / Practitioner / Operator} |
-| **Prerequisites** | {Pages read first; tools; access} |
-| **Environment** | {Kind / local-stack / both; the `make` target that brings it up} |
-| **Time** | {Minutes, measured on a run} |
-| **Deployment status** | {Deployed / Planned — owning Accepted record} |
-| **Evidence context** | {Repository SHA and date of the run that produced the outputs below} |
-| **This page owns** | {The one result this tutorial produces} |
-| **Not this page** | {The page that owns the mechanism, the reference, or the runbook} |
-| **Next page** | {Title of the page to read after this one} |
 
 ## What you will do
 

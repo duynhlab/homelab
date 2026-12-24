@@ -1,14 +1,15 @@
-# PolicyReporterDown
+---
+type: runbook
+severity: warning
+category: observability
+source: "`.../prometheusrules/observability/policy-reporter-alerts.yaml`"
+metrics: "`up{job=~\".*policy-reporter.*\"} == 0`"
+status: active
+dashboard: "Security → Kyverno / Policy Reporter"
+local_stack: not present
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | observability |
-| **Source** | `.../prometheusrules/observability/policy-reporter-alerts.yaml` |
-| **Metrics** | `up{job=~".*policy-reporter.*"} == 0` |
-| **Status** | active |
-| **Dashboard** | Security → Kyverno / Policy Reporter |
-| **Local-stack** | not present |
+# PolicyReporterDown
 
 ## Meaning
 

@@ -1,15 +1,16 @@
-# PgDogCheckoutTimeouts
+---
+type: runbook
+severity: warning
+category: database
+source: "`kubernetes/infra/configs/observability/metrics/prometheusrules/pooler/pgdog-alerts.yaml`"
+metrics: "`pgdog_total_checkout_timeouts`, `pgdog_cl_waiting`"
+status: active
+validation: "`live-signal` (Kind 2026-10-22: series present with the labels the expr uses; rule healthy, inactive through a PgDog roll)"
+dashboard: "Databases → PGDog"
+local_stack: "not present locally (no PgDog in local-stack)"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | database |
-| **Source** | `kubernetes/infra/configs/observability/metrics/prometheusrules/pooler/pgdog-alerts.yaml` |
-| **Metrics** | `pgdog_total_checkout_timeouts`, `pgdog_cl_waiting` |
-| **Status** | active |
-| **Validation** | `live-signal` (Kind 2026-10-22: series present with the labels the expr uses; rule healthy, inactive through a PgDog roll) |
-| **Dashboard** | Databases → PGDog |
-| **Local-stack** | not present locally (no PgDog in local-stack) |
+# PgDogCheckoutTimeouts
 
 ## Meaning
 
@@ -33,7 +34,7 @@ max by (database) (pgdog_cl_waiting{namespace="product"})
 ### kubectl / logs
 
 ```bash
-DB=<database label>
+DB="${DB:?set DB to the alert database label}"
 kubectl -n product get pods -l app.kubernetes.io/name=pgdog
 kubectl -n product logs deploy/pgdog-product -c pgdog --since=15m | grep -E "WARN|ERROR" | grep "$DB" | tail -20
 ```

@@ -1,3 +1,7 @@
+---
+summary: "Grafana queries metrics stored in VMSingle through the VictoriaMetrics plugin."
+---
+
 # Grafana metrics datasource: VictoriaMetrics plugin
 
 ## Context

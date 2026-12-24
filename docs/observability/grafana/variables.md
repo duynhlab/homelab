@@ -1,4 +1,8 @@
-# Grafana Dashboard Variables & Regex Patterns
+---
+summary: "Grafana variable settings and regular expressions control dashboard filtering."
+---
+
+# Grafana dashboard variables and regex patterns
 
 ## Quick Summary
 
@@ -221,7 +225,7 @@ sum(rate(http_server_request_duration_seconds_count{app=~"$app"}[$rate]))
 
 Variables have dependencies (cascading filters):
 
-```
+```text
 $DS_PROMETHEUS (independent)
     ↓
 $namespace (independent)

@@ -1,20 +1,21 @@
-# TemporalTaskQueueBacklogGrowing
+---
+type: runbook
+severity: warning
+category: platform
+source: "`kubernetes/infra/configs/temporal/prometheusrule.yaml`"
+metrics: "`approximate_backlog_count` — **Temporal server** gauge (matching service), scraped through the chart's ServiceMonitors"
+status: active
+dashboard: "Temporal → Server (panel \"Task-queue backlog (server view)\")"
+local_stack: "present — the compose twin scrapes the server too, but nothing scales there"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | platform |
-| **Source** | `kubernetes/infra/configs/temporal/prometheusrule.yaml` |
-| **Metrics** | `approximate_backlog_count` — **Temporal server** gauge (matching service), scraped through the chart's ServiceMonitors |
-| **Status** | active |
-| **Dashboard** | Temporal → Server (panel "Task-queue backlog (server view)") |
-| **Local-stack** | present — the compose twin scrapes the server too, but nothing scales there |
+# TemporalTaskQueueBacklogGrowing
 
 ## Meaning
 
-`sum by (taskqueue, task_type, worker_version) (approximate_backlog_count) > 10`
-for 10 minutes — more than ten tasks of one kind have been waiting in one queue,
-on one worker version, for ten minutes. The label is the server's `taskqueue`
+`sum by (taskqueue, task_type, worker_version) (approximate_backlog_count{job=~".*temporal.*"}) > 10`
+for 10 minutes — the backlog stays above ten tasks for one queue, task
+kind and worker version. Individual tasks may turn over. The label is the server's `taskqueue`
 (no underscore in the name, underscores in the value: `order_fulfillment`), which
 is *not* the SDK's `task_queue` label used by the schedule-to-start rule.
 
@@ -63,8 +64,8 @@ firing late, which is tolerable for far longer.
 ### PromQL
 
 ```promql
-# The alert expr
-sum by (taskqueue, task_type, worker_version) (approximate_backlog_count{job=~".*temporal.*"})
+# Alert expr
+sum by (taskqueue, task_type, worker_version) (approximate_backlog_count{job=~".*temporal.*"}) > 10
 
 # How old is the oldest waiting task (max, not sum — it is an age, not a count)
 max by (taskqueue, task_type, worker_version) (approximate_backlog_age_seconds{job=~".*temporal.*"})
@@ -98,7 +99,7 @@ rate(keda_scaler_detail_errors_total{scaler="temporalScaler"}[5m])
 ### kubectl / logs
 
 ```bash
-Q=<taskqueue from the alert, e.g. order_fulfillment>
+Q="${Q:?set Q to the alert taskqueue label, e.g. order_fulfillment}"
 NS=order                                 # checkout for the checkout queue
 
 # Which versions exist, which is Current, which is draining

@@ -1,3 +1,7 @@
+---
+summary: "The archive preserves the earlier microservices dashboard layout for historical reference."
+---
+
 # Historical microservices dashboard reference
 
 > **Historical reference, archived 2026-10-23.** The content below describes the
@@ -15,21 +19,7 @@ Original title: **Grafana Dashboard Guide**.
 
 ---
 
-## Table of Contents
-
-1. [Overview](#overview)
-2. [Row 1: Overview & Key Metrics](#row-1-overview--key-metrics) (10 panels)
-3. [Row 2: Traffic & Requests](#row-2-traffic--requests) (4 panels)
-4. [Row 3: Errors & Performance](#row-3-errors--performance) (7 panels)
-5. [Row 4: Go Runtime & HTTP I/O](#row-4-go-runtime--memory) (5 panels)
-6. [Row 5: Resources & Infrastructure — 🗑 REMOVED](#row-5-resources--infrastructure---removed-rfc-0017-w3) (historical)
-7. [Rows 6–8: gRPC East-West + Database](#rows-68-grpc-east-west--database-client)
-7. [Common Patterns](#common-patterns)
-8. [Quick Reference](#quick-reference)
-
----
-
-## Overview
+## Legacy dashboard layout
 
 ### Dashboard Architecture
 

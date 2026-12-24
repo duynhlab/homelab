@@ -1,14 +1,15 @@
-# VMConcurrentInsertsHitTheLimit
+---
+type: runbook
+severity: warning
+category: observability
+source: "`.../prometheusrules/victoriametrics/health-alerts.yaml`"
+metrics: "`vm_concurrent_insert_limit_reached_total`"
+status: active
+dashboard: "VictoriaMetrics → Health"
+local_stack: present
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | observability |
-| **Source** | `.../prometheusrules/victoriametrics/health-alerts.yaml` |
-| **Metrics** | `vm_concurrent_insert_limit_reached_total` |
-| **Status** | active |
-| **Dashboard** | VictoriaMetrics → Health |
-| **Local-stack** | present |
+# VMConcurrentInsertsHitTheLimit
 
 ## Meaning
 

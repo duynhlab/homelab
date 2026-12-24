@@ -1,3 +1,7 @@
+---
+type: template
+---
+
 # Page templates
 
 Every page in `docs/` serves one dominant reader contract
@@ -20,7 +24,7 @@ lists pages with one line each and follows the hub rules in the skill.
 
 ## What every template shares
 
-- A quick-facts table that states the audience, prerequisites, deployment
+- Frontmatter that states the audience, prerequisites, deployment
   status, evidence context, and the one question the page owns.
 - Observable outcomes instead of "understand" or "learn".
 - A command and its output in separate, language-tagged fences, with the

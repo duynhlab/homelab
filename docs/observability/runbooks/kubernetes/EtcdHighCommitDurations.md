@@ -1,14 +1,16 @@
-# EtcdHighCommitDurations
+---
+type: runbook
+severity: warning
+category: availability
+source: "`.../prometheusrules/kubernetes/controlplane-alerts.yaml`"
+metrics: "`etcd_disk_backend_commit_duration_seconds_bucket`"
+status: inert
+status_note: "on Kind: the metric has 0 series"
+dashboard: "Observability → Kubernetes cluster overview"
+local_stack: not present
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | availability |
-| **Source** | `.../prometheusrules/kubernetes/controlplane-alerts.yaml` |
-| **Metrics** | `etcd_disk_backend_commit_duration_seconds_bucket` |
-| **Status** | 💤 **inert on Kind** — the metric has **0 series** |
-| **Dashboard** | Observability → Kubernetes cluster overview |
-| **Local-stack** | not present |
+# EtcdHighCommitDurations
 
 ## Meaning
 

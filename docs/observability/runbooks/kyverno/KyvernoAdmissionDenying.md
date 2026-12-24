@@ -1,14 +1,15 @@
-# KyvernoAdmissionDenying
+---
+type: runbook
+severity: warning
+category: errors
+source: "[`kyverno/alerts.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/kyverno/alerts.yaml)"
+metrics: "`kyverno_admission_requests_total{request_allowed=\"false\"}`"
+status: active
+dashboard: "GitOps → Kyverno"
+local_stack: "not present — no Kubernetes admission layer in the compose stack"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | errors |
-| **Source** | [`kyverno/alerts.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/kyverno/alerts.yaml) |
-| **Metrics** | `kyverno_admission_requests_total{request_allowed="false"}` |
-| **Status** | active |
-| **Dashboard** | GitOps → Kyverno |
-| **Local-stack** | not present — no Kubernetes admission layer in the compose stack |
+# KyvernoAdmissionDenying
 
 ## Meaning
 

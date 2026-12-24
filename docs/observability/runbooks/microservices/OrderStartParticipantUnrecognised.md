@@ -1,12 +1,13 @@
-# OrderStartParticipantUnrecognised
+---
+type: runbook
+severity: warning
+category: correctness / cutover
+manifest: "[`rfc0021-write-migration.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/rfc0021-write-migration.yaml)"
+metrics: "`order_fulfillment_start_participant_total{participant,source,result}`"
+applies_to: "order **1.13.0+** (RFC-0021 P4 removed the product stock branch). On 1.12.x and earlier the resolver fell back to the process's `ORDER_STOCK_PARTICIPANT` and started the saga anyway — the pre-P4 notes below still apply there"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | correctness / cutover |
-| **Manifest** | [`rfc0021-write-migration.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/rfc0021-write-migration.yaml) |
-| **Metrics** | `order_fulfillment_start_participant_total{participant,source,result}` |
-| **Applies to** | order **1.13.0+** (RFC-0021 P4 removed the product stock branch). On 1.12.x and earlier the resolver fell back to the process's `ORDER_STOCK_PARTICIPANT` and started the saga anyway — the pre-P4 notes below still apply there |
+# OrderStartParticipantUnrecognised
 
 ## Meaning
 A saga start read a `participant` value this build cannot serve, so **no saga was
@@ -29,15 +30,7 @@ otherwise would reserve real stock for an order holding stock elsewhere.
 | `result="refused"` | The participant cannot be served — no saga, and the order's outbox row goes terminal with `PARTICIPANT_UNSERVABLE`. |
 
 ## Impact
-The order stays `pending` and nothing will move it. Its outbox row is what carries
-the refusal, so the paging signal is
-[`FulfillmentStartOutboxFailed`](FulfillmentStartOutboxFailed.md) — work that
-runbook for the remedy. This alert is the earlier, quieter signal and tells you
-*why*.
-
-A rise in `source="absent", result="refused"` at a worker rollout is a different
-story: it means the fleet is serving orders created before the P3 participant
-cutover, which should not exist on a drained fleet.
+The order stays `pending` and nothing will move it.
 
 ## Diagnosis
 ### PromQL
@@ -83,6 +76,18 @@ other value was hand-edited or written by a build predating the `CHECK`.
    SELECT conname FROM pg_constraint
    WHERE conname = 'fulfillment_start_requests_participant_check';
    ```
+
+## Escalation
+
+The order’s outbox row is what carries
+the refusal, so the paging signal is
+[`FulfillmentStartOutboxFailed`](FulfillmentStartOutboxFailed.md) — work that
+runbook for the remedy. This alert is the earlier, quieter signal and tells you
+*why*.
+
+A rise in `source="absent", result="refused"` at a worker rollout is a different
+story: it means the fleet is serving orders created before the P3 participant
+cutover, which should not exist on a drained fleet.
 
 ## Prevention
 Migration `000010` constrains the column to `('product','inventory')` or NULL, so no

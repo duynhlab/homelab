@@ -1,17 +1,23 @@
+---
+type: runbook
+severity: warning
+signal: "`sum(increase(inventory_reservation_total{outcome=\"error\"}[15m])) > 0` (count-once, no debounce)"
+---
+
 # InventoryReservationInfraErrors
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Signal** | `sum(increase(inventory_reservation_total{outcome="error"}[15m])) > 0` (count-once, no debounce) |
-| **Meaning** | The reservation write path is failing for reasons that are **not** a business rejection — infra, storage, or an unhandled state |
+## Meaning
 
-## Why this fires
+The alert fires immediately when the summed 15-minute increase in
+reservation commands with `outcome="error"` exceeds zero.
+
+The reservation write path is failing for reasons that are **not** a business
+rejection — infrastructure, storage, or an unhandled state.
 
 `inventory_reservation_total` splits every reservation command by
 (`operation`, `outcome`). `operation` is `reserve` \| `release` \| `commit`;
-the alert sums across all three, so read the label to see which command is
-failing. Eight of the nine outcome values are expected traffic and are
+the alert sums across all three. Read `operation` on the underlying
+`inventory_reservation_total` series to see which command is failing. Eight of the nine outcome values are expected traffic and are
 excluded from this alert:
 
 | `outcome` | Meaning | Alerted by |
@@ -30,6 +36,8 @@ So `error` is the residual bucket: a DB CHECK violation (the oversell backstop
 tripping), a storage fault, a transaction abort, or an error no domain sentinel
 matched. Because every *known* rejection has its own outcome value, anything
 landing here is always actionable — there is no benign steady state.
+
+## Impact
 
 Stock is the money path: inventory is the only authority for ATP since the
 RFC-0021 P4 contraction, so a failing reservation write fails orders outright.
@@ -60,6 +68,9 @@ RFC-0021 P4 contraction, so a failing reservation write fails orders outright.
   arithmetic exceeded `on_hand` (`SELECT * FROM inventory_reservations WHERE
   sku_id = …` plus the balance row) and fix the release/commit path that
   leaked. The constraint is the last line against overselling.
+
+## Escalation
+
 - **Unhandled transition:** capture the state and open a fix in
   `inventory-service`; the reservation is not left half-applied (every write is
   one transaction).

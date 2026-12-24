@@ -1,4 +1,8 @@
-# Materialized views — incremental `TO` tables, not a Postgres index
+---
+summary: "Incremental `TO` tables, not a Postgres index."
+---
+
+# Materialized views
 
 On this platform a materialized view is an **insert trigger**: each new part
 written to `otel_traces` runs the view's `SELECT` **on that part** and
@@ -13,7 +17,7 @@ appends the result to a **target table**. There is no nightly full refresh.
 
 ---
 
-## Overview
+## Trace lookup by ID
 
 `otel_traces` is sorted `(ServiceName, SpanName, time)`. Grafana still needs
 "open this `TraceId`". A second, small table sorted `(TraceId, Start)` holds

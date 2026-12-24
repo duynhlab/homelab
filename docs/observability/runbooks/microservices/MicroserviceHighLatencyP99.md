@@ -1,13 +1,14 @@
-# MicroserviceHighLatencyP99
+---
+type: runbook
+severity: warning
+category: latency
+source: "`kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/alerts.yaml`"
+metrics: "`http_server_request_duration_seconds_bucket`"
+status: active
+dashboard: "Microservices → the service RED board"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | latency |
-| **Source** | `kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/alerts.yaml` |
-| **Metrics** | `http_server_request_duration_seconds_bucket` |
-| **Status** | active |
-| **Dashboard** | Microservices → the service RED board |
+# MicroserviceHighLatencyP99
 
 ## Meaning
 
@@ -64,7 +65,7 @@ go_memory_used_bytes{app="$APP"} / go_memory_gc_goal_bytes{app="$APP"}
 ### kubectl / logs
 
 ```bash
-APP=<app label>; NS=<namespace label>
+APP="${APP:?set APP to the alert app label}"; NS="${NS:?set NS to the alert namespace label}"
 kubectl -n "$NS" get pods -l app.kubernetes.io/name="$APP"    # one restarted pod = cold-start tail
 kubectl top pod -n "$NS" -l app.kubernetes.io/name="$APP"     # CPU near limit = throttling tail
 ```

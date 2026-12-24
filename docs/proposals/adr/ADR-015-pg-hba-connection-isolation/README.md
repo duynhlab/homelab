@@ -1,13 +1,17 @@
+---
+type: adr
+summary: "PostgreSQL connection rules restrict service logins to their assigned databases through pg_hba."
+status: accepted
+decision_date: "2026-07-08"
+related_rfc: "[RFC-0012](../../rfc/RFC-0012/)"
+---
+
 # ADR-015: Database connection isolation via declarative pg_hba
 
 Close PostgreSQL's default any-role-connects-anywhere behavior on `cnpg-db`
 with declarative `pg_hba` rules in the Cluster spec: one allow line per
 (service role → own database) pair, then a trailing `reject` — and nothing
 else.
-
-| Status | Date | Related RFC |
-|--------|------|-------------|
-| Accepted | 2026-07-08 | [RFC-0012](../../rfc/RFC-0012/) |
 
 > **Don't forget: every decision is a tradeoff.** Record what you gave up, not just
 > what you gained.
@@ -41,7 +45,7 @@ Two mechanics matter for the design:
 
 We will add to `Cluster.spec.postgresql.pg_hba` on `cnpg-db`:
 
-```
+```text
 hostssl payment payment all scram-sha-256
 host    product product all scram-sha-256
 host    cart    cart    all scram-sha-256

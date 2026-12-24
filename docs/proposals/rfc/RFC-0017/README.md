@@ -1,8 +1,13 @@
-# RFC-0017 Platform telemetry standard: per-layer signal ownership + fleet instrumentation
+---
+type: rfc
+summary: "The proposal assigns instrumentation by service layer to close gaps in business metrics and database tracing."
+status: implemented
+scope: platform-wide
+created: "2026-07-14"
+last_updated: "2026-07-16"
+---
 
-| Status | Scope | Created | Last updated |
-|--------|-------|---------|--------------|
-| implemented | platform-wide | 2026-07-14 | 2026-07-16 |
+# RFC-0017: Platform telemetry standard: per-layer signal ownership + fleet instrumentation
 
 > **Don't forget: every decision is a tradeoff.** This RFC deliberately spends
 > effort instrumenting *every* service's data layer and domain — more code and

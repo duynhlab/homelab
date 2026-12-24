@@ -1,12 +1,15 @@
-# RFC-0023 — Research: a basic Backoffice portal and the first `protected` APIs
+---
+type: research
+summary: "The research examines which protected APIs and browser architecture a staff portal needs."
+rfc: RFC-0023
+status: researching
+status_note: "→ gate passed with README"
+scope: platform-wide
+created: "2026-08-10"
+last_updated: "2026-08-10"
+---
 
-| | |
-|---|---|
-| **RFC** | RFC-0023 |
-| **Status** | researching → gate passed with README |
-| **Scope** | platform-wide |
-| **Created** | 2026-08-10 |
-| **Last updated** | 2026-08-10 |
+# RFC-0023 research: A basic Backoffice portal and the first `protected` APIs
 
 > **Plain-language research.** This file is the audit trail for giving the platform its
 > first business-operations interface: a separate Backoffice SPA (React + the TanStack

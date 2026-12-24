@@ -1,3 +1,19 @@
+---
+type: adr
+summary: "The Collector generates request rate, error and duration metrics from spans and sends them to vmagent."
+status: accepted
+decision_date: "2026-08-24 · **amended 2026-09-24** (method dimension, below)"
+owners: "`duynhne`"
+deciders: "`duynhne`"
+scope: "Where RED span metrics are produced, and how they reach VictoriaMetrics"
+affected_components: "OTel Collector, Tempo (chart install), vmagent, VictoriaMetrics, SLO/Apdex rules"
+related_rfc: "[RFC-0027](../../rfc/RFC-0027/)"
+related_research: "[research.md](../../rfc/RFC-0027/research.md)"
+implementation_tracking: "#878 (landed ahead of the RFC gate — see History)"
+adoption: complete
+adoption_note: "series verified on Kind 2026-08-24 (counts track traffic; 421 `spanmetrics_calls_total` / 5473 duration buckets on a seeded run), collector 0 restarts, and the consumer obligation is met: the Microservices — RED Span Metrics board reads them cluster-side, and gate row K5.5 asserts the leg. No *alert* reads them yet — recorded below, not blocking"
+---
+
 # ADR-057: Derive RED span metrics in the collector, not inside a trace backend
 
 > **Decision summary:** We will derive RED span metrics with the OpenTelemetry
@@ -6,21 +22,6 @@
 > trace backend makes that backend unremovable. We accept one more component in
 > the collector — and a producer that is redundant if Tempo is ultimately kept —
 > in exchange for decoupling the metric from the store.
-
-| Attribute | Value |
-|-----------|-------|
-| **Status** | Accepted |
-| **Decision date** | 2026-08-24 · **amended 2026-09-24** (method dimension, below) |
-| **Owners** | `duynhne` |
-| **Deciders** | `duynhne` |
-| **Scope** | Where RED span metrics are produced, and how they reach VictoriaMetrics |
-| **Affected components** | OTel Collector, Tempo (chart install), vmagent, VictoriaMetrics, SLO/Apdex rules |
-| **Related RFC** | [RFC-0027](../../rfc/RFC-0027/) |
-| **Related research** | [research.md](../../rfc/RFC-0027/research.md) |
-| **Supersedes** | — |
-| **Superseded by** | — |
-| **Implementation tracking** | #878 (landed ahead of the RFC gate — see History) |
-| **Adoption** | **Complete** — series verified on Kind 2026-08-24 (counts track traffic; 421 `spanmetrics_calls_total` / 5473 duration buckets on a seeded run), collector 0 restarts, and the consumer obligation is met: the **Microservices — RED Span Metrics** board reads them cluster-side, and gate row **K5.5** asserts the leg. No *alert* reads them yet — recorded below, not blocking |
 
 ## Context
 

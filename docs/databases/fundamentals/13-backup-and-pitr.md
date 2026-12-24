@@ -1,21 +1,23 @@
-# Backup and PITR — how the engine restores to a point in time
+---
+type: chapter
+summary: "How the engine restores to a point in time."
+audience: operator
+audience_note: recovery mechanics under the deployed backup stack
+prerequisites: "[WAL and checkpoints](04-wal-and-checkpoints.md); [Replication and slots](12-replication-and-slots.md); glossary terms WAL, LSN, checkpoint, timeline"
+deployment_status: deployed
+deployment_status_note: "Barman Cloud plugin archiving all three clusters to RustFS; restore drills recorded in [reliability targets](../reliability-targets.md)"
+platform_scope: "Clusters `product-db`, `platform-db`, `product-db-replica`; object stores `*-backup-store`"
+evidence_context: "Live Kind cluster `kind-homelab`, 2026-10-01 02:43 UTC, PostgreSQL 18.1 — read-only lab below; other rows are labelled by evidence class"
+this_page_owns: "Engine restore mechanics: backup label, the `restore_command` loop, recovery targets, consistency, and timelines"
+not_this_page: "Backup schedules and retention — [Backup policy](../backup-policy.md); the DR plan and PITR procedure — [Disaster recovery](../disaster-recovery.md) and the [backup-restore runbook](../runbooks/backup-restore.md)"
+---
+
+# Backup and PITR
 
 A base backup taken while the database is running is internally inconsistent —
 and that is fine, because recovery does not trust the data files. This chapter
 explains the engine mechanics that turn an inconsistent copy plus archived WAL
 into any past moment you name, and what a timeline is protecting you from.
-
-| Quick facts | |
-|---|---|
-| **Page type** | Explanation-first learning chapter |
-| **Audience** | Operator — recovery mechanics under the deployed backup stack |
-| **Prerequisites** | [WAL and checkpoints](04-wal-and-checkpoints.md); [Replication and slots](12-replication-and-slots.md); glossary terms WAL, LSN, checkpoint, timeline |
-| **Deployment status** | Deployed — Barman Cloud plugin archiving all three clusters to RustFS; restore drills recorded in [reliability targets](../reliability-targets.md) |
-| **Platform scope** | Clusters `product-db`, `platform-db`, `product-db-replica`; object stores `*-backup-store` |
-| **Evidence context** | Live Kind cluster `kind-homelab`, 2026-10-01 02:43 UTC, PostgreSQL 18.1 — read-only lab below; other rows are labelled by evidence class |
-| **This page owns** | Engine restore mechanics: backup label, the `restore_command` loop, recovery targets, consistency, and timelines |
-| **Not this page** | Backup schedules and retention — [Backup policy](../backup-policy.md); the DR plan and PITR procedure — [Disaster recovery](../disaster-recovery.md) and the [backup-restore runbook](../runbooks/backup-restore.md) |
-| **Previous / next** | [Replication and slots](12-replication-and-slots.md) / [Monitoring and capacity](14-monitoring-and-capacity.md) |
 
 ## Questions this chapter answers
 

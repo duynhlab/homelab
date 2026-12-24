@@ -1,3 +1,21 @@
+---
+type: adr
+summary: "The platform chose Envoy Gateway to replace Kong as its sole edge gateway."
+status: accepted
+decision_date: "2026-08-11"
+owners: "`duynhne`"
+deciders: "`duynhne`"
+scope: "Which product is the platform edge, and in which config dialect it is driven. Rate-limit semantics and the local E2E gate are split out (see Related ADR)."
+affected_components: "`kubernetes/infra/controllers/kong/` → Envoy Gateway HelmReleases, `kubernetes/infra/configs/kong/` → Gateway API + EG policy CRs, 31 Ingresses → HTTPRoutes, 11 NetworkPolicies, Kong monitoring (alerts, recording rules, dashboard, OTTL filter), ESO `auth-issuer-jwt`, Kyverno `kong-openbao` exception, `docs/platform/`"
+related_rfc: "[RFC-0024](../../rfc/RFC-0024/)"
+related_research: "[research.md](../../rfc/RFC-0024/research.md)"
+related_adr: "[ADR-041](../ADR-041-keycloak-platform-idp/) (adopt Keycloak as platform IdP — the realm this edge trusts, per RFC-0022), [ADR-045](../ADR-045-local-first-edge-rate-limiting/) (edge rate limiting), [ADR-046](../ADR-046-e2e-gate-kind-fallback/) (local E2E gate), [ADR-003](../ADR-003-jwt-validation-in-services-not-kong/) / [ADR-006](../ADR-006-rs256-jwt-kong-edge-auth/) (the Kong-era decisions this record re-homes)"
+supersedes: "[ADR-006](../ADR-006-rs256-jwt-kong-edge-auth/) (vehicle only — the edge-coarse/service-authoritative split is preserved)"
+implementation_tracking: "RFC-0024 program — P2/P4/P5 trains"
+adoption: complete
+adoption_note: "Envoy Gateway is the only edge and the Kind gate passed 2026-08-25: K4.1 plain HTTP redirects, K4.2 TLS is `homelab-ca`, K4.3 routing is by Host header, K4.8 the realm fence holds"
+---
+
 # ADR-044: Make Envoy Gateway the platform edge on the Gateway API
 
 > **Decision summary:** We will replace Kong OSS 3.9 with **Envoy Gateway** as the
@@ -10,22 +28,6 @@
 > integration built exactly once. **ADR-006's principle survives, re-homed:** the edge
 > does coarse checks; services (`pkg/authmw`) remain the authoritative fail-closed
 > verifier.
-
-| Attribute | Value |
-|-----------|-------|
-| **Status** | Accepted |
-| **Decision date** | 2026-08-11 |
-| **Owners** | `duynhne` |
-| **Deciders** | `duynhne` |
-| **Scope** | Which product is the platform edge, and in which config dialect it is driven. Rate-limit semantics and the local E2E gate are split out (see Related ADR). |
-| **Affected components** | `kubernetes/infra/controllers/kong/` → Envoy Gateway HelmReleases, `kubernetes/infra/configs/kong/` → Gateway API + EG policy CRs, 31 Ingresses → HTTPRoutes, 11 NetworkPolicies, Kong monitoring (alerts, recording rules, dashboard, OTTL filter), ESO `auth-issuer-jwt`, Kyverno `kong-openbao` exception, `docs/platform/` |
-| **Related RFC** | [RFC-0024](../../rfc/RFC-0024/) |
-| **Related research** | [research.md](../../rfc/RFC-0024/research.md) |
-| **Related ADR** | [ADR-041](../ADR-041-keycloak-platform-idp/) (adopt Keycloak as platform IdP — the realm this edge trusts, per RFC-0022), [ADR-045](../ADR-045-local-first-edge-rate-limiting/) (edge rate limiting), [ADR-046](../ADR-046-e2e-gate-kind-fallback/) (local E2E gate), [ADR-003](../ADR-003-jwt-validation-in-services-not-kong/) / [ADR-006](../ADR-006-rs256-jwt-kong-edge-auth/) (the Kong-era decisions this record re-homes) |
-| **Supersedes** | [ADR-006](../ADR-006-rs256-jwt-kong-edge-auth/) (vehicle only — the edge-coarse/service-authoritative split is preserved) |
-| **Superseded by** | — |
-| **Implementation tracking** | RFC-0024 program — P2/P4/P5 trains |
-| **Adoption** | **Complete** — Envoy Gateway is the only edge and the Kind gate passed 2026-08-25: K4.1 plain HTTP redirects, K4.2 TLS is `homelab-ca`, K4.3 routing is by Host header, K4.8 the realm fence holds |
 
 ## Context
 

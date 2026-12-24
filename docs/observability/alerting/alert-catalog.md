@@ -1,4 +1,8 @@
-# Alert Catalog
+---
+summary: "The catalog inventories deployed alert rules and identifies their configuration sources."
+---
+
+# Alert catalog
 
 Complete reference of every alerting rule deployed on the platform — what it is, what
 fires it, and **why it matters** (the production impact). For the alerting *strategy* and

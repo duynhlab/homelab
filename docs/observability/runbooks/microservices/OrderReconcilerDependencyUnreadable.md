@@ -1,11 +1,12 @@
-# OrderReconcilerDependencyUnreadable
+---
+type: runbook
+severity: warning
+category: availability
+manifest: "[`rfc0021-write-migration.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/rfc0021-write-migration.yaml)"
+metrics: "`order_reconciler_repairs_total{action=\"unreadable\"}`"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | availability |
-| **Manifest** | [`rfc0021-write-migration.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/rfc0021-write-migration.yaml) |
-| **Metrics** | `order_reconciler_repairs_total{action="unreadable"}` |
+# OrderReconcilerDependencyUnreadable
 
 ## Meaning
 The reconciler has been unable to determine an order's state for 20m — either

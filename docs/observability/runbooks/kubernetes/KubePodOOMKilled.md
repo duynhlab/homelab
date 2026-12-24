@@ -1,20 +1,21 @@
-# KubePodOOMKilled
+---
+type: runbook
+severity: critical
+category: resources
+source: "`kubernetes/infra/configs/observability/metrics/prometheusrules/kubernetes/pod-resources-alerts.yaml`"
+metrics: "`kube_pod_container_status_last_terminated_reason` (kube-state-metrics)"
+status: active
+dashboard: "Observability → Kubernetes cluster overview"
+local_stack: "not present — no Kubernetes in the compose stack"
+---
 
-| | |
-|---|---|
-| **Severity** | critical |
-| **Category** | resources |
-| **Source** | `kubernetes/infra/configs/observability/metrics/prometheusrules/kubernetes/pod-resources-alerts.yaml` |
-| **Metrics** | `kube_pod_container_status_last_terminated_reason` (kube-state-metrics) |
-| **Status** | active |
-| **Dashboard** | Observability → Kubernetes cluster overview |
-| **Local-stack** | not present — no Kubernetes in the compose stack |
+# KubePodOOMKilled
 
 ## Meaning
 
-A container is terminated with OOMKilled reason (fires immediately, `for: 0m`,
-on any OOMKill seen in the last 15 minutes). The kernel killed the container
-because its working set hit the memory limit — in-flight work died with it.
+The alert fires immediately (`for: 0m`) when the 15-minute `increase()` of
+the container’s OOMKilled last-termination series exceeds zero. Check whether
+the kernel killed the container at its memory limit and interrupted in-flight work.
 
 ## Impact
 
@@ -43,7 +44,11 @@ kubectl logs -n $NAMESPACE $POD -c $CONTAINER --previous --tail=200
 
 ```promql
 # Alert expr
-increase(kube_pod_container_status_last_terminated_reason{reason="OOMKilled"}[15m]) > 0
+label_replace(label_replace(label_replace(
+  increase(kube_pod_container_status_last_terminated_reason{reason="OOMKilled"}[15m]) > 0,
+"namespace", "$1", "exported_namespace", "(.+)"),
+"pod", "$1", "exported_pod", "(.+)"),
+"container", "$1", "exported_container", "(.+)")
 
 # Check memory trajectory before OOM
 container_memory_working_set_bytes{namespace="$NAMESPACE", pod=~"$POD.*"}

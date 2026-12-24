@@ -1,3 +1,21 @@
+---
+type: adr
+summary: "Each documentation page follows one primary reader need that determines its structure."
+status: accepted
+status_note: "ADR-090 supersedes the \"no second documentation skill\" clause only"
+decision_date: "2026-10-01"
+owners: "`duynhne`"
+deciders: "`duynhne`"
+scope: "Content contracts, review authority, learning routes, and executable-example policy for Homelab documentation"
+affected_components: "Planned Documentation Steward, `docs/_templates/`, `platform-engineer` skill, docs CI, `docs/observability/` pilot"
+related_rfc: "[RFC-0033](../../rfc/RFC-0033/)"
+related_research: "[research.md](../../rfc/RFC-0033/research.md)"
+superseded_by: "[ADR-090](../ADR-090-homelab-docs-skill/)"
+implementation_tracking: "[#1501](https://github.com/duynhlab/homelab/issues/1501) — current obligations, blockers, and gate evidence"
+adoption: partial
+adoption_note: "the four templates exist under `docs/_templates/`; navigation and example-safety checks run in `scripts/docs-check.sh` (links, inbound links, Mermaid); the example-policy marker is documented, not enforced; the observability pilot has not started"
+---
+
 # ADR-083: Govern Platform Documentation through a Documentation Steward
 
 > **Decision summary:** We will treat `docs/` as an executable learning and
@@ -11,21 +29,6 @@
 > [ADR-090](../ADR-090-homelab-docs-skill/): the docs procedure lives in the
 > `homelab-docs` skill. The reader contracts, the review split, and the
 > example policy below are unchanged and still in force. See § Amendments.
-
-| Attribute | Value |
-|-----------|-------|
-| **Status** | Accepted |
-| **Decision date** | 2026-10-01 |
-| **Owners** | `duynhne` |
-| **Deciders** | `duynhne` |
-| **Scope** | Content contracts, review authority, learning routes, and executable-example policy for Homelab documentation |
-| **Affected components** | Planned Documentation Steward, `docs/_templates/`, `platform-engineer` skill, docs CI, `docs/observability/` pilot |
-| **Related RFC** | [RFC-0033](../../rfc/RFC-0033/) |
-| **Related research** | [research.md](../../rfc/RFC-0033/research.md) |
-| **Supersedes** | — |
-| **Superseded by** | [ADR-090](../ADR-090-homelab-docs-skill/), in part — the "no second documentation skill" clause only |
-| **Implementation tracking** | [#1501](https://github.com/duynhlab/homelab/issues/1501) — current obligations, blockers, and gate evidence |
-| **Adoption** | Partial — the four templates exist under `docs/_templates/`; navigation and example-safety checks run in `scripts/docs-check.sh` (links, inbound links, Mermaid); the example-policy marker is documented, not enforced; the observability pilot has not started |
 
 ## Context
 

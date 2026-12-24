@@ -1,13 +1,17 @@
+---
+type: adr
+summary: "The reconciler may repair only Window 2 discrepancies when RECON_HEAL_ENABLED is set."
+status: accepted
+decision_date: "2026-07-06"
+related_rfc: "[RFC-0010](../../rfc/RFC-0010/)"
+---
+
 # ADR-012: Auto-heal one reconciliation class — the lost-capture-response window
 
 Reconciliation may now self-correct **exactly one** drift class — an internal
 `authorized` row against a provider `captured` charge — by re-driving the
 existing idempotent capture. Every other class stays detect-only. Off by default
 (`RECON_HEAL_ENABLED`).
-
-| Status | Date | Related RFC |
-|--------|------|-------------|
-| Accepted | 2026-07-06 | [RFC-0010](../../rfc/RFC-0010/) |
 
 > **Don't forget: every decision is a tradeoff.** Record what you gave up, not just
 > what you gained.

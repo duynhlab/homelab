@@ -1,3 +1,16 @@
+---
+type: template
+summary: "{concrete question or consequence}"
+page_type: explanation-first learning chapter
+audience: "{Foundation / practitioner / operator / mastery entry point}"
+prerequisites: "{Previous chapter names or specific concepts}"
+deployment_status: "{Deployed / Reference — not deployed / Planned — owning accepted record}"
+platform_scope: "{Database, table, component, signal, or topology}"
+evidence_context: "{ClickHouse version; observed timestamp and timezone, or “Repository facts only”}"
+this_page_owns: "{The one question this chapter answers}"
+not_this_page: "{Canonical page that owns adjacent content}"
+---
+
 <!--
 Contributor template for every page in the ClickHouse internals learning path.
 Copy the file, replace placeholders, and remove all author comments plus the
@@ -7,7 +20,7 @@ mechanism → homelab evidence → bounded read-only observation.
 Keep the title in sentence case. Name the mechanism, not the file number.
 -->
 
-# {Mechanism} — {concrete question or consequence}
+# {Mechanism}
 
 <!--
 One-line hook. State why the reader should care before defining the mechanism.
@@ -16,18 +29,6 @@ Use direct English, active voice, and no unexplained acronym.
 
 {One or two sentences connecting the mechanism to a query, failure, data part,
 or operational decision the reader will recognize.}
-
-| Quick facts | |
-|---|---|
-| **Page type** | Explanation-first learning chapter |
-| **Audience** | {Foundation / practitioner / operator / mastery entry point} |
-| **Prerequisites** | {Previous chapter names or specific concepts} |
-| **Deployment status** | {Deployed / Reference — not deployed / Planned — owning accepted record} |
-| **Platform scope** | {Database, table, component, signal, or topology} |
-| **Evidence context** | {ClickHouse version; observed timestamp and timezone, or “Repository facts only”} |
-| **This page owns** | {The one question this chapter answers} |
-| **Not this page** | {Canonical page that owns adjacent content} |
-| **Previous / next** | {Previous chapter title} / {Next chapter title} |
 
 ## Questions this chapter answers
 

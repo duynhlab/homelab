@@ -1,4 +1,8 @@
-# RFC-0030 telemetry source audit
+---
+summary: "The RFC-0030 audit examines analytics telemetry in source code and unit tests."
+---
+
+# RFC-0030: telemetry source audit
 
 Repository review on **2026-10-23**, on macOS. This is source and unit-test
 evidence, not proof of telemetry delivered by a deployed cluster. The review

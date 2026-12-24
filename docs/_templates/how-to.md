@@ -1,3 +1,17 @@
+---
+type: template
+page_type: how-to
+audience: "{Practitioner / Operator}"
+prerequisites: "{Access, tools, pages that explain the mechanism}"
+environment: "{Kind / local-stack / both}"
+changes_state: "{Yes — list what; or No}"
+approval: "{None / owner approval before step N, per [homelab-troubleshooting](../../.agents/skills/homelab-troubleshooting/SKILL.md)}"
+deployment_status: "{Deployed / Planned — owning Accepted record}"
+evidence_context: "{Repository SHA and date of the run behind the outputs below}"
+this_page_owns: "{This task}"
+not_this_page: "{The explanation page for the mechanism; the runbook for the alert}"
+---
+
 <!--
 How-to template (ADR-083 contract: "How do I accomplish or recover from this
 task?"). Copy the file, replace every {placeholder}, and delete all author
@@ -15,19 +29,6 @@ Keep the title as the task in sentence case.
 <!-- One sentence: the goal and the state the platform is in afterwards. -->
 
 {What this procedure changes and the observable end state.}
-
-| Quick facts | |
-|---|---|
-| **Page type** | How-to |
-| **Audience** | {Practitioner / Operator} |
-| **Prerequisites** | {Access, tools, pages that explain the mechanism} |
-| **Environment** | {Kind / local-stack / both} |
-| **Changes state** | {Yes — list what; or No} |
-| **Approval** | {None / owner approval before step N, per [homelab-troubleshooting](../../.agents/skills/homelab-troubleshooting/SKILL.md)} |
-| **Deployment status** | {Deployed / Planned — owning Accepted record} |
-| **Evidence context** | {Repository SHA and date of the run behind the outputs below} |
-| **This page owns** | {This task} |
-| **Not this page** | {The explanation page for the mechanism; the runbook for the alert} |
 
 ## Goal
 

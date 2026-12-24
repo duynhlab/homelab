@@ -1,3 +1,8 @@
+---
+type: audit
+summary: "The October documentation review checks application telemetry contracts against observability and environment instructions."
+---
+
 # Telemetry documentation review
 
 **Date:** 2026-10-23. **Scope:** application telemetry contracts, the observability

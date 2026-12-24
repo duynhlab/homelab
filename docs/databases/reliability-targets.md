@@ -1,4 +1,8 @@
-# PostgreSQL RPO/RTO Planning
+---
+summary: "The recovery playbook relates tolerable PostgreSQL data loss and downtime to recovery objectives."
+---
+
+# PostgreSQL RPO and RTO planning
 
 Child playbook of the [PostgreSQL Disaster Recovery Plan](./disaster-recovery.md). The DRP
 is the system of record; this page is the **planning view**: it maps each data

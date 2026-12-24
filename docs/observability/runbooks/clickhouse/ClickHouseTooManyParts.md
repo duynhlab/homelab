@@ -1,14 +1,16 @@
-# ClickHouseTooManyParts
+---
+type: runbook
+severity: warning
+category: observability
+source: "`.../prometheusrules/observability/clickhouse-alerts.yaml`"
+metrics: "`chi_clickhouse_metric_PartsActive > 300`"
+status: active
+status_note: "`live-signal` on Kind 2026-09-10 (62–86 after seeded traffic)"
+dashboard: "ClickHouse → Data analysis"
+local_stack: "present — `ClickHouseMetrics_PartsActive > 300` from the server's `:9363` endpoint"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | observability |
-| **Source** | `.../prometheusrules/observability/clickhouse-alerts.yaml` |
-| **Metrics** | `chi_clickhouse_metric_PartsActive > 300` |
-| **Status** | active · `live-signal` on Kind 2026-09-10 (62–86 after seeded traffic) |
-| **Dashboard** | ClickHouse → Data analysis |
-| **Local-stack** | present — `ClickHouseMetrics_PartsActive > 300` from the server's `:9363` endpoint |
+# ClickHouseTooManyParts
 
 ## Meaning
 

@@ -1,4 +1,8 @@
-# PostgreSQL Security and Access
+---
+summary: "PostgreSQL access checks span network reachability, TLS, authentication and SQL privileges."
+---
+
+# PostgreSQL security and access
 
 Trace a connection through network access, TLS, authentication and SQL privileges before deciding what it protects.
 
@@ -10,7 +14,7 @@ Trace a connection through network access, TLS, authentication and SQL privilege
 | **Role separation** | Planned — RFC-0029, not deployed; see [authorization](./authorization.md) |
 | **TLS posture** | Depends on the connection hop; encryption does not imply certificate verification |
 
-## Overview
+## Four checks for database access
 
 Four independent checks apply. NetworkPolicy determines reachability; TLS can
 protect transport and authenticate the peer; HBA chooses the login method for

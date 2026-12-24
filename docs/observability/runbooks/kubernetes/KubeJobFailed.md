@@ -1,15 +1,16 @@
-# KubeJobFailed
+---
+type: runbook
+severity: warning
+category: workloads
+source: "`kubernetes/infra/configs/observability/metrics/prometheusrules/kubernetes/workload-alerts.yaml`"
+metrics: "`kube_job_status_failed` (kube-state-metrics)"
+identity_label: "`exported_namespace` is the Job namespace; `namespace` is the scrape target"
+status: active
+dashboard: "Observability → Kubernetes cluster overview"
+local_stack: "not present — no Kubernetes in the compose stack"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | workloads |
-| **Source** | `kubernetes/infra/configs/observability/metrics/prometheusrules/kubernetes/workload-alerts.yaml` |
-| **Metrics** | `kube_job_status_failed` (kube-state-metrics) |
-| **Identity label** | `exported_namespace` is the Job namespace; `namespace` is the scrape target |
-| **Status** | active |
-| **Dashboard** | Observability → Kubernetes cluster overview |
-| **Local-stack** | not present — no Kubernetes in the compose stack |
+# KubeJobFailed
 
 ## Meaning
 

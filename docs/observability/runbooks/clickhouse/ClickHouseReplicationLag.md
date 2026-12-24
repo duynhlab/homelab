@@ -1,14 +1,16 @@
-# ClickHouseReplicationLag
+---
+type: runbook
+severity: warning
+category: observability
+source: "`.../prometheusrules/observability/clickhouse-alerts.yaml`"
+metrics: "`ClickHouseAsyncMetrics_ReplicasMaxAbsoluteDelay` > 300 s, `max by (replica)`, from `:9363`"
+status: active
+status_note: "`live-signal` on Kind 2026-09-10 (3 series at 0 seconds)"
+dashboard: "ClickHouse → Server engine (replication row)"
+local_stack: "not present — no replication in the compose stack"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | observability |
-| **Source** | `.../prometheusrules/observability/clickhouse-alerts.yaml` |
-| **Metrics** | `ClickHouseAsyncMetrics_ReplicasMaxAbsoluteDelay` > 300 s, `max by (replica)`, from `:9363` |
-| **Status** | active · `live-signal` on Kind 2026-09-10 (3 series at 0 seconds) |
-| **Dashboard** | ClickHouse → Server engine (replication row) |
-| **Local-stack** | not present — no replication in the compose stack |
+# ClickHouseReplicationLag
 
 ## Meaning
 
@@ -38,7 +40,7 @@ to whichever replica it reaches and the others replicate.
 ```bash
 CH_USER="$(kubectl -n monitoring get secret clickhouse-credentials \
   -o jsonpath='{.data.username}' | base64 -d)"
-POD="<replica-pod-from-alert>"
+POD="${POD:?set POD to the pod for the alert replica label}"
 # The client prompts for the password; it never enters shell history or argv.
 CH="kubectl -n monitoring exec -it $POD -- clickhouse-client --user=$CH_USER --ask-password --query"
 

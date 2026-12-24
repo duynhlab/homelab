@@ -1,12 +1,16 @@
+---
+type: adr
+summary: "Payment records money movements in an append-only ledger with balanced entries across accounts."
+status: accepted
+decision_date: "2026-07-04"
+related_rfc: "[RFC-0010](../../rfc/RFC-0010/)"
+---
+
 # ADR-007: Record money movement in an append-only double-entry ledger
 
 Record every settled payment movement (capture, refund, reversal) as a balanced,
 append-only double-entry ledger transaction, posted in the same database
 transaction as the state change it settles.
-
-| Status | Date | Related RFC |
-|--------|------|-------------|
-| Accepted | 2026-07-04 | [RFC-0010](../../rfc/RFC-0010/) |
 
 > **Don't forget: every decision is a tradeoff.** Record what you gave up, not just
 > what you gained.

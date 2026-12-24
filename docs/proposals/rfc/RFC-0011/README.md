@@ -1,10 +1,15 @@
+---
+type: rfc
+summary: "The proposal moves workloads from Kind to a persistent mini PC cluster that could grow to three nodes."
+status: provisional
+scope: infra
+created: "2026-07-04"
+review_evidence: "Repository and official-documentation review, 2026-10-12; no hardware or runtime qualification"
+---
+
 # RFC-0011: Homelab migration — Kind to mini PCs (1 → 3 node HA)
 
 Move the platform onto durable hardware with verified recovery before migrating state.
-
-| Status | Scope | Created | Review evidence |
-|--------|-------|---------|-----------------|
-| provisional | infra | 2026-07-04 | Repository and official-documentation review, 2026-10-12; no hardware or runtime qualification |
 
 > **Not deployed.** No hardware has been purchased for this proposal. Talos,
 > Cilium and Rook-Ceph remain candidates, not approved installations. The access

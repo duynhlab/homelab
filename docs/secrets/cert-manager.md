@@ -1,4 +1,8 @@
-# cert-manager + Let's Encrypt + Flux CD
+---
+summary: "Flux configures cert-manager issuers for the internal CA and public Let's Encrypt certificates."
+---
+
+# cert-manager with Let's Encrypt and Flux
 
 This guide documents how cert-manager is wired into Flux in this repo: **two ClusterIssuer families** (internal `homelab-ca` + public `letsencrypt-{staging,prod}`), a **single `platform-edge-tls` wildcard cert** issued via **Cloudflare DNS-01** on prod — **planned**: no production cluster deploys cert-manager or the edge yet (the local Kind overlay patches it to the self-signed **`homelab-ca`** instead), and **trust-manager** distributing the homelab CA bundle.
 
@@ -7,7 +11,7 @@ This guide documents how cert-manager is wired into Flux in this repo: **two Clu
 > (#791; see the status table in
 > [`docs/platform/envoy-gateway.md`](../platform/envoy-gateway.md)) and has since
 > passed the end-to-end Kind gate (see
-> [`kind-e2e-audit.md` § Previous runs](../platform/kind-e2e-audit.md#previous-runs)). The ClusterIssuers,
+> [`kind-e2e-audit.md` § Kind audit history](../platform/kind-e2e-audit.md#kind-audit-history)). The ClusterIssuers,
 > `homelab-ca` Certificate, and trust-manager Bundle described below are live;
 > §6 and §9's steps 3–6 describe the edge Certificate's behavior.
 
@@ -76,7 +80,7 @@ flowchart LR
 | Internal | `selfsigned-bootstrap` → `homelab-ca` Certificate → `homelab-ca` ClusterIssuer | The PostgreSQL server and pooler certificates and the per-namespace `*-db-ca-trust` anchors (ADR-089), future internal mTLS (RFC-0020, planned), the two live-CA trust anchors (`openbao-idp-trust`, `flux-web-idp-trust`), **and `platform-edge-tls` on local Kind** (via the overlay patch — reconciled with the RFC-0024 bring-up) | Workloads that mount `homelab-ca-bundle` (trust-manager) |
 | Public | `letsencrypt-staging` / `letsencrypt-prod` (DNS-01 via Cloudflare) | `platform-edge-tls` (browser-facing wildcard) **on prod — planned, not deployed** | Browsers (Mozilla bundle covers LE roots) |
 
-> **Local vs prod:** on the local Kind cluster the `platform-edge-tls` wildcard is issued by the internal `homelab-ca` (Kind has no real `duynh.me` DNS zone / Cloudflare token, so LE DNS-01 can't complete — a browser warning is expected unless `homelab-ca` is trusted). On prod it would be Let's Encrypt via Cloudflare DNS-01 — **planned**: `kubernetes/clusters/production/` declares no cert-manager or edge Kustomization yet. Webhook serving certs do not come from `homelab-ca` either: each chart (cert-manager, Kyverno, Temporal Worker Controller, Barman plugin) runs its own self-signed Issuer. The switch is a `spec.patches` override in [`clusters/local/envoy-gateway-config.yaml`](../../kubernetes/clusters/local/envoy-gateway-config.yaml) (not `cert-manager-config.yaml` — the edge Certificate lives in the `envoy-gateway` Kustomization, not the `cert-manager` one); prod has no such patch. The patch reconciled on Kind with the RFC-0024 bring-up (#791) and has since passed the end-to-end Kind gate ([Previous runs](../platform/kind-e2e-audit.md#previous-runs)).
+> **Local vs prod:** on the local Kind cluster the `platform-edge-tls` wildcard is issued by the internal `homelab-ca` (Kind has no real `duynh.me` DNS zone / Cloudflare token, so LE DNS-01 can't complete — a browser warning is expected unless `homelab-ca` is trusted). On prod it would be Let's Encrypt via Cloudflare DNS-01 — **planned**: `kubernetes/clusters/production/` declares no cert-manager or edge Kustomization yet. Webhook serving certs do not come from `homelab-ca` either: each chart (cert-manager, Kyverno, Temporal Worker Controller, Barman plugin) runs its own self-signed Issuer. The switch is a `spec.patches` override in [`clusters/local/envoy-gateway-config.yaml`](../../kubernetes/clusters/local/envoy-gateway-config.yaml) (not `cert-manager-config.yaml` — the edge Certificate lives in the `envoy-gateway` Kustomization, not the `cert-manager` one); prod has no such patch. The patch reconciled on Kind with the RFC-0024 bring-up (#791) and has since passed the end-to-end Kind gate ([Kind audit history](../platform/kind-e2e-audit.md#kind-audit-history)).
 
 ---
 
@@ -323,7 +327,7 @@ spec:
     - "*.duynh.me"
 ```
 
-> **Local overlay:** the base manifest above uses `letsencrypt-prod`, but [`clusters/local/envoy-gateway-config.yaml`](../../kubernetes/clusters/local/envoy-gateway-config.yaml) patches `issuerRef.name` → `homelab-ca` on the local Kind cluster (self-signed; no ACME). Only prod would issue this cert from Let's Encrypt (planned — no production cluster deploys it yet). The `envoy-gateway-config-local` Kustomization carrying this patch has reconciled on Kind (RFC-0024 bring-up, #791) and has since passed the full Kind gate (see [`kind-e2e-audit.md` § Previous runs](../platform/kind-e2e-audit.md#previous-runs)).
+> **Local overlay:** the base manifest above uses `letsencrypt-prod`, but [`clusters/local/envoy-gateway-config.yaml`](../../kubernetes/clusters/local/envoy-gateway-config.yaml) patches `issuerRef.name` → `homelab-ca` on the local Kind cluster (self-signed; no ACME). Only prod would issue this cert from Let's Encrypt (planned — no production cluster deploys it yet). The `envoy-gateway-config-local` Kustomization carrying this patch has reconciled on Kind (RFC-0024 bring-up, #791) and has since passed the full Kind gate (see [`kind-e2e-audit.md` § Kind audit history](../platform/kind-e2e-audit.md#kind-audit-history)).
 
 On prod, switch `letsencrypt-prod` → `letsencrypt-staging` while iterating to avoid LE prod rate limits.
 
@@ -401,7 +405,7 @@ spec:
 > **Kind status:** steps 3–6 are owned by the `envoy-gateway-config-local`
 > Kustomization, which has reconciled on Kind (RFC-0024 bring-up, #791) and has
 > since passed the end-to-end Kind gate (see
-> [`kind-e2e-audit.md` § Previous runs](../platform/kind-e2e-audit.md#previous-runs)).
+> [`kind-e2e-audit.md` § Kind audit history](../platform/kind-e2e-audit.md#kind-audit-history)).
 > Steps 1–2 (ClusterIssuers + `cloudflare-api-token`) predate it and are live.
 
 1. **Seed Cloudflare API token in OpenBAO** (host setup, runs once per fresh cluster):
@@ -650,14 +654,14 @@ to one edge per pair of tiers; §12.1 lists each hop with its evidence.
 **PKI, edge and east-west** answers who issues each certificate and which request,
 identity and service-to-service hops are encrypted:
 
-<p align="center"><a href="../architecture/security/tls-pki-edge.svg"><img src="../architecture/security/tls-pki-edge.svg" alt="TLS of the PKI, the edge and east-west hops on the Kind cluster: homelab-ca signs the ClusterIssuer, which issues the edge certificate and the two OIDC trust anchors; the browser reaches Envoy Gateway over verified TLS and the OpenBao and Flux OIDC hairpins verify against the live CA; every hop behind the edge (Envoy to services, JWKS, OAuth, gRPC, Temporal, OTLP, ESO to OpenBao, the KMS seal, the OCI pull) is plaintext; the remaining RFC-0020 slices are planned" width="960"></a></p>
-<p align="center"><sub>Source <a href="../architecture/security/tls-pki-edge.drawio"><code>security/tls-pki-edge.drawio</code></a> · <a href="../architecture/security/img/tls-pki-edge.png">PNG</a></sub></p>
+[![TLS of the PKI, the edge and east-west hops on the Kind cluster: homelab-ca signs the ClusterIssuer, which issues the edge certificate and the two OIDC trust anchors; the browser reaches Envoy Gateway over verified TLS and the OpenBao and Flux OIDC hairpins verify against the live CA; every hop behind the edge (Envoy to services, JWKS, OAuth, gRPC, Temporal, OTLP, ESO to OpenBao, the KMS seal, the OCI pull) is plaintext; the remaining RFC-0020 slices are planned](../architecture/security/tls-pki-edge.svg)](../architecture/security/tls-pki-edge.svg)
+Source: [`security/tls-pki-edge.drawio`](../architecture/security/tls-pki-edge.drawio) · [PNG](../architecture/security/img/tls-pki-edge.png)
 
 **Data tier** answers which database, pooler and store hops are encrypted and whether
 the client verifies the server:
 
-<p align="center"><a href="../architecture/security/tls-data-tier.svg"><img src="../architecture/security/tls-data-tier.svg" alt="TLS of the data tier on the Kind cluster: homelab-ca issues the pooler leaves and both clusters' server certificates; every service, worker, migration, seed and authz hop and both pooler upstreams are verified TLS; Keycloak, the OpenBao DB engine and pgroles are encrypted but unverified; Temporal SQL, Valkey, telemetry stores and RustFS S3 are plaintext; CNPG's own client CA signs replication and the PgBouncer auth_query certificate" width="960"></a></p>
-<p align="center"><sub>Source <a href="../architecture/security/tls-data-tier.drawio"><code>security/tls-data-tier.drawio</code></a> · <a href="../architecture/security/img/tls-data-tier.png">PNG</a></sub></p>
+[![TLS of the data tier on the Kind cluster: homelab-ca issues the pooler leaves and both clusters' server certificates; every service, worker, migration, seed and authz hop and both pooler upstreams are verified TLS; Keycloak, the OpenBao DB engine and pgroles are encrypted but unverified; Temporal SQL, Valkey, telemetry stores and RustFS S3 are plaintext; CNPG's own client CA signs replication and the PgBouncer auth_query certificate](../architecture/security/tls-data-tier.svg)](../architecture/security/tls-data-tier.svg)
+Source: [`security/tls-data-tier.drawio`](../architecture/security/tls-data-tier.drawio) · [PNG](../architecture/security/img/tls-data-tier.png)
 
 ### 12.1 Hop inventory
 

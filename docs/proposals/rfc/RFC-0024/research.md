@@ -1,12 +1,15 @@
-# RFC-0024 — Research: Envoy Gateway as the platform edge (Kong OSS exit)
+---
+type: research
+summary: "The research investigates whether Envoy Gateway can take over Kong's routing and security responsibilities."
+rfc: RFC-0024
+status: accepted
+status_note: "the review gate below is 9/9 with owner sign-off 2026-08-11; the field had been left at `researching`"
+scope: platform-wide
+created: "2026-08-10"
+last_updated: "2026-08-10"
+---
 
-| | |
-|---|---|
-| **RFC** | RFC-0024 |
-| **Status** | Accepted — the review gate below is 9/9 with owner sign-off 2026-08-11; the field had been left at `researching` |
-| **Scope** | platform-wide |
-| **Created** | 2026-08-10 |
-| **Last updated** | 2026-08-10 |
+# RFC-0024 research: Envoy Gateway as the platform edge (Kong OSS exit)
 
 > **Plain-language research.** This file is the audit trail for replacing Kong OSS with
 > **Envoy Gateway** (EG) as the platform's edge — and, per the owner's 2026-08-10

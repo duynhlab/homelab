@@ -1,16 +1,19 @@
-# RFC-0008 — Research: Production secrets hardening & local/prod parity
+---
+type: research
+summary: "The research examines how closely local secret delivery and unsealing can match production safeguards."
+rfc: "[RFC-0008](./README.md)"
+status: provisional
+status_note: "(research backfilled)"
+scope: infra
+created: "2026-06-29"
+last_updated: "2026-07-19"
+---
+
+# RFC-0008 research: Production secrets hardening & local/prod parity
 
 <!-- Backfilled to align RFC-0008 with the research-first flow (RFC-0019 onward). The
      README.md already exists (provisional); this file is the plain-language deep dive +
      audit trail behind it, spine-focused on the unseal/auto-unseal thread. -->
-
-| | |
-|---|---|
-| **RFC** | [RFC-0008](./README.md) |
-| **Status** | provisional (research backfilled) |
-| **Scope** | infra |
-| **Created** | 2026-06-29 |
-| **Last updated** | 2026-07-19 |
 
 > **Plain-language research.** Written like a careful blog post; jargon gets an
 > **"In plain terms"** note. Facts verified against manifests + Context7 + a local PoC.

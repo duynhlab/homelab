@@ -1,14 +1,15 @@
-# VMSingleTooHighSlowInsertsRate
+---
+type: runbook
+severity: warning
+category: observability
+source: "`.../prometheusrules/victoriametrics/vmsingle-alerts.yaml`"
+metrics: "`vm_slow_row_inserts_total` / `vm_rows_inserted_total`"
+status: active
+dashboard: "VictoriaMetrics → VMSingle"
+local_stack: present
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | observability |
-| **Source** | `.../prometheusrules/victoriametrics/vmsingle-alerts.yaml` |
-| **Metrics** | `vm_slow_row_inserts_total` / `vm_rows_inserted_total` |
-| **Status** | active |
-| **Dashboard** | VictoriaMetrics → VMSingle |
-| **Local-stack** | present |
+# VMSingleTooHighSlowInsertsRate
 
 ## Meaning
 

@@ -1,3 +1,7 @@
+---
+summary: "A symptom index connects PostgreSQL metrics to database evidence and troubleshooting procedures."
+---
+
 # PostgreSQL observability and troubleshooting
 
 Use this map to move from a symptom to the right metric, database evidence, and
@@ -12,7 +16,7 @@ runbook without turning the first dashboard clue into a diagnosis.
 | **Traces** | Application database spans through OpenTelemetry |
 | **Alert runbooks** | [PostgreSQL runbook index](../observability/runbooks/postgresql/README.md) |
 
-## Overview
+## Choosing a database signal
 
 Metrics show that a population changed, logs preserve discrete events, traces
 connect database time to a request, and PostgreSQL views describe current

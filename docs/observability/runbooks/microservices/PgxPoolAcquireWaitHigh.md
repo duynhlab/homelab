@@ -1,13 +1,14 @@
-# PgxPoolAcquireWaitHigh
+---
+type: runbook
+severity: warning
+category: database
+source: "`kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/alerts.yaml`"
+metrics: "`pgxpool_empty_acquire_total` (pgxpool stats via the otelpgx pipeline)"
+status: active
+dashboard: "Microservices → the service RED board"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | database |
-| **Source** | `kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/alerts.yaml` |
-| **Metrics** | `pgxpool_empty_acquire_total` (pgxpool stats via the otelpgx pipeline) |
-| **Status** | active |
-| **Dashboard** | Microservices → the service RED board |
+# PgxPoolAcquireWaitHigh
 
 ## Meaning
 
@@ -55,7 +56,7 @@ histogram_quantile(0.95, sum by (app, le)
 ### kubectl / logs
 
 ```bash
-APP=<app label>; NS=<namespace label>
+APP="${APP:?set APP to the alert app label}"; NS="${NS:?set NS to the alert namespace label}"
 kubectl -n "$NS" get pods -l app.kubernetes.io/name="$APP"          # replica count vs usual
 kubectl -n "$NS" logs deploy/"$APP" --since=15m | grep -i "acquire\|timeout"
 ```

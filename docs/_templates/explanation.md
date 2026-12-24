@@ -1,3 +1,15 @@
+---
+type: template
+summary: "{the question or consequence it decides}"
+page_type: explanation
+audience: "{Foundation / Practitioner / Operator / Mastery entry point}"
+prerequisites: "{Pages or concepts read first}"
+deployment_status: "{Deployed / Reference — not deployed / Planned — owning Accepted record}"
+evidence_context: "{Component version; repository SHA; observation date, or \"Repository facts only\"}"
+this_page_owns: "{The one question this page answers}"
+not_this_page: "{The reference for the exact values; the how-to; the runbook}"
+---
+
 <!--
 Explanation template (ADR-083 contract: "Why does the system work this way?").
 Copy the file, replace every {placeholder}, and delete all author comments and
@@ -12,7 +24,7 @@ observation lab and a teach-back list. An architecture guide for a whole
 subsystem uses the house shape in AGENTS.md § Docs conventions.
 -->
 
-# {Mechanism} — {the question or consequence it decides}
+# {Mechanism}
 
 <!--
 Hook: connect the mechanism to something the reader has seen — an alert, a
@@ -21,17 +33,6 @@ lag value, a query result, a Flux wave stuck NotReady. One or two sentences.
 
 {Why the reader meets this mechanism and what goes wrong when the model is
 missing.}
-
-| Quick facts | |
-|---|---|
-| **Page type** | Explanation |
-| **Audience** | {Foundation / Practitioner / Operator / Mastery entry point} |
-| **Prerequisites** | {Pages or concepts read first} |
-| **Deployment status** | {Deployed / Reference — not deployed / Planned — owning Accepted record} |
-| **Evidence context** | {Component version; repository SHA; observation date, or "Repository facts only"} |
-| **This page owns** | {The one question this page answers} |
-| **Not this page** | {The reference for the exact values; the how-to; the runbook} |
-| **Previous / next** | {Previous page} / {Next page} |
 
 ## Questions this page answers
 

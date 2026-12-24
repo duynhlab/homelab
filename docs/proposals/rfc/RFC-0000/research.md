@@ -1,14 +1,15 @@
+---
+type: template
+rfc: "RFC-NNNN *(template — not a live number)*"
+status: researching
+scope: "infra | service:\\<name\\> | platform-wide"
+created: YYYY-MM-DD
+last_updated: YYYY-MM-DD
+---
+
 # RFC-NNNN — Research: `<topic>`
 
 <!-- Copy this file when reserving RFC-NNNN. Do NOT copy README.md until the research review gate passes. -->
-
-| | |
-|---|---|
-| **RFC** | RFC-NNNN *(template — not a live number)* |
-| **Status** | researching |
-| **Scope** | infra \| service:\<name\> \| platform-wide |
-| **Created** | YYYY-MM-DD |
-| **Last updated** | YYYY-MM-DD |
 
 <!--
 Status: researching only (until README.md exists, then this file stays as the audit trail).

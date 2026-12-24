@@ -1,8 +1,15 @@
-# RFC-0013 Application-metrics cardinality audit & streaming-aggregation scale playbook
+---
+type: rfc
+summary: "The proposal pairs an audit of application metric labels with capacity planning for streaming aggregation."
+status: superseded
+status_note: metric naming
+superseded_by: "[RFC-0014](../RFC-0014/)"
+scope: platform-wide
+created: "2026-07-07"
+last_updated: "2026-07-09"
+---
 
-| Status | Scope | Created | Last updated |
-|--------|-------|---------|--------------|
-| superseded (metric naming) | platform-wide | 2026-07-07 | 2026-07-09 |
+# RFC-0013: Application-metrics cardinality audit & streaming-aggregation scale playbook
 
 > **⚠️ Superseded by [RFC-0014](../RFC-0014/) (P3 cutover, 2026-07-09).** The metric
 > names, labels, and streaming-aggregation match patterns below reflect the

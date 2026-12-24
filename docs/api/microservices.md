@@ -1,4 +1,8 @@
-# Microservices Catalog
+---
+summary: "The service catalog maps features to owners and identifies gaps where services work together."
+---
+
+# Microservices catalog
 
 The platform-wide map of feature ownership, composition boundaries, and current
 cross-service gaps.

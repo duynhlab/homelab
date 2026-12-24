@@ -1,23 +1,11 @@
+---
+type: diagrams
+summary: "The diagram index groups editable Draw.io sources and exported previews by platform area."
+---
+
 # Architecture diagrams
 
-Draw.io (`.drawio`) diagram sources for the platform, plus their committed
-exports. Draw.io is the **exception** here — [Mermaid is the default](../../AGENTS.md)
-for diagrams in this repo; these files exist for the large, logo-bearing views
-that earn an editable vector source. Each is **generated top-down from a YAML
-model** (`<name>.ir.yaml`, the IR) by the
-[`homelab-drawio`](../../.agents/skills/homelab-drawio/SKILL.md) skill, so the
-IR is what you edit and the `.drawio` is its output.
-
-| Fact | Value |
-|------|-------|
-| Layout | one directory per domain: `<domain>/<name>.ir.yaml` (the model you edit) → `<domain>/<name>.drawio` (generated, still editable in Draw.io) + `<domain>/<name>.svg`, PNG under `<domain>/img/` |
-| Exports | pages embed the **SVG**: GitHub renders it with its labels, and the diagram's primary flow moves (`diagram.animate`). The PNG under `img/` is the static fallback the caption links |
-| Style | homelab house style — palette mirrors the Mermaid `classDef` in [AGENTS.md](../../AGENTS.md); the outermost frame is the cluster |
-| Regenerate | `S=.agents/skills/homelab-drawio/scripts; python3 $S/generate.py docs/architecture/<domain>/<name>.ir.yaml && python3 $S/export.py docs/architecture/<domain>/<name>.drawio --png --png-dir docs/architecture/<domain>/img` |
-| Validate | `python3 .agents/skills/homelab-drawio/scripts/validate.py docs/architecture/<domain>/<name>.drawio --ir docs/architecture/<domain>/<name>.ir.yaml` — 0 errors to ship |
-
-Each domain folder has a `README.md` that renders its diagrams, so opening
-the folder on GitHub shows them.
+Browse editable Draw.io diagrams and committed exports by the platform question each one answers.
 
 ## Sources
 
@@ -39,6 +27,27 @@ the folder on GitHub shows them.
 | [security](security/README.md) | [`security/tls-data-tier`](security/tls-data-tier.drawio) | **TLS: data tier** — every database, pooler and store hop with its TLS state, and which CA issues the server and pooler certificates. | [`secrets/cert-manager.md` § 12](../secrets/cert-manager.md#12-tls-topology--which-hops-are-encrypted-today) |
 | [workflows](workflows/README.md) | [`workflows/temporal-keda`](workflows/temporal-keda.drawio) | **The Temporal work layer** — who starts each workflow, which queue and worker serve it, and which controllers own each worker's builds and replicas. | [`api/workflows.md`](../api/workflows.md) |
 | [workflows](workflows/README.md) | [`workflows/temporal-worker-versions`](workflows/temporal-worker-versions.drawio) | **One worker release** — the builds, the Progressive rollout and the per-build KEDA scaling while order-fulfillment ramps from build A to build B. | [`api/workflows.md`](../api/workflows.md) · [`api/temporal.md` § Worker Deployment Versioning](../api/temporal.md#worker-deployment-versioning-as-built) |
+
+## Diagram sources and exports
+
+Draw.io (`.drawio`) diagram sources for the platform, plus their committed
+exports. Draw.io is the **exception** here — [Mermaid is the default](../../AGENTS.md)
+for diagrams in this repo; these files exist for the large, logo-bearing views
+that earn an editable vector source. Each is **generated top-down from a YAML
+model** (`<name>.ir.yaml`, the IR) by the
+[`homelab-drawio`](../../.agents/skills/homelab-drawio/SKILL.md) skill, so the
+IR is what you edit and the `.drawio` is its output.
+
+| Fact | Value |
+|------|-------|
+| Layout | one directory per domain: `<domain>/<name>.ir.yaml` (the model you edit) → `<domain>/<name>.drawio` (generated, still editable in Draw.io) + `<domain>/<name>.svg`, PNG under `<domain>/img/` |
+| Exports | pages embed the **SVG**: GitHub renders it with its labels, and the diagram's primary flow moves (`diagram.animate`). The PNG under `img/` is the static fallback the caption links |
+| Style | homelab house style — palette mirrors the Mermaid `classDef` in [AGENTS.md](../../AGENTS.md); the outermost frame is the cluster |
+| Regenerate | `S=.agents/skills/homelab-drawio/scripts; python3 $S/generate.py docs/architecture/<domain>/<name>.ir.yaml && python3 $S/export.py docs/architecture/<domain>/<name>.drawio --png --png-dir docs/architecture/<domain>/img` |
+| Validate | `python3 .agents/skills/homelab-drawio/scripts/validate.py docs/architecture/<domain>/<name>.drawio --ir docs/architecture/<domain>/<name>.ir.yaml` — 0 errors to ship |
+
+Each domain folder has a `README.md` that renders its diagrams, so opening
+the folder on GitHub shows them.
 
 ## Conventions
 

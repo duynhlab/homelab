@@ -1,12 +1,15 @@
-# RFC-0026 — Research: Temporal Worker Controller and KEDA task-queue autoscaling
+---
+type: research
+summary: "The research asks how to automate Temporal worker version changes and scale from task queue demand."
+rfc: RFC-0026
+status: frozen
+status_note: "research gate passed 2026-08-21; kept as the audit trail (see [`./README.md`](./README.md) for the decision)"
+scope: platform-wide
+created: "2026-08-21"
+last_updated: "2026-08-21"
+---
 
-| | |
-|---|---|
-| **RFC** | RFC-0026 |
-| **Status** | frozen — research gate passed 2026-08-21; kept as the audit trail (see [`./README.md`](./README.md) for the decision) |
-| **Scope** | platform-wide |
-| **Created** | 2026-08-21 |
-| **Last updated** | 2026-08-21 |
+# RFC-0026 research: Temporal Worker Controller and KEDA task-queue autoscaling
 
 > **Plain-language research.** This file is the audit trail for the destination
 > [ADR-030](../../adr/ADR-030-temporal-workflow-versioning/) already named but did not

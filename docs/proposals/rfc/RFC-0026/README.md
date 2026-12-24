@@ -1,8 +1,14 @@
-# RFC-0026 Adopt the Temporal Worker Controller for versioned workers
+---
+type: rfc
+summary: "The proposal automates Temporal worker releases with a Kubernetes controller and scales workers with KEDA."
+status: implemented
+scope: platform-wide
+research: "[./research.md](./research.md) — gate passed 2026-08-21"
+created: "2026-08-21"
+last_updated: "2026-08-21"
+---
 
-| Status | Scope | Research | Created | Last updated |
-|--------|-------|----------|---------|--------------|
-| implemented | platform-wide | [./research.md](./research.md) — gate passed 2026-08-21 | 2026-08-21 | 2026-08-21 |
+# RFC-0026: Adopt the Temporal Worker Controller for versioned workers
 
 > **Don't forget: every decision is a tradeoff.** This one buys away a hand-run
 > activation step and a 252-line file per build, and pays for it by giving up the

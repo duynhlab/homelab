@@ -1,14 +1,15 @@
-# VMAgentTooManyRemoteWriteErrors
+---
+type: runbook
+severity: warning
+category: observability
+source: "`.../prometheusrules/victoriametrics/vmagent-alerts.yaml`"
+metrics: "`vmagent_remotewrite_errors_total`"
+status: active
+dashboard: "VictoriaMetrics → VMAgent"
+local_stack: present
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | observability |
-| **Source** | `.../prometheusrules/victoriametrics/vmagent-alerts.yaml` |
-| **Metrics** | `vmagent_remotewrite_errors_total` |
-| **Status** | active |
-| **Dashboard** | VictoriaMetrics → VMAgent |
-| **Local-stack** | present |
+# VMAgentTooManyRemoteWriteErrors
 
 ## Meaning
 

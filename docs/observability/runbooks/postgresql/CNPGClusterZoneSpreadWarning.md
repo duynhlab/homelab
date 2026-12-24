@@ -1,10 +1,12 @@
-# CNPGClusterZoneSpreadWarning
+---
+type: runbook
+severity: warning
+source: chart
+status: gated
+status_note: requires KSM zone labels on nodes
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Source** | chart |
-| **Status** | **Gated** — requires KSM zone labels on nodes |
+# CNPGClusterZoneSpreadWarning
 
 ## Meaning
 

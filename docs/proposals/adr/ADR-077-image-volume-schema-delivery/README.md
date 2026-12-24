@@ -1,3 +1,18 @@
+---
+type: adr
+summary: "The platform packages five SQL schema files in an OCI image for delivery through an image volume."
+status: accepted
+decision_date: "2026-09-29"
+owners: "`duynhne`"
+deciders: "`duynhne`"
+scope: "How bootstrap SQL/DDL payloads reach a run-once Job, starting with the ClickHouse schema Job; not the schema itself, not the Job's verification logic"
+affected_components: "`monitoring` Job `clickhouse-schema` (its former ConfigMap is removed), the `clickhouse-schema-local` wave, the Kyverno policy `disallow-latest-tag`, homelab CI (a new image publish)"
+related_rfc: "[RFC-0032](../../rfc/RFC-0032/) (Phase 2)"
+related_research: "[research.md](../../rfc/RFC-0032/research.md)"
+implementation_tracking: "RFC-0032 Phase 2, one homelab PR, after the Phase 1 cluster is on 1.35.8"
+adoption: "**Complete**: Kind gate 2026-09-29 on 1.35.8. The Job mounts the image and lists the 5 files; schema complete on 3 replicas; a DDL bump re-created the Job with no manual step; an undigested image volume reported `fail`. Publishing to GHCR happens on merge"
+---
+
 # ADR-077: Deliver Bootstrap DDL as Digest-Pinned OCI Image Volumes
 
 > **Decision summary:** We will ship the ClickHouse schema Job's DDL as a
@@ -7,21 +22,6 @@
 > build-and-publish step and a registry dependency at pod start, in exchange
 > for a versioned payload, a re-run the GitOps loop performs itself, and the
 > payload kept out of the Flux artifact.
-
-| Attribute | Value |
-|-----------|-------|
-| **Status** | Accepted |
-| **Decision date** | 2026-09-29 |
-| **Owners** | `duynhne` |
-| **Deciders** | `duynhne` |
-| **Scope** | How bootstrap SQL/DDL payloads reach a run-once Job, starting with the ClickHouse schema Job; not the schema itself, not the Job's verification logic |
-| **Affected components** | `monitoring` Job `clickhouse-schema` (its former ConfigMap is removed), the `clickhouse-schema-local` wave, the Kyverno policy `disallow-latest-tag`, homelab CI (a new image publish) |
-| **Related RFC** | [RFC-0032](../../rfc/RFC-0032/) (Phase 2) |
-| **Related research** | [research.md](../../rfc/RFC-0032/research.md) |
-| **Supersedes** | — |
-| **Superseded by** | — |
-| **Implementation tracking** | RFC-0032 Phase 2, one homelab PR, after the Phase 1 cluster is on 1.35.8 |
-| **Adoption** | **Complete**: Kind gate 2026-09-29 on 1.35.8. The Job mounts the image and lists the 5 files; schema complete on 3 replicas; a DDL bump re-created the Job with no manual step; an undigested image volume reported `fail`. Publishing to GHCR happens on merge |
 
 ## Context
 

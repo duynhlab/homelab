@@ -1,3 +1,20 @@
+---
+type: adr
+summary: "The team chose to test standalone Envoy Gateway in Compose with Kind as the fallback for end-to-end checks."
+status: accepted
+decision_date: "2026-08-11"
+owners: "`duynhne`"
+deciders: "`duynhne`"
+scope: The local-stack gateway and where the E2E release-audit gate runs. Cluster delivery is untouched.
+affected_components: "`local-stack/compose.yaml` (`gateway` service + 11 `service_healthy` deps + frontend gate), `local-stack/gateway/kong.yml`, `local-stack/docs/e2e-audit.md`"
+related_rfc: "[RFC-0024](../../rfc/RFC-0024/)"
+related_research: "[research.md](../../rfc/RFC-0024/research.md)"
+related_adr: "[ADR-044](../ADR-044-envoy-gateway-platform-edge/) (the edge whose local story this decides)"
+implementation_tracking: "RFC-0024 program — P6 train"
+adoption: complete
+adoption_note: "the standalone-spike arm was taken and passed: one EG container reads the same Gateway API YAML as the cluster and carried the full release audit twice (2026-08-12); kong.yml and the second dialect are gone; the Kind-fallback arm was never needed"
+---
+
 # ADR-046: Move the E2E release-audit gate to Kind if compose cannot carry the edge
 
 > **Decision summary:** We will replace local-stack's compose gateway with an Envoy
@@ -9,22 +26,6 @@
 > split local story in exchange for never maintaining a bespoke gateway dialect
 > again. Either way, `kong:3.9`, the 283-line `kong.yml`, and the `kong health`
 > healthcheck are removed.
-
-| Attribute | Value |
-|-----------|-------|
-| **Status** | Accepted |
-| **Decision date** | 2026-08-11 |
-| **Owners** | `duynhne` |
-| **Deciders** | `duynhne` |
-| **Scope** | The local-stack gateway and where the E2E release-audit gate runs. Cluster delivery is untouched. |
-| **Affected components** | `local-stack/compose.yaml` (`gateway` service + 11 `service_healthy` deps + frontend gate), `local-stack/gateway/kong.yml`, `local-stack/docs/e2e-audit.md` |
-| **Related RFC** | [RFC-0024](../../rfc/RFC-0024/) |
-| **Related research** | [research.md](../../rfc/RFC-0024/research.md) |
-| **Related ADR** | [ADR-044](../ADR-044-envoy-gateway-platform-edge/) (the edge whose local story this decides) |
-| **Supersedes** | — |
-| **Superseded by** | — |
-| **Implementation tracking** | RFC-0024 program — P6 train |
-| **Adoption** | Complete — the standalone-spike arm was taken and passed: one EG container reads the same Gateway API YAML as the cluster and carried the full release audit twice (2026-08-12); kong.yml and the second dialect are gone; the Kind-fallback arm was never needed |
 
 ## Context
 

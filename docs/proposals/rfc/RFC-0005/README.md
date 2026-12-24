@@ -1,8 +1,13 @@
-# RFC-0005 supporting-shared-db: HA or split
+---
+type: rfc
+summary: "The proposal weighs adding failover to supporting-shared-db against splitting its four databases."
+status: provisional
+scope: infra
+created: "2026-06-26"
+last_updated: "2026-06-26"
+---
 
-| Status | Scope | Created | Last updated |
-|--------|-------|---------|--------------|
-| provisional | infra | 2026-06-26 | 2026-06-26 |
+# RFC-0005: supporting-shared-db: HA or split
 
 ## Summary
 

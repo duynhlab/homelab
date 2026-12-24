@@ -1,20 +1,22 @@
-# Buffer manager and I/O — how pages travel between disk and RAM
+---
+type: chapter
+summary: "How pages travel between disk and RAM."
+audience: practitioner
+audience_note: "the layer between files (02) and durability (04)"
+prerequisites: "[Storage, pages, and tuples](02-storage-pages-and-tuples.md); glossary term page"
+deployment_status: deployed
+deployment_status_note: "every instance; PostgreSQL 18 AIO active with defaults"
+platform_scope: "Shared buffers and the I/O paths of `platform-db` and `product-db`"
+evidence_context: "Live Kind cluster `kind-homelab`, 2026-10-01 02:43 UTC, PostgreSQL 18.1 — read-only lab below; other rows are labelled by evidence class"
+this_page_owns: "Buffer lookup, pinning, eviction, ring buffers, the write-out division of labor, and the PG 18 asynchronous I/O subsystem"
+not_this_page: "WAL flush ordering — [WAL and checkpoints](04-wal-and-checkpoints.md); plan-level read strategies — [Query processing](08-query-processing.md)"
+---
+
+# Buffer manager and I/O
 
 The deployed clusters give PostgreSQL 256MB of shared buffers for databases
 several times that size — so almost every performance question here eventually
 becomes "was that page in the buffer pool, and if not, who read it and how?"
-
-| Quick facts | |
-|---|---|
-| **Page type** | Explanation-first learning chapter |
-| **Audience** | Practitioner — the layer between files (02) and durability (04) |
-| **Prerequisites** | [Storage, pages, and tuples](02-storage-pages-and-tuples.md); glossary term page |
-| **Deployment status** | Deployed — every instance; PostgreSQL 18 AIO active with defaults |
-| **Platform scope** | Shared buffers and the I/O paths of `platform-db` and `product-db` |
-| **Evidence context** | Live Kind cluster `kind-homelab`, 2026-10-01 02:43 UTC, PostgreSQL 18.1 — read-only lab below; other rows are labelled by evidence class |
-| **This page owns** | Buffer lookup, pinning, eviction, ring buffers, the write-out division of labor, and the PG 18 asynchronous I/O subsystem |
-| **Not this page** | WAL flush ordering — [WAL and checkpoints](04-wal-and-checkpoints.md); plan-level read strategies — [Query processing](08-query-processing.md) |
-| **Previous / next** | [Storage, pages, and tuples](02-storage-pages-and-tuples.md) / [WAL and checkpoints](04-wal-and-checkpoints.md) |
 
 ## Questions this chapter answers
 

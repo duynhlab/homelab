@@ -1,14 +1,16 @@
-# ClickHouseInsertsRejected
+---
+type: runbook
+severity: warning
+category: observability
+source: "`.../prometheusrules/observability/clickhouse-alerts.yaml`"
+metrics: "`rate(ClickHouseProfileEvents_RejectedInserts[5m]) > 0`, `max by (replica)`, from `:9363`"
+status: active
+status_note: "`predicate-exercised` on Kind 2026-09-10 with an isolated low-guard table"
+dashboard: "ClickHouse → Server engine (inserts row); OTel Collector (exporter queue)"
+local_stack: "same name, same expr, `job=\"clickhouse\"` — this is the one ClickHouse alert that existed in compose before the cluster"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | observability |
-| **Source** | `.../prometheusrules/observability/clickhouse-alerts.yaml` |
-| **Metrics** | `rate(ClickHouseProfileEvents_RejectedInserts[5m]) > 0`, `max by (replica)`, from `:9363` |
-| **Status** | active · `predicate-exercised` on Kind 2026-09-10 with an isolated low-guard table |
-| **Dashboard** | ClickHouse → Server engine (inserts row); OTel Collector (exporter queue) |
-| **Local-stack** | same name, same expr, `job="clickhouse"` — this is the one ClickHouse alert that existed in compose before the cluster |
+# ClickHouseInsertsRejected
 
 ## Meaning
 
@@ -38,7 +40,7 @@ a slow leak rather than an outage — until the queue is full.
 ```bash
 CH_USER="$(kubectl -n monitoring get secret clickhouse-credentials \
   -o jsonpath='{.data.username}' | base64 -d)"
-POD="<replica-pod-from-alert>"
+POD="${POD:?set POD to the pod for the alert replica label}"
 # The client prompts for the password; it never enters shell history or argv.
 CH="kubectl -n monitoring exec -it $POD -- clickhouse-client --user=$CH_USER --ask-password --query"
 

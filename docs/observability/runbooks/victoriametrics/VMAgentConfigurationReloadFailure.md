@@ -1,14 +1,15 @@
-# VMAgentConfigurationReloadFailure
+---
+type: runbook
+severity: warning
+category: observability
+source: "`.../prometheusrules/victoriametrics/vmagent-alerts.yaml`"
+metrics: "`vm_promscrape_config_last_reload_successful == 0`"
+status: active
+dashboard: "VictoriaMetrics → VMAgent"
+local_stack: present
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | observability |
-| **Source** | `.../prometheusrules/victoriametrics/vmagent-alerts.yaml` |
-| **Metrics** | `vm_promscrape_config_last_reload_successful == 0` |
-| **Status** | active |
-| **Dashboard** | VictoriaMetrics → VMAgent |
-| **Local-stack** | present |
+# VMAgentConfigurationReloadFailure
 
 ## Meaning
 

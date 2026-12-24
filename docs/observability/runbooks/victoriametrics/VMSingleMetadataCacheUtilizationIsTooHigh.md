@@ -1,14 +1,15 @@
-# VMSingleMetadataCacheUtilizationIsTooHigh
+---
+type: runbook
+severity: warning
+category: observability
+source: "`.../prometheusrules/victoriametrics/vmsingle-alerts.yaml`"
+metrics: "`vm_cache_size_bytes` / `vm_cache_size_max_bytes` for metadata caches"
+status: active
+dashboard: "VictoriaMetrics → VMSingle"
+local_stack: present
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | observability |
-| **Source** | `.../prometheusrules/victoriametrics/vmsingle-alerts.yaml` |
-| **Metrics** | `vm_cache_size_bytes` / `vm_cache_size_max_bytes` for metadata caches |
-| **Status** | active |
-| **Dashboard** | VictoriaMetrics → VMSingle |
-| **Local-stack** | present |
+# VMSingleMetadataCacheUtilizationIsTooHigh
 
 ## Meaning
 

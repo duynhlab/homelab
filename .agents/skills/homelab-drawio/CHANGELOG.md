@@ -6,6 +6,11 @@ Newest first.
 
 ## [Unreleased]
 
+## [1.2.2] - 2026-12-24
+
+- Embed a diagram with Markdown image syntax: the docs site does not render
+  raw HTML.
+
 ## [1.2.1] - 2026-12-22
 
 - Point at the duynhlab plugin's `git-pr` skill and AGENTS.md § Working in

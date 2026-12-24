@@ -1,4 +1,8 @@
-# OpenBAO Initial Setup
+---
+summary: "Fresh Kind installations require checks for OpenBao readiness, secret synchronization and seeded KV paths."
+---
+
+# OpenBAO initial setup
 
 Use this after a fresh local Kind deployment or when verifying that OpenBAO, ESO, and seeded KV paths are ready.
 

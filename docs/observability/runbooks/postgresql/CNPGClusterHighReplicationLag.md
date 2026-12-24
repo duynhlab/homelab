@@ -1,18 +1,20 @@
+---
+type: runbook
+severity: warning
+category: database / replication
+source: "`prometheusrules/postgres/{cnpg,cnpg-platform-db}/cluster-high_replication_lag.yaml`"
+expression: "`max(cnpg_pg_replication_lag{...}) > 1` for 5 minutes"
+clusters: "`product-db`, `platform-db`"
+status: active
+status_note: deployed chart rule; known idle-standby false-positive risk
+preferred_evidence: Byte lag and WAL positions from the physical-replication-lag runbooks
+dashboard: "Databases → CloudNativePG cluster overview"
+---
+
 # CNPGClusterHighReplicationLag
 
 Investigate a chart-generated time-lag warning without mistaking an idle
 standby for a stale standby.
-
-| Quick facts | |
-|---|---|
-| **Severity** | warning |
-| **Category** | database / replication |
-| **Source** | `prometheusrules/postgres/{cnpg,cnpg-platform-db}/cluster-high_replication_lag.yaml` |
-| **Expression** | `max(cnpg_pg_replication_lag{...}) > 1` for 5 minutes |
-| **Clusters** | `product-db`, `platform-db` |
-| **Status** | Deployed chart rule; known idle-standby false-positive risk |
-| **Preferred evidence** | Byte lag and WAL positions from the physical-replication-lag runbooks |
-| **Dashboard** | Databases → CloudNativePG cluster overview |
 
 ## Meaning
 

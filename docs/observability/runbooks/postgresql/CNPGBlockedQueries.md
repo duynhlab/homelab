@@ -1,12 +1,13 @@
-# CNPGBlockedQueries
+---
+type: runbook
+severity: warning
+source: "deep-signal ([`deep-signals-alerts.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/postgres/deep-signals-alerts.yaml))"
+clusters: "`platform-db`, `product-db`"
+custom_queries: "`pg_blocking_queries`, `pg_locks_count`, `pg_stat_activity_count`"
+grafana: "pg-maintenance (Locks & Blocking row)"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Source** | deep-signal ([`deep-signals-alerts.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/postgres/deep-signals-alerts.yaml)) |
-| **Clusters** | `platform-db`, `product-db` |
-| **Custom queries** | `pg_blocking_queries`, `pg_locks_count`, `pg_stat_activity_count` |
-| **Grafana** | pg-maintenance (Locks & Blocking row) |
+# CNPGBlockedQueries
 
 ## Meaning
 

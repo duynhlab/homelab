@@ -1,4 +1,8 @@
-# NetworkPolicies — east-west micro-segmentation
+---
+summary: "East-west micro-segmentation."
+---
+
+# NetworkPolicies
 
 | Attribute | Value |
 |-----------|-------|
@@ -143,11 +147,9 @@ The same allows as a picture, one box per namespace, with the identity tier and 
 floci KMS pod added. It answers one question: **who may reach the data and identity
 tier, and on which port.** The app-to-app mesh is § 3.
 
-<p align="center">
-  <a href="../architecture/security/network-policies.svg"><img src="../architecture/security/network-policies.svg" alt="NetworkPolicy allows into the product, platform and identity namespaces and the floci pod, by source namespace and port" width="960"></a>
-</p>
+[![NetworkPolicy allows into the product, platform and identity namespaces and the floci pod, by source namespace and port](../architecture/security/network-policies.svg)](../architecture/security/network-policies.svg)
 
-<p align="center"><sub>Source <a href="../architecture/security/network-policies.drawio"><code>security/network-policies.drawio</code></a> · <a href="../architecture/security/img/network-policies.png">PNG</a></sub></p>
+Source: [`security/network-policies.drawio`](../architecture/security/network-policies.drawio) · [PNG](../architecture/security/img/network-policies.png)
 
 ---
 
@@ -221,11 +223,9 @@ The same question, drawn per namespace:
 - east-west calls are drawn caller → callee, with their ports;
 - the moving dashes follow the calls.
 
-<p align="center">
-  <a href="../architecture/security/app-mesh.svg"><img src="../architecture/security/app-mesh.svg" alt="NetworkPolicy: allowed app-mesh ingress between envoy-gateway and the service namespaces, caller to callee" width="960"></a>
-</p>
+[![NetworkPolicy: allowed app-mesh ingress between envoy-gateway and the service namespaces, caller to callee](../architecture/security/app-mesh.svg)](../architecture/security/app-mesh.svg)
 
-<p align="center"><sub>Source <a href="../architecture/security/app-mesh.drawio"><code>security/app-mesh.drawio</code></a> · <a href="../architecture/security/img/app-mesh.png">PNG</a></sub></p>
+Source: [`security/app-mesh.drawio`](../architecture/security/app-mesh.drawio) · [PNG](../architecture/security/img/app-mesh.png)
 
 ---
 

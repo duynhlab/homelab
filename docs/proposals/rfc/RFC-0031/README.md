@@ -1,8 +1,14 @@
-# RFC-0031 Cross-signal telemetry standard and ClickHouse operations
+---
+type: rfc
+summary: "The proposal unifies application logs, metrics, traces and profiles under one contract with shared log redaction."
+status: implemented
+scope: platform-wide
+research: "[./research.md](./research.md) — gate passed 2026-09-16, Context7 rerun 2026-09-17"
+created: "2026-09-16"
+last_updated: "2026-09-25"
+---
 
-| Status | Scope | Research | Created | Last updated |
-|--------|-------|----------|---------|--------------|
-| Implemented | platform-wide | [./research.md](./research.md) — gate passed 2026-09-16, Context7 rerun 2026-09-17 | 2026-09-16 | 2026-09-25 |
+# RFC-0031: Cross-signal telemetry standard and ClickHouse operations
 
 ## Prerequisites
 

@@ -1,14 +1,15 @@
-# ClickHouseKeeperNoLeader
+---
+type: runbook
+severity: critical
+category: observability
+source: "`.../prometheusrules/observability/clickhouse-alerts.yaml`"
+metrics: "`ClickHouseAsyncMetrics_KeeperIsLeader` — the CHK's own `:7000` Prometheus endpoint"
+status: active
+dashboard: "ClickHouse → Server engine"
+local_stack: "not present — local-stack runs single-node with no Keeper"
+---
 
-| | |
-|---|---|
-| **Severity** | critical |
-| **Category** | observability |
-| **Source** | `.../prometheusrules/observability/clickhouse-alerts.yaml` |
-| **Metrics** | `ClickHouseAsyncMetrics_KeeperIsLeader` — the CHK's own `:7000` Prometheus endpoint |
-| **Status** | active |
-| **Dashboard** | ClickHouse → Server engine |
-| **Local-stack** | not present — local-stack runs single-node with no Keeper |
+# ClickHouseKeeperNoLeader
 
 ## Meaning
 

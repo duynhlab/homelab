@@ -1,13 +1,14 @@
-# PgxPoolConnectFailures
+---
+type: runbook
+severity: warning
+category: database
+source: "`kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/alerts.yaml`"
+metrics: "`pgx_pool_connect_failures_total{error_type}` (pkg/dbx ≥ v0.39.0)"
+status: active
+dashboard: "Microservices → the service RED board"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | database |
-| **Source** | `kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/alerts.yaml` |
-| **Metrics** | `pgx_pool_connect_failures_total{error_type}` (pkg/dbx ≥ v0.39.0) |
-| **Status** | active |
-| **Dashboard** | Microservices → the service RED board |
+# PgxPoolConnectFailures
 
 ## Meaning
 
@@ -60,7 +61,7 @@ sum by (pod) (pgxpool_total_connections{app="$APP"})
 ### kubectl
 
 ```bash
-APP=<app label>; NS=<namespace label>
+APP="${APP:?set APP to the alert app label}"; NS="${NS:?set NS to the alert namespace label}"
 kubectl -n "$NS" logs deploy/"$APP" --since=15m | grep -E "28P01|57P01|53300|connect"
 # Password hashes: Secret vs the file the pod reads (prints 12 hex chars only)
 kubectl -n "$NS" get secret <cluster>-"$APP"-runtime-secret -o jsonpath='{.data.password}' | base64 -d | sha256sum | cut -c1-12

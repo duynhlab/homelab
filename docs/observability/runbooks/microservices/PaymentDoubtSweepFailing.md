@@ -1,11 +1,12 @@
-# PaymentDoubtSweepFailing
+---
+type: runbook
+severity: warning
+category: "correctness / money — automatic resolution not running"
+manifest: "[`rfc0021-phase6.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/rfc0021-phase6.yaml)"
+metrics: "`payment_doubt_sweep_failures_total`"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | correctness / money — automatic resolution not running |
-| **Manifest** | [`rfc0021-phase6.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/rfc0021-phase6.yaml) |
-| **Metrics** | `payment_doubt_sweep_failures_total` |
+# PaymentDoubtSweepFailing
 
 ## Meaning
 The background sweep skipped a worklist entry **entirely** — it never reached
@@ -22,10 +23,7 @@ Three shapes reach this counter:
 | An `authorize` attempt on a payment that already has a `provider_payment_id` | logically answered already; the row should have been closed |
 
 ## Impact
-Those entries have **no automatic escape**. They will sit until a caller
-happens to touch the payment, and otherwise age into
-[PaymentDoubtStale](PaymentDoubtStale.md). Nothing is corrupted; nothing is
-progressing either.
+Those entries have **no automatic escape**.
 
 ## Diagnosis
 ```promql
@@ -44,7 +42,7 @@ ORDER BY a.created_at;
 A NULL `payment_status` or `refund_status` in that join is the load failure.
 An empty `idempotency_key` on a refund row is the unresolvable shape.
 
-## Recovery
+## Mitigation
 - **Database errors:** fix the database; the next tick retries by itself.
 - **Refund with no key:** ask the provider by hand whether the refund exists
   for that charge and amount, then drive the answer through the service (a
@@ -52,6 +50,12 @@ An empty `idempotency_key` on a refund row is the unresolvable shape.
 - **Already-answered authorize:** the payment has a provider reference, so the
   charge is known. Closing that attempt is safe once you have confirmed the
   reference matches.
+
+## Escalation
+
+Skipped entries sit until a caller touches the payment. Otherwise they age into
+[PaymentDoubtStale](PaymentDoubtStale.md). Nothing is corrupted; nothing is
+progressing either.
 
 ## Prevention
 Every attempt written since migration 000011 records its key, so the

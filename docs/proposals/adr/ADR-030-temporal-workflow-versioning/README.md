@@ -1,13 +1,18 @@
+---
+type: adr
+summary: "The platform chose the official Temporal chart and Worker Versioning for workflow releases."
+status: accepted
+decision_date: "2026-07-28"
+related_rfc: "[RFC-0021](../../rfc/RFC-0021/)"
+related_research: "[RFC-0021 research.md](../../rfc/RFC-0021/research.md)"
+---
+
 # ADR-030: Adopt Temporal Worker Versioning; re-platform onto the official Temporal chart
 
 Version the order saga with **Temporal Worker Versioning** (Worker Deployment
 Versions), and replace the alexandrevilain temporal-operator with the **official
 `temporalio/helm-charts`** release so the cluster can run the server version
 Worker Versioning requires.
-
-| Status | Date | Related RFC | Related research |
-|--------|------|-------------|------------------|
-| Accepted | 2026-07-28 | [RFC-0021](../../rfc/RFC-0021/) | [RFC-0021 research.md](../../rfc/RFC-0021/research.md) |
 
 | Attribute | Value |
 |-----------|-------|

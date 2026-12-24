@@ -1,4 +1,8 @@
-# Reviewer JWT Auth Failure
+---
+summary: "The investigation connects delayed Kubernetes authentication failures in External Secrets Operator to the reviewer token."
+---
+
+# Reviewer JWT auth failure
 
 Use this when ESO works after bootstrap but starts failing about one hour later with `permission denied` from OpenBAO Kubernetes auth.
 

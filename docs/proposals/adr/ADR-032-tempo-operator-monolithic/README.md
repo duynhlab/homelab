@@ -1,3 +1,16 @@
+---
+type: adr
+summary: "The withdrawn design would have managed Tempo through the Grafana operator and a TempoMonolithic resource."
+status: withdrawn
+owners: "`duynh`"
+deciders: "`duynh`"
+scope: "Delivery mechanism of the primary trace backend (Tempo) in the cluster"
+affected_components: "Tempo, tempo-operator (new), OTel Collector, Grafana datasource, Kong ingress, ESO secret, RustFS buckets, Flux `tracing-local` wave"
+superseded_by: "[ADR-040](../ADR-040-tempo-community-helm-chart/)"
+implementation_tracking: "— (never started; withdrawn before adoption)"
+adoption: not started
+---
+
 # ADR-032: Deliver Tempo through the tempo-operator TempoMonolithic CR
 
 > **Withdrawn 2026-08-10** in favour of
@@ -16,21 +29,6 @@
 > migration. We accept a new controller to operate and a Tempo version that is
 > coupled to operator releases in exchange for managed upgrades,
 > operator-generated config/ServiceMonitor/alerts, and a working service graph.
-
-| Attribute | Value |
-|-----------|-------|
-| **Status** | Withdrawn |
-| **Decision date** | — |
-| **Owners** | `duynh` |
-| **Deciders** | `duynh` |
-| **Scope** | Delivery mechanism of the primary trace backend (Tempo) in the cluster |
-| **Affected components** | Tempo, tempo-operator (new), OTel Collector, Grafana datasource, Kong ingress, ESO secret, RustFS buckets, Flux `tracing-local` wave |
-| **Related RFC** | — |
-| **Related research** | — |
-| **Supersedes** | — |
-| **Superseded by** | [ADR-040](../ADR-040-tempo-community-helm-chart/) |
-| **Implementation tracking** | — (never started; withdrawn before adoption) |
-| **Adoption** | Not started |
 
 ## Context
 

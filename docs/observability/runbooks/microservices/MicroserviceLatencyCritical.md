@@ -1,9 +1,11 @@
-# MicroserviceLatencyCritical
+---
+type: runbook
+severity: warning
+severity_note: "(demoted from critical)"
+manifest: "[`alerts.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/alerts.yaml)"
+---
 
-| | |
-|---|---|
-| **Severity** | warning (demoted from critical) |
-| **Manifest** | [`alerts.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/alerts.yaml) |
+# MicroserviceLatencyCritical
 
 ## Meaning
 P95 latency exceeds 2 seconds for 5 minutes.
@@ -20,8 +22,19 @@ See alert summary in [alert catalog](../../alerting/alert-catalog.md#1-microserv
 
 **Fires when**: P95 latency exceeds 2 seconds for 5 minutes.
 
-**Severity**: critical
+**Severity**: warning
 
-When P95 (not just P99) exceeds 2 seconds, the majority of requests are severely slow. This is a widespread performance degradation.
+A P95 above 2 seconds can indicate widespread degradation, but the percentile alone does not establish that most requests are slow.
 
-**Escalation**: If DB-related, check `CNPGBlockedQueries` (lock contention) and `PgxPoolNearExhaustion` / `CNPGClusterHighConnectionsWarning` (connection saturation). If not resolved in 15 minutes, scale up replicas as a stopgap.
+## Diagnosis
+
+If DB-related, check `CNPGBlockedQueries` (lock contention) and `PgxPoolNearExhaustion` / `CNPGClusterHighConnectionsWarning` (connection saturation).
+
+## Mitigation
+
+If not resolved in 15 minutes, scale up replicas as a stopgap.
+
+## Escalation
+
+Ticket. The alert is `warning` and does not page on this Alertmanager; the
+Sloth latency burn-rate alert on the same metric is the page.

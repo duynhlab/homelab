@@ -1,14 +1,15 @@
-# KubeNodeUnschedulable
+---
+type: runbook
+severity: warning
+category: nodes
+source: "`kubernetes/infra/configs/observability/metrics/prometheusrules/kubernetes/node-alerts.yaml`"
+metrics: "`kube_node_spec_unschedulable` (kube-state-metrics)"
+status: active
+dashboard: "Observability → Kubernetes cluster overview"
+local_stack: "not present — no Kubernetes in the compose stack"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | nodes |
-| **Source** | `kubernetes/infra/configs/observability/metrics/prometheusrules/kubernetes/node-alerts.yaml` |
-| **Metrics** | `kube_node_spec_unschedulable` (kube-state-metrics) |
-| **Status** | active |
-| **Dashboard** | Observability → Kubernetes cluster overview |
-| **Local-stack** | not present — no Kubernetes in the compose stack |
+# KubeNodeUnschedulable
 
 ## Meaning
 

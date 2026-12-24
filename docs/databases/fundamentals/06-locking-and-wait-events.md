@@ -1,21 +1,23 @@
-# Locking and wait events — who is blocking whom
+---
+type: chapter
+summary: "Who is blocking whom."
+audience: operator
+audience_note: contention diagnosis on live evidence
+prerequisites: "[MVCC and snapshots](05-mvcc-and-snapshots.md); glossary terms [tuple, XID](README.md#shared-glossary)"
+deployment_status: deployed
+deployment_status_note: "lock telemetry and alerts active on `platform-db` and `product-db`"
+platform_scope: "Engine-wide mechanism; metrics exported per cluster, per database"
+evidence_context: "Live Kind cluster `kind-homelab`, 2026-10-01 02:43 UTC, PostgreSQL 18.1 — read-only lab below; other rows are labelled by evidence class"
+this_page_owns: "The blocking-evidence chain: lock modes → waiters → root blocker → wait-event class"
+not_this_page: "Why versions coexist — [MVCC and snapshots](05-mvcc-and-snapshots.md); per-alert procedures — [PostgreSQL alert runbooks](../../observability/runbooks/postgresql/README.md)"
+---
+
+# Locking and wait events
 
 When checkout latency spikes and CPU is idle, the time is usually being spent
 *waiting* — and PostgreSQL names every wait. This chapter turns `pg_locks`,
 `pg_blocking_pids()`, and the wait-event taxonomy into an evidence chain that
 identifies the one session everyone else is queued behind.
-
-| Quick facts | |
-|---|---|
-| **Page type** | Explanation-first learning chapter |
-| **Audience** | Operator — contention diagnosis on live evidence |
-| **Prerequisites** | [MVCC and snapshots](05-mvcc-and-snapshots.md); glossary terms [tuple, XID](README.md#shared-glossary) |
-| **Deployment status** | Deployed — lock telemetry and alerts active on `platform-db` and `product-db` |
-| **Platform scope** | Engine-wide mechanism; metrics exported per cluster, per database |
-| **Evidence context** | Live Kind cluster `kind-homelab`, 2026-10-01 02:43 UTC, PostgreSQL 18.1 — read-only lab below; other rows are labelled by evidence class |
-| **This page owns** | The blocking-evidence chain: lock modes → waiters → root blocker → wait-event class |
-| **Not this page** | Why versions coexist — [MVCC and snapshots](05-mvcc-and-snapshots.md); per-alert procedures — [PostgreSQL alert runbooks](../../observability/runbooks/postgresql/README.md) |
-| **Previous / next** | [MVCC and snapshots](05-mvcc-and-snapshots.md) / [Vacuum and freezing](07-vacuum-and-freezing.md) |
 
 ## Questions this chapter answers
 

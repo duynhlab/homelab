@@ -1,3 +1,15 @@
+---
+type: template
+severity: "warning / critical — and for a shared file, which threshold makes it which"
+category: "the alert's `category` label (availability / latency / saturation / errors / data / platform)"
+source: repo path of the rule manifest that defines the alert
+metrics: the metric families the expr reads
+status: "active / inactive / inert / gated / not deployed — one value; where and why go in status_note"
+validation: "`static-valid` / `live-signal` / `predicate-exercised` / `alert-observed`, with date/evidence link"
+dashboard: "the Grafana board (folder → title) where verification starts"
+local_stack: "only when the compose twin differs: job name, port, or \"not present locally\""
+---
+
 # AlertName
 
 <!--
@@ -12,23 +24,12 @@ the two that existed drifted apart within a month). Rules of use:
     at it (absolute GitHub URL, the house convention). An alert without a
     runbook is a recorded gap, not a default.
   * Validation levels are defined by `alerting/alert-lifecycle-and-runbooks.md`. A live zero-valued series proves signal compatibility, not firing semantics.
-  * DOMAIN SPECIFICS — extra quick-facts rows, the preferred diagnosis dialect,
+  * DOMAIN SPECIFICS — extra frontmatter keys, the preferred diagnosis dialect,
     domain dashboards — live in the folder README's "Domain specifics" section,
     never in a forked template.
   * Sections marked (required) must exist in every runbook. Optional sections
     are dropped, not left as placeholders.
 -->
-
-| | |
-|---|---|
-| **Severity** | warning / critical — and for a shared file, which threshold makes it which |
-| **Category** | the alert's `category` label (availability / latency / saturation / errors / data / platform) |
-| **Source** | repo path of the rule manifest that defines the alert |
-| **Metrics** | the metric families the expr reads |
-| **Status** | active / inactive on Kind / gated (`flag`) / not deployed — same vocabulary as the folder index |
-| **Validation** | `static-valid` / `live-signal` / `predicate-exercised` / `alert-observed`, with date/evidence link |
-| **Dashboard** | the Grafana board (folder → title) where verification starts |
-| **Local-stack** | only when the compose twin differs: job name, port, or "not present locally" |
 
 <!-- Optional domain rows (folder README defines which apply): Clusters,
      Custom queries, Applies to (version range). Drop rows that add nothing —
@@ -57,7 +58,10 @@ impact is conditional ("only during a deploy", "only if X co-fires").
 ### PromQL
 
 ```promql
-# The alert expr verbatim, then the drill-down queries that localize the cause
+# The alert expr
+<the rule's expr, comparison included: scripts/docs-alertcheck.py compares it>
+
+# Drill-down: one query per question that localizes the cause
 ```
 
 ### Grafana
@@ -67,7 +71,9 @@ impact is conditional ("only during a deploy", "only if X co-fires").
 ### kubectl / logs
 
 ```bash
-# Export identifiers from the alert labels FIRST, then the commands.
+# Identifiers from the alert labels first, failing fast when unset:
+NS="${NS:?set NS to the alert's namespace label}"
+# then the commands.
 ```
 
 ### VictoriaLogs / traces

@@ -1,21 +1,23 @@
-# Ingestion pipeline — delivery guarantees from producer to durable part
+---
+type: chapter
+summary: "Delivery guarantees from producer to durable part."
+audience: practitioner and operator
+audience_note: read after the parts and replication chapters
+prerequisites: "[Parts and merges](04-parts-and-merges.md), [Replication](05-replication.md), [Keeper](06-keeper.md)"
+deployment_status: deployed
+deployment_status_note: "(OTLP → Collector → ClickHouse); the Kafka comparison is Reference — not deployed"
+platform_scope: "Producers → OpenTelemetry Collector → `otel.otel_logs` and `otel.otel_traces`"
+evidence_context: "Live Kind cluster `kind-homelab`, 2026-09-30 11:20–11:23 UTC, ClickHouse 26.7.17.7 — read-only lab below; other rows are labelled by evidence class"
+this_page_owns: "The delivery-guarantee analysis: acknowledgement and durability boundary at every hop"
+not_this_page: "Collector deployment and pipeline inventory ([Collector](../../opentelemetry/collector.md)); how a flushed insert becomes parts ([04](04-parts-and-merges.md)); replica convergence ([05](05-replication.md))"
+---
+
+# Ingestion pipeline
 
 A log line you read in Grafana crossed at least five buffers to get into
 `otel.otel_logs`, and each buffer answers "what if this restarts right now?"
 differently. This chapter walks the deployed path hop by hop and names the
 exact points where telemetry can be lost, duplicated, or delayed.
-
-| Quick facts | |
-|---|---|
-| **Page type** | Explanation-first learning chapter |
-| **Audience** | Practitioner and operator — read after the parts and replication chapters |
-| **Prerequisites** | [Parts and merges](04-parts-and-merges.md), [Replication](05-replication.md), [Keeper](06-keeper.md) |
-| **Deployment status** | Deployed (OTLP → Collector → ClickHouse); the Kafka comparison is **Reference — not deployed** |
-| **Platform scope** | Producers → OpenTelemetry Collector → `otel.otel_logs` and `otel.otel_traces` |
-| **Evidence context** | Live Kind cluster `kind-homelab`, 2026-09-30 11:20–11:23 UTC, ClickHouse 26.7.17.7 — read-only lab below; other rows are labelled by evidence class |
-| **This page owns** | The delivery-guarantee analysis: acknowledgement and durability boundary at every hop |
-| **Not this page** | Collector deployment and pipeline inventory ([Collector](../../opentelemetry/collector.md)); how a flushed insert becomes parts ([04](04-parts-and-merges.md)); replica convergence ([05](05-replication.md)) |
-| **Previous / next** | [Sharding and Distributed tables](07-sharding.md) / [Materialized views](09-materialized-views.md) |
 
 ## Questions this chapter answers
 

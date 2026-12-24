@@ -1,12 +1,15 @@
-# RFC-0021 — Research: Platform overhaul — inventory extraction, order aggregate, payment hardening
+---
+type: research
+summary: "The research examines how separating inventory affects order consistency and payment failure handling."
+rfc: RFC-0021
+status: researching
+status_note: "→ gate passed with README"
+scope: platform-wide
+created: "2026-07-23"
+last_updated: "2026-07-23"
+---
 
-| | |
-|---|---|
-| **RFC** | RFC-0021 |
-| **Status** | researching → gate passed with README |
-| **Scope** | platform-wide |
-| **Created** | 2026-07-23 |
-| **Last updated** | 2026-07-23 |
+# RFC-0021 research: Platform overhaul — inventory extraction, order aggregate, payment hardening
 
 > **Plain-language research.** This file is the audit trail for the largest refactor the
 > platform has attempted: extracting a dedicated `inventory-service` out of

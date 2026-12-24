@@ -1,3 +1,19 @@
+---
+type: adr
+summary: "Automatic instrumentation owns protocol, runtime, database and cache metrics while services add business signals."
+status: accepted
+decision_date: "2026-09-17"
+owners: "`duynhne`"
+deciders: "`duynhne`"
+scope: "Application-emitted metrics from every Go service and worker: instrument choice, boundaries, attributes, replay semantics and the fleet series budget"
+affected_components: "`pkg/obsx` Views and helpers; `pkg/httpmw`, `pkg/grpcx` instruments; business metrics in every service; the Collector span-metrics connector's dimensions (via ADR-057); `docs/api/metrics.md`"
+related_rfc: "[RFC-0031](../../rfc/RFC-0031/)"
+related_research: "[research.md](../../rfc/RFC-0031/research.md)"
+implementation_tracking: "RFC-0031 delivery plan Tasks 1.3, 4.2, 4.4"
+adoption: complete
+adoption_note: "the fleet seconds View (obsx v0.42.0+), a UCUM unit on every business instrument (train #2, names unchanged 77 = 77), no identifier labels; registry declares 66 business instruments with unit and attributes"
+---
+
 # ADR-073: Bound Application Metrics by Instrument, Cardinality and Replay Rules
 
 > **Decision summary:** We will keep the OTel Meter API through the shared provider
@@ -7,21 +23,6 @@
 > that a new histogram must declare its boundaries and that no identifier may ever be
 > a label, in exchange for quantiles that compare across services and a series count
 > that stays inside what the store can ingest.
-
-| Attribute | Value |
-|-----------|-------|
-| **Status** | Accepted |
-| **Decision date** | 2026-09-17 |
-| **Owners** | `duynhne` |
-| **Deciders** | `duynhne` |
-| **Scope** | Application-emitted metrics from every Go service and worker: instrument choice, boundaries, attributes, replay semantics and the fleet series budget |
-| **Affected components** | `pkg/obsx` Views and helpers; `pkg/httpmw`, `pkg/grpcx` instruments; business metrics in every service; the Collector span-metrics connector's dimensions (via ADR-057); `docs/api/metrics.md` |
-| **Related RFC** | [RFC-0031](../../rfc/RFC-0031/) |
-| **Related research** | [research.md](../../rfc/RFC-0031/research.md) |
-| **Supersedes** | — |
-| **Superseded by** | — |
-| **Implementation tracking** | RFC-0031 delivery plan Tasks 1.3, 4.2, 4.4 |
-| **Adoption** | Complete — the fleet seconds View (obsx v0.42.0+), a UCUM unit on every business instrument (train #2, names unchanged 77 = 77), no identifier labels; registry declares 66 business instruments with unit and attributes |
 
 ## Context
 

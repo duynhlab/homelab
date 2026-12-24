@@ -1,14 +1,15 @@
-# ClickHouseServerErrorsElevated
+---
+type: runbook
+severity: info
+category: observability
+source: "`.../prometheusrules/observability/clickhouse-alerts.yaml`"
+metrics: "`ClickHouseErrorMetric_ALL` — the server's own `:9363` endpoint, per pod"
+status: active
+dashboard: "ClickHouse → Server engine (`system.errors` top-N table)"
+local_stack: "present — the compose stack scrapes `:9363` too"
+---
 
-| | |
-|---|---|
-| **Severity** | info |
-| **Category** | observability |
-| **Source** | `.../prometheusrules/observability/clickhouse-alerts.yaml` |
-| **Metrics** | `ClickHouseErrorMetric_ALL` — the server's own `:9363` endpoint, per pod |
-| **Status** | active |
-| **Dashboard** | ClickHouse → Server engine (`system.errors` top-N table) |
-| **Local-stack** | present — the compose stack scrapes `:9363` too |
+# ClickHouseServerErrorsElevated
 
 ## Meaning
 

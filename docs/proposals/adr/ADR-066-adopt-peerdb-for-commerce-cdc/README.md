@@ -1,3 +1,19 @@
+---
+type: adr
+summary: "Self-hosted PeerDB mirrors order, checkout and payment data independently from PostgreSQL into ClickHouse."
+status: accepted
+decision_date: "2026-09-09"
+owners: "`duynhne`"
+deciders: "`duynhne`"
+scope: The transport and control-plane boundary from the three commerce PostgreSQL databases to ClickHouse
+affected_components: "`product-db`; PeerDB; the `peerdb` Temporal namespace; the `analytics-service-cdc` RustFS bucket; the PeerDB catalog on `platform-db`; ClickHouse commerce raw tables"
+related_rfc: "[RFC-0030](../../rfc/RFC-0030/)"
+related_research: "[research.md](../../rfc/RFC-0030/research.md)"
+implementation_tracking: "[#1313](https://github.com/duynhlab/homelab/issues/1313) — native Task sub-issues and tradeoff log"
+adoption: complete
+adoption_note: "three mirrors on Kind with failover slots; phase-7 drills, CDC alerts and a cold bring-up passed (2026-10-23); the dashboard is deferred by the owner"
+---
+
 # ADR-066: Adopt PeerDB for Commerce CDC
 
 > **Decision summary:** We will self-host PeerDB as the PostgreSQL-to-ClickHouse
@@ -5,21 +21,6 @@
 > checkpoint, update, and delete capture without introducing a broker. We accept
 > a new stateful control plane, logical-slot WAL risk, and a version and licence
 > qualification gate in exchange for not owning a bespoke transport.
-
-| Attribute | Value |
-|-----------|-------|
-| **Status** | Accepted |
-| **Decision date** | 2026-09-09 |
-| **Owners** | `duynhne` |
-| **Deciders** | `duynhne` |
-| **Scope** | The transport and control-plane boundary from the three commerce PostgreSQL databases to ClickHouse |
-| **Affected components** | `product-db`; PeerDB; the `peerdb` Temporal namespace; the `analytics-service-cdc` RustFS bucket; the PeerDB catalog on `platform-db`; ClickHouse commerce raw tables |
-| **Related RFC** | [RFC-0030](../../rfc/RFC-0030/) |
-| **Related research** | [research.md](../../rfc/RFC-0030/research.md) |
-| **Supersedes** | — |
-| **Superseded by** | — |
-| **Implementation tracking** | [#1313](https://github.com/duynhlab/homelab/issues/1313) — native Task sub-issues and tradeoff log |
-| **Adoption** | Complete — three mirrors on Kind with failover slots; phase-7 drills, CDC alerts and a cold bring-up passed (2026-10-23); the dashboard is deferred by the owner |
 
 ## Context
 

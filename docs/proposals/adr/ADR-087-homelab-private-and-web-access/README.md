@@ -1,24 +1,23 @@
+---
+type: adr
+summary: "The proposed access model uses Tailscale for administration and Cloudflare Tunnel for selected web applications."
+status: proposed
+owners: "`duynhne`"
+deciders: "`duynhne`"
+scope: Remote-access boundaries for the proposed mini-PC homelab
+affected_components: "Tailscale connectivity, Cloudflare Tunnel/Access, Envoy Gateway and selected web tools"
+related_rfc: "[RFC-0011](../../rfc/RFC-0011/) — provisional hardware migration"
+related_research: "—; existing RFC-0011 predates the research-first workflow"
+implementation_tracking: "[#1499](https://github.com/duynhlab/homelab/issues/1499) — current obligations, blockers, and gate evidence"
+adoption: not started
+---
+
 # ADR-087: Separate Private Administration from Published Web Access
 
 > **Decision summary:** We propose Tailscale for private administration and
 > Cloudflare Tunnel + Access for selected browser applications, with Envoy Gateway
 > remaining the platform edge. We accept two access-policy surfaces in exchange
 > for private management protocols and browser access without a VPN client.
-
-| Attribute | Value |
-|-----------|-------|
-| **Status** | Proposed |
-| **Decision date** | — |
-| **Owners** | `duynhne` |
-| **Deciders** | `duynhne` |
-| **Scope** | Remote-access boundaries for the proposed mini-PC homelab |
-| **Affected components** | Tailscale connectivity, Cloudflare Tunnel/Access, Envoy Gateway and selected web tools |
-| **Related RFC** | [RFC-0011](../../rfc/RFC-0011/) — provisional hardware migration |
-| **Related research** | —; existing RFC-0011 predates the research-first workflow |
-| **Supersedes** | — |
-| **Superseded by** | — |
-| **Implementation tracking** | [#1499](https://github.com/duynhlab/homelab/issues/1499) — current obligations, blockers, and gate evidence |
-| **Adoption** | Not started |
 
 ## Context
 

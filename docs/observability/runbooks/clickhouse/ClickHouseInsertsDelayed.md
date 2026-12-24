@@ -1,14 +1,15 @@
-# ClickHouseInsertsDelayed
+---
+type: runbook
+severity: info
+category: observability
+source: "`.../prometheusrules/observability/clickhouse-alerts.yaml`"
+metrics: "`chi_clickhouse_metric_DelayedInserts > 0`"
+status: active
+dashboard: "ClickHouse → Data analysis"
+local_stack: "present — `rate(ClickHouseProfileEvents_DelayedInserts[5m]) > 0`, a counter from `system.events` (the cluster reads the `system.metrics` gauge)"
+---
 
-| | |
-|---|---|
-| **Severity** | info |
-| **Category** | observability |
-| **Source** | `.../prometheusrules/observability/clickhouse-alerts.yaml` |
-| **Metrics** | `chi_clickhouse_metric_DelayedInserts > 0` |
-| **Status** | active |
-| **Dashboard** | ClickHouse → Data analysis |
-| **Local-stack** | present — `rate(ClickHouseProfileEvents_DelayedInserts[5m]) > 0`, a counter from `system.events` (the cluster reads the `system.metrics` gauge) |
+# ClickHouseInsertsDelayed
 
 ## Meaning
 

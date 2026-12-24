@@ -1,3 +1,18 @@
+---
+type: adr
+summary: "Order status follows seven defined states including cancellation in progress and manual review."
+status: accepted
+decision_date: "2026-07-31"
+owners: "`duynhne`"
+deciders: "`duynhne`"
+scope: "`orders.status` lifecycle, cancellation, manual review, processing projection"
+affected_components: "order-service (API + worker), payment/shipping/inventory (called), frontend"
+related_rfc: "[RFC-0021](../../rfc/RFC-0021/) (Phase 5)"
+related_research: "[research.md](../../rfc/RFC-0021/research.md)"
+implementation_tracking: "order-service #157–#167, homelab #639/#640, frontend #79"
+adoption: complete
+---
+
 # ADR-033: Make Order Status a Guarded State Machine with Customer Cancellation
 
 > **Decision summary:** We will replace order's unconditional status UPDATE
@@ -6,21 +21,6 @@
 > workflow driven by that same path. We accept committed-stock shrinkage on
 > cancellation (no inventory Return RPC yet) and a best-effort UX projection
 > in exchange for status writes that can no longer race, lie, or lose audit.
-
-| Attribute | Value |
-|-----------|-------|
-| **Status** | Accepted |
-| **Decision date** | 2026-07-31 |
-| **Owners** | `duynhne` |
-| **Deciders** | `duynhne` |
-| **Scope** | `orders.status` lifecycle, cancellation, manual review, processing projection |
-| **Affected components** | order-service (API + worker), payment/shipping/inventory (called), frontend |
-| **Related RFC** | [RFC-0021](../../rfc/RFC-0021/) (Phase 5) |
-| **Related research** | [research.md](../../rfc/RFC-0021/research.md) |
-| **Supersedes** | — |
-| **Superseded by** | — |
-| **Implementation tracking** | order-service #157–#167, homelab #639/#640, frontend #79 |
-| **Adoption** | Complete |
 
 ## Context
 

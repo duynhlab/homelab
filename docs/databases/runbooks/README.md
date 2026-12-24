@@ -1,4 +1,8 @@
-# Database Runbooks
+---
+summary: "Database procedures cover CloudNativePG, PgDog, backup recovery and service database access."
+---
+
+# Database runbooks
 
 Task-focused operations and troubleshooting for CloudNativePG clusters, PgDog
 poolers, backups, and RFC-0012 service-database lifecycle.

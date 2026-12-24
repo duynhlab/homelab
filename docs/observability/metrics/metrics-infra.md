@@ -1,4 +1,8 @@
-# Infrastructure Metrics (USE)
+---
+summary: "Cluster metrics expose resource utilization, saturation and errors across Kubernetes infrastructure."
+---
+
+# Infrastructure metrics (USE)
 
 The **infrastructure layer** of the metrics pillar: the health and resource
 behaviour of the cluster itself — pods, nodes, workloads, network, and the API
@@ -16,7 +20,7 @@ methodology theory, the stack, and the other layers, start at the
 
 ---
 
-## Overview
+## Infrastructure utilization, saturation and errors
 
 Infrastructure is resource-driven, so it is measured with **USE** rather than
 RED: for each resource, *how much is in use* (Utilization), *how much demand is

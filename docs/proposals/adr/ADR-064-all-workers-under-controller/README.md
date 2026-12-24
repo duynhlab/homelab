@@ -1,3 +1,19 @@
+---
+type: adr
+summary: "All Temporal workers use controller-managed WorkerDeployments with pinned versioning."
+status: accepted
+decision_date: "2026-08-27"
+owners: "`duynhne`"
+deciders: "`duynhne`"
+scope: "Which lifecycle mechanism owns Temporal worker deployments platform-wide; not the controller's internals (ADR-054), not autoscaling (ADR-055)"
+affected_components: "checkout-service (worker registration), homelab `kubernetes/apps/checkout-worker.yaml` (HelmRelease → Connection + WorkerDeployment), k6 gate row K5.4, docs (`workflows.md`, `temporal.md`)"
+related_adr: "[ADR-054](../ADR-054-temporal-worker-controller/) — the mechanism, unchanged; [ADR-030](../ADR-030-temporal-workflow-versioning/) — refined, not superseded: it decided order's versioning, this ADR decides the fleet-wide scope; [ADR-055](../ADR-055-keda-worker-autoscaling/) — still Proposed, orthogonal; [ADR-063](../ADR-063-temporal-otel-v2/) — sibling in the same train"
+related_research: "*Temporal trên homelab* §7 (owner review page, 2026-08-27)"
+implementation_tracking: "this ADR's train: registration code rides the ADR-063 checkout PR; manifest flip is its own homelab PR"
+adoption: complete
+adoption_note: "checkout-abandon WorkerDeployment live on Kind (Current 0.9.2-cd4f, controller-derived); a live gate run carries `VERSIONING_BEHAVIOR_PINNED, version=checkout/checkout-abandon.0.9.2-cd4f`; SG.4 5/5"
+---
+
 # ADR-064: Run every Temporal worker under the Worker Controller
 
 > **Decision summary:** We will run all Temporal workers — checkout-worker
@@ -6,21 +22,6 @@
 > a hand-written replay-safety essay in the manifest for every tag move. We
 > accept a more complex manifest than the current HelmRelease and the rule
 > that any env/resource edit mints a new version.
-
-| Attribute | Value |
-|-----------|-------|
-| **Status** | Accepted |
-| **Decision date** | 2026-08-27 |
-| **Owners** | `duynhne` |
-| **Deciders** | `duynhne` |
-| **Scope** | Which lifecycle mechanism owns Temporal worker deployments platform-wide; not the controller's internals (ADR-054), not autoscaling (ADR-055) |
-| **Affected components** | checkout-service (worker registration), homelab `kubernetes/apps/checkout-worker.yaml` (HelmRelease → Connection + WorkerDeployment), k6 gate row K5.4, docs (`workflows.md`, `temporal.md`) |
-| **Related ADR** | [ADR-054](../ADR-054-temporal-worker-controller/) — the mechanism, unchanged; [ADR-030](../ADR-030-temporal-workflow-versioning/) — refined, not superseded: it decided order's versioning, this ADR decides the fleet-wide scope; [ADR-055](../ADR-055-keda-worker-autoscaling/) — still Proposed, orthogonal; [ADR-063](../ADR-063-temporal-otel-v2/) — sibling in the same train |
-| **Related research** | *Temporal trên homelab* §7 (owner review page, 2026-08-27) |
-| **Supersedes** | — |
-| **Superseded by** | — |
-| **Implementation tracking** | this ADR's train: registration code rides the ADR-063 checkout PR; manifest flip is its own homelab PR |
-| **Adoption** | **Complete** — checkout-abandon WorkerDeployment live on Kind (Current 0.9.2-cd4f, controller-derived); a live gate run carries `VERSIONING_BEHAVIOR_PINNED, version=checkout/checkout-abandon.0.9.2-cd4f`; SG.4 5/5 |
 
 ## Context
 

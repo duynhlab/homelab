@@ -1,3 +1,19 @@
+---
+type: adr
+summary: "Each source database declares an explicit list of tables and columns in a retained CloudNativePG publication."
+status: accepted
+decision_date: "2026-09-09"
+owners: "`duynhne`"
+deciders: "`duynhne`"
+scope: PostgreSQL data egress and authorization for the RFC-0030 PeerDB mirrors
+affected_components: "CNPG `Publication` and `DatabaseRole` resources; source DDL/grants; PeerDB source credentials and mappings; staging and ClickHouse inspection gates"
+related_rfc: "[RFC-0030](../../rfc/RFC-0030/)"
+related_research: "[research.md](../../rfc/RFC-0030/research.md)"
+implementation_tracking: "[#1319](https://github.com/duynhlab/homelab/issues/1319) — native Task sub-issues and tradeoff log"
+adoption: complete
+adoption_note: "publications and exact-table grants on product-db; G6.4 shows no forbidden field in raw tables, staging or logs (2026-10-23)"
+---
+
 # ADR-067: Constrain Commerce CDC to an Explicit Source Allowlist
 
 > **Decision summary:** We will constrain commerce CDC with CNPG-managed
@@ -6,21 +22,6 @@
 > access. We accept that PeerDB's snapshot credential can still query every
 > column of an allowed base table in exchange for avoiding shadow tables and
 > transactional-service export APIs.
-
-| Attribute | Value |
-|-----------|-------|
-| **Status** | Accepted |
-| **Decision date** | 2026-09-09 |
-| **Owners** | `duynhne` |
-| **Deciders** | `duynhne` |
-| **Scope** | PostgreSQL data egress and authorization for the RFC-0030 PeerDB mirrors |
-| **Affected components** | CNPG `Publication` and `DatabaseRole` resources; source DDL/grants; PeerDB source credentials and mappings; staging and ClickHouse inspection gates |
-| **Related RFC** | [RFC-0030](../../rfc/RFC-0030/) |
-| **Related research** | [research.md](../../rfc/RFC-0030/research.md) |
-| **Supersedes** | — |
-| **Superseded by** | — |
-| **Implementation tracking** | [#1319](https://github.com/duynhlab/homelab/issues/1319) — native Task sub-issues and tradeoff log |
-| **Adoption** | Complete — publications and exact-table grants on product-db; G6.4 shows no forbidden field in raw tables, staging or logs (2026-10-23) |
 
 ## Context
 

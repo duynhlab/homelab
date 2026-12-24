@@ -1,14 +1,15 @@
-# GrpcServerHighLatencyP95
+---
+type: runbook
+severity: warning
+category: latency
+source: "`kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/alerts.yaml`"
+metrics: "`rpc_server_call_duration_seconds_bucket`"
+status: active
+dashboard: "Microservices → the service RED board"
+applies_to: "services exposing gRPC servers (east-west callees, e.g. inventory)"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | latency |
-| **Source** | `kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/alerts.yaml` |
-| **Metrics** | `rpc_server_call_duration_seconds_bucket` |
-| **Status** | active |
-| **Dashboard** | Microservices → the service RED board |
-| **Applies to** | services exposing gRPC servers (east-west callees, e.g. inventory) |
+# GrpcServerHighLatencyP95
 
 ## Meaning
 
@@ -60,7 +61,7 @@ histogram_quantile(0.95, sum by (app, le)
 ### kubectl / logs
 
 ```bash
-APP=<app label>; NS=<namespace label>
+APP="${APP:?set APP to the alert app label}"; NS="${NS:?set NS to the alert namespace label}"
 kubectl -n "$NS" get pods -l app.kubernetes.io/name="$APP"
 kubectl top pod -n "$NS" -l app.kubernetes.io/name="$APP"     # CPU throttling slows every RPC
 ```

@@ -1,3 +1,7 @@
+---
+summary: "CloudNativePG manages the cluster lifecycle while PostgreSQL handles storage and queries inside each instance."
+---
+
 # CloudNativePG
 
 CloudNativePG is the repository's PostgreSQL control plane; PostgreSQL remains

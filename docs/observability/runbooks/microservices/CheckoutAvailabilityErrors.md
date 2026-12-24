@@ -1,12 +1,13 @@
-# CheckoutAvailabilityErrors
+---
+type: runbook
+severity: critical
+category: availability
+manifest: "[`checkout-availability.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/checkout-availability.yaml)"
+metrics: "`checkout_availability_check_total{result}`"
+applies_to: "checkout **0.5.0+** (RFC-0021 P4 made inventory the only availability authority). Earlier builds could fall back to product's stock column and this metric does not exist"
+---
 
-| | |
-|---|---|
-| **Severity** | critical |
-| **Category** | availability |
-| **Manifest** | [`checkout-availability.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/checkout-availability.yaml) |
-| **Metrics** | `checkout_availability_check_total{result}` |
-| **Applies to** | checkout **0.5.0+** (RFC-0021 P4 made inventory the only availability authority). Earlier builds could fall back to product's stock column and this metric does not exist |
+# CheckoutAvailabilityErrors
 
 > **Reproducing this alert needs SUSTAINED traffic, not a burst.** The ratio is
 > computed over `[10m]` and the debounce is `for: 10m` — the same length — so a

@@ -1,14 +1,15 @@
-# KubeAPIServerHighLatency
+---
+type: runbook
+severity: warning
+category: latency
+source: "`kubernetes/infra/configs/observability/metrics/prometheusrules/kubernetes/apiserver-alerts.yaml`"
+metrics: "`apiserver_request_duration_seconds_bucket` (kube-apiserver)"
+status: active
+dashboard: "Observability → Kubernetes cluster overview"
+local_stack: "not present — no Kubernetes in the compose stack"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | latency |
-| **Source** | `kubernetes/infra/configs/observability/metrics/prometheusrules/kubernetes/apiserver-alerts.yaml` |
-| **Metrics** | `apiserver_request_duration_seconds_bucket` (kube-apiserver) |
-| **Status** | active |
-| **Dashboard** | Observability → Kubernetes cluster overview |
-| **Local-stack** | not present — no Kubernetes in the compose stack |
+# KubeAPIServerHighLatency
 
 ## Meaning
 

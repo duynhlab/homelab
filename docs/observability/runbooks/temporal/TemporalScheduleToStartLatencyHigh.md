@@ -1,19 +1,20 @@
+---
+type: runbook
+severity: "warning at p99 > 200 ms for 10m; critical at p99 > 1 s for 5m — each for both task kinds"
+category: platform
+source: "`kubernetes/infra/configs/temporal/prometheusrule.yaml`"
+metrics: "`temporal_workflow_task_schedule_to_start_latency_seconds_bucket` and `temporal_activity_schedule_to_start_latency_seconds_bucket` — **Go SDK** histograms via OTLP, selected by the `task_kind` label on the alert"
+status: active
+dashboard: "Temporal → Workflows (panel \"Workflow task schedule-to-start latency\")"
+local_stack: "present (SDK metric arrives through the same OTLP path); the KEDA half is not — compose has no autoscaler"
+---
+
 # TemporalScheduleToStartLatencyHigh
 
 Shared by the four rules of the same name — the procedure is identical; only the
 threshold (`severity`) and the task kind (`task_kind`) differ. Read `task_kind`
 off the firing alert first: it says whether the wait is on **workflow** tasks or
 **activity** tasks, and those have different fixes.
-
-| | |
-|---|---|
-| **Severity** | warning at p99 > 200 ms for 10m; critical at p99 > 1 s for 5m — each for both task kinds |
-| **Category** | platform |
-| **Source** | `kubernetes/infra/configs/temporal/prometheusrule.yaml` |
-| **Metrics** | `temporal_workflow_task_schedule_to_start_latency_seconds_bucket` and `temporal_activity_schedule_to_start_latency_seconds_bucket` — **Go SDK** histograms via OTLP, selected by the `task_kind` label on the alert |
-| **Status** | active |
-| **Dashboard** | Temporal → Workflows (panel "Workflow task schedule-to-start latency") |
-| **Local-stack** | present (SDK metric arrives through the same OTLP path); the KEDA half is not — compose has no autoscaler |
 
 ## Meaning
 
@@ -34,7 +35,8 @@ rarer and more serious shape — the worker cannot even accept the decision task
 so look at worker health and the poller count before capacity.
 
 The honest qualifier: a brief spike on every deploy is normal — a new version's
-pollers take a few seconds to register — and `for: 10m` is what filters that out.
+pollers take a few seconds to register — and the hold times filter that out
+(`for: 10m` for warning and `for: 5m` for critical).
 
 Since [ADR-055](../../../proposals/adr/ADR-055-keda-worker-autoscaling/) this
 alert has an actuator: KEDA renders one `ScaledObject` per running worker
@@ -54,9 +56,17 @@ stay `confirming` longer than the budget in
 ### PromQL
 
 ```promql
-# The alert expr, per queue — run the one matching the alert's task_kind
-histogram_quantile(0.99, sum by (le, task_queue) (rate(temporal_workflow_task_schedule_to_start_latency_seconds_bucket[5m])))
-histogram_quantile(0.99, sum by (le, task_queue) (rate(temporal_activity_schedule_to_start_latency_seconds_bucket[5m])))
+# Alert expr (workflow, warning)
+histogram_quantile(0.99, sum by (le, task_queue) (rate(temporal_workflow_task_schedule_to_start_latency_seconds_bucket[5m]))) > 0.2
+
+# Alert expr (workflow, critical)
+histogram_quantile(0.99, sum by (le, task_queue) (rate(temporal_workflow_task_schedule_to_start_latency_seconds_bucket[5m]))) > 1
+
+# Alert expr (activity, warning)
+histogram_quantile(0.99, sum by (le, task_queue) (rate(temporal_activity_schedule_to_start_latency_seconds_bucket[5m]))) > 0.2
+
+# Alert expr (activity, critical)
+histogram_quantile(0.99, sum by (le, task_queue) (rate(temporal_activity_schedule_to_start_latency_seconds_bucket[5m]))) > 1
 
 # Is the backlog behind it real (server view; note the label is taskqueue, underscore
 # values, and it is summed over partitions only — see TemporalTaskQueueBacklogGrowing)
@@ -85,7 +95,7 @@ keda_scaler_detail_errors_total{scaler="temporalScaler"}
 ### kubectl / logs
 
 ```bash
-Q=<task_queue from the alert>           # order-fulfillment or checkout
+Q="${Q:?set Q to the alert task_queue label}"           # order-fulfillment or checkout
 NS=order                                # checkout for the checkout queue
 
 # One ScaledObject per running build id, each pointing at its versioned Deployment

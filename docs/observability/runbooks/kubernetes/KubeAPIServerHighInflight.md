@@ -1,14 +1,15 @@
-# KubeAPIServerHighInflight
+---
+type: runbook
+severity: warning
+category: saturation
+source: "`kubernetes/infra/configs/observability/metrics/prometheusrules/kubernetes/apiserver-alerts.yaml`"
+metrics: "`apiserver_current_inflight_requests` (kube-apiserver)"
+status: active
+dashboard: "Observability → Kubernetes cluster overview"
+local_stack: "not present — no Kubernetes in the compose stack"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | saturation |
-| **Source** | `kubernetes/infra/configs/observability/metrics/prometheusrules/kubernetes/apiserver-alerts.yaml` |
-| **Metrics** | `apiserver_current_inflight_requests` (kube-apiserver) |
-| **Status** | active |
-| **Dashboard** | Observability → Kubernetes cluster overview |
-| **Local-stack** | not present — no Kubernetes in the compose stack |
+# KubeAPIServerHighInflight
 
 ## Meaning
 

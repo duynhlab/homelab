@@ -1,15 +1,16 @@
-# PgDogPoolBanned
+---
+type: runbook
+severity: warning
+category: database
+source: "`kubernetes/infra/configs/observability/metrics/prometheusrules/pooler/pgdog-alerts.yaml`"
+metrics: "`pgdog_banned`, `pgdog_errors`"
+status: active
+validation: "`live-signal` (Kind 2026-10-22: series present with the labels the expr uses; rule healthy, inactive through a PgDog roll)"
+dashboard: "Databases → PGDog"
+local_stack: "not present locally (no PgDog in local-stack)"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | database |
-| **Source** | `kubernetes/infra/configs/observability/metrics/prometheusrules/pooler/pgdog-alerts.yaml` |
-| **Metrics** | `pgdog_banned`, `pgdog_errors` |
-| **Status** | active |
-| **Validation** | `live-signal` (Kind 2026-10-22: series present with the labels the expr uses; rule healthy, inactive through a PgDog roll) |
-| **Dashboard** | Databases → PGDog |
-| **Local-stack** | not present locally (no PgDog in local-stack) |
+# PgDogPoolBanned
 
 ## Meaning
 
@@ -32,7 +33,7 @@ sum by (database) (increase(pgdog_errors{namespace="product"}[5m]))
 ### kubectl / logs
 
 ```bash
-DB=<database label>
+DB="${DB:?set DB to the alert database label}"
 kubectl -n product get pods -l app.kubernetes.io/name=pgdog
 kubectl -n product logs deploy/pgdog-product -c pgdog --since=15m | grep -E "WARN|ERROR" | grep "$DB" | tail -20
 ```

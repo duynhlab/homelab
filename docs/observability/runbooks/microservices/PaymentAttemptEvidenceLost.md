@@ -1,11 +1,12 @@
-# PaymentAttemptEvidenceLost
+---
+type: runbook
+severity: critical
+category: "correctness / money — unverified state"
+manifest: "[`rfc0021-phase6.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/rfc0021-phase6.yaml)"
+metrics: "`payment_attempt_write_failures_total`"
+---
 
-| | |
-|---|---|
-| **Severity** | critical |
-| **Category** | correctness / money — unverified state |
-| **Manifest** | [`rfc0021-phase6.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/rfc0021-phase6.yaml) |
-| **Metrics** | `payment_attempt_write_failures_total` |
+# PaymentAttemptEvidenceLost
 
 ## Meaning
 A provider round-trip could not be written to `payment_attempts`.
@@ -49,13 +50,16 @@ WHERE p.updated_at BETWEEN $FROM AND $TO
 The write itself failing almost always means the database was unavailable or
 the table was locked; check CNPG cluster health for the same window.
 
-## Recovery
+## Mitigation
 1. Fix the underlying write failure first — everything else is downstream.
 2. For each payment in the window, **verify against the provider by hand**.
    The service cannot do it: it has no record of which key was used.
 3. Drive corrections through the service where a path exists (a capture
-   retry, a refund retry under the original caller key). Reserve direct SQL
-   for cases with no path, and record the decision.
+   retry, a refund retry under the original caller key).
+
+## Escalation
+
+Reserve direct SQL for cases with no path, and record the decision.
 
 ## Prevention
 A duplicate row refused by the one-SUCCESS-capture index is **not** counted

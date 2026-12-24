@@ -1,6 +1,10 @@
-# Distributed Tracing Architecture
+---
+summary: "The tracing design explains how request spans reach two storage paths."
+---
 
-## Overview
+# Distributed tracing architecture
+
+## Trace fan-out to VictoriaTraces and ClickHouse
 
 This document explains the distributed tracing architecture used in this project, including the two-sink trace fan-out (VictoriaTraces + ClickHouse), the OpenTelemetry
 Collector fan-out pattern, and the SDK-based instrumentation approach.

@@ -1,21 +1,21 @@
-# MergeTree layout — why analytical reads stay fast
+---
+type: chapter
+summary: "Why analytical reads stay fast."
+audience: practitioner
+prerequisites: "[Query pipeline](02-query-pipeline.md) — where pruning numbers come from"
+deployment_status: deployed
+platform_scope: "`otel.otel_logs` and `otel.otel_traces` on cluster `otel`"
+evidence_context: "Live Kind cluster `kind-homelab`, 2026-09-30 11:20 UTC, ClickHouse 26.7.17.7 — read-only lab below; other rows are labelled by evidence class"
+this_page_owns: How MergeTree organizes data on disk so analytical reads are fast
+not_this_page: "How parts are born and merged over time — [Parts and merges](04-parts-and-merges.md); choosing/tuning keys — [Schema and queries](../schema-and-queries.md)"
+---
+
+# MergeTree layout
 
 `Granules: 39/7578` in an `EXPLAIN` is the payoff of a physical layout decided
 long before the query existed; this chapter opens a data part on disk and shows
 the files that make skipping 7,539 granules possible — and why the same layout
 makes some filters on `otel_logs` unable to skip much at all.
-
-| Quick facts | |
-|---|---|
-| **Page type** | Explanation-first learning chapter |
-| **Audience** | Practitioner |
-| **Prerequisites** | [Query pipeline](02-query-pipeline.md) — where pruning numbers come from |
-| **Deployment status** | Deployed |
-| **Platform scope** | `otel.otel_logs` and `otel.otel_traces` on cluster `otel` |
-| **Evidence context** | Live Kind cluster `kind-homelab`, 2026-09-30 11:20 UTC, ClickHouse 26.7.17.7 — read-only lab below; other rows are labelled by evidence class |
-| **This page owns** | How MergeTree organizes data on disk so analytical reads are fast |
-| **Not this page** | How parts are born and merged over time — [Parts and merges](04-parts-and-merges.md); choosing/tuning keys — [Schema and queries](../schema-and-queries.md) |
-| **Previous / next** | [Query pipeline](02-query-pipeline.md) / [Parts and merges](04-parts-and-merges.md) |
 
 ## Questions this chapter answers
 

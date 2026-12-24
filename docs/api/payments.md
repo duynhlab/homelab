@@ -1,4 +1,8 @@
-# Payment Service API
+---
+summary: "Payment authorizes and captures tokenized payments and records money movements in a double-entry ledger."
+---
+
+# Payment service API
 
 Payment turns an order's opaque `tok_` token into settled money — a
 Stripe-style auth/capture state machine, a double-entry ledger, and a

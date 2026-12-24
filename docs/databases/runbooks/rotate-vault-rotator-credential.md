@@ -1,3 +1,7 @@
+---
+summary: "The vault_rotator procedure replaces the credential used to manage database passwords."
+---
+
 # Rotate the `vault_rotator` Credential
 
 Use this runbook before reconciling the manifest that removes the compromised

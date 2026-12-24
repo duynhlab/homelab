@@ -1,12 +1,13 @@
-# CNPGTransactionIDWraparoundWarning
+---
+type: runbook
+severity: warning
+source: deep-signal
+clusters: "`platform-db`, `product-db`"
+custom_queries: "— (built-in `cnpg_pg_database_xid_age`)"
+grafana: pg-maintenance
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Source** | deep-signal |
-| **Clusters** | `platform-db`, `product-db` |
-| **Custom queries** | — (built-in `cnpg_pg_database_xid_age`) |
-| **Grafana** | pg-maintenance |
+# CNPGTransactionIDWraparoundWarning
 
 ## Meaning
 

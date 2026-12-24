@@ -1,13 +1,14 @@
-# MicroserviceErrorRateCritical
+---
+type: runbook
+severity: critical
+category: errors
+source: "`kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/alerts.yaml`"
+metrics: "`http_server_request_duration_seconds_count` (5xx share)"
+status: active
+dashboard: "Microservices → the service RED board"
+---
 
-| | |
-|---|---|
-| **Severity** | critical |
-| **Category** | errors |
-| **Source** | `kubernetes/infra/configs/observability/metrics/prometheusrules/microservices/alerts.yaml` |
-| **Metrics** | `http_server_request_duration_seconds_count` (5xx share) |
-| **Status** | active |
-| **Dashboard** | Microservices → the service RED board |
+# MicroserviceErrorRateCritical
 
 ## Meaning
 
@@ -53,7 +54,7 @@ sum by (http_response_status_code) (rate(http_server_request_duration_seconds_co
 ### kubectl / logs
 
 ```bash
-APP=<app label>; NS=<namespace label>
+APP="${APP:?set APP to the alert app label}"; NS="${NS:?set NS to the alert namespace label}"
 kubectl -n "$NS" get pods -l app.kubernetes.io/name="$APP"          # crash-looping? partial rollout?
 kubectl -n "$NS" rollout history deploy/"$APP"   # did a deploy just land?
 kubectl -n "$NS" logs deploy/"$APP" --since=10m | grep -iE "error|panic" | head -50

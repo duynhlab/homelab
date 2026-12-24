@@ -79,6 +79,16 @@ jobs:
       - name: Check changed docs pages
         run: ./scripts/docs-check.sh --no-mermaid
 
+      # A rule edit can strand a runbook that the pull request never touched,
+      # so every quoted alert expression is compared with its rule, every
+      # page's status is checked against the set of its type, and the checkers
+      # are run against fixtures that must pass and must fail.
+      - name: Check alert expressions, page status and the checkers themselves
+        run: |
+          python3 -I scripts/docs-alertcheck.py
+          python3 -I scripts/docs-statuscheck.py
+          ./scripts/docs-check-selftest.sh
+
   # 4. Draw.io diagrams: every IR still generates its committed .drawio byte for
   # byte, no quality-gate ERROR, warnings within the baseline ratchet, and the
   # skill's own tests. Layout comes from Graphviz, so the runner's apt dot must

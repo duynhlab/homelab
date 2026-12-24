@@ -1,4 +1,8 @@
-# SLO Fundamentals
+---
+summary: "The primer connects service indicators, objectives and agreements to error budgets and burn rates."
+---
+
+# SLO fundamentals
 
 > Plain-English primer on SLA / SLO / SLI / Error Budget / Burn Rate, written
 > against this platform's actual stack (Sloth v0.16.0 + VictoriaMetrics +
@@ -95,7 +99,7 @@ Because **error budgets need to add up**. If your SLI is "p95 right now", two co
 
 ## 4. SLO — the line you draw
 
-```
+```text
 SLO = "X% of events should be good, measured over window W"
 ```
 
@@ -159,7 +163,7 @@ slo:error_budget_remaining:ratio{sloth_service="auth", sloth_slo="availability"}
 
 Burn rate is the **multiplier on your steady-state spend**. By construction:
 
-```
+```text
 burn_rate = (actual error fraction in the lookback window)
             ─────────────────────────────────────────────
                  (target error fraction = 1 - SLO)

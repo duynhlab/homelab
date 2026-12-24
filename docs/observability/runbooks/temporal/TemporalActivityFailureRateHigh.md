@@ -1,14 +1,15 @@
-# TemporalActivityFailureRateHigh
+---
+type: runbook
+severity: warning
+category: workflow
+source: "`kubernetes/infra/configs/temporal/prometheusrule.yaml`"
+metrics: "`temporal_activity_execution_failed_total`, `temporal_activity_execution_latency_seconds_count` — **Go SDK**"
+status: active
+dashboard: "Temporal → Workers"
+local_stack: present
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | workflow |
-| **Source** | `kubernetes/infra/configs/temporal/prometheusrule.yaml` |
-| **Metrics** | `temporal_activity_execution_failed_total`, `temporal_activity_execution_latency_seconds_count` — **Go SDK** |
-| **Status** | active |
-| **Dashboard** | Temporal → Workers |
-| **Local-stack** | present |
+# TemporalActivityFailureRateHigh
 
 ## Meaning
 

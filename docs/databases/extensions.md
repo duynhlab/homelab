@@ -1,4 +1,8 @@
-# PostgreSQL Extensions on CloudNativePG
+---
+summary: "PostgreSQL extensions require available files, any required startup libraries and database-level setup."
+---
+
+# PostgreSQL extensions on CloudNativePG
 
 An extension is usable only when its files are available to PostgreSQL, any
 startup library is loaded, and its SQL objects are activated in the target

@@ -1,4 +1,8 @@
-# Distributed Tracing Guide
+---
+summary: "Trace data follows requests across service boundaries to help locate failures and delays."
+---
+
+# Distributed tracing
 
 ## Quick Summary
 
@@ -19,15 +23,6 @@ Track requests as they flow through multiple microservices to understand perform
 - **W3C Trace Context**: Standard for trace propagation between services
 - **Retired**: Tempo and Jaeger were removed under [RFC-0027](../../proposals/rfc/RFC-0027/README.md) ([ADR-058](../../proposals/adr/ADR-058-retire-jaeger/), [ADR-059](../../proposals/adr/ADR-059-retire-tempo/)). Their manifests stay in the tree as `*.yaml.bak`, and what running them taught is archived in [tempo.md](tempo.md) and [jaeger.md](jaeger.md) — frozen, kept as learning material
 - **Span metrics**: RED series are derived by the collector's `span_metrics` **connector**, not by a trace backend ([ADR-057](../../proposals/adr/ADR-057-span-metrics-in-collector/)) — so they no longer depend on which store survives
-
----
-
-## Table of Contents
-
-1. [Why Distributed Tracing?](#why-distributed-tracing) - Real-world use cases
-2. [How It Works](#how-it-works) - System architecture
-3. [Configuration, usage, and best practices](#configuration-usage-and-best-practices) - App contract → [api/tracing.md](../../api/tracing.md)
-4. [Troubleshooting](#troubleshooting) - Common issues
 
 ---
 

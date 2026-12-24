@@ -1,14 +1,15 @@
-# CertManagerCertExpiryCritical
+---
+type: runbook
+severity: critical
+category: gitops
+source: "`.../prometheusrules/gitops/cert-manager-alerts.yaml`"
+metrics: "`certmanager_certificate_expiration_timestamp_seconds` — 24 certificates on this cluster"
+status: active
+dashboard: "GitOps → cert-manager"
+local_stack: "not present — the compose stack uses its own certs"
+---
 
-| | |
-|---|---|
-| **Severity** | critical |
-| **Category** | gitops |
-| **Source** | `.../prometheusrules/gitops/cert-manager-alerts.yaml` |
-| **Metrics** | `certmanager_certificate_expiration_timestamp_seconds` — 24 certificates on this cluster |
-| **Status** | active |
-| **Dashboard** | GitOps → cert-manager |
-| **Local-stack** | not present — the compose stack uses its own certs |
+# CertManagerCertExpiryCritical
 
 ## Meaning
 

@@ -1,8 +1,12 @@
-# ADR-020: Product is the price authority at checkout; stock is checked, never reserved
+---
+type: adr
+summary: "Checkout obtains authoritative prices directly from Product through a read that bypasses the cache."
+status: accepted
+decision_date: "2026-07-12"
+related_rfc: "[RFC-0015](../../rfc/RFC-0015/)"
+---
 
-| Status | Date | Related RFC |
-|--------|------|-------------|
-| Accepted | 2026-07-12 | [RFC-0015](../../rfc/RFC-0015/) |
+# ADR-020: Product is the price authority at checkout; stock is checked, never reserved
 
 > **Don't forget: every decision is a tradeoff.** Record what you gave up, not just
 > what you gained.

@@ -1,8 +1,14 @@
-# RFC-0014 Full OpenTelemetry adoption: OTLP push for metrics, logs and traces
+---
+type: rfc
+summary: "The proposal moves services and the order worker to OTLP push for metrics, logs and traces."
+status: implemented
+status_note: "(live-cluster drill pending)"
+scope: platform-wide
+created: "2026-07-08"
+last_updated: "2026-08-25"
+---
 
-| Status | Scope | Created | Last updated |
-|--------|-------|---------|--------------|
-| implemented (live-cluster drill pending) | platform-wide | 2026-07-08 | 2026-08-25 |
+# RFC-0014: Full OpenTelemetry adoption: OTLP push for metrics, logs and traces
 
 > **Don't forget: every decision is a tradeoff.** This RFC deliberately accepts
 > a large, measured blast radius (every metrics consumer is renamed) in

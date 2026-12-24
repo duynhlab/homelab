@@ -1,3 +1,14 @@
+---
+type: template
+page_type: reference
+mirrors: "{Manifest path, CRD, registry, or command output this page is derived from}"
+count: "{N, derived by the command in § How this page is derived}"
+deployment_status: "{Deployed / mixed — status column per row}"
+evidence_context: "{Repository SHA and date the rows were derived}"
+this_page_owns: "{The exact names and values listed here}"
+not_this_page: "{The explanation page; the how-to that changes these values}"
+---
+
 <!--
 Reference template (ADR-083 contract: "What is the exact contract or value?").
 Copy the file, replace every {placeholder}, and delete all author comments and
@@ -14,16 +25,6 @@ A service contract uses docs/api/_template-service.md instead.
 <!-- One sentence: what this page lists and what the list mirrors in the system. -->
 
 {What the rows are, and the manifest, registry, or output they mirror.}
-
-| Quick facts | |
-|---|---|
-| **Page type** | Reference |
-| **Mirrors** | {Manifest path, CRD, registry, or command output this page is derived from} |
-| **Count** | {N, derived by the command in § How this page is derived} |
-| **Deployment status** | {Deployed / mixed — status column per row} |
-| **Evidence context** | {Repository SHA and date the rows were derived} |
-| **This page owns** | {The exact names and values listed here} |
-| **Not this page** | {The explanation page; the how-to that changes these values} |
 
 ## How to use this page
 

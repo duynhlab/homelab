@@ -1,11 +1,16 @@
+---
+type: adr
+summary: "The first reconciler could detect discrepancies through read-only provider and repository interfaces."
+status: accepted
+status_note: "(partially superseded by [ADR-012](../ADR-012-reconciliation-auto-heal/) — one class auto-healed)"
+decision_date: "2026-07-04"
+related_rfc: "[RFC-0010](../../rfc/RFC-0010/)"
+---
+
 # ADR-011: Ship reconciliation detect-only; defer auto-heal
 
 Reconciliation v1 detects and reports payment↔provider drift but never corrects
 it — automated money movement stays off until the detector has earned trust.
-
-| Status | Date | Related RFC |
-|--------|------|-------------|
-| Accepted (partially superseded by [ADR-012](../ADR-012-reconciliation-auto-heal/) — one class auto-healed) | 2026-07-04 | [RFC-0010](../../rfc/RFC-0010/) |
 
 > **Don't forget: every decision is a tradeoff.** Record what you gave up, not just
 > what you gained.

@@ -1,4 +1,8 @@
-# Continuous Profiling (Pyroscope)
+---
+summary: "Pyroscope collects continuous profiles from Go services with labels for correlating telemetry."
+---
+
+# Continuous profiling with Pyroscope
 
 Continuous, always-on profiling for the platform's Go services with **Grafana
 Pyroscope**, labelled to line up with traces (VictoriaTraces) and metrics
@@ -16,7 +20,7 @@ that ran during it.
 
 ---
 
-## Overview
+## What continuous profiling measures
 
 Profiling is the **fourth observability pillar** here, alongside metrics, logs, and
 traces (see [`../README.md`](../README.md)). Metrics tell you *that* a service is slow,

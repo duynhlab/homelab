@@ -1,11 +1,12 @@
-# EdgeJWKSFetchFailing
+---
+type: runbook
+severity: warning
+category: availability / identity
+source: "[`envoy-gateway/alerts.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/envoy-gateway/alerts.yaml)"
+metrics: "`envoy_http_jwt_authn_jwks_fetch_failed`"
+---
 
-| | |
-|---|---|
-| **Severity** | warning |
-| **Category** | availability / identity |
-| **Source** | [`envoy-gateway/alerts.yaml`](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/envoy-gateway/alerts.yaml) |
-| **Metrics** | `envoy_http_jwt_authn_jwks_fetch_failed` |
+# EdgeJWKSFetchFailing
 
 ## Meaning
 

@@ -1,12 +1,15 @@
-# RFC-0032 — Research: `Kubernetes 1.36 baseline upgrade`
+---
+type: research
+summary: "The research investigates compatibility risks in moving the Kind baseline to Kubernetes 1.36."
+rfc: RFC-0032
+status: researching
+status_note: "→ gate passed with provisional RFC"
+scope: infra
+created: "2026-09-22"
+last_updated: "2026-09-22"
+---
 
-| | |
-|---|---|
-| **RFC** | RFC-0032 |
-| **Status** | researching → gate passed with provisional RFC |
-| **Scope** | infra |
-| **Created** | 2026-09-22 |
-| **Last updated** | 2026-09-22 |
+# RFC-0032 research: `Kubernetes 1.36 baseline upgrade`
 
 > **Plain-language research.** The subject is unglamorous — one variable in one
 > shell script — so the value of this file is not explaining what a version bump

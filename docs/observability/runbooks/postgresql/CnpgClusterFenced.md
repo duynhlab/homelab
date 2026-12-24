@@ -1,11 +1,12 @@
-# CnpgClusterFenced
+---
+type: runbook
+severity: critical
+source: homelab-extra
+clusters: "`platform-db`, `product-db`"
+grafana: CloudNativePG Cluster Overview
+---
 
-| | |
-|---|---|
-| **Severity** | critical |
-| **Source** | homelab-extra |
-| **Clusters** | `platform-db`, `product-db` |
-| **Grafana** | CloudNativePG Cluster Overview |
+# CnpgClusterFenced
 
 ## Meaning
 

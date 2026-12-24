@@ -1,8 +1,14 @@
-# RFC-0023 Basic Backoffice portal and the first protected business APIs
+---
+type: rfc
+summary: "The proposal adds a separate staff application and protected service routes for business operations."
+status: implemented
+scope: platform-wide
+research: "[./research.md](./research.md)"
+created: "2026-08-10"
+last_updated: "2026-08-25"
+---
 
-| Status | Scope | Research | Created | Last updated |
-|--------|-------|----------|---------|--------------|
-| implemented | platform-wide | [./research.md](./research.md) | 2026-08-10 | 2026-08-25 |
+# RFC-0023: Basic Backoffice portal and the first protected business APIs
 
 > **Every decision is a tradeoff.** This RFC creates a second browser application that
 > calls owning services directly through Kong on a new `/protected/` audience. We accept

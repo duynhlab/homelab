@@ -35,11 +35,19 @@ the body.
 - `type` names the shape when it is one of `runbook`, `adr`, `rfc`,
   `research`, `chapter`, `how-to`, `tutorial`, `reference`, `explanation`,
   `audit`, `diagrams`, `template`. A copy of a template changes it.
-- `status` starts with one lower-case word or short phrase (`active`,
-  `accepted`, `proposed`, `archived`, `not deployed`); the detail goes in
-  `status_note`. `severity`, `category`, `audience`, `adoption` and
-  `deployment_status` follow the same rule. An archived page names its
-  successor in `replaced_by`, relative to `docs/`.
+- `status` is one value from the set of the page's `type`; where it applies
+  and why go in `status_note`. `scripts/docs-statuscheck.py` holds the sets:
+  - `adr`, `rfc`, `research`: `proposed`, `researching`, `provisional`,
+    `accepted`, `implemented`, `superseded`, `withdrawn`, `rejected`,
+    `deferred`, `deprecated`; a finished `research.md` is `frozen`.
+  - `runbook`: `active`, `inactive`, `inert`, `gated`, `not deployed`.
+  - any other page: `active`, `archived`, `not deployed`, `as-executed`.
+  A page without `status` reads as unknown, never as active.
+- A superseded or archived page names its successor in `superseded_by`: one
+  Markdown link relative to the page, or several separated by commas when the
+  content was split. `status: superseded` requires it.
+- `severity`, `category`, `audience`, `adoption` and `deployment_status` start
+  with one lower-case word or short phrase; the detail goes in a `_note` key.
 - The other rows of a template (source, metrics, dashboard, owners, scope and
   so on) are frontmatter keys too. Leave a key out instead of writing `—`.
 - Facts about the subsystem (versions, backends, manifests) are content: they

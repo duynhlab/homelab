@@ -4,8 +4,8 @@ severity: critical
 category: availability
 source: "`.../prometheusrules/kubernetes/controlplane-alerts.yaml`"
 metrics: "`up{job=~\".*etcd.*\"}`"
-status: inert on kind
-status_note: no etcd scrape exists
+status: inert
+status_note: "on Kind: no etcd scrape exists"
 dashboard: "Observability → Kubernetes cluster overview"
 local_stack: not present
 ---

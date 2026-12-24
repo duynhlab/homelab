@@ -1,7 +1,7 @@
 ---
 type: rfc
 summary: "The proposal defines production controls for OpenBao and identifies which ones Kind can exercise."
-status: implementable
+status: accepted
 scope: infra
 created: "2026-06-29"
 last_updated: "2026-08-25"

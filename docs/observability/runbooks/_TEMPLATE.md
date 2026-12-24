@@ -4,7 +4,7 @@ severity: "warning / critical — and for a shared file, which threshold makes i
 category: "the alert's `category` label (availability / latency / saturation / errors / data / platform)"
 source: repo path of the rule manifest that defines the alert
 metrics: the metric families the expr reads
-status: "active / inactive on Kind / gated (`flag`) / not deployed — same vocabulary as the folder index"
+status: "active / inactive / inert / gated / not deployed — one value; where and why go in status_note"
 validation: "`static-valid` / `live-signal` / `predicate-exercised` / `alert-observed`, with date/evidence link"
 dashboard: "the Grafana board (folder → title) where verification starts"
 local_stack: "only when the compose twin differs: job name, port, or \"not present locally\""

@@ -2,7 +2,7 @@
 type: adr
 summary: "The original Temporal deployment used a Flux-managed Kubernetes operator."
 status: superseded
-status_note: "by [ADR-030](../ADR-030-temporal-workflow-versioning/)"
+superseded_by: "[ADR-030](../ADR-030-temporal-workflow-versioning/)"
 decision_date: "2026-06-15"
 related_rfc: "[RFC-0001](../../rfc/RFC-0001/)"
 ---

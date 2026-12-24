@@ -2,6 +2,7 @@
 type: rfc
 summary: "The superseded proposal explored mutual TLS for gRPC calls between services."
 status: superseded
+superseded_by: "[RFC-0020](../RFC-0020/research.md), [RFC-0006](../RFC-0006/README.md)"
 scope: platform-wide
 created: "2026-06-26"
 last_updated: "2026-07-21"

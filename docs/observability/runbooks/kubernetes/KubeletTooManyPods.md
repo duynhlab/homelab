@@ -4,8 +4,8 @@ severity: warning
 category: capacity
 source: "`.../prometheusrules/kubernetes/controlplane-alerts.yaml`"
 metrics: "`kubelet_running_pods` / `kubelet_node_config_assigned_pod_cidr_max_pods`"
-status: inert on kind
-status_note: the denominator has 0 series
+status: inert
+status_note: "on Kind: the denominator has 0 series"
 dashboard: "Observability → Kubernetes cluster overview"
 local_stack: not present
 ---

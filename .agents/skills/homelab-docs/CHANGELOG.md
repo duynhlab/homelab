@@ -13,6 +13,9 @@ Newest first.
 - Conventions: alert runbooks quote the rule's expression, name their causes
   and use fail-fast shell variables; `scripts/docs-alertcheck.py` and
   `scripts/docs-check-selftest.sh` check both.
+- Conventions: `status` is one value from a closed set per `type`, and a
+  superseded or archived page links its successor in `superseded_by`
+  (`replaced_by` is gone); `scripts/docs-statuscheck.py` checks both.
 
 ## [1.4.0] - 2026-12-24
 

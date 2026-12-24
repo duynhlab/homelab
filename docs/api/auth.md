@@ -1,7 +1,7 @@
 ---
 summary: "The archived auth service issued short-lived RS256 access tokens and rotated refresh tokens in families."
 status: archived
-replaced_by: api/identity.md
+superseded_by: "[Identity and tokens](identity.md)"
 ---
 
 # Auth service API

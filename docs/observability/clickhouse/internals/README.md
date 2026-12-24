@@ -1,7 +1,7 @@
 ---
 type: explanation
 summary: "The learning path explores ClickHouse internals through the platform's log and trace storage."
-status: "All 12 chapters authored for issue [#1127](https://github.com/duynhlab/homelab/issues/1127) and their live labs **verified** read-only on the Kind cluster on 2026-09-30 (ClickHouse 26.7.17.7); each chapter's observation-context table records timestamp, commit, table, and replica"
+progress: "All 12 chapters authored for issue [#1127](https://github.com/duynhlab/homelab/issues/1127) and their live labs **verified** read-only on the Kind cluster on 2026-09-30 (ClickHouse 26.7.17.7); each chapter's observation-context table records timestamp, commit, table, and replica"
 primary_audience: "Platform engineers learning ClickHouse, from first principles through failure and scale reasoning"
 case_study: "`otel.otel_logs`, `otel.otel_traces`, and `otel.otel_traces_trace_id_ts` on the local Kind deployment"
 safety_boundary: "Observe only: `SHOW`, `SELECT`, `EXPLAIN`, Kubernetes reads, and existing telemetry"

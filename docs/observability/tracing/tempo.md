@@ -1,7 +1,7 @@
 ---
 summary: "The archive records lessons from operating the retired Grafana Tempo deployment."
 status: archived
-replaced_by: observability/tracing/victoriatraces.md
+superseded_by: "[VictoriaTraces](victoriatraces.md)"
 ---
 
 # Grafana Tempo

@@ -1,7 +1,7 @@
 ---
 summary: "The archive explains how the former Kong OSS gateway handled edge traffic."
 status: archived
-replaced_by: platform/envoy-gateway.md
+superseded_by: "[Envoy Gateway](envoy-gateway.md)"
 ---
 
 # Kong API Gateway

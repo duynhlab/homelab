@@ -1,7 +1,7 @@
 ---
 type: explanation
 summary: "The learning path uses platform clusters to explore how PostgreSQL works internally."
-status: "All 14 chapters authored and live-verified for issue [#1137](https://github.com/duynhlab/homelab/issues/1137): every lab ran read-only on `kind-homelab` on 2026-10-01 (PostgreSQL 18.1), including the case study on the DR replica"
+progress: "All 14 chapters authored and live-verified for issue [#1137](https://github.com/duynhlab/homelab/issues/1137): every lab ran read-only on `kind-homelab` on 2026-10-01 (PostgreSQL 18.1), including the case study on the DR replica"
 primary_audience: "Platform engineers learning PostgreSQL, from first principles through failure and capacity reasoning"
 version_baseline: "PostgreSQL 18 (deployed 18.1; record the live minor per observation)"
 case_study: "A representative commit's durability path on `product-db`: local WAL flush → `ANY 1` acknowledgement → archive → replay on the archive-fed `product-db-replica`; shared-cluster evidence demonstrates boundaries, not row-level WAL attribution"

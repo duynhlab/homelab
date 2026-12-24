@@ -4,7 +4,8 @@ severity: warning
 category: observability
 source: "[Rule manifest](../../../../kubernetes/infra/configs/observability/metrics/prometheusrules/observability/pyroscope-alerts.yaml)"
 metrics: "`up{job=~\".*pyroscope.*\"} == 0`"
-status: active in repository configuration
+status: active
+status_note: in repository configuration
 validation: "Static comparison to rule and HelmRelease, 2026-10-23; no new runtime test"
 dashboard: "None; use Grafana Explore → Profiles"
 local_stack: "Pyroscope is present; inspect Compose targets independently"

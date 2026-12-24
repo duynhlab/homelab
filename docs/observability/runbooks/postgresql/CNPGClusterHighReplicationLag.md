@@ -5,8 +5,8 @@ category: database / replication
 source: "`prometheusrules/postgres/{cnpg,cnpg-platform-db}/cluster-high_replication_lag.yaml`"
 expression: "`max(cnpg_pg_replication_lag{...}) > 1` for 5 minutes"
 clusters: "`product-db`, `platform-db`"
-status: deployed chart rule
-status_note: known idle-standby false-positive risk
+status: active
+status_note: deployed chart rule; known idle-standby false-positive risk
 preferred_evidence: Byte lag and WAL positions from the physical-replication-lag runbooks
 dashboard: "Databases → CloudNativePG cluster overview"
 ---

@@ -2,6 +2,7 @@
 type: rfc
 summary: "The proposal defines who controls stock and how fulfillment should interpret inventory quantities."
 status: superseded
+superseded_by: "[RFC-0021](../RFC-0021/README.md)"
 scope: platform-wide
 created: "2026-06-26"
 last_updated: "2026-07-23"

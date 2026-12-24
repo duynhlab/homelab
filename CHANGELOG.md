@@ -175,6 +175,12 @@ Skeleton (copy what you need):
 
 #### Docs
 
+- **Page status is a closed set per type.** `status` holds one value
+  (`inactive`, not `inactive on kind`) and the qualifier moves to
+  `status_note` on 22 pages; a superseded or archived page links its
+  successor in `superseded_by`, added to the 6 superseded records that had
+  none, and `replaced_by` is gone. `scripts/docs-statuscheck.py` checks every
+  page in CI and in `scripts/docs-check.sh`.
 - **Docs read by task and by section.** The root index and the area hubs map
   a reader's need to the page that answers it; 46 `Overview` headings name
   their subject, 11 hand-written tables of contents are gone, and the

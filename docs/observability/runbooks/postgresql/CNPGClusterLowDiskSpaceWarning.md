@@ -2,8 +2,8 @@
 type: runbook
 severity: warning
 source: chart
-status: inactive on kind
-status_note: "local-path CSI does not emit `kubelet_volume_stats_*`"
+status: inactive
+status_note: "on Kind: local-path CSI does not emit `kubelet_volume_stats_*`"
 ---
 
 # CNPGClusterLowDiskSpaceWarning

@@ -2,8 +2,8 @@
 type: research
 summary: "The research examines whether PeerDB can move PostgreSQL changes into ClickHouse for commerce reporting."
 rfc: RFC-0030
-status: research gate passed
-status_note: "RFC and ADR-066–069 Accepted; Phase 0 in progress"
+status: frozen
+status_note: research gate passed; RFC and ADR-066–069 Accepted; Phase 0 in progress
 scope: platform-wide
 created: "2026-09-06"
 last_updated: "2026-09-08"

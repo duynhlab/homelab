@@ -2,8 +2,8 @@
 type: runbook
 severity: warning
 source: chart
-status: inactive on homelab
-status_note: no logical replication subscriptions configured
+status: inactive
+status_note: "on homelab: no logical replication subscriptions configured"
 ---
 
 # CNPGClusterLogicalReplicationErrors

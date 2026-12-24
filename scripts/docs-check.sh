@@ -13,6 +13,8 @@
 #            login in AGENTS.md is a fixture, not a secret, and is not matched)
 #   inbound  a new page under docs/ has no link from its area README (a top-level
 #            hub: from docs/README.md)
+#   status       `status` is outside the set of the page's `type`, or a
+#                superseded page has no `superseded_by` link
 #   frontmatter  a page under docs/ has frontmatter that is not one `key: value`
 #            per line, or has no summary (runbooks, templates and generated
 #            pages need none)
@@ -126,6 +128,7 @@ for f in "${files[@]}"; do
         END { if (NR > 1 && !closed) print file ":1 frontmatter block is not closed"
               else if (NR > 1 && !summary && !exempt) print file ":1 frontmatter no summary" }
       ' "$f" >> "$findings"
+      python3 -I scripts/docs-statuscheck.py "$f" >> "$findings" || true
       ;;
   esac
 

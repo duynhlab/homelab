@@ -24,6 +24,8 @@ expect "alertexpr pass" 0 "$(python3 -I scripts/docs-alertcheck.py --root "$root
 expect "alertexpr fail" 3 "$(python3 -I scripts/docs-alertcheck.py --root "$root" "$books"/fail-*.md || true)"
 expect "link pass" 0 "$(python3 -I scripts/docs-linkcheck.py "$root/links/pass.md" || true)"
 expect "link fail" 3 "$(python3 -I scripts/docs-linkcheck.py "$root/links/fail.md" || true)"
+expect "status pass" 0 "$(python3 -I scripts/docs-statuscheck.py "$root"/status/pass-*.md || true)"
+expect "status fail" 5 "$(python3 -I scripts/docs-statuscheck.py "$root"/status/fail-*.md || true)"
 
-[ "$bad" -eq 0 ] && echo "docs-check-selftest: 4 group(s) passed"
+[ "$bad" -eq 0 ] && echo "docs-check-selftest: 6 group(s) passed"
 exit "$bad"

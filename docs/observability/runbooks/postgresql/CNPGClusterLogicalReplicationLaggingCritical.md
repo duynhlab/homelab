@@ -2,7 +2,8 @@
 type: runbook
 severity: critical
 source: chart
-status: inactive on homelab
+status: inactive
+status_note: on homelab
 ---
 
 # CNPGClusterLogicalReplicationLaggingCritical

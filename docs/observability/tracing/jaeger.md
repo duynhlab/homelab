@@ -1,7 +1,7 @@
 ---
 summary: "The archive describes the retired all-in-one Jaeger installation."
 status: archived
-replaced_by: observability/tracing/victoriatraces.md
+superseded_by: "[VictoriaTraces](victoriatraces.md)"
 ---
 
 # Jaeger

@@ -4,8 +4,8 @@ severity: warning
 category: storage
 source: "`kubernetes/infra/configs/observability/metrics/prometheusrules/kubernetes/workload-alerts.yaml`"
 metrics: "`kubelet_volume_stats_available_bytes`, `kubelet_volume_stats_capacity_bytes` (kubelet)"
-status: inactive on kind
-status_note: local-path CSI reports no kubelet VolumeStats
+status: inactive
+status_note: "on Kind: local-path CSI reports no kubelet VolumeStats"
 dashboard: "Observability → Kubernetes cluster overview"
 local_stack: "not present — no Kubernetes in the compose stack"
 ---

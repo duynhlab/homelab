@@ -14,7 +14,7 @@ Reference docs:
 - [WAL and checkpoints](../fundamentals/04-wal-and-checkpoints.md)
 - [Database Integration](../architecture.md)
 
-## Overview
+## Backup and restore methods by cluster
 
 | Cluster | Operator | Backup method | Restore method |
 |---------|----------|---------------|----------------|

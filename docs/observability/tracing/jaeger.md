@@ -37,7 +37,7 @@ Recorded so the reasons survive the removal
   the observability stack.
 
 
-## Overview
+## Jaeger before retirement
 
 Jaeger is an open-source distributed tracing platform that runs alongside Grafana Tempo (and the VictoriaTraces pilot — see [victoriatraces.md](victoriatraces.md)) in this project. All **five** sinks receive the same traces via OpenTelemetry Collector fan-out (Tempo (raw), Tempo (chart), Jaeger, VictoriaTraces and ClickHouse), giving you the flexibility to use either UI.
 

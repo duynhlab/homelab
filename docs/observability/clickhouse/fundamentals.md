@@ -18,7 +18,7 @@ prunes granules, and how this cluster maps onto the published architecture
 
 ---
 
-## Overview
+## When to use columnar analytics
 
 VictoriaLogs and VictoriaTraces answer *find this line / this trace* inside a
 **7-day** window. ClickHouse answers *how does the whole set look?* over **90

@@ -15,20 +15,6 @@ This platform uses the **VictoriaMetrics Operator** to manage the metrics stack 
 | **Access control** | None (Kind) — [VMAuth planned](#vmauth--vmauth-planned) |
 | **Dual CRDs** | `prometheus-operator-crds` + VM Operator auto-converter |
 
-## Table of contents
-
-1. [Architecture](#architecture)
-2. [Understanding the Two CRD Sets](#understanding-the-two-crd-sets)
-3. [Components](#components)
-4. [Flux Deployment Order](#flux-deployment-order)
-5. [Data Flow](#data-flow)
-6. [Grafana Integration](#grafana-integration)
-7. [File Locations](#file-locations)
-8. [Verification and Operations](#verification-and-operations)
-9. [Multi-Environment Strategy](#multi-environment-strategy)
-10. [Troubleshooting](#troubleshooting)
-11. [References](#references)
-
 ## Architecture
 
 ```mermaid

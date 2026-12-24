@@ -18,7 +18,7 @@ This page states requirements. How the pipeline runs is in
 [Pipeline](pipeline.md); how to move a change to a release is in
 [Branching and release](branching-and-release.md).
 
-## Overview
+## Pull request and build workflows
 
 A repository runs two workflow files. `check.yml` runs on pull requests and
 proves the change: tests, lint, dependency vulnerability scan, secret scan,

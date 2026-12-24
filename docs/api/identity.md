@@ -25,7 +25,7 @@ The verification contract every service and worker follows — two Keycloak real
 
 ---
 
-## Overview
+## Keycloak bearer tokens and identity
 
 Every request that carries an identity carries a Keycloak-issued RS256 bearer
 token. Nothing else in the platform mints one: the RS256 signer, refresh

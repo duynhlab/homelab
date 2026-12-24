@@ -5,7 +5,7 @@ status: not deployed
 
 # MCP servers for AI-assisted observability and GitOps
 
-## Overview
+## Observability and GitOps through MCP
 
 MCP (Model Context Protocol) servers expose observability data and GitOps
 operational capabilities to AI assistants. This lets AI agents query metrics,

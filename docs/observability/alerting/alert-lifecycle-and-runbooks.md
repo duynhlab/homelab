@@ -17,7 +17,7 @@ and an on-call engineer can take a safe next step.
 | **Rule catalog** | [Alert catalog](alert-catalog.md) |
 | **Core principle** | Page on symptoms; use lower-severity signals to explain causes |
 
-## Overview
+## From rule evaluation to incident response
 
 Alerting is a chain, not a YAML expression. A rule may parse while selecting no
 series. A metric may exist while its labels make aggregation wrong. A predicate

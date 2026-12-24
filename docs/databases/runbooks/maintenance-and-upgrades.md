@@ -14,7 +14,7 @@ Change one database lifecycle layer at a time and verify application recovery be
 | **Evidence level** | Procedure reviewed against manifests and CNPG 1.30; not a newly executed maintenance drill |
 | **Incident instead?** | Use [emergency recovery](./emergency-recovery.md) |
 
-## Overview
+## Operator and database upgrade risks
 
 An operator update can replace instance managers and trigger database rollouts;
 an operand image update can restart PostgreSQL; a major upgrade changes the data

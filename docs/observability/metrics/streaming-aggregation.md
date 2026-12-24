@@ -22,7 +22,7 @@ the fleet costs*.
 
 ---
 
-## Overview
+## Time series cost and cardinality
 
 A Prometheus-model TSDB does not price metrics — it prices **time series**: one
 per unique `metric name + label set`. Every scaling problem in a metrics

@@ -8,20 +8,6 @@ summary: "The historical migration moved Patroni coordination data from Kubernet
 > Zalando operator to [CloudNativePG](../../cloudnativepg.md). Zalando is no longer deployed
 > here — this doc is kept for learning.
 
-## Table of Contents
-
-0. [Background: Why This Migration?](#0-background-why-this-migration)
-1. [Risk Analysis](#1-risk-analysis)
-2. [Migration Paths](#2-migration-paths)
-3. [Pre-flight Checklist](#3-pre-flight-checklist)
-4. [Step-by-Step: In-Place Migration](#4-step-by-step-in-place-migration)
-5. [Verification](#5-verification)
-6. [Rollback](#6-rollback)
-7. [Post-Migration Cleanup](#7-post-migration-cleanup)
-8. [Production Tips](#8-production-tips)
-
----
-
 ## 0. Background: Why This Migration?
 
 ### Patroni DCS (Distributed Configuration Store)

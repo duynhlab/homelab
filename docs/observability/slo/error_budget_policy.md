@@ -4,7 +4,7 @@ summary: "A service's reliability target determines how much failure its error b
 
 # Error budget policy
 
-## Overview
+## How to calculate an error budget
 
 Error budget is the acceptable amount of failure for a service. It's the difference between 100% and the SLO target.
 

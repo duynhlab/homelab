@@ -8,18 +8,6 @@ summary: "The historical investigation examines why Zalando reported CreateFaile
 > Zalando operator to [CloudNativePG](../../cloudnativepg.md). Zalando is no longer deployed
 > here — this doc is kept for learning.
 
-## Table of Contents
-
-1. [Symptom](#symptom)
-2. [Root Cause Analysis](#root-cause-analysis)
-3. [Diagnostic Commands](#diagnostic-commands)
-4. [Fix Options](#fix-options)
-5. [Extension Installation After Fix 1](#extension-installation-after-fix-1)
-6. [Prevention](#prevention)
-7. [References](#references)
-
----
-
 ## Symptom
 
 **Cluster**: `supporting-shared-db` (Zalando Postgres Operator, PostgreSQL 16)

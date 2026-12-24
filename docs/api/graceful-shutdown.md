@@ -18,7 +18,7 @@ lives in the service repos; this page owns the shared behavior.
 
 ---
 
-## Overview
+## How services drain in-flight requests
 
 Graceful shutdown ensures data integrity, prevents request loss, and maintains a seamless user experience during deployments and scaling operations. All microservices implement a consistent shutdown pattern using modern Go idioms.
 

@@ -14,22 +14,6 @@ ownership, standby taxonomy, and restore evidence, see
 [../disaster-recovery.md](../../disaster-recovery.md). For Zalando operator internals, see
 [../reference/zalando/operator.md](./operator.md).
 
-## Table of Contents
-
-0. [RPO, RTO and the HA Trade-offs](#0-rpo-rto-and-the-ha-trade-offs)
-1. [Context / Case Study](#1-context--case-study)
-2. [Key Concepts: numberOfInstances vs spec.standby](#2-key-concepts-numberofinstances-vs-specstandby)
-3. [What the Operator Creates](#3-what-the-operator-creates)
-4. [Patroni Internals: How Failover Works](#4-patroni-internals-how-failover-works)
-5. [Replication Modes: Async vs Sync](#5-replication-modes-async-vs-sync)
-6. [Pre-flight Checklist](#6-pre-flight-checklist)
-7. [Step-by-Step: Scale from 1 to 3](#7-step-by-step-scale-from-1-to-3)
-8. [Verification and Monitoring](#8-verification-and-monitoring)
-9. [Rollback](#9-rollback)
-10. [Comparison with Existing Clusters](#10-comparison-with-existing-clusters)
-
----
-
 ## 0. RPO, RTO and the HA Trade-offs
 
 Before diving into the technical details, here are the two most important metrics for any HA system, explained simply.

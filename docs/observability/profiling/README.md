@@ -20,7 +20,7 @@ that ran during it.
 
 ---
 
-## Overview
+## What continuous profiling measures
 
 Profiling is the **fourth observability pillar** here, alongside metrics, logs, and
 traces (see [`../README.md`](../README.md)). Metrics tell you *that* a service is slow,

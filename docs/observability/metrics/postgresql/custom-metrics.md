@@ -18,7 +18,7 @@ matters operationally, and how to query and alert on it.
 | Related alerts | [`alert-catalog.md` §4/§4b](../../alerting/alert-catalog.md#4-postgresql--cloudnativepg) |
 | Runbooks | [`../../runbooks/postgresql/README.md`](../../runbooks/postgresql/README.md) |
 
-## Overview
+## Custom PostgreSQL monitoring queries
 
 All PostgreSQL runs on **CloudNativePG**. Beyond the built-in `cnpg_collector_*`
 health metrics, each cluster loads a custom-queries ConfigMap

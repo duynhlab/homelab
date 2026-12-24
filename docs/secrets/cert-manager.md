@@ -11,7 +11,7 @@ This guide documents how cert-manager is wired into Flux in this repo: **two Clu
 > (#791; see the status table in
 > [`docs/platform/envoy-gateway.md`](../platform/envoy-gateway.md)) and has since
 > passed the end-to-end Kind gate (see
-> [`kind-e2e-audit.md` § Previous runs](../platform/kind-e2e-audit.md#previous-runs)). The ClusterIssuers,
+> [`kind-e2e-audit.md` § Kind audit history](../platform/kind-e2e-audit.md#kind-audit-history)). The ClusterIssuers,
 > `homelab-ca` Certificate, and trust-manager Bundle described below are live;
 > §6 and §9's steps 3–6 describe the edge Certificate's behavior.
 
@@ -80,7 +80,7 @@ flowchart LR
 | Internal | `selfsigned-bootstrap` → `homelab-ca` Certificate → `homelab-ca` ClusterIssuer | The PostgreSQL server and pooler certificates and the per-namespace `*-db-ca-trust` anchors (ADR-089), future internal mTLS (RFC-0020, planned), the two live-CA trust anchors (`openbao-idp-trust`, `flux-web-idp-trust`), **and `platform-edge-tls` on local Kind** (via the overlay patch — reconciled with the RFC-0024 bring-up) | Workloads that mount `homelab-ca-bundle` (trust-manager) |
 | Public | `letsencrypt-staging` / `letsencrypt-prod` (DNS-01 via Cloudflare) | `platform-edge-tls` (browser-facing wildcard) **on prod — planned, not deployed** | Browsers (Mozilla bundle covers LE roots) |
 
-> **Local vs prod:** on the local Kind cluster the `platform-edge-tls` wildcard is issued by the internal `homelab-ca` (Kind has no real `duynh.me` DNS zone / Cloudflare token, so LE DNS-01 can't complete — a browser warning is expected unless `homelab-ca` is trusted). On prod it would be Let's Encrypt via Cloudflare DNS-01 — **planned**: `kubernetes/clusters/production/` declares no cert-manager or edge Kustomization yet. Webhook serving certs do not come from `homelab-ca` either: each chart (cert-manager, Kyverno, Temporal Worker Controller, Barman plugin) runs its own self-signed Issuer. The switch is a `spec.patches` override in [`clusters/local/envoy-gateway-config.yaml`](../../kubernetes/clusters/local/envoy-gateway-config.yaml) (not `cert-manager-config.yaml` — the edge Certificate lives in the `envoy-gateway` Kustomization, not the `cert-manager` one); prod has no such patch. The patch reconciled on Kind with the RFC-0024 bring-up (#791) and has since passed the end-to-end Kind gate ([Previous runs](../platform/kind-e2e-audit.md#previous-runs)).
+> **Local vs prod:** on the local Kind cluster the `platform-edge-tls` wildcard is issued by the internal `homelab-ca` (Kind has no real `duynh.me` DNS zone / Cloudflare token, so LE DNS-01 can't complete — a browser warning is expected unless `homelab-ca` is trusted). On prod it would be Let's Encrypt via Cloudflare DNS-01 — **planned**: `kubernetes/clusters/production/` declares no cert-manager or edge Kustomization yet. Webhook serving certs do not come from `homelab-ca` either: each chart (cert-manager, Kyverno, Temporal Worker Controller, Barman plugin) runs its own self-signed Issuer. The switch is a `spec.patches` override in [`clusters/local/envoy-gateway-config.yaml`](../../kubernetes/clusters/local/envoy-gateway-config.yaml) (not `cert-manager-config.yaml` — the edge Certificate lives in the `envoy-gateway` Kustomization, not the `cert-manager` one); prod has no such patch. The patch reconciled on Kind with the RFC-0024 bring-up (#791) and has since passed the end-to-end Kind gate ([Kind audit history](../platform/kind-e2e-audit.md#kind-audit-history)).
 
 ---
 
@@ -327,7 +327,7 @@ spec:
     - "*.duynh.me"
 ```
 
-> **Local overlay:** the base manifest above uses `letsencrypt-prod`, but [`clusters/local/envoy-gateway-config.yaml`](../../kubernetes/clusters/local/envoy-gateway-config.yaml) patches `issuerRef.name` → `homelab-ca` on the local Kind cluster (self-signed; no ACME). Only prod would issue this cert from Let's Encrypt (planned — no production cluster deploys it yet). The `envoy-gateway-config-local` Kustomization carrying this patch has reconciled on Kind (RFC-0024 bring-up, #791) and has since passed the full Kind gate (see [`kind-e2e-audit.md` § Previous runs](../platform/kind-e2e-audit.md#previous-runs)).
+> **Local overlay:** the base manifest above uses `letsencrypt-prod`, but [`clusters/local/envoy-gateway-config.yaml`](../../kubernetes/clusters/local/envoy-gateway-config.yaml) patches `issuerRef.name` → `homelab-ca` on the local Kind cluster (self-signed; no ACME). Only prod would issue this cert from Let's Encrypt (planned — no production cluster deploys it yet). The `envoy-gateway-config-local` Kustomization carrying this patch has reconciled on Kind (RFC-0024 bring-up, #791) and has since passed the full Kind gate (see [`kind-e2e-audit.md` § Kind audit history](../platform/kind-e2e-audit.md#kind-audit-history)).
 
 On prod, switch `letsencrypt-prod` → `letsencrypt-staging` while iterating to avoid LE prod rate limits.
 
@@ -405,7 +405,7 @@ spec:
 > **Kind status:** steps 3–6 are owned by the `envoy-gateway-config-local`
 > Kustomization, which has reconciled on Kind (RFC-0024 bring-up, #791) and has
 > since passed the end-to-end Kind gate (see
-> [`kind-e2e-audit.md` § Previous runs](../platform/kind-e2e-audit.md#previous-runs)).
+> [`kind-e2e-audit.md` § Kind audit history](../platform/kind-e2e-audit.md#kind-audit-history)).
 > Steps 1–2 (ClusterIssuers + `cloudflare-api-token`) predate it and are live.
 
 1. **Seed Cloudflare API token in OpenBAO** (host setup, runs once per fresh cluster):

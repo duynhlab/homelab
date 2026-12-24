@@ -50,28 +50,6 @@ Kong Ingress Controller (KIC) runs in **DB-less mode** — all configuration is 
 
 ---
 
-## Table of Contents
-
-- [What is an API gateway?](#what-is-an-api-gateway)
-- [Why Kong?](#why-kong)
-- [Architecture](#architecture)
-- [Domain Routing Strategy](#domain-routing-strategy)
-- [Rate Limiting Deep Dive](#rate-limiting-deep-dive)
-- [Edge Resilience](#edge-resilience)
-- [Plugin Ecosystem](#plugin-ecosystem)
-- [Observability](#observability)
-- [Components](#components)
-- [Local Access](#local-access)
-- [TLS / cert-manager](#tls--cert-manager)
-- [Routing Rules](#routing-rules)
-- [Flux Dependency Chain](#flux-dependency-chain)
-- [Verification Runbook](#verification-runbook)
-- [Troubleshooting](#troubleshooting)
-- [Design Decisions](#design-decisions)
-- [Future Roadmap](#future-roadmap)
-
----
-
 ## What is an API gateway?
 
 An **API gateway** is the single front door for client traffic: one endpoint in

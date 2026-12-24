@@ -8,6 +8,14 @@ The platform's two runtime fences: **Kyverno** decides what may be admitted
 (policy-as-code at the API server), **NetworkPolicy** decides who may talk to
 whom once admitted (east-west micro-segmentation on kindnet, which enforces).
 
+## What to read
+
+| Need | Doc |
+|---|---|
+| Which Kyverno policies run, in which mode, and the manifest acceptance criteria | [policy-catalog.md](policy-catalog.md) |
+| Waive a policy for a workload (owner, expiry, registry contract) | [policy-exceptions.md](policy-exceptions.md) |
+| Who may call whom: caller matrix, allowed-ingress topology, GitOps wiring | [network-policies.md](network-policies.md) |
+
 ## Quick facts
 
 | | |
@@ -18,14 +26,6 @@ whom once admitted (east-west micro-segmentation on kindnet, which enforces).
 | Exceptions | none active (the last two were removed as inert on 2026-09-30, ADR-078 step 3); owner + expiry mandatory, accepted only from ns `kyverno` — [registry](policy-exceptions.md) |
 | Segmentation | 15 committed NetworkPolicies (12 namespaces) + floci fence + Kyverno-generated `deny-all-ingress` per app namespace (its only owner) — [caller matrix](network-policies.md) |
 | Verification | `make validate` · `scripts/edge-isolation-sweep.sh` · `scripts/db-isolation-sweep.sh` |
-
-## What to read
-
-| Need | Doc |
-|---|---|
-| Which Kyverno policies run, in which mode, and the manifest acceptance criteria | [policy-catalog.md](policy-catalog.md) |
-| Waive a policy for a workload (owner, expiry, registry contract) | [policy-exceptions.md](policy-exceptions.md) |
-| Who may call whom: caller matrix, allowed-ingress topology, GitOps wiring | [network-policies.md](network-policies.md) |
 
 ## The two planes
 

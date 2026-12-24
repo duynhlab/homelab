@@ -20,7 +20,7 @@ Cache-Aside contract for services that adopt Valkey — layer placement, stamped
 
 ---
 
-## Overview
+## Product catalog caching with Valkey
 
 Valkey caching is integrated into the Product service to improve performance for read-heavy endpoints. The implementation follows the **Cache-Aside pattern** and includes **Stampede Prevention** (Distributed Locking) for hot keys, a pattern common in high-traffic read-scaling architectures.
 

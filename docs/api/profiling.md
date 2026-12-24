@@ -17,7 +17,7 @@ Continuous profiling contract for every Go service and worker in the platform se
 
 ---
 
-## Overview
+## Go profiling with Pyroscope
 
 Every Go service pushes pprof data to Pyroscope via the shared **`obsx.SetupProfiling()`** helper — not bespoke profiler code per service. Profiles answer *which line of code* burned CPU or allocated memory during live traffic.
 

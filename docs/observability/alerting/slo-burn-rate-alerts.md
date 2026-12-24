@@ -11,20 +11,6 @@ summary: "Sloth generates alerts when services consume their error budgets too q
 
 ---
 
-## What this page covers
-
-| Section | Question it answers |
-|---|---|
-| [Method](#1-the-method-multi-window-multi-burn-rate) | What does Sloth actually generate, and why those exact numbers? |
-| [Generated alerts](#2-what-sloth-generates-per-slo) | What rules show up in VMAlert? |
-| [Configuration](#3-configuration--per-service-overrides) | How do I tweak severities or labels? |
-| [Visibility](#4-where-to-see-firing-alerts) | Where do I see firing alerts? |
-| [On-call](#5-on-call-handling) | What do I do when one fires? |
-| [Testing & verification](#6-testing--verification) | How do I prove the alert works? |
-| [Limitations](#7-known-limitations--gotchas) | What this method doesn't catch. |
-
----
-
 ## 1. The method: multi-window, multi-burn-rate
 
 Two failure modes need different sensitivity:

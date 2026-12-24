@@ -49,7 +49,7 @@ problem: the Kind gate **recurs**, so every audit re-derived the checklist from
 scratch, and the file rotted while it sat in an open pull request. Rows that
 name a version number rot fastest, which is why the pin, hostname, dashboard and
 Kustomization rows below are **commands that read the answer out of git**, not
-tables of numbers. Findings live in [Previous runs](#previous-runs) rather than
+tables of numbers. Findings live in [Kind audit history](#kind-audit-history) rather than
 dying with the file.
 
 ### Where the gate sits
@@ -1582,7 +1582,7 @@ Rows not run: <list, with why> — outstanding, not passed.
   GitHub issues for platform findings; see
   [`policy-exceptions.md`](../security/policy-exceptions.md) on the PR-based
   workflow). A finding discovered here and left only in the evidence block is a
-  finding that dies. Add it to [Previous runs](#previous-runs) once resolved, so
+  finding that dies. Add it to [Kind audit history](#kind-audit-history) once resolved, so
   the next audit inherits the knowledge instead of rediscovering it.
 
 - [ ] **K6.3** `make down` — deletes the cluster **and** the registry container,
@@ -1592,7 +1592,127 @@ Rows not run: <list, with why> — outstanding, not passed.
 
 ---
 
-## Previous runs
+## Deliberately not in scope
+
+- **Re-running Phase A/B of the Compose audit.** It proved the application
+  contract against this exact service code. Repeating it on Kind costs hours and
+  raises confidence by roughly nothing. K4.6/K4.7 are *not* that re-run — they
+  exercise the real edge, self-signed TLS and a cluster-derived `iss`, which
+  Compose has no equivalent for.
+- **Asserting the full alert catalogue.** Part of it is inactive on Kind by
+  design; a count assertion would fail a healthy cluster.
+- **Treating `make flux-sync` as "synced".** It reconciles a **subset** of the
+  Kustomizations and skips the edge, Keycloak, Temporal, ClickHouse, tracing and
+  cert-manager entirely. Use `flux reconcile kustomization <name>` for anything
+  outside that subset.
+- **Fixing the two isolation scripts' drift in place.** K3.4 records it; the fix
+  belongs in its own PR so the audit's evidence stays about the cluster.
+- **Prod.** `kubernetes/clusters/production/` is a stub. This runbook is the local
+  Kind gate only.
+
+## Diagnostics
+
+Commands the suite replaced, kept because they are the right thing to have in
+your hand when a row fails: they show one request in isolation, which a suite
+deliberately does not.
+
+These are **not** the gate. A status code read by eye cannot fail a release, and
+one row here had been unpassable for weeks before anything noticed (K4.3).
+
+**A staff token, and one protected call** (K4.5s). Run it under `bash`: zsh sets
+`USERNAME` itself to the OS user, so under zsh the assignment is ignored and the
+script logs in as whoever is at the keyboard.
+
+```bash
+KCT="local-stack/scripts/keycloak-token.sh"
+AT_STAFF=$(KC_URL=https://id.duynh.me KC_INSECURE=1 \
+  KC_REALM=duynhlab-staff KC_CLIENT_ID=admin-portal \
+  KC_REDIRECT=https://backoffice.duynh.me/ \
+  USERNAME=duyne PASSWORD='p@ss1234' bash $KCT)
+curl -sk -o /dev/null -w '%{http_code}\n' -H "Authorization: Bearer $AT_STAFF" \
+  https://gateway.duynh.me/inventory/v1/protected/balances
+```
+
+**The full checkout funnel** (K4.10). Prefer the live CA over skipping
+verification — cert-manager mints a new one on every bring-up, so the committed
+copy cannot validate a fresh cluster.
+
+```bash
+CA=/tmp/homelab-ca.crt
+kubectl -n cert-manager get secret homelab-ca-secret -o jsonpath='{.data.tls\.crt}' | base64 -d > $CA
+AT=$(KC_URL=https://id.duynh.me KC_CACERT=$CA KC_REDIRECT=https://local.duynh.me/ \
+     USERNAME=alice PASSWORD=password123 local-stack/scripts/keycloak-token.sh | tail -1)
+B=https://gateway.duynh.me
+curl -sk -o /dev/null -X DELETE $B/cart/v1/private/cart -H "Authorization: Bearer $AT"
+curl -sk -o /dev/null -X POST $B/cart/v1/private/cart -H "Authorization: Bearer $AT" \
+  -H 'Content-Type: application/json' \
+  -d '{"product_id":"1","product_name":"Wireless Mouse","product_price":29.99,"quantity":1}'
+SID=$(curl -sk -X POST $B/checkout/v1/private/checkout/sessions -H "Authorization: Bearer $AT" \
+      | python3 -c 'import json,sys;print(json.load(sys.stdin)["id"])')
+curl -sk -o /dev/null -X PUT $B/checkout/v1/private/checkout/sessions/$SID/address \
+  -H "Authorization: Bearer $AT" -H 'Content-Type: application/json' \
+  -d '{"full_name":"Alice","line1":"1 Main St","city":"HN","country":"VN"}'
+curl -sk -o /dev/null -X PUT $B/checkout/v1/private/checkout/sessions/$SID/shipping \
+  -H "Authorization: Bearer $AT" -H 'Content-Type: application/json' -d '{"shipping_method":"standard"}'
+curl -sk -o /dev/null -X PUT $B/checkout/v1/private/checkout/sessions/$SID/payment \
+  -H "Authorization: Bearer $AT" -H 'Content-Type: application/json' -d '{"payment_method_token":"tok_visa_ok"}'
+OID=$(curl -sk -X POST $B/checkout/v1/private/checkout/sessions/$SID/confirm \
+      -H "Authorization: Bearer $AT" -H "Idempotency-Key: k410-$(date +%s)" \
+      | python3 -c 'import json,sys;d=json.load(sys.stdin);print(d.get("order_id") or d.get("id"))')
+echo "OID=$OID"; sleep 15
+kubectl -n temporal exec deploy/temporal-admintools -- \
+  temporal workflow describe --workflow-id "order-fulfillment-$OID" --namespace mop \
+  | grep -E '^  Status|Behavior|DeploymentName|BuildId'
+```
+
+Then read the workflow the way the row used to:
+
+```bash
+kubectl -n temporal exec deploy/temporal-admintools -- \
+  temporal workflow describe --workflow-id "order-fulfillment-$OID" --namespace mop \
+  | grep -E '^  Status|Behavior|DeploymentName|BuildId'
+```
+
+---
+
+**Who calls a deprecated API.** `apiserver_requested_deprecated_apis` says an API
+was used, not by whom, and most clients never log the deprecation warning header.
+`apiserver_request_total{resource="…"}` splits it by verb and scope, which
+separates writers (usually the control plane) from informers (LIST/WATCH). To name
+the client, audit only that resource on the Kind API server for a few minutes.
+Restarting the apiserver makes every informer re-LIST, so a short window catches
+them all. Controllers that lose their lease exit and come back through
+CrashLoopBackOff; that is expected, and Flux settles again within minutes.
+
+```bash
+C=homelab-control-plane
+docker exec $C sh -c 'cp /etc/kubernetes/manifests/kube-apiserver.yaml /root/kas.bak
+mkdir -p /etc/kubernetes/audit && cat > /etc/kubernetes/audit/policy.yaml <<EOF
+apiVersion: audit.k8s.io/v1
+kind: Policy
+omitStages: ["RequestReceived"]
+rules:
+  - level: Metadata
+    resources: [{group: "", resources: ["endpoints"]}]   # the API under suspicion
+  - level: None
+EOF'
+# add to the static pod: --audit-policy-file=/etc/kubernetes/audit/policy.yaml,
+# --audit-log-path=/var/log/kubernetes/audit.log, and hostPath mounts for both dirs
+docker exec $C cat /var/log/kubernetes/audit.log | jq -r \
+  '[.user.username, (.userAgent|split(" ")[0]), .verb,
+    (if .objectRef.namespace then "ns" else "cluster" end)] | @tsv' | sort | uniq -c | sort -rn
+# revert: restore /root/kas.bak over the manifest, delete the policy and log dirs
+```
+
+Measured on 2026-09-29 (`endpoints/v1`, Kubernetes 1.35.8):
+
+| Client | Requests | Fix |
+|---|---|---|
+| `monitoring:vmagent-victoria-metrics` | LIST/WATCH, namespace- and cluster-scoped | `VM_VMSERVICESCRAPEDEFAULT_ENFORCEENDPOINTSLICES=true` on the VM operator, so the 35 converted scrapes render `role: endpointslice` |
+| `monitoring:pyroscope` | WATCH `pyroscope-headless` | `metastore.address: dnssrvnoa+_grpc._tcp.pyroscope-headless…` instead of the chart's `kubernetes:///` (the metastore client accepts only `kubernetes:///`, `dnssrvnoa+` or static peers; `dns:///` never became ready) |
+| `endpoint-controller`, `kube-controller-manager`, `system:apiserver` | writes and reads | none: the control plane maintains Endpoints itself |
+
+## Kind audit history
 
 ### 2026-10-23/24 — the CDC half on a cold bring-up (RFC-0030 phases 1–7)
 
@@ -2175,126 +2295,6 @@ Also from this run: the two podman sysctls now in
 ([K0.1](#k0--the-machine)).
 
 ---
-
-## Deliberately not in scope
-
-- **Re-running Phase A/B of the Compose audit.** It proved the application
-  contract against this exact service code. Repeating it on Kind costs hours and
-  raises confidence by roughly nothing. K4.6/K4.7 are *not* that re-run — they
-  exercise the real edge, self-signed TLS and a cluster-derived `iss`, which
-  Compose has no equivalent for.
-- **Asserting the full alert catalogue.** Part of it is inactive on Kind by
-  design; a count assertion would fail a healthy cluster.
-- **Treating `make flux-sync` as "synced".** It reconciles a **subset** of the
-  Kustomizations and skips the edge, Keycloak, Temporal, ClickHouse, tracing and
-  cert-manager entirely. Use `flux reconcile kustomization <name>` for anything
-  outside that subset.
-- **Fixing the two isolation scripts' drift in place.** K3.4 records it; the fix
-  belongs in its own PR so the audit's evidence stays about the cluster.
-- **Prod.** `kubernetes/clusters/production/` is a stub. This runbook is the local
-  Kind gate only.
-
-## Diagnostics
-
-Commands the suite replaced, kept because they are the right thing to have in
-your hand when a row fails: they show one request in isolation, which a suite
-deliberately does not.
-
-These are **not** the gate. A status code read by eye cannot fail a release, and
-one row here had been unpassable for weeks before anything noticed (K4.3).
-
-**A staff token, and one protected call** (K4.5s). Run it under `bash`: zsh sets
-`USERNAME` itself to the OS user, so under zsh the assignment is ignored and the
-script logs in as whoever is at the keyboard.
-
-```bash
-KCT="local-stack/scripts/keycloak-token.sh"
-AT_STAFF=$(KC_URL=https://id.duynh.me KC_INSECURE=1 \
-  KC_REALM=duynhlab-staff KC_CLIENT_ID=admin-portal \
-  KC_REDIRECT=https://backoffice.duynh.me/ \
-  USERNAME=duyne PASSWORD='p@ss1234' bash $KCT)
-curl -sk -o /dev/null -w '%{http_code}\n' -H "Authorization: Bearer $AT_STAFF" \
-  https://gateway.duynh.me/inventory/v1/protected/balances
-```
-
-**The full checkout funnel** (K4.10). Prefer the live CA over skipping
-verification — cert-manager mints a new one on every bring-up, so the committed
-copy cannot validate a fresh cluster.
-
-```bash
-CA=/tmp/homelab-ca.crt
-kubectl -n cert-manager get secret homelab-ca-secret -o jsonpath='{.data.tls\.crt}' | base64 -d > $CA
-AT=$(KC_URL=https://id.duynh.me KC_CACERT=$CA KC_REDIRECT=https://local.duynh.me/ \
-     USERNAME=alice PASSWORD=password123 local-stack/scripts/keycloak-token.sh | tail -1)
-B=https://gateway.duynh.me
-curl -sk -o /dev/null -X DELETE $B/cart/v1/private/cart -H "Authorization: Bearer $AT"
-curl -sk -o /dev/null -X POST $B/cart/v1/private/cart -H "Authorization: Bearer $AT" \
-  -H 'Content-Type: application/json' \
-  -d '{"product_id":"1","product_name":"Wireless Mouse","product_price":29.99,"quantity":1}'
-SID=$(curl -sk -X POST $B/checkout/v1/private/checkout/sessions -H "Authorization: Bearer $AT" \
-      | python3 -c 'import json,sys;print(json.load(sys.stdin)["id"])')
-curl -sk -o /dev/null -X PUT $B/checkout/v1/private/checkout/sessions/$SID/address \
-  -H "Authorization: Bearer $AT" -H 'Content-Type: application/json' \
-  -d '{"full_name":"Alice","line1":"1 Main St","city":"HN","country":"VN"}'
-curl -sk -o /dev/null -X PUT $B/checkout/v1/private/checkout/sessions/$SID/shipping \
-  -H "Authorization: Bearer $AT" -H 'Content-Type: application/json' -d '{"shipping_method":"standard"}'
-curl -sk -o /dev/null -X PUT $B/checkout/v1/private/checkout/sessions/$SID/payment \
-  -H "Authorization: Bearer $AT" -H 'Content-Type: application/json' -d '{"payment_method_token":"tok_visa_ok"}'
-OID=$(curl -sk -X POST $B/checkout/v1/private/checkout/sessions/$SID/confirm \
-      -H "Authorization: Bearer $AT" -H "Idempotency-Key: k410-$(date +%s)" \
-      | python3 -c 'import json,sys;d=json.load(sys.stdin);print(d.get("order_id") or d.get("id"))')
-echo "OID=$OID"; sleep 15
-kubectl -n temporal exec deploy/temporal-admintools -- \
-  temporal workflow describe --workflow-id "order-fulfillment-$OID" --namespace mop \
-  | grep -E '^  Status|Behavior|DeploymentName|BuildId'
-```
-
-Then read the workflow the way the row used to:
-
-```bash
-kubectl -n temporal exec deploy/temporal-admintools -- \
-  temporal workflow describe --workflow-id "order-fulfillment-$OID" --namespace mop \
-  | grep -E '^  Status|Behavior|DeploymentName|BuildId'
-```
-
----
-
-**Who calls a deprecated API.** `apiserver_requested_deprecated_apis` says an API
-was used, not by whom, and most clients never log the deprecation warning header.
-`apiserver_request_total{resource="…"}` splits it by verb and scope, which
-separates writers (usually the control plane) from informers (LIST/WATCH). To name
-the client, audit only that resource on the Kind API server for a few minutes.
-Restarting the apiserver makes every informer re-LIST, so a short window catches
-them all. Controllers that lose their lease exit and come back through
-CrashLoopBackOff; that is expected, and Flux settles again within minutes.
-
-```bash
-C=homelab-control-plane
-docker exec $C sh -c 'cp /etc/kubernetes/manifests/kube-apiserver.yaml /root/kas.bak
-mkdir -p /etc/kubernetes/audit && cat > /etc/kubernetes/audit/policy.yaml <<EOF
-apiVersion: audit.k8s.io/v1
-kind: Policy
-omitStages: ["RequestReceived"]
-rules:
-  - level: Metadata
-    resources: [{group: "", resources: ["endpoints"]}]   # the API under suspicion
-  - level: None
-EOF'
-# add to the static pod: --audit-policy-file=/etc/kubernetes/audit/policy.yaml,
-# --audit-log-path=/var/log/kubernetes/audit.log, and hostPath mounts for both dirs
-docker exec $C cat /var/log/kubernetes/audit.log | jq -r \
-  '[.user.username, (.userAgent|split(" ")[0]), .verb,
-    (if .objectRef.namespace then "ns" else "cluster" end)] | @tsv' | sort | uniq -c | sort -rn
-# revert: restore /root/kas.bak over the manifest, delete the policy and log dirs
-```
-
-Measured on 2026-09-29 (`endpoints/v1`, Kubernetes 1.35.8):
-
-| Client | Requests | Fix |
-|---|---|---|
-| `monitoring:vmagent-victoria-metrics` | LIST/WATCH, namespace- and cluster-scoped | `VM_VMSERVICESCRAPEDEFAULT_ENFORCEENDPOINTSLICES=true` on the VM operator, so the 35 converted scrapes render `role: endpointslice` |
-| `monitoring:pyroscope` | WATCH `pyroscope-headless` | `metastore.address: dnssrvnoa+_grpc._tcp.pyroscope-headless…` instead of the chart's `kubernetes:///` (the metastore client accepts only `kubernetes:///`, `dnssrvnoa+` or static peers; `dns:///` never became ready) |
-| `endpoint-controller`, `kube-controller-manager`, `system:apiserver` | writes and reads | none: the control plane maintains Endpoints itself |
 
 ## References
 

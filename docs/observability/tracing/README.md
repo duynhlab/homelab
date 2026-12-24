@@ -26,15 +26,6 @@ Track requests as they flow through multiple microservices to understand perform
 
 ---
 
-## Table of Contents
-
-1. [Why Distributed Tracing?](#why-distributed-tracing) - Real-world use cases
-2. [How It Works](#how-it-works) - System architecture
-3. [Configuration, usage, and best practices](#configuration-usage-and-best-practices) - App contract → [api/tracing.md](../../api/tracing.md)
-4. [Troubleshooting](#troubleshooting) - Common issues
-
----
-
 ## Why Distributed Tracing?
 
 ### Real-World Use Cases

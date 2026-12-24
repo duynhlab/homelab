@@ -4,11 +4,23 @@ summary: "The metrics index connects application and infrastructure time series 
 
 # Metrics
 
-The **metrics pillar** of the platform — what each service and piece of
-infrastructure is doing *right now*, stored as time series and queried with
-PromQL/MetricsQL. Metrics tell you *that* something is wrong (latency up, errors
-up, memory climbing); traces tell you *where*, and profiles tell you *which line
-of code* (see [`../README.md`](../README.md)).
+PromQL and MetricsQL queries show how service and infrastructure metrics change over time.
+
+## Documentation map
+
+| Task | Page |
+|---|---|
+| Investigate application and east-west gRPC traffic using RED | [Application metrics](metrics-apps.md) |
+| Find an emitted time series or business metric | [Metrics catalog](metrics-catalog.md) |
+| Check infrastructure utilization, saturation and errors | [Infrastructure metrics](metrics-infra.md) |
+| Inspect CNPG scrapes, cluster inventory and custom queries | [PostgreSQL](postgresql/README.md) and [custom metrics](postgresql/custom-metrics.md) |
+| Choose a range for counters, `rate()` or `increase()` | [PromQL](promql-guide.md) for `$rate` and `$__range` |
+| Compare explicit and exponential buckets or delta and cumulative data | [Histograms and temporality](histograms.md) |
+| Operate the VM Operator stack and its two sets of CRDs | [VictoriaMetrics](victoriametrics.md) |
+| Plan in-flight aggregation with two tiers of vmagent | [Streaming aggregation](streaming-aggregation.md) (RFC-0013) |
+| Follow a symptom to a trace or profile | [Observability](../README.md) |
+
+## Metrics stack
 
 | | |
 |---|---|
@@ -21,7 +33,7 @@ of code* (see [`../README.md`](../README.md)).
 
 ---
 
-## Overview
+## Three layers of metrics coverage
 
 This platform monitors three layers — **applications**, **cluster
 infrastructure**, and **databases** — with one collection pipeline and one query
@@ -179,23 +191,6 @@ Status of each methodology across the platform (✅ implemented, ❌ scoped out)
 > production impact — is catalogued authoritatively in the
 > [Alert Catalog](../alerting/alert-catalog.md); each layer doc links its relevant
 > domain.
-
-## Documentation map
-
-```text
-metrics/
-├── README.md            # This hub — fundamentals, stack, architecture, coverage
-├── metrics-apps.md      # Application + gRPC east-west metrics (RED)
-├── metrics-catalog.md   # Lookup catalog — every emitted series incl. all business metrics
-├── metrics-infra.md     # Cluster / infrastructure metrics (USE)
-├── victoriametrics.md   # The stack: VM Operator, dual CRDs, components, ops
-├── promql-guide.md      # PromQL: counters, rate() vs increase(), $rate vs $__range
-├── histograms.md        # Histogram & temporality fundamentals: buckets, explicit vs exponential, delta vs cumulative
-├── streaming-aggregation.md  # At-scale playbook: in-flight aggregation, 2-tier vmagent (RFC-0013)
-└── postgresql/          # Databases layer — hub, built-in/custom metrics, workflows, runbook links
-    ├── README.md               # Entry point: hub, scrape architecture, cluster inventory
-    └── custom-metrics.md        # CNPG custom queries
-```
 
 ## Operations quick-start
 

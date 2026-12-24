@@ -18,7 +18,7 @@ breaks ingest.
 
 ---
 
-## Overview
+## How sorting keys and codecs affect queries
 
 DevOps lore says the hard parts are schema, codecs, and queries. They are
 **one** skill: the schema is the query you can afford, and codecs only matter

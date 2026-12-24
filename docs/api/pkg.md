@@ -19,7 +19,7 @@ its own release line.
 | **Bump mechanics** | Per module: `go get github.com/duynhlab/pkg/<module>@vX.Y.Z` | — |
 | **Design records** | — | [RFC-0014](../proposals/rfc/RFC-0014/) (obsx) · [RFC-0017](../proposals/rfc/RFC-0017/) (dbx, TraceContext) · [RFC-0021](../proposals/rfc/RFC-0021/) (flagx, inventory/product contracts) · [ADR-038](../proposals/adr/ADR-038-shared-http-middleware/) (layering, `httpmw`) · **[RFC-0031](../proposals/rfc/RFC-0031/) (Accepted 2026-09-17; as-built 2026-09-24)** → [ADR-070](../proposals/adr/ADR-070-logging-facade-and-event-catalog/) (slog facade, event catalog) · [ADR-071](../proposals/adr/ADR-071-telemetry-event-data-contract/) (privacy boundary) · [ADR-072](../proposals/adr/ADR-072-telemetry-clean-cutover/) (one-release cutover, version floor) · [ADR-073](../proposals/adr/ADR-073-application-metrics-contract/) (metrics) · [ADR-074](../proposals/adr/ADR-074-continuous-profiling-contract/) (profiling) · [ADR-075](../proposals/adr/ADR-075-application-tracing-contract/) (tracing) · [ADR-076](../proposals/adr/ADR-076-semantic-convention-registry/) (Weaver registry) |
 
-## Overview
+## What the shared Go packages provide
 
 `pkg` exists so ten services do not each carry their own copy of JWT
 verification, OTel wiring, gRPC hardening, or idempotency semantics. Two rules

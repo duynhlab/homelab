@@ -8,6 +8,12 @@ Three Temporal workflows make the platform's cross-service transactions durable,
 retryable, observable and compensatable — and one of them exists purely to notice
 when a shopper stopped.
 
+| I need to | Section |
+|---|---|
+| Learn why an order needs compensation | [Temporal, sagas and two-phase commit](#learn-temporal-sagas-and-two-phase-commit) |
+| Trace fulfillment, cancellation or checkout expiry | [Workflows as built](#workflows-as-built) |
+| Run workers or investigate an alert | [Temporal operations](#temporal-operations) |
+
 | Attribute | Value | RFC / ADR |
 |-----------|-------|-----------|
 | **Status** | Implemented — all three verified end-to-end in local-stack; Temporal and both workers are deployed in the cluster | — |
@@ -18,7 +24,9 @@ when a shopper stopped.
 | **Registry** | [workflows.md](./workflows.md) — the one-line index of every workflow | — |
 | **Design record** | — | [RFC-0021](../proposals/rfc/RFC-0021/) (stock participant, worker versioning, start outbox) · [ADR-001](../proposals/adr/ADR-001-adopt-temporal-for-order-fulfillment/) · [ADR-002](../proposals/adr/ADR-002-deploy-temporal-via-operator/) · [ADR-009](../proposals/adr/ADR-009-saga-authorize-early-capture-late/) · [ADR-030](../proposals/adr/ADR-030-temporal-workflow-versioning/) · [ADR-031](../proposals/adr/ADR-031-fulfillment-start-outbox/) · [ADR-039](../proposals/adr/ADR-039-local-stack-temporal-server-postgres/) (local topology on Postgres) · [RFC-0026](../proposals/rfc/RFC-0026/) · [ADR-054](../proposals/adr/ADR-054-temporal-worker-controller/) (worker lifecycle) · **[RFC-0031](../proposals/rfc/RFC-0031/) (Accepted 2026-09-17; as-built 2026-09-24)** → [ADR-071](../proposals/adr/ADR-071-telemetry-event-data-contract/) (access/event schema, privacy) (activity records: retry exhausted, compensation, lifecycle; identifiers never labels) · [ADR-073](../proposals/adr/ADR-073-application-metrics-contract/) (instruments, buckets, budget) (replay never increments; attempts vs outcomes named) |
 
-## Overview
+## Learn Temporal, sagas and two-phase commit
+
+### Why orders need a saga
 
 One order touches independent order, product, shipping, and payment databases,
 plus an external payment provider. A normal database transaction cannot cover
@@ -60,37 +68,9 @@ flowchart LR
     class Temporal platform;
 ```
 
-## Contents
-
-**[Part 1 — Learn](#part-1--learn)** — why an order needs a saga at all: the
-distributed-transaction problem, how 2PC works and why it does not fit here, and
-the saga properties this platform leans on. Read once; it does not change.
-
-**[Part 2 — As-built](#part-2--as-built)** — the three workflows that actually
-run, one section each, then the machinery they share.
-
-| Workflow | Owner | What it is for |
-|----------|-------|----------------|
-| [`OrderFulfillmentWorkflow`](#orderfulfillmentworkflow) | order | Turn a committed order into money taken, stock committed and a shipment created — or undo all of it |
-| [`CancellationWorkflow`](#cancellationworkflow) | order | Give back what a cancelled order took, and never settle silently when it cannot |
-| [`AbandonedCheckoutWorkflow`](#abandonedcheckoutworkflow) | checkout | Expire a checkout session that the shopper walked away from |
-
-Shared machinery: [how the saga gets started](#how-the-saga-gets-started) ·
-[the stock participant](#the-stock-participant-rfc-0021-p3-narrowed-by-p4) ·
-[the inventory reconciler](#the-inventory-reconciler) ·
-[contracts](#contracts-and-the-checkout-flow) ·
-[infrastructure](#temporal-infrastructure) ·
-[worker versioning](#worker-deployment-versioning-as-built) ·
-[notes and roadmap](#as-built-notes-and-roadmap)
-
-**[Part 3 — Operations](#part-3--operations)** — running the workers, and where
-the alerts and runbooks live.
-
-## Part 1 — Learn
-
 Theory first: why a workflow engine at all, why not a distributed transaction,
 and what a saga actually guarantees. Everything here is general — the
-platform-specific implementation follows in [Part 2](#part-2--as-built).
+platform-specific implementation follows in [Workflows as built](#workflows-as-built).
 
 ### Why Temporal?
 
@@ -259,7 +239,7 @@ orchestration beat choreography and a hand-rolled outbox here.
 - **Idempotency is mandatory.** Steps and compensations *will* be retried (network
   timeout, worker crash, orchestrator replay). Each must be safe to run more than
   once, or a retry double-charges / double-reserves. This is enforced by storage
-  design, not hope (see [Part 2](#part-2--as-built)).
+  design, not hope (see [Workflows as built](#workflows-as-built)).
 - **The pivot (point of no return).** One step flips the saga from
   "still-compensatable" to "must-complete-forward". Before the pivot, failures
   compensate backward; after it, the business outcome is not rolled back; remaining work proceeds forward according to its retry policy.
@@ -338,7 +318,7 @@ If you're crossing service boundaries or touching a third-party API, the saga is
 almost always the answer (the green path) — which is why it's the shape of every
 cross-service business action on this platform.
 
-## Part 2 — As-built
+## Workflows as built
 
 Three workflows run on this platform. Two belong to order-service and share a
 task queue; one belongs to checkout-service and shares nothing. Each gets its own
@@ -1262,7 +1242,7 @@ no longer calls them since RFC-0021 P4), workflow/activity RED
 metrics (`pkg/temporalx` MetricsHandler), and the internal cart-clear (as-built
 notes above).
 
-## Part 3 — Operations
+## Temporal operations
 
 How to deploy the worker, run the saga locally, and watch it in production.
 

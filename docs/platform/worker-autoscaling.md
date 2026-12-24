@@ -21,7 +21,7 @@ only showed up when the design was run on a real cluster instead of read about.
 
 ---
 
-## Overview
+## Worker scaling evidence from the Kind drill
 
 The measurements below come from the ADR-055 drill on a from-scratch Kind
 cluster on 2026-09-05; they are historical observations, not measurements of

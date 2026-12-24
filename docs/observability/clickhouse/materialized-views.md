@@ -17,7 +17,7 @@ appends the result to a **target table**. There is no nightly full refresh.
 
 ---
 
-## Overview
+## Trace lookup by ID
 
 `otel_traces` is sorted `(ServiceName, SpanName, time)`. Grafana still needs
 "open this `TraceId`". A second, small table sorted `(TraceId, Start)` holds

@@ -7,14 +7,6 @@ summary: "Operations procedures cover OpenBao, External Secrets Operator and the
 Task-focused operations and troubleshooting procedures for OpenBAO, ESO, and
 secrets-related Flux dependencies.
 
-## Convention
-
-These are **procedural task runbooks**: one-line hook → optional scope table →
-prerequisites → numbered steps → expected results and recovery. Keep dated
-verification evidence beside the procedure it verifies. The per-alert template at
-[`../../observability/runbooks/_TEMPLATE.md`](../../observability/runbooks/_TEMPLATE.md)
-governs **alert** runbooks only and does not apply here.
-
 ## Setup and bootstrap
 
 | When to use | Runbook |
@@ -44,6 +36,14 @@ Agents reach these runbooks through the
 | A Certificate, ClusterIssuer, DNS-01 Order, or the `homelab-ca-bundle` is not reconciling | [cert-manager and trust-manager troubleshooting](./cert-manager-troubleshooting.md) |
 | ESO fails about one hour after bootstrap with `permission denied` | [Reviewer JWT auth failure](./reviewer-jwt-auth-failure.md) |
 | A service runtime static-role password stops syncing or rotating (ADR-025, ADR-089) | [Dynamic credentials debug](./dynamic-credentials-debug.md) |
+
+## Convention
+
+These are **procedural task runbooks**: one-line hook → optional scope table →
+prerequisites → numbered steps → expected results and recovery. Keep dated
+verification evidence beside the procedure it verifies. The per-alert template at
+[`../../observability/runbooks/_TEMPLATE.md`](../../observability/runbooks/_TEMPLATE.md)
+governs **alert** runbooks only and does not apply here.
 
 ## Rules
 

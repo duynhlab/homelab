@@ -17,6 +17,32 @@ with a small mental model, follow the mechanism inside the engine, and then
 prove the model against read-only evidence from the CNPG clusters on the Kind
 cluster.
 
+## Curriculum
+
+A linked title is part of the published learning path; an unlinked title is
+planned. The Absorbed column records which retired page each chapter replaced.
+
+| # | Chapter | Owning question | Absorbed | Depends on |
+|---:|---|---|---|---|
+| 1 | [Processes and memory](01-processes-and-memory.md) | Which processes run inside a CNPG instance, and how is memory divided? | `process-and-memory.md` | Databases hub |
+| 2 | [Storage, pages, and tuples](02-storage-pages-and-tuples.md) | Where does a row physically live on disk? | storage half of `storage-and-wal.md` | 01 |
+| 3 | [Buffer manager and I/O](03-buffer-manager-and-io.md) | How does an 8 KiB page travel between disk and RAM? | (new) | 01–02 |
+| 4 | [WAL and checkpoints](04-wal-and-checkpoints.md) | What makes a commit durable? | WAL half of `storage-and-wal.md` | 02–03 |
+| 5 | [MVCC and snapshots](05-mvcc-and-snapshots.md) | How do two transactions see different data at once? | MVCC part of `mvcc-locking-and-vacuum.md` | 02 |
+| 6 | [Locking and wait events](06-locking-and-wait-events.md) | Who is blocking whom, and which evidence proves it? | locking part of `mvcc-locking-and-vacuum.md`; blocking chains from `monitoring-and-performance-investigation.md` | 05 |
+| 7 | [Vacuum and freezing](07-vacuum-and-freezing.md) | Why does vacuum exist, and when does it lose? | vacuum part of `mvcc-locking-and-vacuum.md`; vacuum pressure from `monitoring-and-performance-investigation.md` | 05 |
+| 8 | [Query processing](08-query-processing.md) | How does SQL become a plan and then rows? | `query-planning-and-execution.md`; plan investigation from `monitoring-and-performance-investigation.md` | 03, 05 |
+| 9 | [Indexes and access methods](09-indexes-and-access-methods.md) | How does a B-tree find — and punish — you? | `indexes-and-access-paths.md` | 02, 08 |
+| 10 | [Schema and integrity](10-schema-and-integrity.md) | Which constraint is enforced where, and which migration is safe? | `schema-and-integrity.md` | 06, 09 |
+| 11 | [Partitioning and retention](11-partitioning-and-retention.md) | What does partitioning buy, and at what price? | `partitioning-and-retention.md` | 09–10 |
+| 12 | [Replication and slots](12-replication-and-slots.md) | How do standbys converge, and how do slots hold WAL hostage? | `replication.md` | 04 |
+| 13 | [Backup and PITR](13-backup-and-pitr.md) | How does the engine restore to a point in time? | (new; recovery notes from `storage-and-wal.md`) | 04, 12 |
+| 14 | [Monitoring and capacity](14-monitoring-and-capacity.md) | What do you measure to name the failing layer? | `monitoring-and-performance-investigation.md` | 01–13 |
+
+The sequence is deliberate: processes → storage → buffers → WAL → MVCC →
+locks → vacuum → queries → indexes → schema → partitioning → replication →
+backup → monitoring.
+
 ## Purpose
 
 This path teaches the engine by connecting four layers in order:
@@ -68,32 +94,6 @@ that matches your goal:
 
 Do not skip directly to a command and treat its output as self-explanatory.
 Read the mechanism first, then use the observation to test it.
-
-## Curriculum
-
-A linked title is part of the published learning path; an unlinked title is
-planned. The Absorbed column records which retired page each chapter replaced.
-
-| # | Chapter | Owning question | Absorbed | Depends on |
-|---:|---|---|---|---|
-| 1 | [Processes and memory](01-processes-and-memory.md) | Which processes run inside a CNPG instance, and how is memory divided? | `process-and-memory.md` | Databases hub |
-| 2 | [Storage, pages, and tuples](02-storage-pages-and-tuples.md) | Where does a row physically live on disk? | storage half of `storage-and-wal.md` | 01 |
-| 3 | [Buffer manager and I/O](03-buffer-manager-and-io.md) | How does an 8 KiB page travel between disk and RAM? | (new) | 01–02 |
-| 4 | [WAL and checkpoints](04-wal-and-checkpoints.md) | What makes a commit durable? | WAL half of `storage-and-wal.md` | 02–03 |
-| 5 | [MVCC and snapshots](05-mvcc-and-snapshots.md) | How do two transactions see different data at once? | MVCC part of `mvcc-locking-and-vacuum.md` | 02 |
-| 6 | [Locking and wait events](06-locking-and-wait-events.md) | Who is blocking whom, and which evidence proves it? | locking part of `mvcc-locking-and-vacuum.md`; blocking chains from `monitoring-and-performance-investigation.md` | 05 |
-| 7 | [Vacuum and freezing](07-vacuum-and-freezing.md) | Why does vacuum exist, and when does it lose? | vacuum part of `mvcc-locking-and-vacuum.md`; vacuum pressure from `monitoring-and-performance-investigation.md` | 05 |
-| 8 | [Query processing](08-query-processing.md) | How does SQL become a plan and then rows? | `query-planning-and-execution.md`; plan investigation from `monitoring-and-performance-investigation.md` | 03, 05 |
-| 9 | [Indexes and access methods](09-indexes-and-access-methods.md) | How does a B-tree find — and punish — you? | `indexes-and-access-paths.md` | 02, 08 |
-| 10 | [Schema and integrity](10-schema-and-integrity.md) | Which constraint is enforced where, and which migration is safe? | `schema-and-integrity.md` | 06, 09 |
-| 11 | [Partitioning and retention](11-partitioning-and-retention.md) | What does partitioning buy, and at what price? | `partitioning-and-retention.md` | 09–10 |
-| 12 | [Replication and slots](12-replication-and-slots.md) | How do standbys converge, and how do slots hold WAL hostage? | `replication.md` | 04 |
-| 13 | [Backup and PITR](13-backup-and-pitr.md) | How does the engine restore to a point in time? | (new; recovery notes from `storage-and-wal.md`) | 04, 12 |
-| 14 | [Monitoring and capacity](14-monitoring-and-capacity.md) | What do you measure to name the failing layer? | `monitoring-and-performance-investigation.md` | 01–13 |
-
-The sequence is deliberate: processes → storage → buffers → WAL → MVCC →
-locks → vacuum → queries → indexes → schema → partitioning → replication →
-backup → monitoring.
 
 ## Content ownership
 

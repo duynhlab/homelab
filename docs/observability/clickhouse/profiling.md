@@ -22,7 +22,7 @@ tool for this particular binary.
 | **Viewer** | `flameGraph()` → `flamegraph.pl` → SVG. No Grafana panel and no Pyroscope ingestion exist for this data |
 | **Not this** | Pyroscope profiles the Go services ([Continuous Profiling](../profiling/README.md)); it does not and should not profile ClickHouse |
 
-## Overview
+## ClickHouse sampling and Pyroscope
 
 The platform pays for two profilers and reads one. Pyroscope receives pprof
 pushes from every Go service and is queried in Grafana. ClickHouse's built-in

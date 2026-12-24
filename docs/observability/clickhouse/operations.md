@@ -16,7 +16,7 @@ change only the layer that owns the failure.
 | **Alert entry** | [ClickHouse alert runbooks](../runbooks/clickhouse/README.md) |
 | **Lifecycle** | [Parts, merges, partitions, and TTL](parts-merges-and-ttl.md) |
 
-## Overview
+## Five layers of ClickHouse troubleshooting
 
 The operational path has five independently failing layers: telemetry
 producers, Collector fan-out, ClickHouse ingest, replicated storage, and the SQL

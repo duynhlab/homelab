@@ -16,7 +16,7 @@ One place to learn how HTTP and gRPC contracts work across the duynhlab platform
 | **Audience** | Readers learning the platform and engineers changing an API | — |
 | **Design record** | — | None |
 
-## Overview
+## HTTP and gRPC contract layers
 
 There are two complementary contract layers:
 

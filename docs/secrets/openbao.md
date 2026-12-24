@@ -317,7 +317,7 @@ sequenceDiagram
 
 ## 4. Authentication Methods
 
-### Overview
+### How OpenBAO authenticates clients
 
 OpenBAO verifies a client's identity before it issues a token. Each auth method
 suits a different kind of client. The status column shows what this platform

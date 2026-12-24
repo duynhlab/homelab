@@ -312,7 +312,7 @@ This table is a selection — the full host inventory (17 hostnames, one per HTT
 
 ## Seed Data & Demo Accounts
 
-### Overview
+### Service seed commands and demo data
 
 Demo data is not part of the schema. Each service has a `seed` subcommand
 that runs its embedded `db/seed/sql/*.up.sql` against its database and refuses
@@ -350,7 +350,7 @@ KC_URL=https://id.duynh.me USERNAME=alice PASSWORD=password123 \
 
 > On Kind this flow is a row of the cluster gate (K4.5), which has passed end to
 > end since the RFC-0024 bring-up — see
-> [kind-e2e-audit.md § Previous runs](kind-e2e-audit.md#previous-runs). On
+> [kind-e2e-audit.md § Kind audit history](kind-e2e-audit.md#kind-audit-history). On
 > local-stack the same flow is verified end to end (`KC_URL` defaults to
 > `http://localhost:8081`).
 

@@ -10,7 +10,7 @@ databases (including parsed PostgreSQL `auto_explain` plans), the frontend, and
 system pods — and ships it to [VictoriaLogs](victorialogs.md), and since
 2026-09-29 the same lines to ClickHouse (`otel_logs`) through the collector. App pods and the
 Envoy edge ship their own logs over OTLP and are excluded here by label
-([hub](README.md#overview)), with one deliberate carve-out since ADR-061: a
+([hub](README.md#application-and-infrastructure-log-paths)), with one deliberate carve-out since ADR-061: a
 dedicated source tails the proxy pods again for their **runtime lines only**.
 
 | | |

@@ -4,7 +4,7 @@ summary: "The SLO index covers how Sloth automates service reliability monitorin
 
 # SLOs
 
-## Overview
+## Automated service level monitoring
 
 The SLO (Service Level Objective) system provides automated monitoring and alerting for all microservices using [Sloth](https://sloth.dev) **v0.16.0**, following Google SRE best practices with multi-window multi-burn-rate alerts.
 

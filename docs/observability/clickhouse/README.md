@@ -30,27 +30,7 @@ LogsQL / Jaeger-compatible API ops primaries can't, plus the `otel_logs`↔`otel
 
 ---
 
-## Table of contents
-
-1. [Overview](#overview)
-2. [Reading path](#reading-path)
-3. [What ClickHouse is](#what-clickhouse-is)
-4. [Core components](#core-components)
-5. [Architecture](#architecture)
-6. [How it works in this platform](#how-it-works-in-this-platform)
-7. [Operations](#operations)
-8. [Grafana](#grafana) — datasource, Explore, dashboard grammar, the standard suite
-9. [Metrics & alerting](#metrics--alerting) — engine-health scrape, alert catalog, runbook entry points
-10. [Playground — MergeTree by hand](#playground--mergetree-by-hand)
-11. [Glossary](#glossary)
-12. [Where each store belongs](#where-each-store-belongs)
-13. [Commerce analytics](#commerce-analytics)
-14. [FAQ](#faq)
-15. [References](#references)
-
----
-
-## Overview
+## Why ClickHouse stores logs and traces
 
 VictoriaLogs and VictoriaTraces both cap at **7-day** retention and answer
 **LogsQL / VictoriaTraces' Jaeger-compatible query API only**. There is no

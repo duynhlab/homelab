@@ -131,7 +131,7 @@ spec:
                 path: ca.crt
 ---
 # Re-applies the same SQL to undo drift. A failed run is the drift signal for
-# what the executor may not repair (https://knowledge-base.duyne.workers.dev/guides/databases/authorization/).
+# what the executor may not repair (https://knowledge-base.duyne.workers.dev/docs/postgresql/authorization/).
 apiVersion: batch/v1
 kind: CronJob
 metadata:

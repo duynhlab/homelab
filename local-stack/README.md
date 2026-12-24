@@ -130,7 +130,7 @@ browsed).
 | API gateway (Envoy) | http://localhost:8080 | Pass-through edge for the application services; the root path has no route, so `/` answers 404 by design |
 | Keycloak | http://localhost:8081 | Two realms: `duynhlab` for customers and `duynhlab-staff` for operators (ADR-050). The origin both SPAs log in against and the `iss` in every token |
 | Temporal Web UI | http://localhost:8233 | Order and checkout workflows |
-| Grafana | http://localhost:3002 | **Compose diverges from the cluster here (deliberate):** anonymous Admin, no login — the cluster runs staff SSO with anonymous Viewer ([ADR-062](https://knowledge-base.duyne.workers.dev/guides/proposals/adr/ADR-062-staff-groups-sso/)); compose keeps the frictionless gate flow. 18 dashboards in six folders, named as on the cluster: API Gateway (3 vendored Envoy boards + Edge Overview), ClickHouse (6, incl. **Server / Engine**), Business & Product (business, Inventory Service — Stock Authority, Order Saga & Payment — Cutover Baseline), Platform / Infrastructure (Keycloak — Identity, OTel Collector health), Microservices / Golden Signals (2 RED boards), Workflows / Async (Temporal incl. server row); Explore over VictoriaMetrics, VictoriaLogs, VictoriaTraces, ClickHouse, and Pyroscope |
+| Grafana | http://localhost:3002 | **Compose diverges from the cluster here (deliberate):** anonymous Admin, no login — the cluster runs staff SSO with anonymous Viewer ([ADR-062](https://knowledge-base.duyne.workers.dev/docs/decisions/adr/ADR-062-staff-groups-sso/)); compose keeps the frictionless gate flow. 18 dashboards in six folders, named as on the cluster: API Gateway (3 vendored Envoy boards + Edge Overview), ClickHouse (6, incl. **Server / Engine**), Business & Product (business, Inventory Service — Stock Authority, Order Saga & Payment — Cutover Baseline), Platform / Infrastructure (Keycloak — Identity, OTel Collector health), Microservices / Golden Signals (2 RED boards), Workflows / Async (Temporal incl. server row); Explore over VictoriaMetrics, VictoriaLogs, VictoriaTraces, ClickHouse, and Pyroscope |
 | VictoriaTraces | http://localhost:10428 | Trace storage, Jaeger query API, and vmui |
 | VictoriaMetrics | http://localhost:8428 | OTLP/remote-write metrics, PromQL, and vmui |
 | VictoriaLogs | http://localhost:9428 | OTLP and container logs with LogsQL — via its own vmui or the Grafana `VictoriaLogs` datasource (plugin installed at container start, needs outbound internet once, like the gateway's Envoy image download) |
@@ -261,7 +261,7 @@ flowchart LR
 ```
 
 For canonical routes, payloads, and service ownership, use
-[api](https://knowledge-base.duyne.workers.dev/guides/api/). `local-stack` documentation owns only the
+[api](https://knowledge-base.duyne.workers.dev/docs/services/). `local-stack` documentation owns only the
 local execution and verification procedure.
 
 ## Release gate
@@ -269,7 +269,7 @@ local execution and verification procedure.
 The default stack runs analytics-service against a fixture, not CDC:
 `analytics-fixture` seeds the `analytics` tables in PeerDB's shape and
 `analytics-heartbeat` writes the three source heartbeats; rows A25, B11 and C23
-read them. RFC-0030 also has a separate, opt-in [commerce CDC qualification stack](https://knowledge-base.duyne.workers.dev/guides/proposals/rfc/RFC-0030/phase0/) (historical).
+read them. RFC-0030 also has a separate, opt-in [commerce CDC qualification stack](https://knowledge-base.duyne.workers.dev/docs/decisions/rfc/RFC-0030/phase0/) (historical).
 Its fixed disposable Compose project and `make e2e-analytics GATE=compose` gate
 do not replace the release audit below or qualify CNPG deployment.
 
@@ -303,7 +303,7 @@ and a tag. A failed row is never a partial pass.
 The candidate is a set of commits on the application repositories' `dev`
 branches. Kind runs the images `dev` built; the release tag comes after Kind
 passes too
-([Branching and release](https://knowledge-base.duyne.workers.dev/guides/platform/ci-cd/branching-and-release/#cut-a-release)).
+([Branching and release](https://knowledge-base.duyne.workers.dev/docs/ci-cd/branching-and-release/#cut-a-release)).
 
 1. Confirm the `dev` commits you will pin are exactly the commits recorded in
    the audit evidence. If one differs, rerun the full audit on the new set.
@@ -333,15 +333,15 @@ passes too
 6. Verify the affected HelmRelease, pod rollout, and exact running image. A Kind
    failure blocks the homelab PR even though the source candidate passed
    `local-stack`.
-7. Run the [Kind E2E audit](https://knowledge-base.duyne.workers.dev/guides/platform/kind-e2e-audit/) on the pinned
+7. Run the [Kind E2E audit](https://knowledge-base.duyne.workers.dev/docs/reliability/kind-e2e-audit/) on the pinned
    set. Both audits `ELIGIBLE` is what lets the `dev` commits be promoted and
    tagged.
 
 See [Application Delivery — Run dev images on
-Kind](https://knowledge-base.duyne.workers.dev/guides/platform/application-delivery/#run-dev-images-on-kind)
+Kind](https://knowledge-base.duyne.workers.dev/docs/platform/application-delivery/#run-dev-images-on-kind)
 for the authoritative manifest and Flux procedure. Promotion to `main` and the
 release tag, which adds `X.Y.Z` to the same digest, are in
-[Branching and release](https://knowledge-base.duyne.workers.dev/guides/platform/ci-cd/branching-and-release/).
+[Branching and release](https://knowledge-base.duyne.workers.dev/docs/ci-cd/branching-and-release/).
 
 ## Operations
 
@@ -392,8 +392,8 @@ Passing one environment never implies that the other environment passes.
 ## References
 
 - [E2E release audit](docs/e2e-audit.md)
-- [Application delivery](https://knowledge-base.duyne.workers.dev/guides/platform/application-delivery/)
-- [Platform setup](https://knowledge-base.duyne.workers.dev/guides/platform/setup/)
-- [Canonical API contracts](https://knowledge-base.duyne.workers.dev/guides/api/)
-- [Observability](https://knowledge-base.duyne.workers.dev/guides/observability/)
+- [Application delivery](https://knowledge-base.duyne.workers.dev/docs/platform/application-delivery/)
+- [Platform setup](https://knowledge-base.duyne.workers.dev/docs/platform/setup/)
+- [Canonical API contracts](https://knowledge-base.duyne.workers.dev/docs/services/)
+- [Observability](https://knowledge-base.duyne.workers.dev/docs/observability/)
 - [agent-browser CLI](https://github.com/vercel-labs/agent-browser)

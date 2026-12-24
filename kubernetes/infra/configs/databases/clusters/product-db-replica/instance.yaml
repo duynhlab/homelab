@@ -8,7 +8,7 @@
 # spare cost more CPU than the serving cluster. The owner chose 1 (2026-09-29).
 # Accepted trade-off: once PROMOTED this cluster is a single point of failure
 # with no quorum. Promotion therefore includes raising `instances` back to 3
-# (see https://knowledge-base.duyne.workers.dev/guides/databases/runbooks/cnpg-dr-replica-bootstrap/); CNPG adds the two
+# (see https://knowledge-base.duyne.workers.dev/docs/runbooks/postgresql/cnpg-dr-replica-bootstrap/); CNPG adds the two
 # standbys from the new primary.
 apiVersion: postgresql.cnpg.io/v1
 kind: Cluster
@@ -44,7 +44,7 @@ spec:
     # The same pg_stat_ch extension image as product-db, NOT preloaded: the
     # extension's catalog objects arrive through WAL, and a promoted replica
     # must be able to resolve them. Preload + pg_stat_ch.* parameters are a
-    # promotion-time decision (https://knowledge-base.duyne.workers.dev/guides/databases/runbooks/cnpg-dr-replica-bootstrap/).
+    # promotion-time decision (https://knowledge-base.duyne.workers.dev/docs/runbooks/postgresql/cnpg-dr-replica-bootstrap/).
     extensions:
       - name: pg_stat_ch
         image:

@@ -148,7 +148,7 @@ data:
     # pg_connection_limits removed 2026-07-18 — redundant with built-ins: max_connections =
     # cnpg_pg_settings_setting{name="max_connections"}; current connections = cnpg_backends_total
     # (built-in `backends` is richer — per state/user). No alert/dashboard used it.
-    # See https://knowledge-base.duyne.workers.dev/guides/observability/metrics/postgresql/builtin-metrics/.
+    # See https://knowledge-base.duyne.workers.dev/docs/postgresql/monitoring/builtin-metrics/.
 
     pg_locks_count:
       query: "SELECT COALESCE(d.datname, 'shared') as datname, l.mode, count(*) as count FROM pg_locks l LEFT JOIN pg_database d ON l.database = d.oid GROUP BY COALESCE(d.datname, 'shared'), l.mode"
@@ -258,7 +258,7 @@ data:
     # built-in default queries (disableDefaultQueries: false): built-in `pg_database` emits
     # cnpg_pg_database_size_bytes (+ xid_age/mxid_age), and built-in `pg_stat_checkpointer`
     # emits checkpoints_timed/req + write_time/sync_time/buffers_written/restartpoints_* (superset).
-    # See https://knowledge-base.duyne.workers.dev/guides/observability/metrics/postgresql/builtin-metrics/.
+    # See https://knowledge-base.duyne.workers.dev/docs/postgresql/monitoring/builtin-metrics/.
 
     # Oldest open transaction + idle-in-transaction age, instance-wide via
     # pg_stat_activity (runs once per instance, not per database). Long or idle

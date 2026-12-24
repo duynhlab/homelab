@@ -1,7 +1,7 @@
 # Kyverno — Kubernetes-native policy engine
 # Chart: https://github.com/kyverno/kyverno/tree/main/charts/kyverno
 #
-# Adoption strategy: see https://knowledge-base.duyne.workers.dev/guides/platform/kyverno/
+# Adoption strategy: see https://knowledge-base.duyne.workers.dev/docs/platform/kyverno/
 # - failurePolicy=Ignore by default during rollout (Tier 0/1 audit window)
 # - background scan ON (catch resources applied before Kyverno was installed)
 # - admission controller exempts flux-system to prevent reconciliation loops

@@ -5,7 +5,7 @@
 #   - Table on ClickHouse — the parent/child span self-join that adds `failed`
 #     and `p95` per edge, which the dependency API cannot return.
 # ADR-059 left both of these open ("the data is there; the panel is not"). The
-# query is documented in https://knowledge-base.duyne.workers.dev/guides/observability/tracing/service-graph/; keep the
+# query is documented in https://knowledge-base.duyne.workers.dev/docs/observability/tracing/service-graph/; keep the
 # two in step when either changes.
 apiVersion: grafana.integreatly.org/v1beta1
 kind: GrafanaDashboard

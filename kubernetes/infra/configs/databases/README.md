@@ -8,7 +8,7 @@ This directory contains PostgreSQL database configurations organized by cluster.
 | Operator                           | Version | Description                                                                                       | In Use | Releases                                                              |
 | ---------------------------------- | ------- | ------------------------------------------------------------------------------------------------- | ------ | --------------------------------------------------------------------- |
 | **CloudNativePG**                  | v1.30.0 | Kubernetes-native operator for PostgreSQL with HA, disaster recovery, and declarative management. Now hosts **all** Postgres clusters. | ✅      | [Releases](https://github.com/cloudnative-pg/cloudnative-pg/releases) |
-| **Zalando Postgres Operator**      | v1.15.1 | Patroni + Spilo operator. Previously ran `auth-db` and `supporting-shared-db`; **migrated to CloudNativePG** and no longer deployed (kept for reference in [databases/reference/zalando/operator](https://knowledge-base.duyne.workers.dev/guides/databases/reference/zalando/operator/)). | ⬜      | [Releases](https://github.com/zalando/postgres-operator/releases)     |
+| **Zalando Postgres Operator**      | v1.15.1 | Patroni + Spilo operator. Previously ran `auth-db` and `supporting-shared-db`; **migrated to CloudNativePG** and no longer deployed. | ⬜      | [Releases](https://github.com/zalando/postgres-operator/releases)     |
 | **Crunchy Data Postgres Operator** | —       | Kubernetes-native operator by Crunchy Data with robust scaling, HA, and backup.                   | ⬜      | —                                                                     |
 | **KubeDB PostgreSQL Operator**     | —       | Multi-database Kubernetes operator (part of KubeDB ecosystem).                                    | ⬜      | —                                                                     |
 | **StackGres Postgres Operator**    | —       | Opinionated, fully managed PostgreSQL deployments with ease-of-use focus.                         | ⬜      | —                                                                     |
@@ -18,7 +18,7 @@ This directory contains PostgreSQL database configurations organized by cluster.
 
 Three CloudNativePG clusters (two operational + one DR), with one CNPG
 PgBouncer pooler and one PgDog pooler
-([RFC-0018](https://knowledge-base.duyne.workers.dev/guides/proposals/rfc/RFC-0018/)).
+([RFC-0018](https://knowledge-base.duyne.workers.dev/docs/decisions/rfc/RFC-0018/)).
 
 
 | Cluster              | Operator      | PostgreSQL | Namespace | HA      | Pooler                                    | Services                             |
@@ -77,7 +77,7 @@ preload-only; `sync_replication_slots` is a PostgreSQL setting, not an extension
 
 ## Related Documentation
 
-- **Database Guide:** [databases/architecture](https://knowledge-base.duyne.workers.dev/guides/databases/architecture/)
-- **PostgreSQL DRP:** [databases/disaster-recovery](https://knowledge-base.duyne.workers.dev/guides/databases/disaster-recovery/)
-- **Poolers Documentation:** [databases/poolers](https://knowledge-base.duyne.workers.dev/guides/databases/poolers/)
-- **CNPG HA/DR Deep Dive:** [databases/disaster-recovery](https://knowledge-base.duyne.workers.dev/guides/databases/disaster-recovery/)
+- **Database Guide:** [databases/architecture](https://knowledge-base.duyne.workers.dev/docs/postgresql/architecture/)
+- **PostgreSQL DRP:** [databases/disaster-recovery](https://knowledge-base.duyne.workers.dev/docs/postgresql/disaster-recovery/)
+- **Poolers Documentation:** [databases/poolers](https://knowledge-base.duyne.workers.dev/docs/postgresql/poolers/)
+- **CNPG HA/DR Deep Dive:** [databases/disaster-recovery](https://knowledge-base.duyne.workers.dev/docs/postgresql/disaster-recovery/)

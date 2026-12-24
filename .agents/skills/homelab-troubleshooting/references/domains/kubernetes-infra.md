@@ -7,9 +7,9 @@ explanation.
 ## Authoritative docs
 
 - Per-alert (pods, workloads, storage, nodes, API server, network):
-  [kubernetes runbooks](https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/kubernetes/).
+  [kubernetes runbooks](https://knowledge-base.duyne.workers.dev/docs/runbooks/kubernetes/).
 - Bring-up substrate gotchas (podman sockets, sysctls, VM disk):
-  [platform/setup.md](https://knowledge-base.duyne.workers.dev/guides/platform/setup/).
+  [platform/setup.md](https://knowledge-base.duyne.workers.dev/docs/platform/setup/).
 
 ## Diagnose (read-only first)
 
@@ -27,7 +27,7 @@ kubectl top pods -n <ns>                     # if metrics-server is up
 | OOMKilled | memory limit vs working set; `KubePodOOMKilled` runbook |
 | Pending pod | node resources, PVC binding, taints/affinity |
 | PVC filling | `KubePersistentVolumeFillingUp`; storage, not app |
-| API `EOF` / `Forbidden` on bring-up | often Kyverno webhook or a near-full podman VM, not RBAC — [setup.md](https://knowledge-base.duyne.workers.dev/guides/platform/setup/) |
+| API `EOF` / `Forbidden` on bring-up | often Kyverno webhook or a near-full podman VM, not RBAC — [setup.md](https://knowledge-base.duyne.workers.dev/docs/platform/setup/) |
 
 ## Boundary
 
@@ -40,5 +40,5 @@ cause to its owning domain (image/app, storage, policy).
 Verified against the repo on 2026-10-29. Each line points at the doc that
 owns the detail.
 
-- On a ZFS Docker root, kubelet 1.36/1.37 crash-loops and an uncapped ARC starves Kind of RAM — [setup § Prerequisites](https://knowledge-base.duyne.workers.dev/guides/platform/setup/#prerequisites).
-- `cpu: null` on a chart whose `resources` default is `{}` renders a CPU limit of 0 that the API rejects — [application-delivery §4.3](https://knowledge-base.duyne.workers.dev/guides/platform/application-delivery/#43-chart-value-shapes).
+- On a ZFS Docker root, kubelet 1.36/1.37 crash-loops and an uncapped ARC starves Kind of RAM — [setup § Prerequisites](https://knowledge-base.duyne.workers.dev/docs/platform/setup/#prerequisites).
+- `cpu: null` on a chart whose `resources` default is `{}` renders a CPU limit of 0 that the API rejects — [application-delivery §4.3](https://knowledge-base.duyne.workers.dev/docs/platform/application-delivery/#43-chart-value-shapes).

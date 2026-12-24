@@ -2,7 +2,7 @@
 # inventory_owner and inventory_migrator are created by the role catalog Job
 # (../authz), which also reads the migrator Secret below; its pgroles policy
 # (../authz/policies/inventory.yaml) owns the grants; CNPG keeps the runtime
-# login and the Database. Conventions: https://knowledge-base.duyne.workers.dev/guides/databases/authorization/.
+# login and the Database. Conventions: https://knowledge-base.duyne.workers.dev/docs/postgresql/authorization/.
 # The runtime password belongs to OpenBAO's static role inventory-runtime
 # (ADR-025, ADR-089): vault_rotator rotates it, ESO reads it every 15s,
 # and the DatabaseRole has no passwordSecret.

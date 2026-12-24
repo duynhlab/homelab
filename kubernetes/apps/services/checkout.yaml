@@ -11,7 +11,7 @@ spec:
   defaultValues:
     name: checkout
     # Inventory is the sole availability authority; do not restore product fallback.
-    # Keep storefront error handling compatible with https://knowledge-base.duyne.workers.dev/guides/api/checkout/.
+    # Keep storefront error handling compatible with https://knowledge-base.duyne.workers.dev/docs/services/api/checkout/.
     image_tag: "sha-61df43b" # {"$imagepolicy": "flux-system:checkout:tag"}
     namespace: checkout
     # RFC-0024 P3: authmw consumer — the domain template injects the explicit

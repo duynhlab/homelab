@@ -15,5 +15,5 @@ spec:
   ref:
     # Chart 0.68.1 ships operator v0.75.0 and its rendered CRDs (adds the
     # VTAgent CRD). Its defaults set the cluster's versions: VictoriaMetrics
-    # v1.152.0, VictoriaLogs v1.52.0 (https://knowledge-base.duyne.workers.dev/guides/observability/ inventory).
+    # v1.152.0, VictoriaLogs v1.52.0 (https://knowledge-base.duyne.workers.dev/docs/observability/ inventory).
     semver: "0.68.1"

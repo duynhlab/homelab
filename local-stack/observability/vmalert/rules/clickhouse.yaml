@@ -41,7 +41,7 @@ groups:
           severity: critical
           category: observability
         annotations:
-          runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/clickhouse/ClickHouseAllReplicasUnreachable/"
+          runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/clickhouse/ClickHouseAllReplicasUnreachable/"
           summary: "ClickHouse is down"
           description: "The OTel logs/traces store has been unreachable for 5 minutes — SQL over otel.otel_logs/otel_traces is gone, and the OTel Collector's create_schema step will block every collector restart until it returns."
 
@@ -57,7 +57,7 @@ groups:
           severity: warning
           category: observability
         annotations:
-          runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/clickhouse/ClickHouseDiskAlmostFull/"
+          runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/clickhouse/ClickHouseDiskAlmostFull/"
           summary: "ClickHouse disk under 15% free"
           description: "The OTel store's volume is filling. MergeTree refuses writes near full; the 90-day table TTL (otel-collector-config.yaml ttl: 2160h) cannot outrun a sustained ingest spike."
 
@@ -70,7 +70,7 @@ groups:
           severity: critical
           category: observability
         annotations:
-          runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/clickhouse/ClickHouseDiskCritical/"
+          runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/clickhouse/ClickHouseDiskCritical/"
           summary: "ClickHouse disk under 5% free"
           description: "Write failures are imminent. Drop old partitions or grow the volume now."
 
@@ -81,7 +81,7 @@ groups:
           severity: warning
           category: observability
         annotations:
-          runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/clickhouse/ClickHouseTooManyParts/"
+          runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/clickhouse/ClickHouseTooManyParts/"
           summary: "ClickHouse active parts high"
           description: "Merges are not keeping up with inserts. Left alone this ends in delayed, then rejected inserts."
 
@@ -92,7 +92,7 @@ groups:
           severity: warning
           category: observability
         annotations:
-          runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/clickhouse/ClickHouseInsertsRejected/"
+          runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/clickhouse/ClickHouseInsertsRejected/"
           summary: "ClickHouse rejecting inserts"
           description: "The too-many-parts guard is rejecting inserts; the collector will retry, then drop."
 
@@ -103,7 +103,7 @@ groups:
           severity: warning
           category: observability
         annotations:
-          runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/clickhouse/ClickHouseInsertsFailing/"
+          runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/clickhouse/ClickHouseInsertsFailing/"
           summary: "ClickHouse insert queries failing"
           description: "Insert queries are erroring — telemetry rows are being lost at the door."
 
@@ -119,7 +119,7 @@ groups:
           severity: info
           category: observability
         annotations:
-          runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/clickhouse/ClickHouseInsertsDelayed/"
+          runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/clickhouse/ClickHouseInsertsDelayed/"
           summary: "ClickHouse throttling inserts"
           description: "The parts_to_delay_insert guard is slowing inserts — the step before rejection."
 
@@ -140,6 +140,6 @@ groups:
           severity: info
           category: observability
         annotations:
-          runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/clickhouse/ClickHouseServerErrorsElevated/"
+          runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/clickhouse/ClickHouseServerErrorsElevated/"
           summary: "ClickHouse system.errors rate elevated"
           description: "The server is accumulating errors faster than 5/s. Check the top-N errors panel on the server-engine dashboard."

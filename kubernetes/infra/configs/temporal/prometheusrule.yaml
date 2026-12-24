@@ -38,7 +38,7 @@ spec:
             severity: critical
             category: platform
           annotations:
-            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/temporal/TemporalServerDown/"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/temporal/TemporalServerDown/"
             summary: "Temporal server target down ({{ $labels.instance }})"
             description: "Temporal server target {{ $labels.instance }} (job {{ $labels.job }}) has been down for >5m — durable workflow execution is impaired."
 
@@ -56,7 +56,7 @@ spec:
             severity: warning
             category: platform
           annotations:
-            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/temporal/TemporalServiceErrorRateHigh/"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/temporal/TemporalServiceErrorRateHigh/"
             summary: "Temporal frontend server-fault rate high (>2%)"
             description: "More than 2% of Temporal frontend RPCs have failed with a server-side error (Internal/Unavailable/DeadlineExceeded/DataLoss/ResourceExhausted) for >10m — clients cannot reliably start, signal or query workflows; check history, matching and persistence."
 
@@ -86,7 +86,7 @@ spec:
             severity: warning
             category: platform
           annotations:
-            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/temporal/TemporalPersistenceErrorRateHigh/"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/temporal/TemporalPersistenceErrorRateHigh/"
             summary: "Temporal persistence error rate high (>2%)"
             description: "Temporal persistence error ratio has exceeded 2% for >10m — platform-db (CNPG) may be degraded; durable state writes are at risk."
 
@@ -110,7 +110,7 @@ spec:
             severity: warning
             category: platform
           annotations:
-            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/temporal/TemporalWorkflowFailureRateHigh/"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/temporal/TemporalWorkflowFailureRateHigh/"
             summary: "Temporal workflow failure rate high (>5%)"
             description: "More than 5% of workflows reached a failed terminal state over 10m — the order-fulfillment saga is compensating/rolling back; check the worker logs and the activities it calls."
 
@@ -123,7 +123,7 @@ spec:
             severity: warning
             category: platform
           annotations:
-            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/temporal/TemporalActivityFailureRateHigh/"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/temporal/TemporalActivityFailureRateHigh/"
             summary: "Temporal activity failure rate high (>5%)"
             description: "More than 5% of activity executions failed over 10m — a downstream call (product/shipping/notification/cart) is erroring; retries are firing and may exhaust."
 
@@ -135,7 +135,7 @@ spec:
             severity: warning
             category: platform
           annotations:
-            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/temporal/TemporalWorkerRequestErrorRateHigh/"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/temporal/TemporalWorkerRequestErrorRateHigh/"
             summary: "Temporal worker→server request error rate high (>5%)"
             description: "The worker's RPCs to the Temporal frontend are failing (>5% over 10m) — check connectivity to temporal-frontend and the server's health."
 
@@ -147,7 +147,7 @@ spec:
             severity: warning
             category: platform
           annotations:
-            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/temporal/TemporalWorkerTaskSlotsExhausted/"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/temporal/TemporalWorkerTaskSlotsExhausted/"
             summary: "Temporal worker task slots exhausted"
             description: "A worker task-slot pool has been at zero available slots for >10m — the worker is saturated and cannot accept new workflow/activity tasks; consider raising concurrency or replicas."
 
@@ -184,7 +184,7 @@ spec:
             category: platform
             task_kind: workflow
           annotations:
-            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/temporal/TemporalScheduleToStartLatencyHigh/"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/temporal/TemporalScheduleToStartLatencyHigh/"
             summary: "Temporal workflow-task schedule-to-start p99 > 200ms ({{ $labels.task_queue }})"
             description: "Workflow tasks on queue {{ $labels.task_queue }} waited more than 200ms (p99) for a worker over 10m — the workers are under-provisioned for the load. With ADR-055 the KEDA scaler should already be adding replicas; if it is not, check the ScaledObject."
 
@@ -197,7 +197,7 @@ spec:
             category: platform
             task_kind: workflow
           annotations:
-            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/temporal/TemporalScheduleToStartLatencyHigh/"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/temporal/TemporalScheduleToStartLatencyHigh/"
             summary: "Temporal workflow-task schedule-to-start p99 > 1s ({{ $labels.task_queue }})"
             description: "Workflow tasks on queue {{ $labels.task_queue }} waited more than 1s (p99) for a worker over 5m — sagas are visibly stalling; the scaler is at its ceiling, blocked, or the workers cannot poll."
 
@@ -210,7 +210,7 @@ spec:
             category: platform
             task_kind: activity
           annotations:
-            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/temporal/TemporalScheduleToStartLatencyHigh/"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/temporal/TemporalScheduleToStartLatencyHigh/"
             summary: "Temporal activity schedule-to-start p99 > 200ms ({{ $labels.task_queue }})"
             description: "Activity tasks on queue {{ $labels.task_queue }} waited more than 200ms (p99) for a worker over 10m — the activity slots are the bottleneck, which is the usual shape for these workers. With ADR-055 the KEDA scaler should already be adding replicas; if it is not, check the ScaledObject."
 
@@ -223,7 +223,7 @@ spec:
             category: platform
             task_kind: activity
           annotations:
-            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/temporal/TemporalScheduleToStartLatencyHigh/"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/temporal/TemporalScheduleToStartLatencyHigh/"
             summary: "Temporal activity schedule-to-start p99 > 1s ({{ $labels.task_queue }})"
             description: "Activity tasks on queue {{ $labels.task_queue }} waited more than 1s (p99) for a worker over 5m — the saga's steps are visibly stalling; the scaler is at its ceiling, blocked, or the workers cannot poll."
 
@@ -272,6 +272,6 @@ spec:
             severity: warning
             category: platform
           annotations:
-            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/temporal/TemporalTaskQueueBacklogGrowing/"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/temporal/TemporalTaskQueueBacklogGrowing/"
             summary: "Temporal task-queue backlog > 10 for 10m ({{ $labels.taskqueue }} / {{ $labels.task_type }})"
             description: "Task queue {{ $labels.taskqueue }} has held more than 10 pending {{ $labels.task_type }} tasks for 10m on version {{ $labels.worker_version }} — consumers cannot keep up. Twice the ADR-055 targetQueueSize, so either the KEDA ScaledObject is at maxReplicaCount, not rendered for this version, or its poll is failing."

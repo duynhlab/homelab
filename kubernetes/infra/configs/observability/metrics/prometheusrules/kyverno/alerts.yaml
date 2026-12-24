@@ -40,7 +40,7 @@ spec:
           annotations:
             summary: "Kyverno controller down or not scraped ({{ $labels.job }})"
             description: "A Kyverno controller is unreachable, or the whole kyverno_* scrape is absent. disallow-default-namespace runs Enforce with failurePolicy Fail, so admission for the covered namespaces can be refused, not merely unpoliced."
-            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/kyverno/KyvernoControllerDown/"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/kyverno/KyvernoControllerDown/"
 
     - name: kyverno-admission
       interval: 1m
@@ -58,7 +58,7 @@ spec:
           annotations:
             summary: "Kyverno is refusing admission requests"
             description: "Kyverno has denied admission requests for 10 minutes. Expected only when an Enforce policy is doing its job on a genuinely bad manifest; otherwise a policy or exception has regressed."
-            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/kyverno/KyvernoAdmissionDenying/"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/kyverno/KyvernoAdmissionDenying/"
 
         - alert: KyvernoAdmissionLatencyHigh
           expr: |
@@ -72,7 +72,7 @@ spec:
           annotations:
             summary: "Kyverno admission review p99 above 1s ({{ $labels.job }})"
             description: "Kyverno sits on the write path of every apply in the covered namespaces. Slow admission review becomes API-server webhook timeouts, which surface as Flux dry-run InternalErrors rather than as a Kyverno problem."
-            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/kyverno/KyvernoAdmissionLatencyHigh/"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/kyverno/KyvernoAdmissionLatencyHigh/"
 
     - name: kyverno-policy
       interval: 1m
@@ -96,4 +96,4 @@ spec:
           annotations:
             summary: "Kyverno rules are erroring instead of returning a verdict"
             description: "A policy rule could not be evaluated for {{ $labels.policy_name }}. An error is not a pass: in Audit mode it looks identical to a compliant resource, so the policy is silently not protecting anything."
-            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/kyverno/KyvernoPolicyRuleErrors/"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/kyverno/KyvernoPolicyRuleErrors/"

@@ -15,7 +15,7 @@ Classify every note you touch into exactly one disposition:
 | Disposition | When | Action |
 |-------------|------|--------|
 | **Retain in place** | Describes a *current*, non-obvious constraint, reason, or consequence beside the thing it governs | Leave it; tighten wording only if it merely restates the YAML/code |
-| **Promote** | A reusable diagnosis or mitigation step that belongs in a runbook/hub | Move it into the owning runbook ([observability](https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/) / [databases](https://knowledge-base.duyne.workers.dev/guides/databases/runbooks/) / [secrets](https://knowledge-base.duyne.workers.dev/guides/secrets/runbooks/)); add/refresh the index row and `runbook_url` |
+| **Promote** | A reusable diagnosis or mitigation step that belongs in a runbook/hub | Move it into the owning runbook ([observability](https://knowledge-base.duyne.workers.dev/docs/runbooks/) / [databases](https://knowledge-base.duyne.workers.dev/docs/runbooks/postgresql/procedures/) / [secrets](https://knowledge-base.duyne.workers.dev/docs/runbooks/secrets/)); add/refresh the index row and `runbook_url` |
 | **Move to evidence** | A dated finding, drill, measurement, or decision | Keep it in its owning record — an audit page, drill log, ADR/RFC, CHANGELOG entry, or the PR/commit — not loose in a guide |
 | **Remove** | Duplicated or stale editorial residue that states nothing unique and no longer describes reality | Delete, only after confirming the knowledge survives elsewhere |
 
@@ -45,7 +45,7 @@ option.
   Known candidates to verify (not assume) at audit time:
   - Runbook index rows absent for the `gitops/`, `victoriametrics/` and
     `observability/` folders in
-    [runbooks/README.md](https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/).
+    [runbooks/README.md](https://knowledge-base.duyne.workers.dev/docs/runbooks/).
   - The cert-manager "no `runbook_url`" note vs the gitops runbooks that now
     cover `CertManager*`.
   Re-derive alert/runbook counts from the tree; never copy a cached number.

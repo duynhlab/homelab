@@ -15,7 +15,7 @@ BEGIN
 END $$;
 
 -- All ten services use the owner / migrator / runtime split (RFC-0029,
--- ADR-088, https://knowledge-base.duyne.workers.dev/guides/databases/authorization/). This file plays
+-- ADR-088, https://knowledge-base.duyne.workers.dev/docs/postgresql/authorization/). This file plays
 -- the platform: the owner owns the database and never logs in; the migrator
 -- becomes the owner at login (role=), so the service runs no SET ROLE; the
 -- runtime gets CRUD through the owner's default privileges, applied after the

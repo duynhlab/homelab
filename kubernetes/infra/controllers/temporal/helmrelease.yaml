@@ -1,7 +1,7 @@
 # Official Temporal chart; persistence is CNPG platform-db (ADR-030).
 # The chart lacks worker probes and admintools readiness: HelmRelease Ready
 # does not prove those processes are ready. Recheck before widening admission.
-# Operations: https://knowledge-base.duyne.workers.dev/guides/api/temporal/#temporal-infrastructure.
+# Operations: https://knowledge-base.duyne.workers.dev/docs/workflows/temporal/#temporal-infrastructure.
 ---
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease

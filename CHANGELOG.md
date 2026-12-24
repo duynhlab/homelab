@@ -92,9 +92,17 @@ Skeleton (copy what you need):
 
 #### Docs
 
+- **The docs site files pages by reader.** A page's address is its file path
+  under `/docs/`: runbooks are `/docs/runbooks/<component>/<AlertName>/`,
+  ADRs and RFCs `/docs/decisions/`, guides one folder per topic. All 560
+  links to the site (296 `runbook_url`, manifests, dashboards, AGENTS.md,
+  README.md, `local-stack/`, the troubleshooting skill) carry the new
+  address; the old `/guides/` addresses still redirect. The Zalando operator
+  reference and the stale relative link in `kubernetes/clusters/local/README.md`
+  are gone, and the CNPG rule README repoints re-rendered rules at the site.
 - **The documentation left this repository.** `docs/` is deleted; the pages
   live in `duynhlab/knowledge-base` and are read at
-  https://knowledge-base.duyne.workers.dev/guides/. Every link into `docs/`
+  https://knowledge-base.duyne.workers.dev/docs/. Every link into `docs/`
   from a manifest, an alert's `runbook_url`, a dashboard, AGENTS.md, README.md
   and `local-stack/` is now that page's address on the site. The
   `homelab-docs`, `homelab-proposals` and `homelab-drawio` skills, the

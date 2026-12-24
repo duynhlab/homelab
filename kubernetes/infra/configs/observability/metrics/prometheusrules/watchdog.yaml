@@ -15,6 +15,6 @@ spec:
           labels:
             severity: none
           annotations:
-            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/observability/Watchdog/"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/observability/Watchdog/"
             summary: "Alerting pipeline is functional"
             description: "This alert is always firing. If you stop receiving it, the alerting pipeline is broken."

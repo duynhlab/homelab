@@ -28,7 +28,7 @@ spec:
           {{ $value }} session(s) on {{ $labels.cnpg_io_cluster }} have been waiting on a
           lock held by another session for >10m. Inspect pg_locks / pg_blocking_pids and the
           Locks & Blocking panels.
-        runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/postgresql/CNPGBlockedQueries/"
+        runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/postgresql/CNPGBlockedQueries/"
 
     - alert: CNPGDeadlocksIncreasing
       expr: sum by (cnpg_io_cluster, datname) (increase(cnpg_pg_stat_database_deadlocks[10m])) > 0
@@ -41,7 +41,7 @@ spec:
         description: >-
           {{ $value | printf "%.0f" }} deadlock(s) in the last 10m on database
           {{ $labels.datname }}. Recurring deadlocks indicate a lock-ordering problem in the app.
-        runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/postgresql/CNPGDeadlocksIncreasing/"
+        runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/postgresql/CNPGDeadlocksIncreasing/"
 
     # --- Autovacuum / bloat ----------------------------------------------
     - alert: CNPGAutovacuumFallingBehind
@@ -62,7 +62,7 @@ spec:
           Table {{ $labels.cnpg_io_cluster }}/{{ $labels.datname }}.{{ $labels.relname }} has a
           dead-tuple ratio >20% ({{ $value | printf "%.0f" }} dead) for 30m. Autovacuum is not
           keeping up — expect bloat. Consider lowering autovacuum_vacuum_scale_factor for this table.
-        runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/postgresql/CNPGAutovacuumFallingBehind/"
+        runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/postgresql/CNPGAutovacuumFallingBehind/"
 
     # --- Cache / I/O ------------------------------------------------------
     - alert: CNPGLowCacheHitRatio
@@ -83,7 +83,7 @@ spec:
         description: >-
           Shared-buffer hit ratio has been below 90% for 15m under real traffic. Working set may
           no longer fit shared_buffers, or a large scan is evicting hot pages.
-        runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/postgresql/CNPGLowCacheHitRatio/"
+        runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/postgresql/CNPGLowCacheHitRatio/"
 
     - alert: CNPGTempFileSpill
       expr: sum by (cnpg_io_cluster) (rate(cnpg_pg_stat_database_temp_bytes[10m])) > 5e6
@@ -96,7 +96,7 @@ spec:
         description: >-
           >5 MB/s of temp files written for 15m on {{ $labels.cnpg_io_cluster }}. Sorts/hashes are
           exceeding work_mem — tune work_mem or add indexes for the offending queries.
-        runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/postgresql/CNPGTempFileSpill/"
+        runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/postgresql/CNPGTempFileSpill/"
 
     # --- Checkpoints ------------------------------------------------------
     - alert: CNPGCheckpointPressure
@@ -113,7 +113,7 @@ spec:
         description: >-
           Requested checkpoints outpace timed ones for 30m — checkpoints are triggered by
           max_wal_size rather than checkpoint_timeout. Raise max_wal_size / checkpoint_timeout.
-        runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/postgresql/CNPGCheckpointPressure/"
+        runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/postgresql/CNPGCheckpointPressure/"
 
     # --- Transaction-ID wraparound ---------------------------------------
     - alert: CNPGTransactionIDWraparoundWarning
@@ -127,7 +127,7 @@ spec:
         description: >-
           age(datfrozenxid) for {{ $labels.datname }} exceeds 1,000,000,000 (~47% of the 2^31
           wraparound limit). A long-running transaction or stuck autovacuum is preventing freezing.
-        runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/postgresql/CNPGTransactionIDWraparoundWarning/"
+        runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/postgresql/CNPGTransactionIDWraparoundWarning/"
 
     - alert: CNPGTransactionIDWraparoundCritical
       expr: max by (cnpg_io_cluster, datname) (cnpg_pg_database_xid_age) > 1500000000
@@ -141,7 +141,7 @@ spec:
           age(datfrozenxid) for {{ $labels.datname }} exceeds 1,500,000,000. Wraparound is
           approaching; the database will refuse writes near 2^31. Find and kill the oldest
           transaction and let anti-wraparound autovacuum complete.
-        runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/postgresql/CNPGTransactionIDWraparoundCritical/"
+        runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/postgresql/CNPGTransactionIDWraparoundCritical/"
 
     # --- WAL retention ----------------------------------------------------
     # An inactive replication slot holds WAL on the PRIMARY's disk forever.
@@ -182,7 +182,7 @@ spec:
           CNPGClusterPhysicalReplicationLagCritical reports as a symptom; left alone it
           ends in a full disk, which on this platform surfaces as unrelated RBAC and
           API errors rather than anything about storage.
-        runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/postgresql/CNPGInactiveSlotRetainingWAL/"
+        runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/postgresql/CNPGInactiveSlotRetainingWAL/"
 
     # --- WAL archiving ----------------------------------------------------
     # A failure COUNT alone cannot tell a broken archiver from a healthy one
@@ -213,7 +213,7 @@ spec:
           The last archive_command attempt on {{ $labels.cnpg_io_cluster }} failed and no WAL
           has been archived since, for 5m — archiving is stuck, not merely hiccupping. WAL is piling up
           in pg_wal and PITR/backup recovery is at risk — check the Barman object store.
-        runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/postgresql/CNPGWALArchiveFailing/"
+        runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/postgresql/CNPGWALArchiveFailing/"
 
     # --- Long-running / idle transactions --------------------------------
     - alert: CNPGLongRunningTransaction
@@ -228,7 +228,7 @@ spec:
           The oldest open transaction on {{ $labels.cnpg_io_cluster }} has been running for
           {{ $value | printf "%.0f" }}s (>5m). It pins dead tuples (blocking VACUUM) and holds
           back xid freezing — find and end it before bloat/wraparound builds up.
-        runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/postgresql/CNPGLongRunningTransaction/"
+        runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/postgresql/CNPGLongRunningTransaction/"
 
     - alert: CNPGIdleInTransaction
       expr: max by (cnpg_io_cluster) (cnpg_pg_long_running_transactions_oldest_idle_in_transaction_seconds) > 300
@@ -242,4 +242,4 @@ spec:
           A session on {{ $labels.cnpg_io_cluster }} has sat idle inside an open transaction for
           {{ $value | printf "%.0f" }}s (>5m). Idle-in-transaction sessions are the classic cause
           of stalled autovacuum — set idle_in_transaction_session_timeout or fix the client.
-        runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/postgresql/CNPGIdleInTransaction/"
+        runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/postgresql/CNPGIdleInTransaction/"

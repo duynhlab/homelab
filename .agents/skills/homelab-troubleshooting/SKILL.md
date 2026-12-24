@@ -12,7 +12,7 @@ description: >-
   docs. Not for application code (owned by service repos) or new runbook alerts
   without a backing rule.
 metadata:
-  version: "0.3.0"
+  version: "0.4.0"
 ---
 
 # Homelab troubleshooting
@@ -23,22 +23,23 @@ This skill does not reproduce procedures — it points at them and guards the
 boundaries.
 
 Read [AGENTS.md § Working in this repo](../../../AGENTS.md#working-in-this-repo)
-first for repo scope and the gates. Application code lives in service repos; `docs/api/`
+first for repo scope and the gates. Application code lives in service repos; `docs/services/`
 is the API source of truth.
 
 The pages live in the docs repository, not here. A name like
-`docs/observability/runbooks/<domain>/<AlertName>.md` is a page's file there:
-read it with the `duynhlab-kb` MCP server (`search_docs`, then `read_doc`) or
-at the linked address on the docs site.
+`docs/runbooks/<component>/<AlertName>.md` is a page's file there: read it
+with the `duynhlab-kb` MCP server or at the linked address on the docs site.
+`read_doc` opens a runbook by the alert's name alone, and `list_docs` shows a
+folder.
 
 ## Pick the entry mode
 
 | You have | Mode | Start at |
 |----------|------|----------|
-| A firing alert with an `alertname` | **Alert-led** | `search_docs` the alert name for `docs/observability/runbooks/<domain>/<AlertName>.md`; else [runbook index](https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/) |
+| A firing alert with an `alertname` | **Alert-led** | `read_doc` the alert name (`docs/runbooks/<component>/<AlertName>.md`); else [runbook index](https://knowledge-base.duyne.workers.dev/docs/runbooks/) |
 | A user-visible symptom, no alert | **Symptom-led** | the domain row below → its symptom hub |
-| A known task (rotate, unseal, add DB, promote) | **Task-led** | [databases/runbooks](https://knowledge-base.duyne.workers.dev/guides/databases/runbooks/) or [secrets/runbooks](https://knowledge-base.duyne.workers.dev/guides/secrets/runbooks/) |
-| "Does it still work?" (pre-tag, regression) | **Qualification** | [kind-e2e-audit](https://knowledge-base.duyne.workers.dev/guides/platform/kind-e2e-audit/), [k6](https://knowledge-base.duyne.workers.dev/guides/testing/k6/) — not an incident |
+| A known task (rotate, unseal, add DB, promote) | **Task-led** | [runbooks/postgresql](https://knowledge-base.duyne.workers.dev/docs/runbooks/postgresql/procedures/) or [runbooks/secrets](https://knowledge-base.duyne.workers.dev/docs/runbooks/secrets/) |
+| "Does it still work?" (pre-tag, regression) | **Qualification** | [kind-e2e-audit](https://knowledge-base.duyne.workers.dev/docs/reliability/kind-e2e-audit/), [k6](https://knowledge-base.duyne.workers.dev/docs/reliability/k6/) — not an incident |
 | Messy debug notes in docs | **Cleanup** | [references/docs-hygiene.md](references/docs-hygiene.md) |
 
 ## Non-negotiables

@@ -57,7 +57,7 @@ spec:
         type: RuntimeDefault
     # Keep CPU headroom: a 100m limit caused probe restarts and webhook outages,
     # blocking Flux admission and dependent apps (2026-08-21 incident).
-    # See https://knowledge-base.duyne.workers.dev/guides/databases/cloudnativepg/#security-and-lifecycle.
+    # See https://knowledge-base.duyne.workers.dev/docs/postgresql/cloudnativepg/#security-and-lifecycle.
     resources:
       limits:
         cpu: 500m

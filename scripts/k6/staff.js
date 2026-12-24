@@ -254,7 +254,7 @@ function a19(B, staff, customer, staffJson) {
   });
   // GAP: the audit's own comment promises "list + create + the unique-name
   // conflict" for categories, but only the list was ever coded. Not invented
-  // here -- recorded in https://knowledge-base.duyne.workers.dev/guides/testing/k6/ so it is decided rather than
+  // here -- recorded in https://knowledge-base.duyne.workers.dev/docs/reliability/k6/ so it is decided rather than
   // silently filled in.
 }
 

@@ -1,7 +1,7 @@
 # Credential projection and declarative role for OpenBAO's PostgreSQL static-
 # role rotation administrator. The KV value is random per fresh cluster; an
 # existing cluster must seed it before reconciling this manifest (runbook:
-# https://knowledge-base.duyne.workers.dev/guides/databases/runbooks/rotate-vault-rotator-credential/).
+# https://knowledge-base.duyne.workers.dev/docs/runbooks/postgresql/rotate-vault-rotator-credential/).
 apiVersion: external-secrets.io/v1
 kind: ExternalSecret
 metadata:

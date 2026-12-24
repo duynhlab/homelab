@@ -2,7 +2,7 @@
 # exposed service (13 routes total).
 #
 # URL shape: /{service}/v1/{audience}/{resource...} — Variant A
-# (https://knowledge-base.duyne.workers.dev/guides/api/api/#http-url-model). Pure pass-through, no rewrite (Gateway
+# (https://knowledge-base.duyne.workers.dev/docs/services/communication/#http-url-model). Pure pass-through, no rewrite (Gateway
 # API's default behavior). Only `public` and `private` audiences are
 # exposed; `internal` routes stay in-cluster only.
 #

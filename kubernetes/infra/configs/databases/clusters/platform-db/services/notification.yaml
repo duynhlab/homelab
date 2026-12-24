@@ -2,7 +2,7 @@
 # notification_owner and notification_migrator are created by the role catalog Job
 # (../authz), which also reads the migrator Secret below; its pgroles policy
 # (../authz/policies/notification.yaml) owns the grants; CNPG keeps the
-# runtime login and the Database. Conventions: https://knowledge-base.duyne.workers.dev/guides/databases/authorization/.
+# runtime login and the Database. Conventions: https://knowledge-base.duyne.workers.dev/docs/postgresql/authorization/.
 # The runtime password belongs to OpenBAO's static role (ADR-025): vault_rotator
 # rotates it, ESO reads it every 15s, and the DatabaseRole has no
 # passwordSecret.

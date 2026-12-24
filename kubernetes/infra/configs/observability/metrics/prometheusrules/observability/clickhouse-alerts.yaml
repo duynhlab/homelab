@@ -79,7 +79,7 @@ spec:
             severity: warning
             category: observability
           annotations:
-            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/clickhouse/ClickHouseReplicaUnreachable/"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/clickhouse/ClickHouseReplicaUnreachable/"
             summary: "ClickHouse replica unreachable ({{ $labels.hostname }})"
             description: "The metrics-exporter has failed to fetch system tables from {{ $labels.hostname }} for 5 minutes. With three replicas its peers keep serving reads and writes, so this is a degraded topology rather than an outage — but a replica that stays unreachable is one disk failure away from mattering, and it stops catching up on replication."
 
@@ -107,7 +107,7 @@ spec:
             severity: critical
             category: observability
           annotations:
-            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/clickhouse/ClickHouseAllReplicasUnreachable/"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/clickhouse/ClickHouseAllReplicasUnreachable/"
             summary: "ClickHouse: every replica unreachable"
             description: "The metrics-exporter cannot reach any ClickHouse replica — the OTel logs/traces store is down and edge access logs (ClickHouse-only per ADR-061) are being dropped. The collector survives this now that it owns no DDL, but its ClickHouse sink backpressures and then drops; the schema bootstrap Job would also fail until the store returns."
 
@@ -118,7 +118,7 @@ spec:
             severity: warning
             category: observability
           annotations:
-            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/clickhouse/ClickHouseOperatorDown/"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/clickhouse/ClickHouseOperatorDown/"
             summary: "ClickHouse operator is down"
             description: "The Altinity operator target (job {{ $labels.job }}) has been down for 10 minutes — CHI reconciles are frozen. The running server keeps serving; config changes and self-healing stop."
 
@@ -150,7 +150,7 @@ spec:
             severity: warning
             category: observability
           annotations:
-            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/clickhouse/ClickHouseServerNotScraped/"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/clickhouse/ClickHouseServerNotScraped/"
             summary: "ClickHouse server metrics (:9363) are not being scraped"
             description: "No target under job=\"clickhouse-server\" is up: the per-pod PodMonitor selects nothing or every replica's :9363 endpoint is down. Every ClickHouse* rule in this group — readonly replica, error rates, S3 errors, replication lag, Keeper session — is blind while this fires, and vmalert reports them as healthy. Check the PodMonitor selector and the `metrics` container port on the CHI before trusting any other ClickHouse alert."
 
@@ -200,7 +200,7 @@ spec:
             severity: warning
             category: observability
           annotations:
-            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/clickhouse/ClickHouseDiskAlmostFull/"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/clickhouse/ClickHouseDiskAlmostFull/"
             summary: "Node filesystem under 15% free behind ClickHouse {{ $labels.hostname }}"
             description: "The filesystem backing this replica is filling. MergeTree starts refusing writes near full, and the 90-day table TTL cannot outrun a sustained ingest spike on its own. On local-path storage this is the node's filesystem, shared with every other pod on that node — check the node, not just ClickHouse."
 
@@ -213,7 +213,7 @@ spec:
             severity: critical
             category: observability
           annotations:
-            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/clickhouse/ClickHouseDiskCritical/"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/clickhouse/ClickHouseDiskCritical/"
             summary: "Node filesystem under 5% free behind ClickHouse {{ $labels.hostname }}"
             description: "Write failures are imminent on the OTel logs/traces store. Drop the oldest partitions (ALTER TABLE … DROP PARTITION) or free space on the node. Growing the PVC is NOT an option on local-path: allowVolumeExpansion is unset and the volume has no quota to grow."
 
@@ -233,7 +233,7 @@ spec:
             severity: warning
             category: observability
           annotations:
-            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/clickhouse/ClickHouseTooManyParts/"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/clickhouse/ClickHouseTooManyParts/"
             summary: "ClickHouse active parts high ({{ $labels.hostname }})"
             description: "Active part count is sustained above 300 — merges are not keeping up with inserts. Left alone this ends in delayed, then rejected inserts."
 
@@ -263,7 +263,7 @@ spec:
             severity: warning
             category: observability
           annotations:
-            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/clickhouse/ClickHouseTooManyPartsPerPartition/"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/clickhouse/ClickHouseTooManyPartsPerPartition/"
             summary: "ClickHouse partition with too many parts ({{ $labels.replica }})"
             description: "One partition on this replica holds more than 300 active parts for 10 minutes — the dimension parts_to_delay_insert and parts_to_throw_insert actually enforce. Today's otel.* partition is the usual culprit: small, frequent inserts outrunning merges. Delayed inserts come next, then Too many parts rejections."
 
@@ -288,7 +288,7 @@ spec:
             severity: warning
             category: observability
           annotations:
-            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/clickhouse/ClickHouseOtelTTLLagging/"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/clickhouse/ClickHouseOtelTTLLagging/"
             summary: "ClickHouse OTel TTL is not retiring partitions ({{ $labels.table }})"
             description: "The daily-partitioned otel.{{ $labels.table }} table has retained more than 93 active partitions for 6 hours despite its 90-day DELETE TTL. Ingestion can remain healthy while retention, TTL merges, or object-store access is stuck; verify partition ages and TTL merge errors before forcing any materialization."
 
@@ -305,7 +305,7 @@ spec:
             severity: warning
             category: observability
           annotations:
-            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/clickhouse/ClickHouseSystemTablesLarge/"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/clickhouse/ClickHouseSystemTablesLarge/"
             summary: "ClickHouse system.* tables over 2 GiB on {{ $labels.hostname }}"
             description: "The engine's own log tables use more than 2 GiB of this replica's 10Gi data volume. Usually one system.* log has no TTL (or a stale *_N leftover from a schema change); find it in system.parts before it competes with otel data for disk."
 
@@ -350,7 +350,7 @@ spec:
             severity: info
             category: observability
           annotations:
-            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/clickhouse/ClickHouseInsertsDelayed/"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/clickhouse/ClickHouseInsertsDelayed/"
             summary: "ClickHouse throttling inserts ({{ $labels.hostname }})"
             description: "Inserts are being slowed by the parts_to_delay_insert guard — the step before outright rejection. Watch the parts and merges panels."
 
@@ -381,7 +381,7 @@ spec:
             severity: warning
             category: observability
           annotations:
-            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/clickhouse/ClickHouseInsertsRejected/"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/clickhouse/ClickHouseInsertsRejected/"
             summary: "ClickHouse rejecting inserts ({{ $labels.replica }})"
             description: "The parts_to_throw_insert guard has been rejecting INSERTs on this replica for 5 minutes (Too many parts). The collector retries, then drops; ClickHouseInsertsDelayed and ClickHouseTooManyPartsPerPartition should already be firing. Merges are not keeping up — check merge failures and memory before touching the guard."
 
@@ -392,7 +392,7 @@ spec:
             severity: warning
             category: observability
           annotations:
-            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/clickhouse/ClickHouseInsertsFailing/"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/clickhouse/ClickHouseInsertsFailing/"
             summary: "ClickHouse INSERT queries failing ({{ $labels.replica }})"
             description: "INSERT queries on this replica have been erroring for 5 minutes — telemetry rows are being refused at the door. This counter covers every cause: too many parts (see ClickHouseInsertsRejected), a readonly replica, a schema that no longer matches what the collector sends, or credentials. Break it down by error code with ClickHouseErrorMetric_* or system.query_log."
 
@@ -456,7 +456,7 @@ spec:
             severity: info
             category: observability
           annotations:
-            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/clickhouse/ClickHouseServerErrorsElevated/"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/clickhouse/ClickHouseServerErrorsElevated/"
             summary: "ClickHouse error rate elevated ({{ $labels.replica }})"
             description: "This replica is accumulating errors across every system.errors code faster than 5/s for 10 minutes. The counter is deliberately broad and includes harmless codes — a mistyped query raises UNKNOWN_IDENTIFIER too — which is why this is info and not a page. Break it down by code with the ClickHouseErrorMetric_* series, or the top-N errors table on the server-engine dashboard."
 
@@ -479,7 +479,7 @@ spec:
             severity: warning
             category: observability
           annotations:
-            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/clickhouse/ClickHouseS3Errors/"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/clickhouse/ClickHouseS3Errors/"
             summary: "ClickHouse cannot reach its RustFS cold tier ({{ $labels.replica }})"
             description: "This replica has been failing S3 requests for 10 minutes: the RustFS Service is unreachable, or the clickhouse-otel bucket or its credentials are wrong. Hot-window queries and INSERTs are unaffected; queries over partitions older than 7 days fail, and TTL moves and cold-part drops retry until it clears. A replica that restarts during the outage stays down on the disk access check until RustFS returns."
 
@@ -490,7 +490,7 @@ spec:
             severity: warning
             category: observability
           annotations:
-            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/clickhouse/ClickHouseOperatorReconcileErrors/"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/clickhouse/ClickHouseOperatorReconcileErrors/"
             summary: "ClickHouse operator reconcile errors"
             description: "Host reconciles are erroring — the CHI may be stuck between spec and reality. Check operator logs and recent CHI changes."
 
@@ -506,7 +506,7 @@ spec:
             severity: warning
             category: observability
           annotations:
-            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/clickhouse/ClickHouseExporterUnhealthy/"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/clickhouse/ClickHouseExporterUnhealthy/"
             summary: "OTel → ClickHouse export failing"
             description: "The Collector's clickhouse exporter has been failing sends for 10 minutes — OTel logs/traces are not landing in the OLAP store (VictoriaLogs/VictoriaTraces keep their own copies)."
 
@@ -538,7 +538,7 @@ spec:
             severity: warning
             category: observability
           annotations:
-            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/clickhouse/ClickHouseZooKeeperExceptions/"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/clickhouse/ClickHouseZooKeeperExceptions/"
             summary: "ClickHouse Keeper exceptions ({{ $labels.replica }})"
             description: "Network-level Keeper exceptions on the replication path from this replica. A replica that cannot reach the quorum stops accepting writes and stops fetching parts from its peers — it drifts silently while still answering reads. Check the quorum: kubectl -n monitoring get pods -l clickhouse-keeper.altinity.com/chk=keeper."
 
@@ -605,7 +605,7 @@ spec:
             severity: critical
             category: observability
           annotations:
-            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/clickhouse/ClickHouseKeeperNoLeader/"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/clickhouse/ClickHouseKeeperNoLeader/"
             summary: "ClickHouse Keeper has no leader — replicated writes are blocked"
             description: "No Keeper reports itself leader, so the quorum is gone: every ReplicatedMergeTree table becomes read-only, INSERTs fail, and replicas stop fetching parts. SELECTs keep working, which is why nothing else looks wrong. Check the pods (kubectl -n monitoring get po -l clickhouse-keeper.altinity.com/chk=keeper) and ask each one directly: echo mntr | nc 127.0.0.1 2181 — healthy is exactly one leader with zk_synced_followers 2. Do not delete Keeper PVCs; they hold the raft log."
 
@@ -645,7 +645,7 @@ spec:
             severity: warning
             category: observability
           annotations:
-            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/clickhouse/ClickHouseKeeperQuorumDegraded/"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/clickhouse/ClickHouseKeeperQuorumDegraded/"
             summary: "ClickHouse Keeper quorum degraded — no redundancy left"
             description: "The Keeper leader has fewer than two synced followers, so the 3-node quorum has lost a member. Writes still work; losing one more takes the quorum down and turns every replicated table read-only. Usually a pod or PVC problem rather than a Keeper problem — treat it as Kubernetes first. This fires alongside ClickHouseKeeperNoLeader on a total loss, by design: the pair reads the same way as the ReplicaUnreachable/AllReplicasUnreachable pair above."
 
@@ -669,7 +669,7 @@ spec:
             severity: warning
             category: observability
           annotations:
-            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/clickhouse/ClickHouseReadonlyReplica/"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/clickhouse/ClickHouseReadonlyReplica/"
             summary: "ClickHouse replica is read-only ({{ $labels.replica }})"
             description: "This replica has lost its ClickHouse Keeper session and can no longer accept writes or fetch parts. Reads still succeed, so the topology looks healthy from the outside while one of three copies falls behind. Check the keeper quorum first: kubectl -n monitoring get pods -l clickhouse-keeper.altinity.com/chk=keeper."
 
@@ -705,7 +705,7 @@ spec:
             severity: warning
             category: observability
           annotations:
-            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/clickhouse/ClickHouseReplicationLag/"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/clickhouse/ClickHouseReplicationLag/"
             summary: "ClickHouse replica more than 5 minutes behind ({{ $labels.replica }})"
             description: "This replica's replication log trails the freshest replica by {{ $value | humanizeDuration }}. Queries the round-robin Service sends here return stale data with no error; the collector keeps writing to the others. Check system.replicas for queue_size and the oldest queue entry's last_exception — a single un-fetchable part blocks everything behind it."
 
@@ -733,7 +733,7 @@ spec:
             severity: warning
             category: observability
           annotations:
-            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/clickhouse/ClickHouseKeeperSessionLost/"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/clickhouse/ClickHouseKeeperSessionLost/"
             summary: "ClickHouse replica has no Keeper session ({{ $labels.replica }})"
             description: "This replica has had no live ClickHouse Keeper session for 2 minutes. Past session_timeout_ms (30s) every Replicated table on it turns readonly (ClickHouseReadonlyReplica follows) and it stops fetching parts. Check the quorum (ClickHouseKeeperNoLeader / QuorumDegraded) and this pod's network path to keeper-keeper:2181 — system.zookeeper_connection on the replica shows is_expired and the host it last reached."
 
@@ -757,6 +757,6 @@ spec:
             severity: critical
             category: observability
           annotations:
-            runbook_url: "https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/clickhouse/ClickHouseReplicatedDataLoss/"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/docs/runbooks/clickhouse/ClickHouseReplicatedDataLoss/"
             summary: "ClickHouse replicated data loss on {{ $labels.replica }}"
             description: "A part this replica needed exists on no replica, online or offline — the rows are gone and ClickHouse has stopped trying. Find the part in this replica's logs (ReplicatedDataLoss / 'No active replica has part'), then check the other two for a matching detached or TTL-dropped part. Nothing recovers this automatically; the question is how many rows and whether VictoriaLogs/VictoriaTraces still hold the window."

@@ -22,7 +22,7 @@ spec:
 
 
           This includes both apply errors (during normal replication) and sync errors (during initial table sync). Errors indicate data consistency issues that need immediate attention to prevent data divergence.'
-        runbook_url: https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/postgresql/CNPGClusterLogicalReplicationErrors/
+        runbook_url: https://knowledge-base.duyne.workers.dev/docs/runbooks/postgresql/CNPGClusterLogicalReplicationErrors/
       expr: label_replace(increase(max by (namespace, job, subname) (cnpg_pg_stat_subscription_apply_error_count + cnpg_pg_stat_subscription_sync_error_count)[5m]), "cluster", "$1", "job", ".+/(.+)") > 0
       for: 1m
       labels:

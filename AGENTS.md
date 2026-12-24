@@ -24,13 +24,13 @@ This file holds what is true of homelab itself.
 - `homelab` is the platform's GitOps, observability and databases/secrets hub
   (Flux Operator + Kustomize + OCI). It holds no application source.
 - The documentation lives in `duynhlab/knowledge-base` and is read at
-  [the docs site](https://knowledge-base.duyne.workers.dev/guides/). This repository holds none of it;
+  [the docs site](https://knowledge-base.duyne.workers.dev/docs/). This repository holds none of it;
   `local-stack/docs/` is the one exception. See [Docs](#docs).
 - The platform: 10 Go services, a React storefront and a back-office portal,
   with Keycloak as the identity provider. Service repos, `duynhlab/pkg`,
   `duynhlab/helm-charts`, `duynhlab/gha-workflows` and `duynhlab/images` are
-  indexed in [docs index § Repositories](https://knowledge-base.duyne.workers.dev/guides/#repositories).
-- API contracts: [api](https://knowledge-base.duyne.workers.dev/guides/api/). Trust it over the
+  indexed in [docs index § Repositories](https://knowledge-base.duyne.workers.dev/docs/#repositories).
+- API contracts: [api](https://knowledge-base.duyne.workers.dev/docs/services/). Trust it over the
   service repos' READMEs.
 - Stack: Kind, Flux Operator, CloudNativePG + PgDog, OpenBao + External Secrets,
   Envoy Gateway, Temporal, ClickHouse, and VictoriaMetrics/Logs/Traces + Grafana
@@ -66,15 +66,15 @@ In a service repo: `GOTOOLCHAIN=auto go build ./... && go test ./...`.
 - Release gate: before tagging any change to a service repo, a `pkg` module,
   gateway config, `compose.yaml` or the SPA, run the full local-stack E2E audit
   ([`local-stack/docs/e2e-audit.md`](local-stack/docs/e2e-audit.md)) and the Kind
-  audit ([platform/kind-e2e-audit](https://knowledge-base.duyne.workers.dev/guides/platform/kind-e2e-audit/))
+  audit ([platform/kind-e2e-audit](https://knowledge-base.duyne.workers.dev/docs/reliability/kind-e2e-audit/))
   against the exact SHAs being released. An audit of PR worktrees is early
   feedback and does not qualify a tag. A failed row blocks the tag. The release
   flow itself (`dev` → `main`, promote the tested digest) is in
-  [platform/ci-cd/branching-and-release](https://knowledge-base.duyne.workers.dev/guides/platform/ci-cd/branching-and-release/).
+  [platform/ci-cd/branching-and-release](https://knowledge-base.duyne.workers.dev/docs/ci-cd/branching-and-release/).
 - Phase B of the local-stack audit drives a real browser: run
   `agent-browser skills get core` first.
 - Keep a row's pass bar in the runbook, not only in the k6 code
-  ([testing/k6](https://knowledge-base.duyne.workers.dev/guides/testing/k6/)).
+  ([testing/k6](https://knowledge-base.duyne.workers.dev/docs/reliability/k6/)).
 - Demo login: `alice` / `password123`, by username.
 
 ## Kyverno admission rules
@@ -86,9 +86,9 @@ readiness probes on the main container; PSS baseline. `pss-restricted-apps` is
 disabled until the images run as non-root (conditions in the policy header).
 Need an exception? Add one under `kubernetes/infra/configs/kyverno/exceptions/`
 with an owner and `expires-at`, and update
-[security/policy-exceptions](https://knowledge-base.duyne.workers.dev/guides/security/policy-exceptions/).
+[security/policy-exceptions](https://knowledge-base.duyne.workers.dev/docs/security/policy-exceptions/).
 Never loosen the policy. Catalog:
-[security/policy-catalog](https://knowledge-base.duyne.workers.dev/guides/security/policy-catalog/).
+[security/policy-catalog](https://knowledge-base.duyne.workers.dev/docs/security/policy-catalog/).
 
 ## Gotchas & non-obvious rules
 
@@ -97,7 +97,7 @@ Never loosen the policy. Catalog:
   objects an operator creates later lists them in `healthChecks` and omits
   `wait`.
 - Wave order is `dependsOn` in `kubernetes/clusters/local/*.yaml`; the graph is in
-  [platform/setup](https://knowledge-base.duyne.workers.dev/guides/platform/setup/). `cdc` must not depend on
+  [platform/setup](https://knowledge-base.duyne.workers.dev/docs/platform/setup/). `cdc` must not depend on
   `apps-local` (analytics' `/ready` reads its views), and `databases-cnpg-dr` is
   the last wave. Count waves at run time (`kubectl get ks -A`) rather than
   trusting a number in prose.
@@ -111,7 +111,7 @@ Never loosen the policy. Catalog:
 - Add a service: namespace in `kubernetes/infra/controllers/namespaces.yaml`
   (`platform.duynhlab.dev/tier: app`), then a `ResourceSetInputProvider` in
   `kubernetes/apps/services/<name>.yaml` with its domain label
-  ([guide](https://knowledge-base.duyne.workers.dev/guides/platform/application-delivery/)).
+  ([guide](https://knowledge-base.duyne.workers.dev/docs/platform/application-delivery/)).
 
 ## Working in this repo
 
@@ -121,11 +121,11 @@ Never loosen the policy. Catalog:
   `duynhlab/gha-workflows`. Cluster manifests, pins, ingress, NetworkPolicy and
   a service's observability live here. Sibling repos sit next to homelab
   (`../<name>-service`, `../pkg`).
-- **API truth is the [API docs](https://knowledge-base.duyne.workers.dev/guides/api/)**, not service READMEs: routes, payloads, the call
+- **API truth is the [API docs](https://knowledge-base.duyne.workers.dev/docs/services/)**, not service READMEs: routes, payloads, the call
   graph and ownership. Explain a contract in your own words and link its page;
   change the owning page in the docs repository alongside the PR that changes the contract. Before
   an API-facing edit (routes, gateway, NetworkPolicy, service manifests), read
-  the service's file and [`api.md` edge exposure](https://knowledge-base.duyne.workers.dev/guides/api/api/#edge-exposure).
+  the service's file and [`api.md` edge exposure](https://knowledge-base.duyne.workers.dev/docs/services/communication/#edge-exposure).
 - **One primary domain per task**; cross-domain work states ownership and the
   Flux wave order. Start from the domain hub in [Reference](#reference).
 - **Match the gate to the change:** a focused PR for a fix, a bump or a narrow
@@ -134,7 +134,7 @@ Never loosen the policy. Catalog:
   component or signal brings its alerts, runbook, SLO and dashboard.
 - **The edge is Envoy Gateway and the Gateway API**; Kong is history.
 - **Before you stop**, the tracking issue has the evidence, what is left and the
-  next action ([work tracking](https://knowledge-base.duyne.workers.dev/guides/platform/work-tracking/#complete-and-resume-work)).
+  next action ([work tracking](https://knowledge-base.duyne.workers.dev/docs/platform/work-tracking/#complete-and-resume-work)).
 
 ## Contribution workflow
 
@@ -147,9 +147,9 @@ Never loosen the policy. Catalog:
   before opening PRs.
 - The PR body follows `.github/pull_request_template.md`: the issue it serves,
   the tradeoffs, and gate evidence as counts. Issues, labels, priorities and
-  titles follow [work tracking](https://knowledge-base.duyne.workers.dev/guides/platform/work-tracking/); tradeoffs an ADR
+  titles follow [work tracking](https://knowledge-base.duyne.workers.dev/docs/platform/work-tracking/); tradeoffs an ADR
   left open go on its tracker
-  ([ADR working log](https://knowledge-base.duyne.workers.dev/guides/proposals/adr/#working-log)).
+  ([ADR working log](https://knowledge-base.duyne.workers.dev/docs/decisions/adr/#working-log)).
 
 ### Skill versioning
 
@@ -164,9 +164,14 @@ changed contract or required input. A lesson found mid-task goes under
 The pages are written in `duynhlab/knowledge-base`, with its `homelab-docs`,
 `homelab-proposals` and `homelab-drawio` skills and its checks. From here:
 
-- Read a page on [the docs site](https://knowledge-base.duyne.workers.dev/guides/), or ask the
-  `duynhlab-kb` MCP server the duynhlab plugin starts (`search_docs`, then
-  `read_doc`); it names pages by file, `docs/<area>/<page>.md`.
+- Read a page on [the docs site](https://knowledge-base.duyne.workers.dev/docs/), or ask the
+  `duynhlab-kb` MCP server the duynhlab plugin starts. `read_doc` opens a
+  page by file, site address, alert name or record number (`ADR-089`);
+  `search_docs` filters by `shelf` (guides, runbooks, decisions) and `topic`;
+  `list_docs` shows a folder.
+- A page's address is its file path: `docs/runbooks/keda/KedaScalerErrors.md`
+  is `/docs/runbooks/keda/KedaScalerErrors/`. Guides sit in one folder per
+  topic, runbooks in `runbooks/<component>/`, ADRs and RFCs in `decisions/`.
 - A change here that makes a page wrong (a route, a pin, an alert, a wave) is
   not done until the page is changed there. Link the two pull requests.
 - A link from a manifest, an alert's `runbook_url` or this file to a page is
@@ -182,11 +187,11 @@ The pages are written in `duynhlab/knowledge-base`, with its `homelab-docs`,
 | Writing docs, RFC / ADR, Draw.io diagrams | the docs repository's `homelab-docs`, `homelab-proposals` and `homelab-drawio` skills ([Docs](#docs)) |
 | Incidents and debug-note cleanup | [homelab-troubleshooting](.agents/skills/homelab-troubleshooting/SKILL.md) |
 | Branches, commits, PRs / worktrees | the plugin's `git-pr` / `git-worktrees` skills |
-| Work intake, labels, issue names | [work tracking](https://knowledge-base.duyne.workers.dev/guides/platform/work-tracking/) |
-| Setup and the wave graph | [platform/setup](https://knowledge-base.duyne.workers.dev/guides/platform/setup/) |
-| API | [api/api](https://knowledge-base.duyne.workers.dev/guides/api/api/), [api](https://knowledge-base.duyne.workers.dev/guides/api/#service-contracts) |
-| Observability / alerts | [observability](https://knowledge-base.duyne.workers.dev/guides/observability/), [alert catalog](https://knowledge-base.duyne.workers.dev/guides/observability/alerting/alert-catalog/) |
-| Databases / secrets / edge | [databases](https://knowledge-base.duyne.workers.dev/guides/databases/architecture/), [secrets](https://knowledge-base.duyne.workers.dev/guides/secrets/), [envoy-gateway](https://knowledge-base.duyne.workers.dev/guides/platform/envoy-gateway/) |
-| Controllers / security / bootstrap | [`kubernetes/infra/README.md`](kubernetes/infra/README.md), [security](https://knowledge-base.duyne.workers.dev/guides/security/), [`terraform/README.md`](terraform/README.md) |
-| Local e2e / CI/CD and releases | [`local-stack/README.md`](local-stack/README.md), [branching and release](https://knowledge-base.duyne.workers.dev/guides/platform/ci-cd/branching-and-release/) |
-| Docs index / proposals | [docs index](https://knowledge-base.duyne.workers.dev/guides/), [proposals](https://knowledge-base.duyne.workers.dev/guides/proposals/) |
+| Work intake, labels, issue names | [work tracking](https://knowledge-base.duyne.workers.dev/docs/platform/work-tracking/) |
+| Setup and the wave graph | [platform/setup](https://knowledge-base.duyne.workers.dev/docs/platform/setup/) |
+| API | [api/api](https://knowledge-base.duyne.workers.dev/docs/services/communication/), [api](https://knowledge-base.duyne.workers.dev/docs/services/#service-contracts) |
+| Observability / alerts | [observability](https://knowledge-base.duyne.workers.dev/docs/observability/), [alert catalog](https://knowledge-base.duyne.workers.dev/docs/observability/alerting/alert-catalog/) |
+| Databases / secrets / edge | [databases](https://knowledge-base.duyne.workers.dev/docs/postgresql/architecture/), [secrets](https://knowledge-base.duyne.workers.dev/docs/security/secrets/), [envoy-gateway](https://knowledge-base.duyne.workers.dev/docs/platform/envoy-gateway/) |
+| Controllers / security / bootstrap | [`kubernetes/infra/README.md`](kubernetes/infra/README.md), [security](https://knowledge-base.duyne.workers.dev/docs/security/), [`terraform/README.md`](terraform/README.md) |
+| Local e2e / CI/CD and releases | [`local-stack/README.md`](local-stack/README.md), [branching and release](https://knowledge-base.duyne.workers.dev/docs/ci-cd/branching-and-release/) |
+| Docs index / proposals | [docs index](https://knowledge-base.duyne.workers.dev/docs/), [proposals](https://knowledge-base.duyne.workers.dev/docs/decisions/) |

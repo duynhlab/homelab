@@ -6,6 +6,13 @@ Newest first.
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-24
+
+- The docs were refiled: runbooks are `docs/runbooks/<component>/`, decisions
+  `docs/decisions/`, guides one folder per topic, and a page's address is
+  `/docs/<path>/`. Every path and link in the skill follows. Alert-led routing
+  opens a runbook with `read_doc` by the alert's name.
+
 ## [0.3.0] - 2026-12-24
 
 - The pages left this repository: a `docs/...` name is a file in the docs

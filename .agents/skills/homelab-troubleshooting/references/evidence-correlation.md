@@ -1,8 +1,8 @@
 # Evidence correlation
 
 How the four signals connect on this platform, and the pivots that actually
-exist here. Source: [observability/README.md § Correlation](https://knowledge-base.duyne.workers.dev/guides/observability/)
-and [microservices runbook workflows](https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/microservices/).
+exist here. Source: [observability/README.md § Correlation](https://knowledge-base.duyne.workers.dev/docs/observability/)
+and [microservices runbook workflows](https://knowledge-base.duyne.workers.dev/docs/runbooks/services/).
 
 ## The chain is the failure domain
 
@@ -10,7 +10,7 @@ Alerting is a chain, not an expression:
 `target → scrape/OTLP → store → rule → VMAlert → Alertmanager → human`. Debug it
 in order. "No notification" does not mean "no problem" — and a firing predicate
 does not mean a user is affected. See
-[alert-lifecycle-and-runbooks.md](https://knowledge-base.duyne.workers.dev/guides/observability/alerting/alert-lifecycle-and-runbooks/).
+[alert-lifecycle-and-runbooks.md](https://knowledge-base.duyne.workers.dev/docs/observability/alerting/alert-lifecycle-and-runbooks/).
 
 ## Signal freshness before threshold
 
@@ -63,5 +63,5 @@ Key mechanics specific to this platform:
   (`kubectl get endpoints`) selector vs labels; then upstream health.
 
 The full decision trees live in the
-[microservices runbook workflows](https://knowledge-base.duyne.workers.dev/guides/observability/runbooks/microservices/#investigation-workflows) —
+[microservices runbook workflows](https://knowledge-base.duyne.workers.dev/docs/runbooks/services/#investigation-workflows) —
 link them, do not restate them in a finding.

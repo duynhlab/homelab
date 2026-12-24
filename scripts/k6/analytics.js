@@ -16,7 +16,7 @@
 //       # where the tokenless answer is the service's own envelope, not Envoy's.
 //
 // Row A25 of local-stack/docs/e2e-audit.md; K4.12 / K4.13 of
-// https://knowledge-base.duyne.workers.dev/guides/platform/kind-e2e-audit/.
+// https://knowledge-base.duyne.workers.dev/docs/reliability/kind-e2e-audit/.
 
 import http from './lib/http.js';
 import { target, tlsOptions, identityFor } from './lib/config.js';

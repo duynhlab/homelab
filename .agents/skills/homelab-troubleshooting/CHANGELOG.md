@@ -6,6 +6,11 @@ Newest first.
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-25
+
+- The demo-data link follows the k6 page's split: running the checks is
+  `reliability/k6-run`.
+
 ## [0.4.0] - 2026-12-24
 
 - The docs were refiled: runbooks are `docs/runbooks/<component>/`, decisions

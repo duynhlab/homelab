@@ -98,7 +98,7 @@ Never loosen the policy. Catalog:
   objects an operator creates later lists them in `healthChecks` and omits
   `wait`.
 - Wave order is `dependsOn` in `kubernetes/clusters/local/*.yaml`; the graph is in
-  [platform/setup](https://knowledge-base.duyne.workers.dev/docs/platform/setup/). `cdc` must not depend on
+  [platform/flux-waves](https://knowledge-base.duyne.workers.dev/docs/platform/flux-waves/). `cdc` must not depend on
   `apps-local` (analytics' `/ready` reads its views), and `databases-cnpg-dr` is
   the last wave. Count waves at run time (`kubectl get ks -A`) rather than
   trusting a number in prose.
@@ -112,7 +112,7 @@ Never loosen the policy. Catalog:
 - Add a service: namespace in `kubernetes/infra/controllers/namespaces.yaml`
   (`platform.duynhlab.dev/tier: app`), then a `ResourceSetInputProvider` in
   `kubernetes/apps/services/<name>.yaml` with its domain label
-  ([guide](https://knowledge-base.duyne.workers.dev/docs/platform/application-delivery/)).
+  ([guide](https://knowledge-base.duyne.workers.dev/docs/platform/add-a-service/)).
 
 ## Working in this repo
 
@@ -191,7 +191,7 @@ The pages are written in `duynhlab/knowledge-base`, with its `homelab-docs`,
 | Incidents and debug-note cleanup | [homelab-troubleshooting](.agents/skills/homelab-troubleshooting/SKILL.md) |
 | Branches, commits, PRs / worktrees | the plugin's `git-pr` / `git-worktrees` skills |
 | Work intake, labels, issue names | [work tracking](https://knowledge-base.duyne.workers.dev/docs/platform/work-tracking/) |
-| Setup and the wave graph | [platform/setup](https://knowledge-base.duyne.workers.dev/docs/platform/setup/) |
+| Setup and the wave graph | [platform/setup](https://knowledge-base.duyne.workers.dev/docs/platform/setup/), [platform/flux-waves](https://knowledge-base.duyne.workers.dev/docs/platform/flux-waves/) |
 | API | [services/communication](https://knowledge-base.duyne.workers.dev/docs/services/communication/), [service contracts](https://knowledge-base.duyne.workers.dev/docs/services/#service-contracts) |
 | Observability / alerts | [observability](https://knowledge-base.duyne.workers.dev/docs/observability/), [alert catalog](https://knowledge-base.duyne.workers.dev/docs/observability/alerting/alert-catalog/) |
 | Databases / secrets / edge | [databases](https://knowledge-base.duyne.workers.dev/docs/databases/postgresql/architecture/), [secrets](https://knowledge-base.duyne.workers.dev/docs/security/secrets/), [envoy-gateway](https://knowledge-base.duyne.workers.dev/docs/networking/envoy-gateway/) |

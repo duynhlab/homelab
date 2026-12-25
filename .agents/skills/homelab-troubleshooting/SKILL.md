@@ -12,7 +12,7 @@ description: >-
   docs. Not for application code (owned by service repos) or new runbook alerts
   without a backing rule.
 metadata:
-  version: "0.4.1"
+  version: "0.4.2"
 ---
 
 # Homelab troubleshooting

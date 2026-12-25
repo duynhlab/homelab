@@ -100,7 +100,7 @@
       "assertions": [
         {"id": "born_series", "text": "Explains that a series created by the event has no prior sample, so rate() stays 0"},
         {"id": "increase_fix", "text": "Recommends increase() over a window with for: 0m or a short for"},
-        {"id": "signal_contract", "text": "Links docs/observability/alerting/alert-lifecycle-and-runbooks.md#2-define-the-signal-contract"}
+        {"id": "signal_contract", "text": "Links docs/observability/alerting/alert-lifecycle-and-runbooks.md#define-the-signal-contract"}
       ]
     },
     {

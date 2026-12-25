@@ -40,5 +40,5 @@ cause to its owning domain (image/app, storage, policy).
 Verified against the repo on 2026-10-29. Each line points at the doc that
 owns the detail.
 
-- On a ZFS Docker root, kubelet 1.36/1.37 crash-loops and an uncapped ARC starves Kind of RAM — [setup § Prerequisites](https://knowledge-base.duyne.workers.dev/docs/platform/setup/#prerequisites).
-- `cpu: null` on a chart whose `resources` default is `{}` renders a CPU limit of 0 that the API rejects — [application-delivery §4.3](https://knowledge-base.duyne.workers.dev/docs/platform/application-delivery/#43-chart-value-shapes).
+- On a ZFS Docker root, kubelet 1.36/1.37 crash-loops and an uncapped ARC starves Kind of RAM — [setup § Before you start](https://knowledge-base.duyne.workers.dev/docs/platform/setup/#before-you-start).
+- `cpu: null` on a chart whose `resources` default is `{}` renders a CPU limit of 0 that the API rejects — [application-delivery § Chart value shapes](https://knowledge-base.duyne.workers.dev/docs/platform/application-delivery/#chart-value-shapes).

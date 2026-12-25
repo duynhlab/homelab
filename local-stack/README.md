@@ -338,7 +338,7 @@ passes too
    tagged.
 
 See [Application Delivery — Run dev images on
-Kind](https://knowledge-base.duyne.workers.dev/docs/platform/application-delivery/#run-dev-images-on-kind)
+Kind](https://knowledge-base.duyne.workers.dev/docs/platform/roll-out-a-service-image/#steps)
 for the authoritative manifest and Flux procedure. Promotion to `main` and the
 release tag, which adds `X.Y.Z` to the same digest, are in
 [Branching and release](https://knowledge-base.duyne.workers.dev/docs/ci-cd/branching-and-release/).

@@ -34,7 +34,7 @@ kubectl get certificate,certificaterequest -A | grep -v ' True '
 - After a GitOps change, prefer `flux reconcile ks <name> -n flux-system
   --with-source` to realign the cluster.
 - Prod `letsencrypt-*` issuers NotReady → the bootstrap-only Cloudflare token
-  must be re-seeded ([platform/setup.md](https://knowledge-base.duyne.workers.dev/docs/platform/setup/));
+  must be re-seeded ([platform/setup.md](https://knowledge-base.duyne.workers.dev/docs/platform/setup/#seed-the-cloudflare-token-on-prod));
   this is **not** a local bring-up blocker (`homelab-ca` issues the local edge).
 
 ## Boundary

@@ -77,7 +77,8 @@ The guides, alert runbooks, API contracts and design records are on the
 
 | Start with | |
 |------------|---|
-| [Setup](https://knowledge-base.duyne.workers.dev/docs/platform/setup/) | Bring the platform up on Kind, and the order Flux applies it in |
+| [Setup](https://knowledge-base.duyne.workers.dev/docs/platform/setup/) | Bring the platform up on Kind |
+| [Flux waves](https://knowledge-base.duyne.workers.dev/docs/platform/flux-waves/) | The order Flux applies the platform in |
 | [Runbooks](https://knowledge-base.duyne.workers.dev/docs/runbooks/) | One page per alert name |
 | [Services](https://knowledge-base.duyne.workers.dev/docs/services/) | API contracts and how services talk |
 | [Decisions](https://knowledge-base.duyne.workers.dev/docs/decisions/) | ADRs and RFCs |

@@ -85,7 +85,7 @@ spec:
           annotations:
             summary: "Standby {{ $labels.pod }} lacks synced copies of the CDC slots"
             description: "A promotion of this standby would lose the mirrors. After a switchover, drop its non-synced peerflow slots (guarded command in the runbook); the slot-sync worker then recreates synced copies."
-            runbook_url: "https://knowledge-base.duyne.workers.dev/docs/databases/postgresql/cdc/#operations"
+            runbook_url: "https://knowledge-base.duyne.workers.dev/docs/databases/postgresql/cdc/operations/#check-the-old-primary-after-a-switchover"
     - name: cdc-peerdb
       interval: 30s
       rules:

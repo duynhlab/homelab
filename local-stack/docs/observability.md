@@ -213,7 +213,7 @@ pins; see the skew note in
 
 Same alert **names** as the merged cluster catalog
 (`kubernetes/infra/configs/observability/metrics/prometheusrules/observability/clickhouse-alerts.yaml`,
-[alert-catalog § 8b](https://knowledge-base.duyne.workers.dev/docs/observability/alerting/alert-catalog/#8b-clickhouse-otel-olap-engine)),
+[alert-catalog § ClickHouse](https://knowledge-base.duyne.workers.dev/docs/observability/alerting/alert-catalog/#clickhouse-otel-olap-engine)),
 so a runbook practised locally transfers. Different series by design:
 
 | Alert (cluster name) | Cluster expr | Local expr |

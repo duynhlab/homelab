@@ -1,7 +1,7 @@
 # Static copy of the homelab-ca root certificate, committed to git on purpose.
 # Decouples the trust-manager Bundle from cert-manager-issued Secret rotation
 # so CA rollover can be staged via PR (add new CA -> migrate -> remove old).
-# Public CA cert only — never commit tls.key. See https://knowledge-base.duyne.workers.dev/docs/networking/cert-manager/ §11.
+# Public CA cert only — never commit tls.key. See https://knowledge-base.duyne.workers.dev/docs/networking/cert-manager-setup/#ca-rotation
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 namespace: cert-manager

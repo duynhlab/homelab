@@ -49,7 +49,7 @@ report that split as a gap if it blocks you.
 Verified against the repo on 2026-10-29. Each line points at the doc that
 owns the detail.
 
-- A mirror reports `STATUS_RUNNING` while disconnected; judge by slot `active` and heartbeat age. After a switchover, drop the demoted primary's non-synced slots — [CDC § Operations](https://knowledge-base.duyne.workers.dev/docs/databases/postgresql/cdc/#operations).
-- ClickHouse users are config (`CREATE USER` fails), and a `Replicated` database still needs `Replicated*` table engines — [CDC § Operations](https://knowledge-base.duyne.workers.dev/docs/databases/postgresql/cdc/#operations), [§ Platform behavior](https://knowledge-base.duyne.workers.dev/docs/databases/postgresql/cdc/#platform-behavior).
+- A mirror reports `STATUS_RUNNING` while disconnected; judge by slot `active` and heartbeat age. After a switchover, drop the demoted primary's non-synced slots — [CDC operations § Check the old primary](https://knowledge-base.duyne.workers.dev/docs/databases/postgresql/cdc/operations/#check-the-old-primary-after-a-switchover).
+- ClickHouse users are config (`CREATE USER` fails), and a `Replicated` database still needs `Replicated*` table engines — [CDC operations § Troubleshooting](https://knowledge-base.duyne.workers.dev/docs/databases/postgresql/cdc/operations/#troubleshooting), [§ Platform behavior](https://knowledge-base.duyne.workers.dev/docs/databases/postgresql/cdc/#platform-behavior).
 - `--` inside an XML comment in CHI `configuration.files` crash-loops ClickHouse — [ClickHouse config](https://knowledge-base.duyne.workers.dev/docs/databases/clickhouse/#writing-this-config-xml-forbids----inside-a-comment).
 - `system.*_log` tables are created on first write; audit the declared `<*_log>` sections, not `system.tables` — [ClickHouse log tables](https://knowledge-base.duyne.workers.dev/docs/databases/clickhouse/#the-engines-own-log-tables).

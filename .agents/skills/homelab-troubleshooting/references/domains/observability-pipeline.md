@@ -50,4 +50,4 @@ owns the detail.
 
 - Collector self-metrics have no `_total` suffix, and a failure series appears only after the first failure — [collector § Operations](https://knowledge-base.duyne.workers.dev/docs/observability/opentelemetry/collector/#operations).
 - Keep Grafana `preinstall_auto_update: "false"`: on a read-only root FS the plugin self-update unregisters the bundled datasources — [Grafana § Plugins](https://knowledge-base.duyne.workers.dev/docs/observability/grafana/#plugins).
-- On Kind the Grafana operator creates but cannot update dashboards, datasources or rule groups (#1273) — [Grafana § Dashboards as code](https://knowledge-base.duyne.workers.dev/docs/observability/grafana/#dashboards-as-code).
+- On Kind the Grafana operator creates but cannot update dashboards, datasources or rule groups (#1273) — [Grafana § Limits](https://knowledge-base.duyne.workers.dev/docs/observability/grafana/#limits).

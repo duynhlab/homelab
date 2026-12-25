@@ -5,7 +5,8 @@ health, JWT/JWKS, and the identity provider behind them.
 
 ## Authoritative docs
 
-- Edge model + symptom tables: [networking/envoy-gateway.md](https://knowledge-base.duyne.workers.dev/docs/networking/envoy-gateway/).
+- Edge model: [networking/envoy-gateway](https://knowledge-base.duyne.workers.dev/docs/networking/envoy-gateway/);
+  symptom tables: [networking/envoy-gateway-operations](https://knowledge-base.duyne.workers.dev/docs/networking/envoy-gateway-operations/#troubleshooting-by-symptom).
 - Edge alerts: `docs/runbooks/envoy-gateway/`
   ([index](https://knowledge-base.duyne.workers.dev/docs/runbooks/envoy-gateway/)).
 - Identity provider: [security/keycloak.md](https://knowledge-base.duyne.workers.dev/docs/security/keycloak/);
@@ -33,7 +34,7 @@ make edge-isolation ARGS=--live   # edge NetworkPolicy allow-list sweep
 
 Access from a host without the hosts file / 80-443 mapping: port-forward the
 edge Service, keeping the `*.duynh.me` Host header — see
-[platform/setup.md](https://knowledge-base.duyne.workers.dev/docs/platform/setup/).
+[platform/setup.md](https://knowledge-base.duyne.workers.dev/docs/platform/setup/#port-forward-instead-of-the-hosts-file).
 
 ## Boundary
 

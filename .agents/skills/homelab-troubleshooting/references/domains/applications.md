@@ -52,4 +52,4 @@ owning `*-service` repo. `docs/services/` is the contract truth.
 Verified against the repo on 2026-10-29. Each line points at the doc that
 owns the detail.
 
-- A fresh Kind cluster has no demo data: checkout confirm fails closed with 503 until `make seed`; restock with `make e2e-restock` — [setup § Seed data](https://knowledge-base.duyne.workers.dev/docs/platform/setup/#seed-data--demo-accounts), [k6 § Operations](https://knowledge-base.duyne.workers.dev/docs/reliability/k6/#operations).
+- A fresh Kind cluster has no demo data: checkout confirm fails closed with 503 until `make seed`; restock with `make e2e-restock` — [setup § Seed data](https://knowledge-base.duyne.workers.dev/docs/platform/setup/#seed-data--demo-accounts), [k6 § Operations](https://knowledge-base.duyne.workers.dev/docs/reliability/k6-run/#steps).

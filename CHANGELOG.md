@@ -102,6 +102,11 @@ Skeleton (copy what you need):
   redirect. The Zalando operator reference and the stale relative link in
   `kubernetes/clusters/local/README.md` are gone, and the CNPG rule README
   repoints re-rendered rules at the site.
+- **Links follow the rewritten guides.** The site pages were rewritten to one
+  standard, which renamed sections and split some pages: the wave graph is now
+  `platform/flux-waves`, adding a service `platform/add-a-service`, and the CDC
+  procedures `databases/postgresql/cdc/operations`.
+  `CDCStandbySlotsNotSynced` links its procedure directly.
 - **The documentation left this repository.** `docs/` is deleted; the pages
   live in `duynhlab/knowledge-base` and are read at
   https://knowledge-base.duyne.workers.dev/docs/. Every link into `docs/`

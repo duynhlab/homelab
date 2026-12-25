@@ -50,8 +50,8 @@ page onto a RED alert file.
 Verified against the repo on 2026-10-29. Each line points at the doc that
 owns the detail.
 
-- `up == 0` matches nothing once the target is gone; every "X is down" rule needs an `absent()` half — [worker-autoscaling §4](https://knowledge-base.duyne.workers.dev/docs/workflows/worker-autoscaling/#4-up--0-cannot-see-a-target-that-disappeared).
-- Count-once alerts need `increase()`, a re-born series counts from zero, and a new label value changes every rule on its metric — [signal contract](https://knowledge-base.duyne.workers.dev/docs/observability/alerting/alert-lifecycle-and-runbooks/#2-define-the-signal-contract).
+- `up == 0` matches nothing once the target is gone; every "X is down" rule needs an `absent()` half — [worker-autoscaling § A scrape target that disappeared](https://knowledge-base.duyne.workers.dev/docs/workflows/worker-autoscaling/#a-scrape-target-that-disappeared).
+- Count-once alerts need `increase()`, a re-born series counts from zero, and a new label value changes every rule on its metric — [signal contract](https://knowledge-base.duyne.workers.dev/docs/observability/alerting/alert-lifecycle-and-runbooks/#define-the-signal-contract).
 - A rule whose metric never appears reports `health=ok` and cannot fire; diff rule metrics against `__name__` — [alert-to-runbook audit](https://knowledge-base.duyne.workers.dev/docs/observability/alerting/alert-lifecycle-and-runbooks/#alert-to-runbook-audit).
-- A test shorter than the scrape interval cannot measure a scraped metric; check sampling before doubting the query — [worker-autoscaling §5](https://knowledge-base.duyne.workers.dev/docs/workflows/worker-autoscaling/#5-two-ways-a-counter-can-lie).
+- A test shorter than the scrape interval cannot measure a scraped metric; check sampling before doubting the query — [worker-autoscaling § Two ways a counter can mislead](https://knowledge-base.duyne.workers.dev/docs/workflows/worker-autoscaling/#two-ways-a-counter-can-mislead).
 - A mockpay restart empties its ledger and fires `PaymentReconciliationDiscrepancy` for about an hour; expected, not a regression — [runbook § Prevention](https://knowledge-base.duyne.workers.dev/docs/runbooks/services/PaymentReconciliationDiscrepancy/#prevention).

@@ -6,6 +6,12 @@ Newest first.
 
 ## [Unreleased]
 
+## [0.4.2] - 2026-12-25
+
+- Links follow the rewritten guides: renamed sections, and the pages split out
+  of setup, the Envoy Gateway guide and the CDC guide. Labels name a section
+  instead of its old number.
+
 ## [0.4.1] - 2026-12-25
 
 - The demo-data link follows the k6 page's split: running the checks is

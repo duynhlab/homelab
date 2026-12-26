@@ -139,7 +139,7 @@ spec:
       enabled: true
       image:
         repository: temporalio/admin-tools
-        tag: "1.32.2" # chart default 1.32.2; same as the search-attributes Job
+        tag: "1.33.0" # chart default 1.32.2; same as the search-attributes Job
       resources:
         requests:
           cpu: 25m

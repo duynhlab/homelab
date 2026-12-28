@@ -52,7 +52,7 @@ services:
       - ./analytics/postgres/catalog.sql:/docker-entrypoint-initdb.d/20-analytics.sql:ro
 
   analytics-temporal-bootstrap:
-    image: temporalio/admin-tools:1.32.2@sha256:4a95866efba29d7e17ab012df5232795e8b0ad0f7d5f9d1ec4df321f7792a754
+    image: temporalio/admin-tools:1.33.0@sha256:6a92ffde3fd4d949204e3216b0c749bcc536b2902ec808ea665059762fcca27f
     entrypoint: ["/bin/sh", "-ec"]
     command:
       - |

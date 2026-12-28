@@ -92,7 +92,7 @@ spec:
             persistentVolumeClaim:
               claimName: grafana-pvc
           containers:
-          - image: grafana/grafana:13.4.0
+          - image: grafana/grafana:13.4.1
             imagePullPolicy: IfNotPresent
             name: grafana
             env:

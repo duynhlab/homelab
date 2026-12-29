@@ -1,5 +1,7 @@
 # E2E release audit
 
+For test users, setup and expected rows, see [E2E fixtures for Kind and Compose](e2e-seed-data.md).
+
 This runbook is the mandatory pre-release gate for code exercised by
 [local-stack](../README.md). Run it against the exact source commits intended
 for release; every Phase A, B, and C row must pass before a tag is created.

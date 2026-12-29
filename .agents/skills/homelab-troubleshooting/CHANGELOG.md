@@ -6,6 +6,11 @@ Newest first.
 
 ## [Unreleased]
 
+## [0.4.3] - 2026-12-29
+
+- The demo-data link goes to `local-stack/docs/e2e-seed-data.md`, where the
+  seed page moved.
+
 ## [0.4.2] - 2026-12-25
 
 - Links follow the rewritten guides: renamed sections, and the pages split out

@@ -3,7 +3,7 @@
 The documentation moved out of this repository on 2026-12-24. It is written in
 `duynhlab/knowledge-base` and read at
 **<https://knowledge-base.duyne.workers.dev/docs/>**. This folder is the
-signpost: it holds no pages.
+signpost. The `.kb-use-snapshot` marker tells the documentation MCP server to use the index from the knowledge-base checkout.
 
 ## Where things are
 
@@ -26,6 +26,8 @@ redirects.
 | Why something was built this way | [decisions](https://knowledge-base.duyne.workers.dev/docs/decisions/): ADRs and RFCs |
 
 ## What stays in this repository
+
+- [E2E fixtures for Kind and Compose](../local-stack/docs/e2e-seed-data.md) covers test users, data and seed behavior.
 
 - [`local-stack/docs/`](../local-stack/docs/): the Compose stack's own audit
   and parity notes.

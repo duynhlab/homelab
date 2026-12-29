@@ -92,6 +92,10 @@ Skeleton (copy what you need):
 
 #### Docs
 
+- **The E2E fixtures live beside the audit.** The demo users, the seeded rows
+  and the seed behaviour moved from the docs site to
+  `local-stack/docs/e2e-seed-data.md`. `docs/.kb-use-snapshot` makes the docs
+  MCP server answer from the knowledge-base index instead of the signpost.
 - **The docs site files pages by reader.** A page's address is its file path
   under `/docs/`: runbooks are `/docs/runbooks/<component>/<AlertName>/`,
   ADRs and RFCs `/docs/decisions/`, and guides one folder per domain

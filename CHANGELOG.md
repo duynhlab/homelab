@@ -429,6 +429,10 @@ Skeleton (copy what you need):
 
 #### Services
 
+- **A category rename shows on product pages at once.** Cached product
+  details kept the old category name until their TTL. `product-service`
+  `sha-526f368` clears them with the lists.
+
 - **mockpay reports the version it runs.** `service.version` was typed by hand
   as `2.8.0` while the image was `sha-7c5d06d`. It now comes from the image
   tag through a YAML alias, so one edit moves both.

@@ -40,7 +40,7 @@ spec:
         cpu: 20m
         memory: 32Mi
       limits:
-        memory: 64Mi
+        memory: 128Mi
     
     # Authentication disabled for local dev (enable in production)
     auth:
@@ -57,8 +57,11 @@ spec:
     
     # Appended to valkey.conf (chart 1.0 renamed valkeyConfig to extraConfig).
     # allkeys-lru: evict the least recently used key when memory is full, the
-    # right policy for a pure cache.
+    # right policy for a pure cache. It acts only once maxmemory is reached.
+    # maxmemory counts data, not fragmentation: under a mixed-size load RSS went
+    # past twice its value, so keep the limit above at 2.5 times maxmemory.
     extraConfig: |
+      maxmemory 48mb
       maxmemory-policy allkeys-lru
     
     # Metrics for Prometheus scraping

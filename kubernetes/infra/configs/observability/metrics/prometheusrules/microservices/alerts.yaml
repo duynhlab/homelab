@@ -361,7 +361,7 @@ spec:
         # nothing and this alert was dead fleet-wide (audit 2026-07-17).
         - alert: MicroserviceHighMemoryUsage
           expr: |
-            container_memory_working_set_bytes{namespace=~"auth|user|product|cart|order|review|notification|shipping|payment|checkout", container!="", container!="POD"}
+            container_memory_working_set_bytes{namespace=~"user|product|inventory|cart|order|review|notification|shipping|payment|checkout|analytics", container!="", container!="POD"}
             / on (namespace, pod, container)
               label_replace(label_replace(label_replace(
                 kube_pod_container_resource_limits{resource="memory"},

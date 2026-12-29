@@ -1,5 +1,5 @@
 # MCP server routes — one HTTPRoute per MCP server (4 routes total). Used by
-# AI clients (Crush, Claude Desktop, VS Code) via Streamable HTTP. Each
+# AI clients (Claude Desktop, VS Code, Cursor) via Streamable HTTP. Each
 # carries:
 #   - CIDR fence       -> policies/security-admin-cidr.yaml
 #   - admin rate limit -> policies/btp-admin.yaml

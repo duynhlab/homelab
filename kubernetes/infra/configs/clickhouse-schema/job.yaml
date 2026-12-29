@@ -266,7 +266,7 @@ spec:
                   echo "    $h: $db engine=$eng replicated_tables_ok=$([ "$bad" = 0 ] && echo yes || echo NO)"
                 done
                 # Cold-tier evidence, by name: the tables that carry a TO VOLUME tail.
-                tiered=$(cli "$host" -q "SELECT count() FROM system.tables WHERE (database='otel' AND name IN ('otel_logs','otel_traces')) OR (database='pg_stat_ch' AND name='events_raw') AND storage_policy='hot_cold' AND position(create_table_query,'TO VOLUME') > 0 FORMAT TSV")
+                tiered=$(cli "$host" -q "SELECT count() FROM system.tables WHERE ((database='otel' AND name IN ('otel_logs','otel_traces')) OR (database='pg_stat_ch' AND name='events_raw')) AND storage_policy='hot_cold' AND position(create_table_query,'TO VOLUME') > 0 FORMAT TSV")
                 [ "$tiered" = "3" ] || { echo "FAIL: $h has $tiered/3 tables on hot_cold with a cold-volume TTL"; rc=1; }
                 echo "    $h: tiered=$tiered/3"
               done

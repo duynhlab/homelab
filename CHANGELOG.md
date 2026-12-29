@@ -388,6 +388,12 @@ Skeleton (copy what you need):
 
 #### Observability
 
+- **SLO page alerts reach `#alerts-critical`.** The burn-rate alerts carry
+  `severity: page`, which no route matched, so they went to `#alerts` only.
+
+- **`MicroserviceHighMemoryUsage` covers inventory and analytics.** Its
+  namespace list had neither, and still named `auth`, which no longer exists.
+
 - **Pyroscope keeps profiles for 7 days, as documented.** The HelmRelease set
   `compactor_blocks_retention_period`, which only v1 storage reads; on v2 the
   31-day default applied. It now sets `limits.retention_period: 168h`, which
@@ -402,12 +408,30 @@ Skeleton (copy what you need):
 
 #### Databases
 
+- **Valkey evicts before it is killed.** `allkeys-lru` was set without
+  `maxmemory`, so nothing was ever evicted and the memory alerts could not
+  fire. It is now `maxmemory 48mb` under a 128Mi limit (was 64Mi). At 64Mi a
+  mixed-size load got Valkey OOM-killed even with `maxmemory 32mb`.
+
+- **The backup-age alert follows each schedule.** `PostgresBackupTooOld`
+  held `product-db-replica`, backed up once a day, to the 8 h limit of the
+  six-hourly clusters, so it fired every day. The replica now gets 26 h. Both
+  backup alerts also name the cluster, which was blank in their summary.
+
+- **The cold-tier check of the ClickHouse schema Job checks every table.**
+  `AND` binds tighter than `OR`, so `otel_logs` and `otel_traces` passed
+  without a look at their storage policy or TTL.
+
 - **The CDC pooler passes `require-probes`.** CNPG gives the `pgbouncer`
   container of `product-db-pooler-cdc` a readinessProbe only, so Kyverno
   reported it on every Kind bring-up. The Pooler template now adds a TCP
   livenessProbe on 5432 (#1700).
 
 #### Services
+
+- **mockpay reports the version it runs.** `service.version` was typed by hand
+  as `2.8.0` while the image was `sha-7c5d06d`. It now comes from the image
+  tag through a YAML alias, so one edit moves both.
 
 - **The analytics overview no longer fails on one slow read.** Each
   ClickHouse read gets 5 s instead of 2 s and the overview 10 s instead of
@@ -417,6 +441,10 @@ Skeleton (copy what you need):
   first read now waits out the 5 s budget.
 
 #### Local-stack
+
+- **VictoriaTraces builds the dependency graph on local-stack.** It ran
+  without `-servicegraph.enableTask`, so its dependencies endpoint had
+  nothing to serve. The flag now matches the cluster VTSingle.
 
 - **Grafana starts again.** `GF_INSTALL_PLUGINS` named
   `victoriametrics-logs-datasource 0.35.0`, which the grafana.com catalog does

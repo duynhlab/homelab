@@ -60,7 +60,7 @@ spec:
       # still. Re-aligned as an ADR-053-train ride-along BEFORE the first Kind
       # bring-up, because mockpay is on that path (the saga charges through it,
       # and the F1 GameDay finding was precisely an image skew here).
-      tag: "sha-7c5d06d" # {"$imagepolicy": "flux-system:payment:tag"}
+      tag: &image_tag "sha-7c5d06d" # {"$imagepolicy": "flux-system:payment:tag"}
       pullPolicy: IfNotPresent
     args: ["mockpay"]
     containerPort: 8080
@@ -81,8 +81,7 @@ spec:
       # RFC-0031 Task 1.2 / ADR-074: mockpay is a Go process that already wires
       # obsx (runMockpay installs the tracer provider + W3C propagator), but it
       # had no telemetry environment at all, so it exported to nowhere and
-      # profiled nothing. Same contract as the domain ResourceSets. The version
-      # is pinned by hand like the image tag above — bump both together.
+      # profiled nothing. Same contract as the domain ResourceSets.
       - name: OTEL_SERVICE_NAME
         value: mockpay
       - name: OTEL_COLLECTOR_ENDPOINT
@@ -95,9 +94,11 @@ spec:
         valueFrom:
           fieldRef:
             fieldPath: metadata.namespace
-      # service.version must equal image.tag above.
+      # The alias keeps service.version equal to image.tag above.
+      - name: IMAGE_TAG
+        value: *image_tag
       - name: OTEL_RESOURCE_ATTRIBUTES
-        value: "service.namespace=$(POD_NAMESPACE),service.instance.id=$(POD_NAME),service.version=2.8.0"
+        value: "service.namespace=$(POD_NAMESPACE),service.instance.id=$(POD_NAME),service.version=$(IMAGE_TAG)"
       - name: K8S_NAMESPACE_NAME
         valueFrom:
           fieldRef:

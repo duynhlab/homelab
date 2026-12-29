@@ -401,6 +401,8 @@ services:
       - "-httpListenAddr=:10428"
       - "-storageDataPath=/victoria-traces-data"
       - "-retentionPeriod=7d"
+      # Fills Grafana's dependency graph, as the cluster VTSingle does.
+      - "-servicegraph.enableTask=true"
     volumes:
       - victoria-traces-data:/victoria-traces-data
     ports:

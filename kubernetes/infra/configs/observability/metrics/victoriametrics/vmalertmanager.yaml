@@ -22,9 +22,10 @@ spec:
       repeat_interval: 4h
       receiver: 'slack-default'
       routes:
+        # page is the severity of the fast SLO burn-rate alerts.
         - receiver: 'slack-critical'
           matchers:
-            - severity="critical"
+            - severity=~"critical|page"
           continue: true
         - receiver: 'watchdog-null'
           matchers:

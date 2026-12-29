@@ -92,6 +92,9 @@ Skeleton (copy what you need):
 
 #### Docs
 
+- **Crush is dropped.** `.crush.json` is deleted: the platform no longer uses
+  that client, and its four URLs were still `http://`. The MCP guide covers
+  VS Code, Cursor and Claude Desktop.
 - **The E2E fixtures live beside the audit.** The demo users, the seeded rows
   and the seed behaviour moved from the docs site to
   `local-stack/docs/e2e-seed-data.md`. `docs/.kb-use-snapshot` makes the docs

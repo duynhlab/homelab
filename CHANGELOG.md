@@ -91,6 +91,10 @@ Skeleton (copy what you need):
 ### Breaking Change
 
 #### Docs
+- **Operating records are back in this repository.** The docs site keeps the
+  techniques only. The Kind gate, the k6 commands, the telemetry checklist, work
+  tracking and the open questions are in `docs/operations/`, and the dated
+  audits in `docs/audits/`. The old addresses on the site redirect.
 
 - **Crush is dropped.** `.crush.json` is deleted: the platform no longer uses
   that client, and its four URLs were still `http://`. The MCP guide covers

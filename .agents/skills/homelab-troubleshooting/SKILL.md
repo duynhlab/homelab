@@ -12,7 +12,7 @@ description: >-
   docs. Not for application code (owned by service repos) or new runbook alerts
   without a backing rule.
 metadata:
-  version: "0.4.3"
+  version: "0.4.4"
 ---
 
 # Homelab troubleshooting
@@ -39,7 +39,7 @@ folder.
 | A firing alert with an `alertname` | **Alert-led** | `read_doc` the alert name (`docs/runbooks/<component>/<AlertName>.md`); else [runbook index](https://knowledge-base.duyne.workers.dev/docs/runbooks/) |
 | A user-visible symptom, no alert | **Symptom-led** | the domain row below → its symptom hub |
 | A known task (rotate, unseal, add DB, promote) | **Task-led** | [runbooks/postgresql](https://knowledge-base.duyne.workers.dev/docs/runbooks/postgresql/procedures/) or [runbooks/secrets](https://knowledge-base.duyne.workers.dev/docs/runbooks/secrets/) |
-| "Does it still work?" (pre-tag, regression) | **Qualification** | [kind-e2e-audit](https://knowledge-base.duyne.workers.dev/docs/reliability/kind-e2e-audit/), [k6](https://knowledge-base.duyne.workers.dev/docs/reliability/k6/) — not an incident |
+| "Does it still work?" (pre-tag, regression) | **Qualification** | [kind-e2e-audit](../../../docs/operations/kind-e2e-audit.md), [k6](https://knowledge-base.duyne.workers.dev/docs/ci-cd/k6/) — not an incident |
 | Messy debug notes in docs | **Cleanup** | [references/docs-hygiene.md](references/docs-hygiene.md) |
 
 ## Non-negotiables

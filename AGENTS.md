@@ -24,9 +24,11 @@ This file holds what is true of homelab itself.
 - `homelab` is the platform's GitOps, observability and databases/secrets hub
   (Flux Operator + Kustomize + OCI). It holds no application source.
 - The documentation lives in `duynhlab/knowledge-base` and is read at
-  [the docs site](https://knowledge-base.duyne.workers.dev/docs/). This repository holds none of it:
-  `docs/` is a signpost ([`docs/README.md`](docs/README.md)) with the README's
-  topology image, and `local-stack/docs/` is the one exception. See [Docs](#docs).
+  [the docs site](https://knowledge-base.duyne.workers.dev/docs/). It holds the
+  techniques. This repository keeps its own operating records:
+  `docs/operations/` (gates, checklists, work tracking), `docs/audits/` (dated
+  evidence) and `local-stack/docs/`. [`docs/README.md`](docs/README.md) is the
+  index. See [Docs](#docs).
 - The platform: 10 Go services, a React storefront and a back-office portal,
   with Keycloak as the identity provider. Service repos, `duynhlab/pkg`,
   `duynhlab/helm-charts`, `duynhlab/gha-workflows` and `duynhlab/images` are
@@ -67,7 +69,7 @@ In a service repo: `GOTOOLCHAIN=auto go build ./... && go test ./...`.
 - Release gate: before tagging any change to a service repo, a `pkg` module,
   gateway config, `compose.yaml` or the SPA, run the full local-stack E2E audit
   ([`local-stack/docs/e2e-audit.md`](local-stack/docs/e2e-audit.md)) and the Kind
-  audit ([reliability/kind-e2e-audit](https://knowledge-base.duyne.workers.dev/docs/reliability/kind-e2e-audit/))
+  audit ([`docs/operations/kind-e2e-audit.md`](docs/operations/kind-e2e-audit.md))
   against the exact SHAs being released. An audit of PR worktrees is early
   feedback and does not qualify a tag. A failed row blocks the tag. The release
   flow itself (`dev` → `main`, promote the tested digest) is in
@@ -75,7 +77,7 @@ In a service repo: `GOTOOLCHAIN=auto go build ./... && go test ./...`.
 - Phase B of the local-stack audit drives a real browser: run
   `agent-browser skills get core` first.
 - Keep a row's pass bar in the runbook, not only in the k6 code
-  ([reliability/k6](https://knowledge-base.duyne.workers.dev/docs/reliability/k6/)).
+  ([ci-cd/k6](https://knowledge-base.duyne.workers.dev/docs/ci-cd/k6/)).
 - Demo login: `alice` / `password123`, by username.
 
 ## Kyverno admission rules
@@ -135,7 +137,7 @@ Never loosen the policy. Catalog:
   component or signal brings its alerts, runbook, SLO and dashboard.
 - **The edge is Envoy Gateway and the Gateway API**; Kong is history.
 - **Before you stop**, the tracking issue has the evidence, what is left and the
-  next action ([work tracking](https://knowledge-base.duyne.workers.dev/docs/platform/work-tracking/#complete-and-resume-work)).
+  next action ([work tracking](docs/operations/work-tracking.md#complete-and-resume-work)).
 
 ## Contribution workflow
 
@@ -148,7 +150,7 @@ Never loosen the policy. Catalog:
   before opening PRs.
 - The PR body follows `.github/pull_request_template.md`: the issue it serves,
   the tradeoffs, and gate evidence as counts. Issues, labels, priorities and
-  titles follow [work tracking](https://knowledge-base.duyne.workers.dev/docs/platform/work-tracking/); tradeoffs an ADR
+  titles follow [work tracking](docs/operations/work-tracking.md); tradeoffs an ADR
   left open go on its tracker
   ([ADR working log](https://knowledge-base.duyne.workers.dev/docs/decisions/adr/#working-log)).
 
@@ -177,6 +179,9 @@ The pages are written in `duynhlab/knowledge-base`, with its `homelab-docs`,
   `runbooks/<component>/`, ADRs and RFCs in `decisions/`.
 - A change here that makes a page wrong (a route, a pin, an alert, a wave) is
   not done until the page is changed there. Link the two pull requests.
+- Records of running this platform stay out of the docs site: an audit run, a
+  gate checklist or an open question goes in `docs/operations/` or
+  `docs/audits/` here, and links the site for the technique.
 - A link from a manifest, an alert's `runbook_url` or this file to a page is
   its address on the site. A new alert still brings its runbook, written there.
 - Manifest comments stay here and stay short: what the object is for and the
@@ -190,7 +195,7 @@ The pages are written in `duynhlab/knowledge-base`, with its `homelab-docs`,
 | Writing docs, RFC / ADR, Draw.io diagrams | the docs repository's `homelab-docs`, `homelab-proposals` and `homelab-drawio` skills ([Docs](#docs)) |
 | Incidents and debug-note cleanup | [homelab-troubleshooting](.agents/skills/homelab-troubleshooting/SKILL.md) |
 | Branches, commits, PRs / worktrees | the plugin's `git-pr` / `git-worktrees` skills |
-| Work intake, labels, issue names | [work tracking](https://knowledge-base.duyne.workers.dev/docs/platform/work-tracking/) |
+| Work intake, labels, issue names | [work tracking](docs/operations/work-tracking.md) |
 | Setup and the wave graph | [platform/setup](https://knowledge-base.duyne.workers.dev/docs/platform/setup/), [platform/flux-waves](https://knowledge-base.duyne.workers.dev/docs/platform/flux-waves/) |
 | API | [services/communication](https://knowledge-base.duyne.workers.dev/docs/services/communication/), [service contracts](https://knowledge-base.duyne.workers.dev/docs/services/#service-contracts) |
 | Observability / alerts | [observability](https://knowledge-base.duyne.workers.dev/docs/observability/), [alert catalog](https://knowledge-base.duyne.workers.dev/docs/observability/alerting/alert-catalog/) |

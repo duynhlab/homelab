@@ -2,7 +2,7 @@
 # the OTLP push pipeline (RFC-0014 P3 cutover — these ARE the canonical
 # alerts; the scrape-era groups retired with the cutover).
 # Layer 1: simple threshold alerts. Layer 2 (SLO burn-rate) is Sloth — see
-# https://knowledge-base.duyne.workers.dev/docs/reliability/slo/.
+# https://knowledge-base.duyne.workers.dev/docs/observability/slo/.
 #
 # Metrics source: OTLP push (pkg obsx SetupObservability) -> otel-collector ->
 # vmagent OTLP ingest. No job label on this path; vmagent relabeling (D-3)

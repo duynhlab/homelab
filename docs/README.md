@@ -2,8 +2,9 @@
 
 The documentation moved out of this repository on 2026-12-24. It is written in
 `duynhlab/knowledge-base` and read at
-**<https://knowledge-base.duyne.workers.dev/docs/>**. This folder is the
-signpost. The `.kb-use-snapshot` marker tells the documentation MCP server to use the index from the knowledge-base checkout.
+**<https://knowledge-base.duyne.workers.dev/docs/>**. That site teaches the
+techniques. This folder points there and keeps the records of operating this
+platform. The `.kb-use-snapshot` marker tells the documentation MCP server to use the index from the knowledge-base checkout.
 
 ## Where things are
 
@@ -18,17 +19,18 @@ redirects.
 | Look up an API contract | [services](https://knowledge-base.duyne.workers.dev/docs/services/) |
 | PostgreSQL, ClickHouse, Valkey | [databases](https://knowledge-base.duyne.workers.dev/docs/databases/) |
 | Envoy Gateway, NetworkPolicy, TLS | [networking](https://knowledge-base.duyne.workers.dev/docs/networking/) |
-| Metrics, logs, traces, dashboards | [observability](https://knowledge-base.duyne.workers.dev/docs/observability/) |
+| Metrics, logs, traces, dashboards, SLOs | [observability](https://knowledge-base.duyne.workers.dev/docs/observability/) |
 | Kyverno, Keycloak, OpenBao | [security](https://knowledge-base.duyne.workers.dev/docs/security/) |
 | Temporal workflows and worker scaling | [workflows](https://knowledge-base.duyne.workers.dev/docs/workflows/) |
 | Pipelines, branching and releases | [ci-cd](https://knowledge-base.duyne.workers.dev/docs/ci-cd/) |
-| SLOs, k6 and the release audits | [reliability](https://knowledge-base.duyne.workers.dev/docs/reliability/) |
 | Why something was built this way | [decisions](https://knowledge-base.duyne.workers.dev/docs/decisions/): ADRs and RFCs |
 
 ## What stays in this repository
 
+- [`operations/`](operations/README.md): the Kind release gate, the k6 commands,
+  the telemetry checklist, work tracking and open questions.
+- [`audits/`](audits/README.md): dated evidence of what was checked and found.
 - [E2E fixtures for Kind and Compose](../local-stack/docs/e2e-seed-data.md) covers test users, data and seed behavior.
-
 - [`local-stack/docs/`](../local-stack/docs/): the Compose stack's own audit
   and parity notes.
 - The `README.md` beside a set of manifests, such as

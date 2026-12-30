@@ -1,6 +1,6 @@
 # E2E fixtures for Kind and Compose
 
-Use these fixtures to reproduce the checkout flow in a disposable test environment. For release checks, follow the [Compose E2E audit](e2e-audit.md) or the [Kind gate](https://knowledge-base.duyne.workers.dev/docs/reliability/kind-e2e-audit/). Run the commands from the homelab repository root.
+Use these fixtures to reproduce the checkout flow in a disposable test environment. For release checks, follow the [Compose E2E audit](e2e-audit.md) or the [Kind gate](../../docs/operations/kind-e2e-audit.md). Run the commands from the homelab repository root.
 
 ## How the seed runs
 
@@ -52,7 +52,7 @@ KC_URL=https://id.duynh.me USERNAME=alice PASSWORD=password123 \
   ./local-stack/scripts/keycloak-token.sh
 ```
 
-On Kind this flow is a row of the cluster gate (K4.5), which has passed end to end since the RFC-0024 bring-up: see [Kind audit history](https://knowledge-base.duyne.workers.dev/docs/reliability/kind-e2e-audit/#kind-audit-history). On local-stack the same flow is verified end to end (`KC_URL` defaults to `http://localhost:8081`).
+On Kind this flow is a row of the cluster gate (K4.5), which has passed end to end since the RFC-0024 bring-up: see [Kind audit history](../../docs/operations/kind-e2e-audit.md#kind-audit-history). On local-stack the same flow is verified end to end (`KC_URL` defaults to `http://localhost:8081`).
 
 ## Seeded data
 
@@ -174,5 +174,5 @@ The commands use `-k` because local Kind terminates TLS with the self-signed `ho
 ## Related
 
 - [Platform setup](https://knowledge-base.duyne.workers.dev/docs/platform/setup/): bring the cluster up before you seed it.
-- [Kind E2E audit](https://knowledge-base.duyne.workers.dev/docs/reliability/kind-e2e-audit/): the gate whose rows sign in with these accounts.
+- [Kind E2E audit](../../docs/operations/kind-e2e-audit.md): the gate whose rows sign in with these accounts.
 - [Service communication](https://knowledge-base.duyne.workers.dev/docs/services/communication/): the routes that the checks call.

@@ -333,7 +333,7 @@ passes too
 6. Verify the affected HelmRelease, pod rollout, and exact running image. A Kind
    failure blocks the homelab PR even though the source candidate passed
    `local-stack`.
-7. Run the [Kind E2E audit](https://knowledge-base.duyne.workers.dev/docs/reliability/kind-e2e-audit/) on the pinned
+7. Run the [Kind E2E audit](../docs/operations/kind-e2e-audit.md) on the pinned
    set. Both audits `ELIGIBLE` is what lets the `dev` commits be promoted and
    tagged.
 

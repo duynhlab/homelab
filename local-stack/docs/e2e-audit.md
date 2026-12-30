@@ -186,7 +186,7 @@ already mint their own for this reason.
 > expresses each HTTP-shaped row as a check with a per-row threshold, so a failed
 > row exits non-zero and prints the evidence table this document asks you to fill
 > in by hand ([ADR-056](https://knowledge-base.duyne.workers.dev/docs/decisions/adr/ADR-056-k6-e2e-assertion-layer/),
-> [reliability/k6](https://knowledge-base.duyne.workers.dev/docs/reliability/k6/)).
+> [ci-cd/k6](https://knowledge-base.duyne.workers.dev/docs/ci-cd/k6/)).
 >
 > | Rows | Command |
 > |---|---|

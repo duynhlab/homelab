@@ -108,7 +108,7 @@ the edges that matter most:
 
 ```
 controllers-local            # namespaces + operators/CRDs; first to deploy
-network-policies-local       # dependsOn controllers-local (inert on kindnet)
+network-policies-local       # dependsOn controllers-local (enforced by kindnet)
 databases-local              # after secrets, monitoring, cnpg-barman-plugin,
                              # storage, network-policies
 apps-local                   # dependsOn databases-local, monitoring-local,

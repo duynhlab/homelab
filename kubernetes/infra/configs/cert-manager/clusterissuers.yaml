@@ -2,10 +2,11 @@
 #
 # Two coexisting PKIs:
 #   - selfsigned-bootstrap -> homelab-ca Certificate -> homelab-ca ClusterIssuer
-#     (self-signed, 10y, ECDSA P-256; for future internal mTLS; CA cert
-#     distributed via trust-manager `homelab-ca-bundle`).
+#     (self-signed, 10y, ECDSA P-256; signs the database and pooler
+#     certificates, and `platform-edge-tls` on Kind; CA cert distributed via
+#     trust-manager `homelab-ca-bundle`).
 #   - letsencrypt-staging / letsencrypt-prod (ACME DNS-01 via Cloudflare;
-#     used by `platform-edge-tls` for browser-facing *.duynh.me).
+#     the default issuer of `platform-edge-tls` for browser-facing *.duynh.me).
 #
 # Cloudflare API token is synced from OpenBAO by the ExternalSecret at
 # kubernetes/infra/configs/secrets/cluster-external-secrets/cloudflare.yaml

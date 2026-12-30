@@ -1,6 +1,6 @@
 # Admin-surface BackendTrafficPolicies — rateLimit.local sized as
-# per-instance buckets for replicaCount 2 (ADR-045): 600/Minute, so 1200/min
-# across both replicas. More generous than the API limit because dashboards
+# per-instance buckets for replicaCount 2 (ADR-045): 600/Minute for each
+# route, so 1200/min for a route across both replicas. More generous than the API limit because dashboards
 # (e.g. Grafana) fan out many asset/API requests per view.
 #
 # ONE rule only: Envoy Gateway rejects a local rateLimit carrying more than
@@ -10,14 +10,14 @@
 # the full reasoning.
 #
 # Targets exactly the admin surfaces that need it: the monitoring UIs, the
-# three MCP servers in monitoring, flux-ui + flux-mcp, rustfs-console,
-# openbao-ui. One BTP per namespace (targetRefs are same-namespace only).
+# MCP servers in monitoring, flux-ui + flux-mcp, rustfs-console, openbao-ui
+# and policy-reporter-ui. One BTP per namespace (targetRefs are same-namespace only).
 # No requestBuffer / resilience block on these surfaces — out of scope for
 # admin UIs.
 # temporal-ui has no rate limit (no BTP) — intentionally left open.
 
 ---
-# monitoring: 10 admin UIs + 2 MCP servers
+# monitoring: admin UIs + MCP servers
 apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: BackendTrafficPolicy
 metadata:

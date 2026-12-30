@@ -6,6 +6,11 @@ Newest first.
 
 ## [Unreleased]
 
+## [0.4.4] - 2026-12-30
+
+- The Kind gate, the k6 commands and the telemetry checklist are linked in
+  `docs/operations/`, where they moved from the docs site.
+
 ## [0.4.3] - 2026-12-29
 
 - The demo-data link goes to `local-stack/docs/e2e-seed-data.md`, where the

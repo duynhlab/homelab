@@ -50,10 +50,10 @@ not enabled locally.
 "Does it still work?" — pre-tag, post-fix, or regression proof. This is **not**
 an incident path.
 
-- [kind-e2e-audit](https://knowledge-base.duyne.workers.dev/docs/reliability/kind-e2e-audit/) — the cluster gate (K0–K6).
+- [kind-e2e-audit](../../../../docs/operations/kind-e2e-audit.md) — the cluster gate (K0–K6).
 - [local-stack e2e-audit](../../../../local-stack/docs/e2e-audit.md) — the Compose twin.
-- [k6 assertion layer](https://knowledge-base.duyne.workers.dev/docs/reliability/k6/) — `make e2e GATE=compose|kind`.
-- [telemetry-kind-verification](https://knowledge-base.duyne.workers.dev/docs/runbooks/observability/telemetry-kind-verification/) — signal qualification.
+- [k6 assertion layer](https://knowledge-base.duyne.workers.dev/docs/ci-cd/k6/) — `make e2e GATE=compose|kind`.
+- [telemetry-kind-verification](../../../../docs/operations/telemetry-kind-verification.md) — signal qualification.
 
 Use qualification to **validate a recovery**, kept separate from the incident
 triage itself.

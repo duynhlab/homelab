@@ -29,11 +29,12 @@ resources:
   - grafana-dashboards-as-code-dashboards.yaml # Dashboard V2 manifests + alert rule groups (depends on the folder wave)
   - kyverno.yaml         # Admission policies (depends on controllers + monitoring)
   - policy-reporter.yaml # Kyverno's PolicyReports, browsable (depends on kyverno-policies-local)
-  - network-policies.yaml   # Ingress NetworkPolicies (inert on kindnet; depends on controllers)
+  - network-policies.yaml   # Ingress NetworkPolicies (enforced by kindnet; depends on controllers)
   # - mcp.yaml           # DISABLED 2026-08-21 — owner: the MCP servers are not in use, and they were
   # the biggest idle consumers on the Kind host (victoria-metrics-mcp alone held
   # 662Mi). Re-enable by uncommenting this line, routes/mcp.yaml in
-  # configs/envoy-gateway, and the four MCP hosts in scripts/setup-hosts.sh.
+  # configs/envoy-gateway, grafana-service-account-mcp.yaml in
+  # configs/observability/grafana, and the four MCP hosts in scripts/setup-hosts.sh.
   - keda.yaml            # KEDA autoscaler (controllers/keda; ADR-055) — before temporal-local and apps-local
   - temporal.yaml        # Temporal server chart (controllers/temporal)
   - temporal-config.yaml # its ingress + alerts (configs/temporal, after temporal-local)

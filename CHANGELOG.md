@@ -215,6 +215,10 @@ Skeleton (copy what you need):
   uses. No kube-rbac-proxy sidecar.
 
 #### Docs
+- **Manifest comments match the manifests again.** Corrected: the anonymous
+  Grafana role, the surfaces behind the admin CIDR fence and rate limit, the
+  Keycloak confidential clients, what `homelab-ca` signs, the 503 of `authmw`,
+  the steps to switch MCP on again, and that kindnet enforces NetworkPolicy.
 
 - **`docs/` is back as a signpost.** [`docs/README.md`](docs/README.md) says
   where each kind of page is on the docs site and what stays in this

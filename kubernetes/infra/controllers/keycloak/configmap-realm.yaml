@@ -39,11 +39,11 @@
 # never a committed prod value).
 #
 # ADR-062: the staff realm additionally carries the team groups
-# (infra-team/sre-team/dev-team) and two CONFIDENTIAL clients (`grafana`,
-# `openbao`), each with an oidc-group-membership-mapper emitting the `groups`
+# (infra-team/sre-team/dev-team) and three CONFIDENTIAL clients (`grafana`,
+# `openbao`, `flux-web`), each with an oidc-group-membership-mapper emitting the `groups`
 # claim — the single authority for infra-tool authorization. Their secrets are
-# NOT in this file: `${GRAFANA_CLIENT_SECRET}` / `${OPENBAO_CLIENT_SECRET}`
-# are Keycloak realm-import placeholders resolved from the Deployment's env
+# NOT in this file: `${GRAFANA_CLIENT_SECRET}`, `${OPENBAO_CLIENT_SECRET}` and
+# `${FLUX_WEB_CLIENT_SECRET}` are Keycloak realm-import placeholders resolved from the Deployment's env
 # (Secret keycloak-oidc-clients, ESO-synced from OpenBAO, value generated
 # randomly by the openbao-bootstrap Job). Realm events (login + admin) are on
 # so access changes land in VictoriaLogs via the JSON console log.

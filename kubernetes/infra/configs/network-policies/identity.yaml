@@ -66,7 +66,8 @@ spec:
     # authmw is fail-closed: a JWKS it cannot fetch means every token is rejected.
     # With no rule here, `authmw` could not reach
     # /realms/duynhlab/protocol/openid-connect/certs and EVERY `private` and
-    # `protected` route in the cluster answered 401. Found by the Kind gate's new
+    # `protected` route in the cluster answered 401 (authmw now answers
+    # 503 when it cannot load the JWKS). Found by the Kind gate's new
     # K4.10 row; it is why K4.5 onward had never passed on a cluster.
     #
     # Scoped to exactly the namespaces that need it.

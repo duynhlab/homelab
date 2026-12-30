@@ -1,7 +1,7 @@
 # Admin-UI CIDR fence — private/in-cluster networks only, everything else
-# denied. Applied to exactly the admin surfaces that need it: the 10
-# monitoring UIs, the 3 MCP servers in monitoring, flux-ui + flux-mcp,
-# rustfs-console, openbao-ui.
+# denied. Applied to exactly the admin surfaces that need it: the
+# monitoring UIs and MCP servers, flux-ui + flux-mcp, rustfs-console,
+# openbao-ui and policy-reporter-ui.
 # (temporal-ui and frontend intentionally carry no CIDR fence.)
 #
 # One SecurityPolicy per namespace (targetRefs are same-namespace only).
@@ -14,7 +14,7 @@
 # later.
 
 ---
-# monitoring: 10 admin UIs + 2 MCP servers
+# monitoring: admin UIs + MCP servers
 apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: SecurityPolicy
 metadata:

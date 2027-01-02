@@ -16,7 +16,7 @@ x-peerdb-env: &peerdb-env
 
 services:
   clickhouse:
-    image: clickhouse/clickhouse-server:26.11@sha256:4436f41d8119afc65b8f5286e5166435579b6d032f3b8eb6adc0d32e98b8a578
+    image: clickhouse/clickhouse-server:26.12@sha256:bc028de4d3458a6ccf9c244d79fd9fa848a28b7108294ebef60033c5f46c9e68
     environment:
       # Disposable bootstrap may create scoped ingest/read users.
       CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: "1"
